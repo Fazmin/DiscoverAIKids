@@ -593,7 +593,7 @@
     flex: none;
   }
   .correct .fb-icon {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .tryAgain .fb-icon,
   .revealed .fb-icon {

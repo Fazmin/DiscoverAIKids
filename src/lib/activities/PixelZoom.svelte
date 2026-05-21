@@ -270,8 +270,8 @@
     padding: 14px 18px;
     transition: opacity var(--dur);
   }
-  .legend.dim {
-    opacity: 0.55;
+  .legend.dim .sw {
+    opacity: 0.4;
   }
   .legend .eyebrow {
     margin: 0 0 8px;

@@ -270,7 +270,7 @@
     color: var(--mint-ink);
   }
   :global([data-theme='dark']) .st.past .st-n {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .tiles {
     display: grid;

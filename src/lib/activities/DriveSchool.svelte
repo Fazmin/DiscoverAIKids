@@ -843,7 +843,7 @@
     padding: 0 8px;
   }
   :global([data-theme='dark']) .scn.pass .res {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .dots {
     display: grid;
@@ -905,7 +905,7 @@
   }
   :global([data-theme='dark']) .sensor .tick,
   :global([data-theme='dark']) .rule .tick {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .ranges {
     margin: 0;
@@ -984,7 +984,7 @@
     font-size: var(--fs-body);
   }
   .stats b.bad {
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
   }
   .stats span {
     font-size: var(--fs-tiny);

@@ -499,7 +499,7 @@
     font-family: var(--font-heading);
     font-size: 64px;
     font-weight: 700;
-    color: var(--accent);
+    color: color-mix(in srgb, var(--accent) var(--text-keep), var(--text-mix));
     pointer-events: none;
     animation: pop-in var(--dur) var(--ease-spring) both;
     text-shadow: 0 4px 0 var(--surface);

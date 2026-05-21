@@ -30,7 +30,7 @@
     border: none;
     border-radius: 999px;
     background: var(--primary-soft);
-    color: var(--primary);
+    color: color-mix(in srgb, var(--primary) 80%, var(--text-mix));
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--fs-small);

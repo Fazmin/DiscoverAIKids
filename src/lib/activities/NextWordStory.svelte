@@ -247,7 +247,7 @@
     min-width: 4ch;
     padding: 0 12px;
     border-bottom: 4px dashed var(--accent);
-    color: var(--accent);
+    color: color-mix(in srgb, var(--accent) var(--text-keep), var(--text-mix));
   }
   .story {
     padding: 12px 22px;

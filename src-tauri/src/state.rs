@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
@@ -19,6 +20,10 @@ pub struct AppState {
     pub content: Content,
     quizzes: Mutex<HashMap<String, QuizSession>>,
     grownup_until: Mutex<Option<Instant>>,
+    /// Where the database lives (safety copies made by a restore go here too).
+    data_dir: PathBuf,
+    /// A backup a grown-up has picked and been shown, waiting to be confirmed.
+    pending_restore: Mutex<Option<PathBuf>>,
 }
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -26,8 +31,23 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 }
 
 impl AppState {
-    pub fn new(conn: Connection, content: Content) -> Self {
-        Self { db: Mutex::new(conn), content, quizzes: Mutex::new(HashMap::new()), grownup_until: Mutex::new(None) }
+    pub fn new(conn: Connection, content: Content, data_dir: PathBuf) -> Self {
+        Self {
+            db: Mutex::new(conn),
+            content,
+            quizzes: Mutex::new(HashMap::new()),
+            grownup_until: Mutex::new(None),
+            data_dir,
+            pending_restore: Mutex::new(None),
+        }
+    }
+
+    pub fn data_dir(&self) -> &Path {
+        &self.data_dir
+    }
+
+    pub fn pending_restore(&self) -> MutexGuard<'_, Option<PathBuf>> {
+        lock(&self.pending_restore)
     }
 
     pub fn db(&self) -> MutexGuard<'_, Connection> {

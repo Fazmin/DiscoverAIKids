@@ -556,7 +556,7 @@
     color: var(--mint-ink);
   }
   :global([data-theme='dark']) .all-done {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .say {
     display: flex;

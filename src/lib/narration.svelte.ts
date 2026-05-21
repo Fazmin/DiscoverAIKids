@@ -13,6 +13,8 @@ export const narration = $state({
   available: typeof window !== 'undefined' && ('speechSynthesis' in window || recorded.size > 0),
   /** How loud the voice is right now (0–1), so Bit's mouth can follow it. */
   level: 0,
+  /** Spoken guidance that isn't written on screen, shown as a caption while it plays. */
+  caption: null as string | null,
 });
 
 // Development builds: lets screenshot scripts hold Bit's mouth open (window.__narration).
@@ -99,16 +101,17 @@ if (hasSystemVoice) {
 }
 
 /** Lines waiting to be read after the current one (see `say`). */
-let queue: { text: string; id: string; tier: number }[] = [];
+let queue: { text: string; id: string; tier: number; caption?: boolean }[] = [];
 
 function finished(id: string) {
   if (narration.speakingId !== id) return;
   const nextLine = queue.shift();
   if (nextLine) {
-    play(nextLine.text, nextLine.id, nextLine.tier);
+    play(nextLine.text, nextLine.id, nextLine.tier, nextLine.caption);
     return;
   }
   narration.speakingId = null;
+  narration.caption = null;
 }
 
 function systemSpeak(text: string, id: string, tier: number) {
@@ -128,7 +131,8 @@ export function isRecorded(text: string, tier = 1): boolean {
   return tier === 1 && recorded.has(speechKey(text));
 }
 
-function play(text: string, id: string, tier: number) {
+function play(text: string, id: string, tier: number, caption = false) {
+  narration.caption = caption ? text : null;
   if (import.meta.env.DEV) {
     // Lets the UI tour collect every line the app reads, and report any not yet recorded.
     const w = window as unknown as { __narrationLog?: Set<string>; __narrationMisses?: string[] };
@@ -172,16 +176,19 @@ export function speak(text: string, id: string, tier = 1) {
  * Reads one or more lines in order. With `after`, they wait until whatever is being
  * read now has finished (e.g. "Tap Next to keep going" after Bit's reaction).
  */
-export function say(lines: string | string[], { id = 'voice', tier = 1, after = false }: { id?: string; tier?: number; after?: boolean } = {}) {
+export function say(
+  lines: string | string[],
+  { id = 'voice', tier = 1, after = false, caption = false }: { id?: string; tier?: number; after?: boolean; caption?: boolean } = {},
+) {
   const list = (Array.isArray(lines) ? lines : [lines]).map(cleanSpeech).filter(Boolean);
   if (!narration.available || !list.length) return;
   if (after && narration.speakingId) {
-    queue.push(...list.map((text) => ({ text, id, tier })));
+    queue.push(...list.map((text) => ({ text, id, tier, caption })));
     return;
   }
   stopSpeaking();
-  queue = list.slice(1).map((text) => ({ text, id, tier }));
-  play(list[0], id, tier);
+  queue = list.slice(1).map((text) => ({ text, id, tier, caption }));
+  play(list[0], id, tier, caption);
 }
 
 export function stopSpeaking() {
@@ -192,6 +199,7 @@ export function stopSpeaking() {
   }
   if (hasSystemVoice) speechSynthesis.cancel();
   narration.speakingId = null;
+  narration.caption = null;
 }
 
 export function toggleSpeak(text: string, id: string, tier = 1) {

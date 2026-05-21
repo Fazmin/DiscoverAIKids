@@ -2,6 +2,7 @@
 //! database; the Svelte UI only presents and interacts.
 
 mod commands;
+mod backup;
 mod content;
 mod db;
 mod engine;
@@ -11,7 +12,7 @@ mod state;
 
 use tauri::Manager;
 
-use crate::commands::{badges, cosmetics, graduation, grownups, learn, profiles as profile_cmds, project, quiz, review, words};
+use crate::commands::{backup as backup_cmds, badges, cosmetics, graduation, grownups, learn, profiles as profile_cmds, project, quiz, review, words};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -24,6 +25,7 @@ pub fn run() {
             }
         }))
         .plugin(tauri_plugin_window_state::Builder::default().build())
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             // Debug builds can point at a scratch folder (used by automated UI checks).
             let dir = match std::env::var_os("DISCOVER_AI_DATA_DIR") {
@@ -33,7 +35,7 @@ pub fn run() {
             std::fs::create_dir_all(&dir)?;
             let conn = db::open(&dir.join("discover-ai-kids.db"))?;
             let content = content::Content::load()?;
-            app.manage(state::AppState::new(conn, content));
+            app.manage(state::AppState::new(conn, content, dir));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -78,6 +80,10 @@ pub fn run() {
             grownups::archive_profile,
             grownups::get_report,
             grownups::get_app_info,
+            grownups::get_child_report,
+            backup_cmds::save_backup,
+            backup_cmds::choose_backup,
+            backup_cmds::restore_backup,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Discover AI Kids");

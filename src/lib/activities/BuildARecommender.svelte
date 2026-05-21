@@ -152,10 +152,10 @@
 
 <div class={['rec2', { objective: objectiveMode }]} style="--c: {color}" data-user={user}>
   <div class="card grid-card">
-    <div class="grid" role="grid" aria-label="Ratings grid">
+    <div class="grid" role="group" aria-label="Ratings grid">
       <div class="corner" role="presentation"></div>
       {#each SHOWS as show, s}
-        <div class="head" role="columnheader" title="{show.title} · {show.genre} · {show.minutes} min" style="--g: {GENRE_VAR[show.genre]}">
+        <div class="head" title="{show.title} · {show.genre} · {show.minutes} min" style="--g: {GENRE_VAR[show.genre]}">
           <span class="emoji">{show.emoji}</span>
           <span class="title">{show.title}</span>
         </div>

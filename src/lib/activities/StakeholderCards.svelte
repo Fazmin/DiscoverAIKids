@@ -600,7 +600,7 @@
     color: var(--ink-faint);
   }
   .react.ok .mark {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .react .w {
     font-size: var(--fs-tiny);

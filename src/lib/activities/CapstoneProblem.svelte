@@ -249,7 +249,7 @@
     background: var(--surface-2);
   }
   .warn {
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
     font-size: var(--fs-tiny);
   }
   .form :global(.save-project) {

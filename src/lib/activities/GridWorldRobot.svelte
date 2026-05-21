@@ -546,11 +546,11 @@
     color: var(--mint-ink);
   }
   :global([data-theme='dark']) .route-text.goal {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .route-text.farming,
   .route-text.pit {
-    color: var(--coral);
+    color: color-mix(in srgb, var(--coral) var(--text-keep), var(--text-mix));
   }
   .last {
     font-size: 12px;

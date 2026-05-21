@@ -506,7 +506,7 @@
     text-align: center;
   }
   .step.done .st {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .step.wrongDay .st {
     color: var(--amber-ink);
@@ -611,7 +611,7 @@
     font-size: var(--fs-small);
   }
   .fine span {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
     font-weight: 800;
   }
   .cf {

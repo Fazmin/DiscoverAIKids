@@ -43,13 +43,12 @@
 
 <div class="timeline">
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-  <ol class="track" role="listbox" aria-label="AI milestones" tabindex="-1" onkeydown={key}>
+  <ol class="track" aria-label="AI milestones" onkeydown={key}>
     {#each events as e, i}
       <li>
         <button
           class={['node', { now: i === current, seen: opened.has(i) }]}
-          role="option"
-          aria-selected={i === current}
+          aria-current={i === current ? 'true' : undefined}
           onclick={() => open(i)}
         >
           <span class="dot"><span class="emoji">{e.icon}</span></span>

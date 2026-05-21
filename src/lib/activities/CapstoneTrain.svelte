@@ -146,7 +146,7 @@
     font-weight: 700;
   }
   :global([data-theme='dark']) .acc {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .grid {
     display: grid;

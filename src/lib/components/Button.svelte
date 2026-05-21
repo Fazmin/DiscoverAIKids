@@ -58,6 +58,10 @@
     transform: translateY(4px);
     box-shadow: 0 1px 0 var(--b-edge);
   }
+  .btn:focus-visible {
+    outline: 4px solid color-mix(in srgb, var(--primary) 75%, transparent);
+    outline-offset: 3px;
+  }
   .btn:disabled {
     opacity: 0.42;
     cursor: not-allowed;

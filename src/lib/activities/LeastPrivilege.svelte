@@ -191,7 +191,7 @@
     font-weight: 800;
   }
   .tab.done .mark {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .body {
     display: grid;
@@ -236,7 +236,7 @@
     font-weight: 800;
   }
   .line.good span {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .line.bad span,
   .line.warn span {
@@ -335,7 +335,7 @@
     background: var(--mint-soft);
   }
   :global([data-theme='dark']) .tag.good {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .tag.meh {
     color: var(--ink-soft);

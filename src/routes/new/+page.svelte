@@ -275,7 +275,7 @@
     color: var(--mint-ink);
   }
   :global([data-theme='dark']) .rec {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .colors {
     display: grid;
@@ -295,7 +295,7 @@
     transform: scale(1.08);
   }
   .error {
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
     font-weight: 700;
     margin: 0;
   }

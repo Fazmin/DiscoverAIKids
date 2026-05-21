@@ -1,5 +1,7 @@
 <script lang="ts">
-  import { activities } from '$lib/activities';
+  import type { Component } from 'svelte';
+  import { loadActivity } from '$lib/activities';
+  import type { ActivityProps } from '$lib/activities/types';
   import type { Step } from '$lib/api/types';
   import NarrateButton from '$lib/components/NarrateButton.svelte';
   import { say } from '$lib/narration.svelte';
@@ -18,7 +20,17 @@
   };
   let { step, tier, color, avatarColor, stepId, done, oncomplete }: Props = $props();
 
-  const Activity = $derived(activities[step.component]);
+  let Activity = $state<Component<ActivityProps> | null>(null);
+  let missing = $state(false);
+  $effect(() => {
+    const name = step.component;
+    Activity = null;
+    const load = loadActivity(name);
+    missing = !load;
+    void load?.then((c) => {
+      if (step.component === name) Activity = c;
+    });
+  });
   const spoken = $derived([step.title, step.instructions].filter(Boolean).join('. '));
 
   let host = $state<HTMLElement>();
@@ -28,7 +40,8 @@
   // who can't read yet hears every hint. Activities show these in an aria-live region.
   $effect(() => {
     const el = host;
-    if (!el || !narrate) return;
+    // Wait for the activity to be on screen, so its opening words are known.
+    if (!el || !narrate || !Activity) return;
     const textOf = (n: Element) => ((n as HTMLElement).innerText ?? n.textContent ?? '').replace(/\s+/g, ' ').trim();
     const seen = new Map<Element, string>();
     for (const r of el.querySelectorAll('[aria-live]')) seen.set(r, textOf(r));
@@ -88,7 +101,7 @@
   </header>
   {#if Activity}
     <Activity props={(step.props ?? {}) as Record<string, any>} {tier} {color} {avatarColor} {oncomplete} />
-  {:else}
+  {:else if missing}
     <p class="missing">This activity ({step.component}) isn't built yet.</p>
   {/if}
 </section>
@@ -127,9 +140,9 @@
     animation: pop-in var(--dur) var(--ease-spring) both;
   }
   :global([data-theme='dark']) .done {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .missing {
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
   }
 </style>

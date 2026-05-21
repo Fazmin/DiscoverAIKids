@@ -199,7 +199,7 @@
       </svg>
       {#each IN as inp, i (i)}
         {const v = $derived(i ? x2 : x1)}
-        <button class={['inp', { one: v === 1 }]} style="top: {inp.y - 26}px" aria-pressed={v === 1} aria-label="Input {i + 1} is {v}. Toggle." onclick={() => (i ? setRow(x1, 1 - x2) : setRow(1 - x1, x2))}>
+        <button class={['inp', { one: v === 1 }]} style="top: {inp.y - 26}px" aria-pressed={v === 1} aria-label="x{i ? '₂' : '₁'} = {v}. Input {i + 1}: tap to switch." onclick={() => (i ? setRow(x1, 1 - x2) : setRow(1 - x1, x2))}>
           {inp.label} = <b class="mono">{v}</b>
         </button>
       {/each}
@@ -500,7 +500,7 @@
     font-weight: 700;
   }
   :global([data-theme='dark']) .tt tr.ok td:last-child {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .tt tr.bad td {
     background: var(--rose-soft);

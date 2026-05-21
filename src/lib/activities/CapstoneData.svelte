@@ -203,7 +203,7 @@
   }
   .x:hover {
     background: var(--rose-soft);
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
   }
   .add {
     display: flex;
@@ -245,7 +245,7 @@
     color: var(--ink-soft);
   }
   .warn {
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
     font-weight: 700;
   }
   .say {

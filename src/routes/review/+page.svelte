@@ -93,7 +93,7 @@
         <span class="title">{result ? 'All done!' : from}</span>
       </div>
       {#if !result}
-        <span class="dots" aria-label="Question {index + 1} of {review.questions.length}">
+        <span class="dots" role="img" aria-label="Question {index + 1} of {review.questions.length}">
           {#each review.questions as _, i (i)}<span class={['dot', { on: i <= index }]}></span>{/each}
         </span>
       {/if}

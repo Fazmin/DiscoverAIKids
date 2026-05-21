@@ -278,10 +278,10 @@
     font-family: var(--font-heading);
   }
   .c0-text {
-    color: var(--coral);
+    color: color-mix(in srgb, var(--coral) var(--text-keep), var(--text-mix));
   }
   .c1-text {
-    color: var(--sky);
+    color: color-mix(in srgb, var(--sky) var(--text-keep), var(--text-mix));
   }
   .votes {
     margin: 0;

@@ -12,9 +12,19 @@ const MIGRATIONS: &[&str] = &[include_str!("migrations/001_init.sql")];
 
 pub fn open(path: &Path) -> AppResult<Connection> {
     let mut conn = Connection::open(path)?;
-    configure(&conn)?;
-    migrate(&mut conn)?;
+    prepare(&mut conn)?;
     Ok(conn)
+}
+
+/// The settings every connection needs, then any migrations not yet applied.
+pub fn prepare(conn: &mut Connection) -> AppResult<()> {
+    configure(conn)?;
+    migrate(conn)
+}
+
+/// How many migrations this version of the app knows (a backup can't be newer).
+pub fn schema_version() -> usize {
+    MIGRATIONS.len()
 }
 
 #[cfg(test)]

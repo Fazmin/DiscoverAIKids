@@ -333,7 +333,7 @@
     color: var(--mint-ink);
   }
   :global([data-theme='dark']) .stats b.ok {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .stats span {
     font-size: var(--fs-tiny);

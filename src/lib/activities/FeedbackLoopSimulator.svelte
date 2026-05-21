@@ -539,7 +539,7 @@
     color: var(--mint-ink);
   }
   :global([data-theme='dark']) .mission.done .box {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .mission.done {
     color: var(--ink-soft);

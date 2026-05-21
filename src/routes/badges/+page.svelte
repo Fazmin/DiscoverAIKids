@@ -147,7 +147,7 @@
   .date {
     font-size: var(--fs-tiny);
     font-weight: 700;
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .tier-2 .badge-card {
     border-radius: var(--radius);

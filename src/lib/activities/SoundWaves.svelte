@@ -121,14 +121,14 @@
   {#if phase === 'explore'}
     <div class="cards" style="--n: {cfg.sounds.length}">
       {#each cfg.sounds as k (k)}
-        <button class={['sound-card', { heard: heard[k] }]} data-sound={k} onclick={() => play(k)} aria-label="Play the {INFO[k].name} sound">
-          <span class="emoji s-emoji">{INFO[k].emoji}</span>
+        <button class={['sound-card', { heard: heard[k] }]} data-sound={k} onclick={() => play(k)}>
+          <span class="emoji s-emoji" aria-hidden="true">{INFO[k].emoji}</span>
           <span class="s-name">{INFO[k].name}</span>
           <span class="wave-box">
             {#if heard[k]}
               <WaveLine kind={k} width={210} height={90} drawKey={heard[k]} label="The {INFO[k].name} wave" />
             {:else}
-              <span class="tap">▶ Tap to hear</span>
+              <span class="tap"><span aria-hidden="true">▶ </span>Tap to hear</span>
             {/if}
           </span>
         </button>

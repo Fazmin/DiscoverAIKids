@@ -9,7 +9,7 @@ An offline desktop app that teaches children aged 7–14 how AI works, through s
 
 The research behind it is in [docs/RESEARCH.md](docs/RESEARCH.md); the product and build plan is in [docs/PLAN.md](docs/PLAN.md).
 
-**Status:** roadmap Phases 0–3 are done: every module is playable. **Explorers** have all 12 Worlds with recorded narration, the sticker album, Word Bank, Memory Boost, Bit's workshop and Explorer Graduation. **Innovators** have all 16 Labs (9 core, 7 electives, choose at least 3) and the capstone, where students build, test for fairness and document their own text classifier and print a project poster; plus the skill tree, glossary, trophy case and the Innovator Certificate. Every World and Lab has a "Fair and safe?" moment. Phase 4 (accessibility audit, performance, installer) is next.
+**Status:** roadmap Phases 0–3 are done: every module is playable. **Explorers** have all 12 Worlds with recorded narration, the sticker album, Word Bank, Memory Boost, Bit's workshop and Explorer Graduation. **Innovators** have all 16 Labs (9 core, 7 electives, choose at least 3) and the capstone, where students build, test for fairness and document their own text classifier and print a project poster; plus the skill tree, glossary, trophy case and the Innovator Certificate. Every World and Lab has a "Fair and safe?" moment. Explorers hear Bit (an ElevenLabs voice) read every screen and talk them through each activity, so the app works for children who can't read yet. Phase 4 (polish and release) is under way: the accessibility audit passes on every screen and activity, grown-ups get a printable report per child and backup and restore, and the Windows installers build; see [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Stack
 
@@ -34,8 +34,11 @@ npm test                # builds content, then Vitest (content ↔ app, simulati
 npm run check           # svelte-check (types + accessibility)
 npm run content         # validate and build content only
 npm run bindings        # regenerate TypeScript types from Rust
-npm run narration       # record narration for new or changed Explorer lines (needs Piper; see docs/NARRATION.md)
+npm run narration       # record narration for new or changed Explorer lines (see docs/NARRATION.md)
+npm run tauri build     # Windows installers (see docs/RELEASE.md)
 ```
+
+With the app running (see UI tour below), `node scripts/ui/a11y.mjs` checks WCAG 2.2 A/AA rules and keyboard focus on every screen and activity, in light and dark.
 
 ## Writing lessons
 
