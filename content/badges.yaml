@@ -1,0 +1,96 @@
+# Badges beyond the one-per-module badges (those come from _modules.yaml).
+# Badges recognise mastery and curiosity; they are never bribes. Many are
+# surprises. Nothing here can be lost, and nothing depends on days in a row.
+#
+# rule types: modulePassed · lessonsCompleted · quizStars · activityTotal ·
+#             activityMax · distinctDays · curiosityCards
+# tier: 1 or 2 limits a badge to one tier; leave it out for both.
+
+badges:
+  - id: first-steps
+    name: First Steps
+    description: Finished your very first lesson.
+    icon: "👣"
+    color: "#2BB673"
+    category: skill
+    rule: { type: lessonsCompleted, atLeast: 1 }
+
+  - id: busy-learner
+    name: Busy Learner
+    description: Finished 10 lessons.
+    icon: "📚"
+    color: "#3FB8E8"
+    category: skill
+    rule: { type: lessonsCompleted, atLeast: 10 }
+
+  - id: quiz-whiz
+    name: Quiz Whiz
+    description: Got three stars on three quizzes.
+    icon: "🌟"
+    color: "#F59E0B"
+    category: skill
+    rule: { type: quizStars, atLeast: 3, count: 3 }
+
+  - id: data-chef
+    tier: 1
+    name: Data Chef
+    description: Taught Bit with 20 labelled fruits.
+    icon: "🧑‍🍳"
+    color: "#FF7A59"
+    category: skill
+    rule: { type: activityTotal, activity: FruitSorter, metric: labelled, atLeast: 20 }
+
+  - id: model-tinkerer
+    tier: 2
+    name: Model Tinkerer
+    description: Tried five different values of k in the nearest-neighbour playground.
+    icon: "🔧"
+    color: "#2BB673"
+    category: skill
+    rule: { type: activityMax, activity: KnnPlayground, metric: kTried, atLeast: 5 }
+
+  - id: curious-cat
+    name: Curious Cat
+    description: Opened five "Did you know?" cards.
+    icon: "🐱"
+    color: "#9B6BFF"
+    category: curiosity
+    rule: { type: curiosityCards, atLeast: 5 }
+
+  - id: steady-learner
+    name: Steady Learner
+    description: Learned on five different days.
+    icon: "📅"
+    color: "#14B8A6"
+    category: steady
+    rule: { type: distinctDays, atLeast: 5 }
+
+  - id: kind-teacher
+    tier: 1
+    name: Kind Teacher
+    description: Helped Bit fix a mistake. Mistakes are how we learn!
+    icon: "💖"
+    color: "#FF6B8B"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: FruitSorter, metric: fixedMistake, atLeast: 1 }
+
+  - id: time-traveller
+    tier: 2
+    name: Time Traveller
+    description: Explored every event on the AI timeline.
+    icon: "⏳"
+    color: "#5B5BD6"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: Timeline, metric: opened, atLeast: 14 }
+
+  - id: valley-jumper
+    tier: 2
+    name: Valley Jumper
+    description: Made gradient descent overshoot with a learning rate that was too big.
+    icon: "⛰️"
+    color: "#EF4444"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: DownhillBall, metric: overshoot, atLeast: 1 }

@@ -1,0 +1,74 @@
+//! Discover AI Kids: the Rust core. It owns the content, the rules and the
+//! database; the Svelte UI only presents and interacts.
+
+mod commands;
+mod content;
+mod db;
+mod engine;
+mod error;
+mod profiles;
+mod state;
+
+use tauri::Manager;
+
+use crate::commands::{badges, grownups, learn, profiles as profile_cmds, quiz};
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        // Must be registered first: a second launch focuses the existing window.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if let Some(window) = app.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.set_focus();
+            }
+        }))
+        .plugin(tauri_plugin_window_state::Builder::default().build())
+        .setup(|app| {
+            // Debug builds can point at a scratch folder (used by automated UI checks).
+            let dir = match std::env::var_os("DISCOVER_AI_DATA_DIR") {
+                Some(custom) if cfg!(debug_assertions) => std::path::PathBuf::from(custom),
+                _ => app.path().app_data_dir()?,
+            };
+            std::fs::create_dir_all(&dir)?;
+            let conn = db::open(&dir.join("discover-ai-kids.db"))?;
+            let content = content::Content::load()?;
+            app.manage(state::AppState::new(conn, content));
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            profile_cmds::list_profiles,
+            profile_cmds::get_profile,
+            profile_cmds::create_profile,
+            profile_cmds::update_profile,
+            learn::get_tier_map,
+            learn::get_module,
+            learn::get_lesson,
+            learn::start_lesson,
+            learn::save_step,
+            learn::complete_lesson,
+            learn::record_activity,
+            learn::record_curiosity,
+            learn::check_checkpoint,
+            learn::save_reflection,
+            learn::get_reflection,
+            learn::session_heartbeat,
+            quiz::start_quiz,
+            quiz::check_answer,
+            quiz::finish_quiz,
+            badges::list_badges,
+            grownups::has_pin,
+            grownups::set_pin,
+            grownups::verify_pin,
+            grownups::grownups_unlocked,
+            grownups::lock_grownups,
+            grownups::get_app_settings,
+            grownups::set_app_settings,
+            grownups::set_profile_tier,
+            grownups::archive_profile,
+            grownups::get_report,
+            grownups::get_app_info,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running Discover AI Kids");
+}

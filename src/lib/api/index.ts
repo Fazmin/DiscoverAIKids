@@ -1,0 +1,77 @@
+// Typed wrappers for every Rust command. Types are generated from Rust by ts-rs
+// (`npm run bindings`) into ./bindings, so the two sides cannot drift apart.
+
+import { invoke } from '@tauri-apps/api/core';
+import type { Answer } from './bindings/Answer';
+import type { AppInfo } from './bindings/AppInfo';
+import type { AppSettings } from './bindings/AppSettings';
+import type { BadgeAlbum } from './bindings/BadgeAlbum';
+import type { CheckResult } from './bindings/CheckResult';
+import type { ChildReport } from './bindings/ChildReport';
+import type { LessonView } from './bindings/LessonView';
+import type { ModuleDetail } from './bindings/ModuleDetail';
+import type { NewProfile } from './bindings/NewProfile';
+import type { Profile } from './bindings/Profile';
+import type { ProfilePatch } from './bindings/ProfilePatch';
+import type { ProfileSummary } from './bindings/ProfileSummary';
+import type { QuizResult } from './bindings/QuizResult';
+import type { QuizStart } from './bindings/QuizStart';
+import type { Rewards } from './bindings/Rewards';
+import type { TierMap } from './bindings/TierMap';
+
+export type * from './types';
+
+export const api = {
+  // profiles
+  listProfiles: () => invoke<ProfileSummary[]>('list_profiles'),
+  getProfile: (profileId: number) => invoke<Profile>('get_profile', { profileId }),
+  createProfile: (input: NewProfile) => invoke<Profile>('create_profile', { input }),
+  updateProfile: (profileId: number, patch: ProfilePatch) => invoke<Profile>('update_profile', { profileId, patch }),
+
+  // learning
+  getTierMap: (profileId: number) => invoke<TierMap>('get_tier_map', { profileId }),
+  getModule: (profileId: number, moduleId: string) => invoke<ModuleDetail>('get_module', { profileId, moduleId }),
+  getLesson: (profileId: number, lessonId: string) => invoke<LessonView>('get_lesson', { profileId, lessonId }),
+  startLesson: (profileId: number, lessonId: string) => invoke<void>('start_lesson', { profileId, lessonId }),
+  saveStep: (profileId: number, lessonId: string, stepIndex: number) =>
+    invoke<void>('save_step', { profileId, lessonId, stepIndex }),
+  completeLesson: (profileId: number, lessonId: string) => invoke<Rewards>('complete_lesson', { profileId, lessonId }),
+  recordActivity: (profileId: number, lessonId: string, stepIndex: number, activityId: string, metrics: Record<string, number>) =>
+    invoke<Rewards>('record_activity', { profileId, lessonId, stepIndex, activityId, metrics }),
+  recordCuriosity: (profileId: number, cardId: string) => invoke<Rewards>('record_curiosity', { profileId, cardId }),
+  checkCheckpoint: (profileId: number, questionId: string, answer: Answer, attempt: number) =>
+    invoke<CheckResult>('check_checkpoint', { profileId, questionId, answer, attempt }),
+  saveReflection: (profileId: number, lessonId: string, text: string) =>
+    invoke<void>('save_reflection', { profileId, lessonId, text }),
+  getReflection: (profileId: number, lessonId: string) => invoke<string | null>('get_reflection', { profileId, lessonId }),
+  sessionHeartbeat: (profileId: number, seconds: number) => invoke<void>('session_heartbeat', { profileId, seconds }),
+
+  // quizzes
+  startQuiz: (profileId: number, quizId: string) => invoke<QuizStart>('start_quiz', { profileId, quizId }),
+  checkAnswer: (attemptId: string, questionId: string, answer: Answer) =>
+    invoke<CheckResult>('check_answer', { attemptId, questionId, answer }),
+  finishQuiz: (attemptId: string) => invoke<QuizResult>('finish_quiz', { attemptId }),
+
+  // badges
+  listBadges: (profileId: number) => invoke<BadgeAlbum>('list_badges', { profileId }),
+
+  // grown-ups
+  hasPin: () => invoke<boolean>('has_pin'),
+  setPin: (pin: string) => invoke<void>('set_pin', { pin }),
+  verifyPin: (pin: string) => invoke<boolean>('verify_pin', { pin }),
+  grownupsUnlocked: () => invoke<boolean>('grownups_unlocked'),
+  lockGrownups: () => invoke<void>('lock_grownups'),
+  getAppSettings: () => invoke<AppSettings>('get_app_settings'),
+  setAppSettings: (settings: AppSettings) => invoke<AppSettings>('set_app_settings', { settings }),
+  setProfileTier: (profileId: number, tier: number) => invoke<Profile>('set_profile_tier', { profileId, tier }),
+  archiveProfile: (profileId: number) => invoke<void>('archive_profile', { profileId }),
+  getReport: () => invoke<ChildReport[]>('get_report'),
+  getAppInfo: () => invoke<AppInfo>('get_app_info'),
+};
+
+/** Error messages from Rust arrive as plain strings. */
+export function errorText(e: unknown): string {
+  if (typeof e === 'string') return e;
+  if (e instanceof Error) return e.message;
+  return 'Something went wrong.';
+}
