@@ -1,0 +1,334 @@
+module: t2-cap
+intro: "Time to build your own AI, from a real problem to a poster you can be proud of."
+summary: A guided project. Pick a problem, collect and label data, train and test a text classifier, check it for fairness, write a model card and make a poster.
+
+grownups:
+  summary: >-
+    The capstone brings the course together in one guided project. Students choose a
+    problem (a recycling sorter, a homework question router, or their own idea), collect
+    and label example sentences, train a small, explainable text classifier (naive Bayes)
+    that runs entirely on this computer, test it on examples it has never seen, and check
+    whether it works equally well for two groups of people who write differently. They
+    then write a "model card" (what it is for, what it is not for, its limits and how
+    people stay in charge) and print a project poster. Nothing they type leaves the
+    computer, and they are reminded never to enter personal information.
+  discuss:
+    - What did your model get wrong, and why do you think it made those mistakes?
+    - Who should check an AI tool like yours before it is used for real, and what should they look for?
+  unplugged: Present the poster to the family or class as if pitching it. Ask the audience to find one way it could fail, and add it to the model card.
+
+job:
+  title: AI Product Manager
+  icon: "🧩"
+  text: Product managers decide what an AI tool should do and for whom, how its success will be measured, and when it is safe and fair enough to release. They connect engineers, designers and the people who will use it.
+
+lessons:
+  - id: l1
+    title: Pick a Problem
+    minutes: 10
+    words:
+      - { term: Use case, text: "A specific job an AI tool is meant to do, for specific people, in a specific situation." }
+      - { term: Success measure, text: "How you will judge whether a tool works, decided before you build it, such as accuracy on new examples." }
+    steps:
+      - type: story
+        mood: wave
+        lines:
+          - "You've learned how machines learn, where they fail and who they affect."
+          - "Now you'll build one: from a problem to a poster."
+      - type: concept
+        title: Start with the problem, not the AI
+        emoji: "🎯"
+        text: Good projects start with a real problem for real people. Ask who it helps, what it should decide, and how you'd know it works. Sometimes the honest answer is that a simple rule or a person would do better than AI.
+      - type: concept
+        title: When AI is a good fit
+        emoji: "🧩"
+        text: AI helps most when there are many examples to learn from, when people describe things in many different ways, or when the job must be done quickly and often. It's a poor fit when mistakes are dangerous and nobody checks them.
+      - type: activity
+        component: CapstoneProblem
+        title: Choose your project
+        instructions: Pick a starter project or your own idea. Name it and say who it helps and why AI fits.
+        props: {}
+      - type: checkpoint
+        question: c1
+      - type: celebrate
+        text: Project chosen. Next you'll gather the data it learns from.
+
+  - id: l2
+    title: Collect and Label Data
+    minutes: 12
+    words:
+      - { term: Labelling, text: "Attaching the right answer to each example, so a model can learn from it. Mistakes in labels become mistakes in the model." }
+      - { term: Class balance, text: "Whether each label has a similar number of examples. Unbalanced data can make a model lean towards the biggest label." }
+    steps:
+      - type: concept
+        title: Data is your model's whole world
+        emoji: "🗂️"
+        text: Your model will only know what your examples show it. Wrong labels teach it wrong answers. Missing kinds of examples leave blind spots. A few hundred careful examples often beat thousands of sloppy ones.
+      - type: concept
+        title: Data comes from people
+        emoji: "🔒"
+        text: Real datasets are often made from what people write, say or photograph. Good teams ask permission, remove personal details and keep only what they need. In your project, never type names, addresses or anything personal.
+      - type: activity
+        component: CapstoneData
+        title: Build your dataset
+        instructions: Check the examples, remove any that are wrong, and add at least three of your own. Every label needs at least six.
+        props: {}
+      - type: checkpoint
+        question: c2
+      - type: celebrate
+        text: Your dataset is ready, including examples you wrote yourself.
+
+  - id: l3
+    title: Train and Test
+    minutes: 12
+    words:
+      - { term: Naive Bayes, text: "A simple classifier that counts how often each word appears with each label, then combines the evidence for a new example." }
+      - { term: Confusion table, text: "A grid showing, for each true label, what the model guessed. It shows which labels get mixed up." }
+    steps:
+      - type: concept
+        title: How your model learns
+        emoji: "🧮"
+        text: Your model is a naive Bayes classifier. It counts which words appear with which label, then for a new sentence it adds up the evidence from each word. It's simple and fast, and you can see exactly why it decides what it decides.
+      - type: concept
+        title: Never test on what you trained on
+        emoji: "🧪"
+        text: A quarter of your examples are held back. The model never sees them while learning, so its score on them shows how it will do on new sentences. Testing on training data would only show how well it memorised.
+      - type: activity
+        component: CapstoneTrain
+        title: Train and test your model
+        instructions: Press Train, read the confusion table and the words it relies on, then type a new sentence and see how sure it is.
+        props: {}
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "📬"
+        text: Naive Bayes was one of the first widely used email spam filters, and it is still a common starting point because it is fast and easy to explain.
+      - type: celebrate
+        text: You trained and tested a real classifier.
+
+  - id: l4
+    title: Test for Fairness
+    minutes: 12
+    words:
+      - { term: Fairness check, text: "Testing a model's results separately for different groups of people, instead of only overall." }
+      - { term: Accuracy gap, text: "The difference in accuracy between two groups. A big gap means the model serves some people worse than others." }
+    steps:
+      - type: concept
+        title: Works for whom?
+        emoji: "👥"
+        text: People write differently depending on their age, where they grew up and which words they use. A model trained mostly on one group's words can quietly fail another group, even when its overall score looks good.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: Before anyone uses an AI tool, check it for each group it will serve. If one group gets worse results, fix the data and test again, and say so honestly in the model card. Hiding a gap is worse than having one.
+      - type: checkpoint
+        question: c4
+      - type: activity
+        component: CapstoneFairness
+        title: Run a fairness check
+        instructions: Test your model on two groups of writers. If one does worse, add training examples written their way, then test again.
+        props: {}
+      - type: celebrate
+        text: You checked your AI for fairness, which many real products still skip.
+
+  - id: l5
+    title: Model Card and Poster
+    minutes: 10
+    words:
+      - { term: Model card, text: "A short, honest document that comes with an AI model: what it is for, how it was tested, its limits and who is in charge of it." }
+      - { term: Limitation, text: "Something a model can't do well. Naming limitations helps people use a tool safely." }
+    steps:
+      - type: concept
+        title: Every model needs a label
+        emoji: "🏷️"
+        text: Food comes with an ingredients label; AI models should come with a model card. It tells people what the model is for, what it is not for, how well it works for different groups, and who checks it.
+      - type: activity
+        component: CapstoneModelCard
+        title: Write your model card
+        instructions: Fill in each part of the model card honestly, then open your poster.
+        props: {}
+      - type: checkpoint
+        question: c5
+      - type: reflect
+        prompt: What surprised you most while building your AI? What would you improve with more time?
+      - type: celebrate
+        text: You built your own AI, tested it fairly and explained it honestly. That is what AI innovators do.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: Which of these is the best use case for a small AI classifier?
+    options:
+      - Sorting thousands of short item descriptions into bins, with a person checking odd ones
+      - Deciding alone whether a patient needs surgery
+      - Adding two numbers together
+    answer: 0
+    hint: Think about many examples, many ways of describing things, and safe mistakes.
+    explain: Right. Lots of varied examples and low-risk, checkable mistakes make a good fit. Medical decisions need experts, and adding numbers needs no learning at all.
+
+  - id: c2
+    kind: truefalse
+    prompt: Adding many examples with wrong labels will still make the model better, because more data is always better.
+    answer: false
+    hint: What does the model learn from a wrong label?
+    explain: False. Wrong labels teach wrong patterns. Quality matters as much as quantity.
+
+  - id: c3
+    kind: choice
+    prompt: Your model scores 100% on its training examples but 55% on held-back ones. What is the most honest number to report?
+    options:
+      - 55%, the score on examples it never saw
+      - 100%, because it got everything right
+      - The average, 77.5%
+    answer: 0
+    hint: Which score tells you how it will do on new sentences?
+    explain: Right. Only the held-back score predicts real-world performance.
+
+  - id: c4
+    kind: choice
+    prompt: Your model is 90% accurate overall but 60% accurate for younger students. What should the model card say?
+    options:
+      - Both numbers, and that it works worse for younger students
+      - Only the 90%, because it is the main result
+      - Nothing about accuracy
+    answer: 0
+    hint: Who might be harmed if the gap is hidden?
+    explain: Right. Honest reporting lets people decide whether to use it, and pushes teams to fix the gap.
+
+  - id: c5
+    kind: multi
+    prompt: Which belong on a model card? Pick all that apply.
+    options:
+      - What the model is not for
+      - How well it works for different groups
+      - Who checks its decisions
+      - The developer's favourite colour
+    answers: [0, 1, 2]
+    hint: A model card helps people use the model safely.
+    explain: The first three help people judge whether and how to use the model. Personal trivia doesn't.
+
+quiz:
+  show: 7
+  questions:
+    - id: q1
+      kind: order
+      prompt: Put the steps of an AI project in order.
+      items:
+        - Define the problem and who it helps
+        - Collect and label data
+        - Train the model
+        - Test on held-back examples and check fairness
+        - Write the model card and share it
+      hint: You can't train without data, or test without a model.
+      explain: Right. Problem, data, train, test and check, then document honestly.
+
+    - id: q2
+      kind: choice
+      prompt: Why is a quarter of the data held back during training?
+      options:
+        - To measure how well the model does on examples it has never seen
+        - To make training faster
+        - To save the best examples for later
+      answer: 0
+      hint: Think about memorising versus learning.
+      explain: Right. Held-back examples give an honest estimate of real-world accuracy.
+
+    - id: q3
+      kind: truefalse
+      prompt: A naive Bayes classifier decides by counting which words appeared with which labels in its training data.
+      answer: true
+      hint: Remember the "words that point to each label" panel.
+      explain: True. It combines word-by-word evidence learned from counts.
+
+    - id: q4
+      kind: choice
+      prompt: Your recycling model gets "crisp packet" wrong but "chips bag" right. What is the most likely reason?
+      options:
+        - Its training data used the words "chips bag" but never "crisp packet"
+        - Crisp packets can't be sorted
+        - The model is broken and must be deleted
+      answer: 0
+      hint: A model only knows the words in its examples.
+      explain: Right. Different people use different words for the same thing. Adding varied examples fixes it.
+
+    - id: q5
+      kind: choice
+      prompt: During a fairness check you copy the test examples into the training data, and the gap disappears. What happened?
+      options:
+        - The test no longer measures anything; the problem is hidden, not fixed
+        - The model became fair
+        - The model learned a new language
+      answer: 0
+      hint: Can a test you trained on tell you about new examples?
+      explain: Right. Fix gaps with new, varied training examples, and keep the test set separate.
+
+    - id: q6
+      kind: multi
+      prompt: Which are good ways to protect privacy when building a dataset? Pick all that apply.
+      options:
+        - Ask permission before using people's writing or photos
+        - Remove names and personal details
+        - Collect only the data you need
+        - Keep everything forever just in case
+      answers: [0, 1, 2]
+      hint: Less personal data means less to leak or misuse.
+      explain: Permission, removing personal details and data minimisation all protect people. Keeping everything forever adds risk.
+
+    - id: q7
+      kind: truefalse
+      prompt: If one label has 40 examples and another has 6, the model may lean towards guessing the bigger label.
+      answer: true
+      hint: Think about class balance.
+      explain: True. Unbalanced data can bias predictions towards the most common label.
+
+    - id: q8
+      kind: choice
+      prompt: In a confusion table, what does a big number outside the diagonal mean?
+      options:
+        - The model often mixes up those two labels
+        - The model is very accurate
+        - There were too few test examples
+      answer: 0
+      hint: The diagonal holds the correct guesses.
+      explain: Right. Off-diagonal cells count mistakes, and show which labels get confused.
+
+    - id: q9
+      kind: choice
+      prompt: Your model is 70% sure an item is compost, but it has never seen any of the words before. What does that tell you?
+      options:
+        - The confidence isn't trustworthy here; a person should check
+        - It must be compost
+        - The model has learned a new word
+      answer: 0
+      hint: What evidence did it have?
+      explain: Right. With no known words it is mostly guessing from how common each label was. Confidence is not the same as being right.
+
+    - id: q10
+      kind: choice
+      prompt: Which "not for" line would best protect people using a homework question router?
+      options:
+        - Not for grading students or deciding who gets help
+        - Not for use on Tuesdays
+        - Not for questions with more than three words
+      answer: 0
+      hint: Think about the most serious way it could be misused.
+      explain: Right. Naming harmful misuses is one of the most important jobs of a model card.
+
+    - id: q11
+      kind: truefalse
+      prompt: Once a model passes its tests, it never needs testing again.
+      answer: false
+      hint: Do the people and words it sees stay the same forever?
+      explain: False. The world changes, so models should be re-tested with new examples and monitored after release.
+
+    - id: q12
+      kind: choice
+      prompt: Who is responsible when a student's AI tool makes a harmful mistake in a real school?
+      options:
+        - The people who built it, approved it and use it
+        - Only the computer
+        - Nobody, because AI is unpredictable
+      answer: 0
+      hint: Tools don't take responsibility; people do.
+      explain: Right. Responsibility stays with the people who design, approve and use the tool, which is why model cards and checks matter.
