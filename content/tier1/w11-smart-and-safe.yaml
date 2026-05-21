@@ -62,7 +62,7 @@ lessons:
         props:
           bins:
             - { text: Okay to share, emoji: "👍" }
-            - { text: Keep private, ask a grown-up, emoji: "🔒" }
+            - { text: "Keep private, ask a grown-up", emoji: "🔒" }
           items:
             - { text: Favourite colour, emoji: "🎨", bin: 0, why: "Lots of people like blue! It doesn't tell anyone where you are." }
             - { text: Favourite animal, emoji: "🐼", bin: 0, why: "Saying you love pandas is fine to share." }
@@ -123,7 +123,7 @@ lessons:
     title: Be Kind, Get Help
     minutes: 6
     words:
-      - { term: Trusted grown-up, emoji: "🤝", text: A grown-up you know well who helps keep you safe, like a parent or teacher. }
+      - { term: "Trusted grown-up", emoji: "🤝", text: "A grown-up you know well who helps keep you safe, like a parent or teacher." }
     steps:
       - type: story
         mood: talk
@@ -229,7 +229,7 @@ quiz:
       kind: choice
       prompt: A chatbot asks for your password. What should you do?
       options:
-        - { text: Don't share it, and tell a grown-up, emoji: "🔒" }
+        - { text: "Don't share it, and tell a grown-up", emoji: "🔒" }
         - { text: Type it in, emoji: "⌨️" }
       answer: 0
       hint: Who should know your password?
@@ -291,7 +291,7 @@ quiz:
       prompt: You see a strange picture online. Put the detective steps in order.
       items:
         - { text: Look closely for clues, emoji: "🔍" }
-        - { text: Decide, real or fake?, emoji: "🤔" }
+        - { text: "Decide, real or fake?", emoji: "🤔" }
         - { text: Not sure? Ask a grown-up, emoji: "🧑‍🤝‍🧑" }
       hint: What do you do before you decide?
       explain: Yes! Look first, then decide, and ask a grown-up when you're not sure.

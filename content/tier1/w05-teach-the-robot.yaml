@@ -26,8 +26,8 @@ lessons:
     title: Learning from Examples
     minutes: 6
     words:
-      - { term: Label, emoji: "🏷️", text: A name we give an example, like cat or dog. }
-      - { term: Pattern, emoji: "🔁", text: Something that shows up again and again, like pointy ears on cats. }
+      - { term: "Label", emoji: "🏷️", text: "A name we give an example, like cat or dog." }
+      - { term: "Pattern", emoji: "🔁", text: "Something that shows up again and again, like pointy ears on cats." }
     steps:
       - type: story
         mood: think
@@ -63,6 +63,13 @@ lessons:
       - type: didYouKnow
         emoji: "🏷️"
         text: People who label examples for AI are sometimes called data labellers. It is a real job!
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "Examples that teach AI should be fair and used with permission. Photos of people need a yes from those people."
+      - type: checkpoint
+        question: c4
       - type: celebrate
         text: You made labelled examples, just like AI teachers do!
 
@@ -173,6 +180,14 @@ checkpoints:
     hint: Could Bit be sure about the tomato and still be wrong?
     explain: Yes! AI can be very sure and still be wrong, so people check.
 
+  - id: c4
+    kind: truefalse
+    picture: "📸"
+    prompt: You can use a friend's photo to teach AI, and not ask them first.
+    answer: false
+    hint: How would you feel if someone used your photo without asking?
+    explain: Right! Always ask first. People should say yes before their photos are used.
+
 quiz:
   show: 5
   questions:
@@ -255,3 +270,14 @@ quiz:
       answer: 0
       hint: Pointy ears and whiskers are a…
       explain: AI looks for patterns, like pointy ears on cats.
+
+    - id: q9
+      kind: choice
+      prompt: Before you use someone's photo to teach an AI, what should you do?
+      options:
+        - { text: Ask them first, emoji: "🙋" }
+        - { text: Use it in secret, emoji: "🤫" }
+        - { text: Make the photo blurry, emoji: "🌫️" }
+      answer: 0
+      hint: It is their photo.
+      explain: Yes! Ask first. People get to say yes or no about their own photos.

@@ -119,7 +119,7 @@ lessons:
     title: Talking Back
     minutes: 7
     words:
-      - { term: Voice helper, emoji: "🗣️", text: A helper you can talk to. It listens, finds an answer and talks back. }
+      - { term: "Voice helper", emoji: "🗣️", text: "A helper you can talk to. It listens, finds an answer and talks back." }
       - { term: Speech to text, emoji: "📝", text: When a computer hears you talk and writes your words down. }
     steps:
       - type: story
@@ -150,6 +150,13 @@ lessons:
       - type: didYouKnow
         emoji: "🌍"
         text: Voice helpers learn from lots of different voices, so they can understand many ways of talking.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "Voice helpers listen with a microphone. Ask a grown-up before you talk to one, and never tell it private things like your address."
+      - type: checkpoint
+        question: c5
       - type: celebrate
         text: You know how a voice helper listens and talks!
 
@@ -191,6 +198,17 @@ checkpoints:
       - { text: Talk back, emoji: "🔊" }
     hint: The helper has to wake up before it can do anything else.
     explain: Yes! Wake up, turn speech into words, find an answer, then talk back.
+
+  - id: c5
+    kind: choice
+    prompt: Which one is okay to say to a voice helper?
+    options:
+      - { text: Play a happy song, emoji: "🎵" }
+      - { text: My home address, emoji: "🏠" }
+      - { text: My password, emoji: "🔑" }
+    answer: 0
+    hint: Which one is not private?
+    explain: Yes! A song is fine. Keep your address and passwords private.
 
 quiz:
   show: 5
@@ -300,3 +318,11 @@ quiz:
         - { text: Eat a snack, emoji: "🍪", bin: 1 }
       hint: A voice helper is a computer program. Does it have feelings?
       explain: Right! It can listen and turn speech into words, but it has no feelings.
+
+    - id: q11
+      kind: truefalse
+      picture: "🎙️"
+      prompt: Voice helpers learn from lots of voices. If some voices are missing, they may not understand everyone.
+      answer: true
+      hint: Remember what happens when examples are missing.
+      explain: Right! To be fair, voice helpers need to learn from all kinds of voices.

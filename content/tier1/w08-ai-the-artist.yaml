@@ -36,7 +36,7 @@ lessons:
     title: Pictures from Static
     minutes: 6
     words:
-      - { term: Static, emoji: "📺", text: Fuzzy dots with no picture in them, like a TV with no show on. }
+      - { term: "Static", emoji: "📺", text: "Fuzzy dots with no picture in them, like a TV with no show on." }
     steps:
       - type: story
         mood: think

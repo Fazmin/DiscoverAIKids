@@ -187,6 +187,13 @@ lessons:
         text: Long ago, people found a real moth stuck inside a big computer. They taped it into their notebook!
       - type: reflect
         prompt: Tell a grown-up about a time you fixed a mistake. How did you find it?
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "A robot does exactly what its steps say, even a step that is not safe. So people must test their steps carefully."
+      - type: checkpoint
+        question: c4
       - type: celebrate
         text: You're a bug squasher!
 
@@ -219,6 +226,14 @@ checkpoints:
     answer: 0
     hint: What made Bit bump into the wall?
     explain: Yes! A bug is a mistake in a program's steps. We can find it and fix it.
+
+  - id: c4
+    kind: truefalse
+    picture: "🦾"
+    prompt: A robot will stop by itself if one of its steps is not safe.
+    answer: false
+    hint: Did Bit ever change the steps you gave it?
+    explain: Right! A robot just follows its steps. People must check that every step is safe.
 
 quiz:
   show: 5
@@ -301,9 +316,9 @@ quiz:
       kind: choice
       prompt: The star is two squares to the right of Bit. Which program gets Bit there?
       options:
-        - { text: Right, right, emoji: "➡️➡️" }
-        - { text: Left, left, emoji: "⬅️⬅️" }
-        - { text: Up, right, emoji: "⬆️➡️" }
+        - { text: "Right, right", emoji: "➡️➡️" }
+        - { text: "Left, left", emoji: "⬅️⬅️" }
+        - { text: "Up, right", emoji: "⬆️➡️" }
       answer: 0
       hint: Which way is the star?
       explain: Yes! Two steps to the right reach the star.
@@ -329,3 +344,14 @@ quiz:
       answer: 0
       hint: You wrote one with arrows for Bit.
       explain: Yes! A program is a list of steps for a computer to follow.
+
+    - id: q11
+      kind: choice
+      prompt: Who should check that a robot's steps are safe?
+      options:
+        - { text: The people who write the steps, emoji: "🧑‍💻" }
+        - { text: Nobody, emoji: "🤷" }
+        - { text: The robot's wheels, emoji: "🛞" }
+      answer: 0
+      hint: A robot can't tell a safe step from an unsafe one.
+      explain: Yes! People write the steps, so people test them and fix the bugs.

@@ -70,6 +70,8 @@ quiz:
 ```
 
 Ids are short and local (`l1`, `c2`, `q7`). The build prefixes them with the module id.
+
+**Quote text that contains a comma inside `{ … }`.** In `{ text: Up, right, emoji: "⬆️" }` the comma ends the text, so a child would see only "Up". Write `{ text: "Up, right", emoji: "⬆️" }`. The build rejects the unquoted form.
 A Tier 1 quiz always awards the badge once completed; a Tier 2 quiz needs 80% on the first try.
 
 ## 3. Steps

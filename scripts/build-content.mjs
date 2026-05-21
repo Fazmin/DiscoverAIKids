@@ -35,10 +35,27 @@ function load(file) {
   const text = readFileSync(file, 'utf8');
   sources.push(relative(root, file) + '\n' + text);
   try {
-    return YAML.parse(text, { prettyErrors: true });
+    const doc = YAML.parse(text, { prettyErrors: true });
+    findEmptyKeys(relative(root, file), doc, '');
+    return doc;
   } catch (e) {
     fail(relative(root, file), `YAML error: ${e.message}`);
     return null;
+  }
+}
+
+/**
+ * In `{ text: Up, right, emoji: "⬆️" }` the comma ends the text early and YAML reads
+ * "right" as a key with no value, so the child would see only "Up". Content never
+ * needs empty values, so any empty key is treated as this mistake.
+ */
+function findEmptyKeys(where, v, path) {
+  if (Array.isArray(v)) v.forEach((x, i) => findEmptyKeys(where, x, `${path}[${i}]`));
+  else if (v && typeof v === 'object') {
+    for (const [k, x] of Object.entries(v)) {
+      if (x === null) fail(where, `"${k}" at ${path || 'top'} has no value. Text with a comma inside { … } must be in quotes.`);
+      else findEmptyKeys(where, x, path ? `${path}.${k}` : k);
+    }
   }
 }
 

@@ -61,7 +61,7 @@ lessons:
     minutes: 7
     words:
       - { term: Data, emoji: "🗂️", text: All the examples we use to teach an AI. }
-      - { term: Fair, emoji: "⚖️", text: Working well for everyone and everything, not just some. }
+      - { term: "Fair", emoji: "⚖️", text: "Working well for everyone and everything, not just some." }
     steps:
       - type: story
         mood: talk
