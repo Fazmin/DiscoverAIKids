@@ -23,6 +23,7 @@
   import Button from '$lib/components/Button.svelte';
   import { IMG_H, IMG_W, PROMPTS, isPrompt, runDiffusion, toPixels, type Frame, type PromptId } from '$lib/sims/diffusion';
   import { sfx } from '$lib/sound';
+  import { SvelteSet } from 'svelte/reactivity';
   import { runner } from './parts/motion';
   import type { ActivityProps } from './types';
 
@@ -49,7 +50,7 @@
   let frames = $state.raw<Frame[]>(runDiffusion(ids[0], seed, T));
   let line = $state(`Step 0 is pure random noise. The prompt is “${textOf(ids[0])}”. Press “Denoise one step”.`);
   let mood = $state('talk');
-  const finishedPrompts = new Set<PromptId>();
+  const finishedPrompts = new SvelteSet<PromptId>();
   const finishedSeeds = new Set<number>();
   let pictures = 0;
   let done = $state(false);
@@ -198,7 +199,7 @@
       <div class="prompts" role="radiogroup" aria-label="Prompt">
         {#each ids as id}
           <button class={['prompt', `p-${id}`, { on: prompt === id, finished: finishedPrompts.has(id) }]} role="radio" aria-checked={prompt === id} disabled={running} onclick={() => choose(id)}>
-            {#if finishedPrompts.has(id)}<span aria-hidden="true">✓ </span>{/if}{textOf(id)}
+            {#if finishedPrompts.has(id)}<span aria-hidden="true">✓&nbsp;</span>{/if}{textOf(id)}
           </button>
         {/each}
       </div>

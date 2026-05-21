@@ -257,7 +257,7 @@
 <div class="pf" data-status={view.status} data-algo={algo}>
   <div class="left" style="width: {grid.cols * CELL + 28}px">
     <div class="card board">
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
       <div
         class={['maze', { editing }]}
         style="--cols: {grid.cols}; --cell: {CELL}px"

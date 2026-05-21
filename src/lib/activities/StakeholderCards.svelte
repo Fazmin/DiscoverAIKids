@@ -150,10 +150,10 @@
 <div class={['stake', `tier-${tier}`]}>
   <header class="top">
     <div class="scenario">
-      <span class="emoji big" aria-hidden="true">{scenario.icon}</span>
+      <span class={['emoji', { big: stage === 1 }]} aria-hidden="true">{scenario.icon}</span>
       <div>
         <h3>{scenario.title}</h3>
-        <p>{scenario.text}</p>
+        {#if stage === 1}<p>{scenario.text}</p>{/if}
       </div>
     </div>
     <ol class="stepper" aria-label="Stages">
@@ -175,7 +175,7 @@
         {/each}
       </div>
       {#key current}
-        <article class="card detail" role="tabpanel">
+        <div class="card detail" role="tabpanel">
           <div class="who">
             <span class="emoji face" aria-hidden="true">{voice.icon}</span>
             <h3>{voice.role}</h3>
@@ -196,7 +196,7 @@
           {#if weights[voice.id] && nextUnweighed >= 0}
             <button class="go next-voice" onclick={() => choose(nextUnweighed)}>Hear the {voices[nextUnweighed].role.toLowerCase()} →</button>
           {/if}
-        </article>
+        </div>
       {/key}
     </div>
   {:else if stage === 2}
@@ -316,10 +316,9 @@
   .stepper {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 4px 0 0;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    gap: 12px;
     font-size: var(--fs-tiny);
     color: var(--ink-faint);
     white-space: nowrap;
@@ -483,7 +482,7 @@
   }
   .decide {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
     gap: 14px;
   }
   .col {
@@ -500,10 +499,14 @@
   .col.muted .conds {
     opacity: 0.5;
   }
-  .opts,
-  .conds {
+  .opts {
     display: flex;
     flex-direction: column;
+    gap: 6px;
+  }
+  .conds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 6px;
   }
   .option,

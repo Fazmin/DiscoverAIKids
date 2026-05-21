@@ -170,7 +170,7 @@
 
 <div class="ttt" data-state={phase} data-games={games}>
   <section class="card play">
-    <div class="board" role="grid" aria-label="Tic-tac-toe board">
+    <div class="board" role="group" aria-label="Tic-tac-toe board">
       {#each board as c, i}
         {const opt = $derived(yourOptions?.moves.find((m) => m.cell === i))}
         <button

@@ -1,0 +1,530 @@
+module: t2-l09
+intro: "How machines make pictures, music and video, how to tell what's real, and how to give credit fairly."
+summary: >-
+  Generative AI: how diffusion models turn noise into pictures, how a prompt steers them,
+  how music and video generation work, why deepfakes are hard to spot by eye, how
+  provenance and watermarks help, and the open questions about creativity, copyright and
+  credit.
+
+grownups:
+  summary: >-
+    Explains how image generators work (diffusion: removing predicted noise step by step,
+    steered by a text prompt), then turns to media literacy: realistic fakes, voice-cloning
+    scams, and checking where something came from instead of trusting how it looks. It ends
+    with copyright and honest disclosure, where laws are still being decided and people
+    disagree. The demos use pictures drawn in code; no real AI model runs.
+  discuss:
+    - If a picture looks completely real, what would convince you that it is?
+    - Should artists be asked, or paid, before their work is used to train an AI?
+  unplugged: >-
+    Agree a family "safe word" that a real relative would know and a voice-cloning scammer
+    wouldn't. Then play "source detective" with a few surprising headlines: for each, find
+    who published it first and whether anyone else reports it.
+
+job:
+  title: Trust and Safety Analyst
+  icon: "🕵️"
+  text: Trust and safety analysts investigate scams, fake media and harmful content on online platforms, and design the rules and tools that keep people safe. The job mixes detective work with knowing how AI tools get misused.
+
+badges:
+  - id: source-sleuth
+    name: Source Sleuth
+    description: Checked where a post came from before judging it, on five media cards.
+    icon: "🧾"
+    color: "#F59E0B"
+    category: skill
+    hidden: false
+    rule: { type: activityMax, activity: DeepfakeDetective, metric: sourceChecks, atLeast: 5 }
+
+lessons:
+  - id: l1
+    title: Noise In, Picture Out
+    minutes: 12
+    words:
+      - { term: Generative AI, text: "AI that creates new content, such as text, pictures, music or video, from patterns it learned in huge collections of examples." }
+      - { term: Diffusion model, text: "A kind of generative model. It makes a picture by starting from random noise and removing a little predicted noise at each step." }
+      - { term: Denoising, text: "Removing noise from an image or sound. Diffusion models learn it by practising on pictures that had noise added on purpose." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Type “a red sailboat at sunset” into an image generator. Seconds later, there's a picture nobody ever painted."
+          - "Where did it come from? Surprisingly, it starts out as pure static."
+      - type: concept
+        title: Making, not just labelling
+        emoji: "🖼️✨"
+        text: >-
+          Most AI you have met so far predicts a label: spam or not spam, cat or dog.
+          Generative AI makes new things instead: text, pictures, music, video, even computer
+          code. It learns patterns from huge collections of examples, then produces new
+          content that follows those patterns.
+      - type: concept
+        title: Learning to remove noise
+        visual: L09NoiseSteps
+        emoji: "🌫️🖼️"
+        text: >-
+          A diffusion model is trained on millions of pictures. Each training picture gets
+          random noise added, a little or a lot, and the model practises predicting exactly
+          which noise was added. Once trained, it can start from pure noise and remove its
+          predicted noise step by step, usually over a few dozen steps.
+      - type: activity
+        component: DenoiseStepper
+        title: Step through the noise
+        instructions: Press “Denoise a step” to remove some predicted noise. Watch the predicted noise fade and the model's guess sharpen, until the picture is clear.
+        props:
+          prompts: [boat]
+          goal: 1
+          newNoise: false
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "💧"
+        text: Diffusion gets its name from physics, where it describes a drop of ink spreading through water. Training adds noise the way ink spreads; making a picture runs the process backwards.
+      - type: celebrate
+        text: You know how a picture can grow out of noise.
+
+  - id: l2
+    title: Prompts, Music and Video
+    minutes: 12
+    words:
+      - { term: Conditioning, text: "Giving a generative model extra input, such as a text prompt, that steers what it makes at every step." }
+      - { term: Random seed, text: "A starting number for a computer's random choices. In image generation it fixes the starting noise, so the same seed, prompt and settings give the same picture." }
+      - { term: Temporal consistency, text: "Keeping things the same from one video frame to the next, so faces, objects and backgrounds don't flicker or change shape." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Same noise, different words, different picture. The prompt is the steering wheel."
+          - "The same ideas now make songs, voices and videos too."
+      - type: concept
+        title: Steering with a prompt
+        emoji: "🧭📝"
+        text: >-
+          The prompt is turned into numbers that the model takes in at every denoising step,
+          so its noise predictions lean towards pictures that match the words. The starting
+          noise, set by a random seed, decides the details. That's why one prompt can give
+          endless different pictures.
+      - type: activity
+        component: DenoiseStepper
+        title: Same noise, new prompt
+        instructions: Denoise the picture all the way. Then pick a different prompt and denoise again from the same starting noise. Try “New noise” too.
+        props:
+          goal: 2
+      - type: checkpoint
+        question: c2
+      - type: concept
+        title: Music, voices and video
+        emoji: "🎵🎬"
+        text: >-
+          Sound can be turned into numbers too, so similar methods generate music and voices
+          from a text description. Video is harder: a model must make many frames that stay
+          consistent, so a face or a dog doesn't change shape from one frame to the next.
+          Mistakes with consistency and physics are still common, but they are becoming rarer.
+      - type: didYouKnow
+        emoji: "🎲"
+        text: Many image generators let you choose the seed. Share the prompt, the seed and the settings, and someone with the same model can make exactly the same picture.
+      - type: reflect
+        prompt: A model can make a song in seconds. What do you think a human musician adds that a model can't, or can't yet?
+      - type: celebrate
+        text: You can explain how a prompt steers a generator.
+
+  - id: l3
+    title: Real or Generated?
+    minutes: 14
+    words:
+      - { term: Deepfake, text: "A realistic fake video, sound clip or picture of a real person. AI is used to show them doing or saying something they never did." }
+      - { term: Provenance, text: "The record of where a piece of media came from: who made it, when, with what tool, and how it was changed since." }
+      - { term: Digital watermark, text: "A hidden signal mixed into a picture, sound or video. People can't notice it, but software can find it later, for example to show it was made by AI." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "A video of your town's mayor announcing a month without school is spreading fast."
+          - "It looks real. It sounds real. Is it real?"
+      - type: concept
+        title: Clues are fading
+        emoji: "🔍📉"
+        text: >-
+          Early AI pictures had tell-tale mistakes: extra fingers, melted lettering,
+          mismatched earrings. Newer models make far fewer, and real photos can look odd too,
+          from motion blur or strange lighting. Automatic deepfake detectors help, but they
+          miss some fakes and wrongly flag some real media, so “does it look fake?” is no
+          longer a reliable test.
+      - type: concept
+        title: Check where it came from
+        emoji: "🧾🌐"
+        text: >-
+          Provenance asks where something came from: who posted it first, whether it carries
+          content credentials (a signed record of the camera or app that made it and of later
+          edits), and whether trustworthy sources report the same thing. Missing credentials
+          don't prove a fake, because re-sharing often strips them. The source and other
+          reports usually settle it.
+      - type: activity
+        component: DeepfakeDetective
+        title: Deepfake Detective
+        instructions: For each card, check where it came from, mark the evidence that convinced you, then give your verdict. “Can't tell yet” is sometimes the honest answer.
+        props:
+          cards:
+            - id: hail
+              kind: photo
+              art: hail
+              claim: "Giant hailstones smash cars in our town today!"
+              looks: "A sharp, detailed photo. The hail, the cars and the shadows all look normal."
+              source: "Posted an hour ago by @storm_alerts_now, an account created six days ago."
+              credentials: "None found. Re-shared pictures often lose them, so this proves nothing either way."
+              reports: "A reverse image search finds this exact photo in a news story from 2019, about a storm in another country."
+              answer: fake
+              key: [reports]
+              hint: "A real photo can still come with a false story. What did searching for it turn up?"
+              explain: "It's a real photo, but from 2019 and somewhere else. A true picture with a false caption is still misinformation."
+            - id: leopard
+              kind: photo
+              art: leopard
+              claim: "A rare snow leopard, caught on our park's trail camera this morning."
+              looks: "The tail is a smeared blur, which could look like an AI glitch."
+              source: "Posted by the national park's official account, which has shared trail-camera photos for years."
+              credentials: "Content credentials: taken by a trail camera at 05:42 today. Edits: cropped and brightened."
+              reports: "Two local newspapers quote the ranger who collected the camera's memory card."
+              answer: real
+              key: [source, credentials, reports]
+              hint: "Looking odd isn't the same as being fake. What do the source and the record say?"
+              explain: "The smear is motion blur from a swishing tail. The source, the signed record and independent reports all agree, so it checks out."
+            - id: voice
+              kind: voice
+              art: voice
+              claim: "Hi, it's Aunt Jo! I'm locked out of my account. A code just went to your phone. Can you send it to me, quick?"
+              looks: "It sounds exactly like Aunt Jo: her voice, her laugh, the way she says your name."
+              source: "From an unknown number, not the one saved for Aunt Jo in your contacts."
+              credentials: "Voice messages like this carry no content credentials."
+              reports: "You call Aunt Jo on her saved number. She's at work and never sent a message."
+              answer: fake
+              key: [source, reports]
+              hint: "A voice can be copied. How could you check that it's really her?"
+              explain: "A few seconds of someone's voice from a video can be enough to clone it. Calling back on a number you already trust exposed the fake. Never share login codes."
+            - id: astro-cat
+              kind: art
+              art: astro-cat
+              claim: "My cat as an astronaut! Made with an AI image tool. 🚀"
+              looks: "Too perfect to be a photo, and the helmet glass bends the stars oddly."
+              source: "Posted by a digital artist who regularly shares AI-assisted pictures, each one labelled."
+              credentials: "Content credentials: created with an AI image generator, then edited by the artist."
+              reports: "The same picture is on the artist's own portfolio, also marked “AI-assisted”."
+              answer: real
+              key: [source, credentials]
+              hint: "Is it pretending to be something it isn't?"
+              explain: "It's AI-made, and it says so. Using AI isn't the problem; passing it off as a real photo would be. It is exactly what it claims to be."
+            - id: mayor
+              kind: clip
+              art: mayor
+              claim: "Video: the mayor announces that all schools will close for a month!"
+              looks: "The mayor's face and voice seem right. At one moment the lips look slightly out of sync."
+              source: "Shared by @CityNevvs24 (with two v's), an account made this week. The city's real account has a different name."
+              credentials: "No content credentials."
+              reports: "The city's official website and the local news say nothing about closing schools."
+              answer: fake
+              key: [source, reports]
+              hint: "Look closely at the account name, and at what official sources say."
+              explain: "A copycat account, and no official source backs it up. The lip-sync glitch was a weak clue on its own, since real videos can lag too, but the provenance settles it."
+            - id: flood
+              kind: photo
+              art: flood
+              claim: "Forwarded many times: ‘The Mill Road bridge is underwater right now!’"
+              looks: "It looks real: water, ripples and reflections, nothing strange."
+              source: "Forwarded in a group chat. Nobody knows who took it."
+              credentials: "None. Forwarded pictures usually lose them."
+              reports: "There's a flood warning for the area today, but no news or council posts about Mill Road yet, and no older copies online."
+              answer: unsure
+              key: [source, reports]
+              hint: "Is there enough evidence either way?"
+              explain: "Some signs fit, but nothing confirms it. The honest verdict is “can't tell yet”: don't forward it, and check the council or local news."
+      - type: concept
+        title: Watermarks and labels
+        emoji: "💧🏷️"
+        text: >-
+          Some AI tools hide an invisible watermark in what they make. Some add content
+          credentials that say “made with AI”. Some governments, including the EU and China,
+          have passed rules that require certain AI-made media to be labelled. But editing can
+          weaken watermarks and not every tool adds them, so a missing label proves nothing.
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          Deepfakes can hurt real people: a classmate shown doing something they never did,
+          or a cloned voice used to trick a family out of money. They also create a “liar's
+          dividend”: when anything could be fake, people can wave away real evidence. Who
+          should be responsible for a harmful fake: the person who made it, the people who
+          shared it, or the app that made it so easy?
+      - type: checkpoint
+        question: c4
+      - type: celebrate
+        text: You check the source, not just the pixels.
+
+  - id: l4
+    title: Creativity and Credit
+    minutes: 12
+    words:
+      - { term: Copyright, text: "The legal right of creators to control who copies their work, such as drawings, songs and stories. It usually lasts for many years." }
+      - { term: Licence, text: "Permission to use someone's work under stated conditions, such as giving credit or not selling it." }
+      - { term: AI disclosure, text: "Telling people openly when and how AI helped make something, such as a picture, an essay or a song." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "An AI tool can paint “in the style of” almost any artist in seconds."
+          - "It learned that style from the artist's own work. Is that fair? People strongly disagree."
+      - type: concept
+        title: Where the patterns came from
+        emoji: "🖼️📚"
+        text: >-
+          Generative models are trained on enormous collections of pictures, songs and
+          writing, much of it made by people who were never asked. Some say training is like
+          a student learning by studying art. Others say it copies creators' work at a huge
+          scale and then competes with them. As of 2026, courts in several countries are
+          still deciding what is legal, and early rulings have pointed different ways.
+      - type: concept
+        title: Who owns AI-made work?
+        emoji: "©️🤔"
+        text: >-
+          In many countries, copyright protects work made by people. In the United States,
+          for example, officials have said that a picture generated from a prompt alone can't
+          be copyrighted, but a person's own creative choices, edits and arrangement can be.
+          Rules differ between countries and are still changing.
+      - type: activity
+        component: SortGame
+        title: Credit the creator
+        instructions: Sort each situation. Is it fair and honest, or does it need a fix? Read why after each one.
+        props:
+          bins:
+            - { text: Fair and honest, emoji: "✅" }
+            - { text: Needs a fix, emoji: "🛠️" }
+          items:
+            - { text: "AI image on a poster, labelled “Made with AI”", emoji: "🪧", bin: 0, why: "Honest disclosure: everyone knows how the picture was made." }
+            - { text: "AI-written story entered as “your own writing”", emoji: "🏆", bin: 1, why: "It breaks the contest's rules and misleads the judges. Enter your own writing, or ask whether AI help is allowed." }
+            - { text: "AI art in an artist's style, sold under their name", emoji: "🖌️", bin: 1, why: "Using their name deceives buyers and trades on their reputation. Copying a style is debated; pretending to be the artist is not okay." }
+            - { text: "A licensed song in your video, with credit", emoji: "🎵", bin: 0, why: "The licence gives permission, and the credit tells people who made it." }
+            - { text: "AI ideas, your own essay, AI help noted", emoji: "💡", bin: 0, why: "You were open about the help, and the work is yours. Check your school's rules too." }
+            - { text: "A friend's AI-edited photo, posted unasked", emoji: "📸", bin: 1, why: "Their face, their choice. Ask first, and never post something that could embarrass them." }
+            - { text: "A web photo in your slides, with no credit", emoji: "🖼️", bin: 1, why: "Credit the photographer, and check that the licence lets you use it." }
+      - type: checkpoint
+        question: c5
+      - type: didYouKnow
+        emoji: "🤝"
+        text: Some image generators are trained only on licensed or openly shared pictures, so the creators were paid or agreed. Others were trained on material collected from across the web.
+      - type: reflect
+        prompt: Should artists be asked, or paid, before their work is used to train an AI? Give your view, and the strongest argument on the other side.
+      - type: celebrate
+        text: You can create with AI and still give credit where it's due.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: In the denoising demo, what does the model predict at each step?
+    options:
+      - { text: The noise in the current image }
+      - { text: The name of the picture }
+      - { text: The next word of the prompt }
+    answer: 0
+    hint: Look at the middle panel.
+    explain: Right! At each step it predicts the noise in the image, then removes a share of it. Repeating that turns static into a picture.
+
+  - id: c2
+    kind: choice
+    prompt: Same starting noise, same settings, but a different prompt. What will the image model make?
+    options:
+      - { text: A different picture that matches the new prompt }
+      - { text: Exactly the same picture as before }
+      - { text: Pure static }
+    answer: 0
+    hint: What does the prompt steer?
+    explain: Yes! The prompt steers every denoising step, so the same noise ends up as a different picture.
+
+  - id: c3
+    kind: choice
+    prompt: A photo has no content credentials. What can you conclude?
+    options:
+      - { text: "Not much on its own: re-sharing often strips credentials, so check the source" }
+      - { text: It must be AI-generated }
+      - { text: It must be real }
+    answer: 0
+    hint: Can credentials go missing from a real photo?
+    explain: Right. Missing credentials are common, because screenshots and re-uploads remove them. Look at who posted it and whether others report it.
+
+  - id: c4
+    kind: choice
+    prompt: Someone in your class shares an AI video that makes another student look silly, and everyone is laughing. What is the most responsible thing to do?
+    options:
+      - { text: "Don't share it, and tell a trusted adult or report it" }
+      - { text: "Share it, since it's obviously fake" }
+      - { text: Make a funnier one back }
+    answer: 0
+    hint: Think about the student in the video.
+    explain: Yes. Even an obvious fake can hurt and keep spreading. Not sharing it, and reporting it, protects the person shown.
+
+  - id: c5
+    kind: multi
+    prompt: Your group used an AI tool to make the pictures for a class presentation. Which of these are honest ways to handle it? Pick all that apply.
+    options:
+      - { text: Add a note saying the pictures were made with an AI tool }
+      - { text: "Check your teacher's rules about using AI" }
+      - { text: Say you drew them yourselves }
+      - { text: Credit any real photos you also used }
+    answers: [0, 1, 3]
+    hint: Honest means people know how the work was made.
+    explain: Yes! Disclose the AI help, follow the rules, and credit other people's work. Claiming you drew the pictures would mislead people.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What makes generative AI different from a model that sorts emails into spam and not spam?
+      options:
+        - { text: It creates new content instead of only predicting a label }
+        - { text: It never makes mistakes }
+        - { text: It doesn't need any training data }
+      answer: 0
+      hint: Think about what each one produces.
+      explain: Right. Generative models make new text, pictures, sound or video; a spam filter picks a label.
+
+    - id: q2
+      kind: order
+      prompt: Put the steps of making a picture with a diffusion model in order.
+      items:
+        - { text: Start from pure random noise }
+        - { text: Predict the noise in the current image }
+        - { text: Remove a share of the predicted noise }
+        - { text: Repeat until a clear picture is left }
+      hint: Where does it begin?
+      explain: Noise → predict the noise → remove some → repeat, until the picture is clear.
+
+    - id: q3
+      kind: choice
+      prompt: How is a diffusion model trained?
+      options:
+        - { text: It learns to predict the noise that was added to real pictures }
+        - { text: It memorises every training picture and pastes pieces together }
+        - { text: It is shown the finished picture for every possible prompt }
+      answer: 0
+      hint: Think about the noise.
+      explain: Yes. Training pictures get noise added, and the model learns to predict that noise. That skill is what lets it remove noise later.
+
+    - id: q4
+      kind: truefalse
+      prompt: With the same prompt, seed and settings, the same image model makes the same picture.
+      answer: true
+      hint: What does the seed decide?
+      explain: True. The seed fixes the starting noise, so everything after it is repeatable. Change the seed and you get a new picture.
+
+    - id: q5
+      kind: choice
+      prompt: As a diffusion model removes noise, what appears first?
+      options:
+        - { text: Big shapes and colours }
+        - { text: Tiny details like windows }
+        - { text: The words of the prompt }
+      answer: 0
+      hint: Remember the model's guess early on.
+      explain: Right. Early guesses are blurry, so large shapes come first and fine details last.
+
+    - id: q6
+      kind: choice
+      prompt: Why is making a video harder than making one picture?
+      options:
+        - { text: Many frames must stay consistent with each other }
+        - { text: Videos can't be turned into numbers }
+        - { text: Computers can't show moving pictures }
+      answer: 0
+      hint: Think about one face across many frames.
+      explain: Yes. Each frame must match the ones around it, or faces and objects flicker and change shape.
+
+    - id: q7
+      kind: multi
+      prompt: Which of these help you check a surprising video before you share it? Pick all that apply.
+      options:
+        - { text: Find out who posted it first }
+        - { text: Look for content credentials }
+        - { text: Check whether trustworthy news sources report it }
+        - { text: Count how many times it has been shared }
+      answers: [0, 1, 2]
+      hint: Being popular isn't evidence.
+      explain: The source, credentials and other reports are evidence. Lots of shares only show that it's popular, not that it's true.
+
+    - id: q8
+      kind: truefalse
+      prompt: If a picture has no obvious mistakes, like extra fingers, it must be real.
+      answer: false
+      hint: How good are the newest generators?
+      explain: False. Newer generators make few visible mistakes, so a flawless picture can still be fake. Check where it came from.
+
+    - id: q9
+      kind: choice
+      prompt: A voice message sounds exactly like your aunt and asks you to read out a code that was just sent to your phone. What should you do?
+      options:
+        - { text: "Don't send the code; call your aunt back on her saved number" }
+        - { text: "Send the code, since it's definitely her voice" }
+        - { text: Reply to the message asking if it's really her }
+      answer: 0
+      hint: Voices can be cloned from a few seconds of audio.
+      explain: Yes. A cloned voice can sound perfect, and a scammer would simply answer "yes". Check through a contact you already trust, and never share login codes.
+
+    - id: q10
+      kind: choice
+      prompt: What are content credentials?
+      options:
+        - { text: A signed record of where a file came from and how it was edited }
+        - { text: A password for downloading pictures }
+        - { text: A rating of how good a picture is }
+      answer: 0
+      hint: Think about provenance.
+      explain: Right. They record the camera or app that made a file and its later edits, signed so that tampering can be detected.
+
+    - id: q11
+      kind: choice
+      prompt: What is the “liar's dividend”?
+      options:
+        - { text: "When fakes are common, people can dismiss real evidence as fake" }
+        - { text: Money earned by making deepfakes }
+        - { text: A reward for spotting fakes }
+      answer: 0
+      hint: Who gains when nothing can be trusted?
+      explain: Yes. If anything could be fake, someone caught on a real video can simply claim it's a deepfake.
+
+    - id: q12
+      kind: truefalse
+      prompt: An invisible watermark can prove whether any picture was made by AI.
+      answer: false
+      hint: Does every AI tool add one?
+      explain: False. Only some tools add watermarks, and editing can weaken them. A watermark is a helpful clue, not a guarantee.
+
+    - id: q13
+      kind: choice
+      prompt: In many countries, can a picture generated by AI from a short prompt alone be copyrighted?
+      options:
+        - { text: "Usually not, though a person's own creative edits and choices can be protected" }
+        - { text: "Yes, always, by whoever typed the prompt" }
+        - { text: "Yes, by the AI itself" }
+      answer: 0
+      hint: Copyright usually protects human creativity.
+      explain: Right. In the United States, for example, a prompt alone isn't enough, but human creative contributions can be protected. Rules differ by country and are still changing.
+
+    - id: q14
+      kind: truefalse
+      prompt: Everyone agrees that training AI on artists' work without asking them is fair.
+      answer: false
+      hint: Remember the two sides of the debate.
+      explain: False. It's hotly debated. Some compare it to learning by looking; others say it copies work at scale without permission or pay. Courts are still deciding.
+
+    - id: q15
+      kind: choice
+      prompt: You used an AI tool to make the cover picture for your school project. What's the honest thing to do?
+      options:
+        - { text: Say that an AI tool made the picture }
+        - { text: "Say nothing, since nobody will notice" }
+        - { text: Say you drew it yourself }
+      answer: 0
+      hint: Honest means people know how it was made.
+      explain: Yes. Disclosing AI help is honest, and many schools require it.

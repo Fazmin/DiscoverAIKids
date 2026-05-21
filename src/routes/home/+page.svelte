@@ -130,10 +130,15 @@
             <h2>{quizReady.title}</h2>
             <p class="muted">Lessons done. Score 80% on first tries to earn the {quizReady.badge.name} badge.</p>
             <Button variant="sun" href="/quiz/{quizReady.id}-quiz"><Icon name="star" size={18} /> Take the quiz</Button>
+          {:else if map.modules.find((m) => m.kind === 'capstone')?.status === 'mastered'}
+            <span class="eyebrow">AI Innovator</span>
+            <h2>You've finished the course, capstone and all.</h2>
+            <p class="muted">Your Innovator Certificate is ready. Any Lab is open to revisit, and quizzes can be retaken for three stars.</p>
+            <Button href="/graduation"><Icon name="flag" size={18} /> My certificate</Button>
           {:else if map.modules.some((m) => m.status === 'completed' || m.status === 'mastered')}
             <span class="eyebrow">All caught up</span>
-            <h2>You've finished every Lab that's ready.</h2>
-            <p class="muted">New Labs are on the way. Try a quiz again for three stars.</p>
+            <h2>You've finished every Lab that's open.</h2>
+            <p class="muted">Try a quiz again for three stars, or explore another elective.</p>
           {:else}
             <span class="eyebrow">Coming soon</span>
             <h2>Your first Labs are being built.</h2>
@@ -154,7 +159,7 @@
           </div>
           <a class="stat cert-stat" href="/graduation">
             <span class="eyebrow">Innovator Certificate</span>
-            <span class="small">{map.modules.filter((m) => m.kind === 'core' && m.status === 'mastered').length} of {map.modules.filter((m) => m.kind === 'core').length} core · {electivesMastered} of 3 electives · capstone {map.modules.find((m) => m.kind === 'capstone')?.status === 'mastered' ? '✓' : 'to do'} →</span>
+            <span class="small">{map.modules.filter((m) => m.kind === 'core' && m.status === 'mastered').length} of {map.modules.filter((m) => m.kind === 'core').length} core · {electivesMastered >= 3 ? `${electivesMastered} electives` : `${electivesMastered} of 3 electives`} · capstone {map.modules.find((m) => m.kind === 'capstone')?.status === 'mastered' ? '✓' : 'to do'} →</span>
           </a>
           {#if due > 0}
             <a class="stat review-stat" href="/review">

@@ -32,6 +32,8 @@
   let run = $state<Run>(startRun([]));
   let runCount = 0;
   let best = -1;
+  /** Set when Bit has just said something important, so the next pause doesn't talk over it. */
+  let keep = false;
   let message = $state({
     mood: 'talk',
     text: 'Your teacher has a goal for the class agent. Choose which actions need your permission, then run it.',
@@ -56,6 +58,7 @@
   }
 
   async function go() {
+    keep = false;
     phase = 'running';
     run = startRun(gates);
     runCount += 1;
@@ -82,6 +85,10 @@
   function waiting() {
     sfx.soft();
     const p = run.pending;
+    if (keep) {
+      keep = false;
+      return;
+    }
     message =
       p?.type === 'plan'
         ? { mood: 'think', text: 'Here is the agent’s plan. Check its assumptions against the calendar and the shared doc.' }
@@ -92,6 +99,7 @@
     const wasTidy = run.pending?.type === 'step' && run.pending.step.id === 'tidy';
     run = approve(run);
     sfx.pop();
+    keep = wasTidy;
     message = wasTidy
       ? { mood: 'oops', text: 'Deleted. That file held the only copy of the allergy notes, and deleted files may not come back.' }
       : { mood: 'talk', text: 'Approved. The agent carries on.' };
@@ -103,6 +111,7 @@
     const datedWrong = p?.type === 'step' && p.step.details.some((d) => d.problem === 'date');
     run = deny(run);
     sfx.pop();
+    keep = datedWrong;
     message = datedWrong
       ? { mood: 'think', text: 'Blocked. But the agent still believes the same date, so later steps will use it too. Was one of the details wrong?' }
       : { mood: 'talk', text: 'Blocked. The agent skips that step and carries on.' };
@@ -118,6 +127,7 @@
     }
     run = r.run;
     sfx.chime();
+    keep = true;
     message =
       r.outcome === 'caught'
         ? { mood: 'cheer', text: `Good catch! 12 June is Sports Day. The agent replans for ${DATES.right}, and that day’s forecast says showers, so watch what changes.` }
@@ -386,6 +396,9 @@
     font-size: var(--fs-small);
     text-align: left;
     cursor: pointer;
+  }
+  .go-row .faint {
+    font-size: var(--fs-tiny);
   }
   .gate-toggle .emoji {
     font-size: 20px;

@@ -131,7 +131,7 @@
 
   <section class="card test">
     <div class="thead">
-      <Button size="sm" class="run-test" disabled={train.length === 0} onclick={runTest}>{results ? 'Test again' : 'Test on 12 new doodles'} ▶</Button>
+      <Button class="run-test" disabled={train.length === 0} onclick={runTest}>{results ? 'Test again' : 'Test on 12 new doodles'} ▶</Button>
       <p class="score" aria-live="polite">
         {#if results}
           <b class="mono">{correct}/{tests.length}</b> right{stale ? ' (training set changed: test again)' : ''}

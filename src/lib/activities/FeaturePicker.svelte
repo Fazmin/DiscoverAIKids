@@ -203,9 +203,9 @@
         <span class="small mono">{right}/{data.test.length} right · training {pct(result.train)}</span>
       </div>
       <div class="bar" aria-hidden="true"><span style="width: {result.test * 100}%" class={{ good: result.test >= target }}></span><i style="left: 50%"></i></div>
-      <p class="eyebrow">Your experiments ({tried.length}/{needPairs}, best {pct(best)})</p>
+      <p class="eyebrow">Your experiments: {tried.length} tried (goal {needPairs}), best {pct(best)}</p>
       <ol class="log">
-        {#each tried.slice(-4).reverse() as t (t.key)}
+        {#each tried.slice(-3).reverse() as t (t.key)}
           <li><span>{feature(t.fx).name} + {feature(t.fy).name}</span><b class="mono">{pct(t.test)}</b></li>
         {/each}
       </ol>

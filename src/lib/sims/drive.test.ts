@@ -14,7 +14,7 @@ import {
   type Settings,
 } from './drive';
 
-const set = (o: Partial<Settings> & { sensors?: Partial<Settings['sensors']> } = {}): Settings => ({
+const set = (o: Partial<Omit<Settings, 'sensors'>> & { sensors?: Partial<Settings['sensors']> } = {}): Settings => ({
   ...DEFAULT_SETTINGS,
   ...o,
   sensors: { ...DEFAULT_SETTINGS.sensors, ...(o.sensors ?? {}) },

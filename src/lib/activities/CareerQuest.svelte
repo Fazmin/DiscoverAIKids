@@ -147,44 +147,24 @@
     </div>
   {:else}
     <div class="results">
-      <div class="left">
-        <section class="matches card">
-          <span class="eyebrow">Your closest matches</span>
-          <ul>
-            {#each top as m (m.id)}
-              {const r = $derived(roleById(m.id))}
-              <li>
-                <button class={['match', { on: detail === m.id }]} type="button" onclick={() => openRole(m.id)}>
-                  <span class="emoji m-emoji" aria-hidden="true">{r?.emoji}</span>
-                  <span class="m-body">
-                    <span class="m-title">{r?.title}</span>
-                    <span class="bar" aria-hidden="true"><span style="width: {(m.points / cards.length) * 100}%"></span></span>
-                  </span>
-                  <span class="mono pts">{m.points} of {cards.length}</span>
-                </button>
-              </li>
-            {/each}
-          </ul>
-        </section>
-        <section class="all">
-          <span class="eyebrow">All {roles.length} roles <span class="mono">({explored.length} read)</span></span>
-          <div class="tabs">
-            {#each roles as r (r.id)}
-              <button
-                class={['role-tab', { on: detail === r.id, seen: explored.includes(r.id) }]}
-                type="button"
-                aria-pressed={detail === r.id}
-                aria-label={r.title}
-                title={r.title}
-                onclick={() => openRole(r.id)}
-              >
-                <span class="emoji" aria-hidden="true">{r.emoji}</span>
-                {#if explored.includes(r.id)}<span class="seen-tick" aria-hidden="true">✓</span>{/if}
+      <section class="matches card">
+        <span class="eyebrow">Your closest matches</span>
+        <ul>
+          {#each top as m (m.id)}
+            {const r = $derived(roleById(m.id))}
+            <li>
+              <button class={['match', { on: detail === m.id }]} type="button" onclick={() => openRole(m.id)}>
+                <span class="emoji m-emoji" aria-hidden="true">{r?.emoji}</span>
+                <span class="m-body">
+                  <span class="m-title">{r?.title}</span>
+                  <span class="bar" aria-hidden="true"><span style="width: {(m.points / cards.length) * 100}%"></span></span>
+                </span>
+                <span class="mono pts">{m.points} of {cards.length}</span>
               </button>
-            {/each}
-          </div>
-        </section>
-      </div>
+            </li>
+          {/each}
+        </ul>
+      </section>
 
       {#if role}
         {#key role.id}
@@ -199,15 +179,30 @@
           </article>
         {/key}
       {/if}
-    </div>
-    <div class="foot">
-      <Button variant="secondary" class="again" onclick={again}>Play again</Button>
+      <section class="all">
+        <span class="eyebrow">All {roles.length} roles <span class="mono">({explored.length} read)</span></span>
+        <div class="tabs">
+          {#each roles as r (r.id)}
+            <button
+              class={['role-tab', { on: detail === r.id, seen: explored.includes(r.id) }]}
+              type="button"
+              aria-pressed={detail === r.id}
+              onclick={() => openRole(r.id)}
+            >
+              <span class="emoji t-emoji" aria-hidden="true">{r.emoji}</span>
+              <span class="t-title">{r.title}</span>
+              {#if explored.includes(r.id)}<span class="seen-tick" aria-hidden="true">✓</span><span class="visually-hidden">(read)</span>{/if}
+            </button>
+          {/each}
+        </div>
+      </section>
     </div>
   {/if}
 
   <div class="say" aria-live="polite">
     <Bit size={54} mood={message.mood} color={avatarColor} upgraded={tier === 2} />
     <p>{message.text}</p>
+    {#if showing}<Button variant="secondary" class="again" onclick={again}>Play again</Button>{/if}
   </div>
 </div>
 
@@ -310,10 +305,8 @@
     gap: 16px;
     align-items: start;
   }
-  .left {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .all {
+    grid-column: 1 / -1;
   }
   .matches {
     padding: 12px 14px;
@@ -382,15 +375,24 @@
   }
   .role-tab {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 10px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     background: var(--surface);
-    font-size: 26px;
+    text-align: left;
     cursor: pointer;
+  }
+  .t-emoji {
+    font-size: 20px;
+  }
+  .t-title {
+    font-size: var(--fs-tiny);
+    font-weight: 600;
+    line-height: 1.2;
   }
   .role-tab.on {
     border: 2px solid var(--primary);
@@ -445,6 +447,7 @@
     border: 1px solid var(--line);
   }
   .say p {
+    flex: 1;
     margin: 0;
     font-size: var(--fs-small);
   }

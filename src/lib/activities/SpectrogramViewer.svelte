@@ -120,8 +120,11 @@
 
   function setWindow(n: number) {
     size = n;
+    const more = !windows.has(n);
     windows = new Set([...windows, n]);
     sfx.pop();
+    // Exploring after finishing still counts (for badges).
+    if (done && more && mode === 'explore') oncomplete({ sounds: seen.size, slices, plays, windows: windows.size });
     const w = WINDOWS.find((x) => x.size === n)!;
     message = { mood: 'think', text: `${w.label}: ${w.note}. Look at the claps and the chord to see the difference.` };
   }
@@ -160,7 +163,7 @@
           </button>
         {/each}
       </div>
-      <Button size="sm" variant="secondary" class="play" disabled={!sound} onclick={play}>{sound ? '🔊 Play' : '🔇 Sounds are off'}</Button>
+      <Button variant="secondary" class="play" disabled={!sound} onclick={play}>{sound ? '🔊 Play' : '🔇 Sounds are off'}</Button>
       {#if mode === 'explore'}
         <p class="eyebrow">FFT window</p>
         <div class="wins" role="radiogroup" aria-label="FFT window length">

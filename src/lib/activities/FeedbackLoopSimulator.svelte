@@ -9,7 +9,8 @@
   (in any order, at any time), which is always possible.
 
   props: { generations?: number (20), seed?: number (12), flawRate?: number (0.25),
-           reviewCost?: number (0.25), yMax?: number (100) }
+           reviewCost?: number (0.25), yMax?: number (100: the largest y-axis scale;
+           the axis picks 5×, 10×, 20×, 50× or 100× to fit the curves) }
   metrics: { missions, tried, reviewPercent }   // tried = distinct slider settings explored
 -->
 <script lang="ts">
@@ -75,7 +76,7 @@
     for (const m of newly) done[m] = true;
 
     if (newly.includes('compound')) {
-      message = { mood: 'cheer', text: `Compounding! Each generation is better at improving the next, so the gains keep growing: ${fmt(s.final)}× here, against ${fmt(s.linear)}× without the feedback.` };
+      message = { mood: 'cheer', text: `Compounding! In this toy, each generation is better at improving the next, so the gains keep growing: ${fmt(s.final)}× here, against ${fmt(s.linear)}× without the feedback.` };
     } else if (newly.includes('bottleneck')) {
       message = { mood: 'cheer', text: `See the curve level off? Near the ${cap}× cap, experiments wait for computer time, so each generation gains less, however fast it could improve.` };
     } else if (newly.includes('review')) {
@@ -125,18 +126,24 @@
   const B = 42;
   const PW = W - L - R;
   const PH = H - T - B;
+  const SCALES = [5, 10, 20, 50, 100, 200, 500, 1000].filter((v) => v < Y_MAX).concat(Y_MAX);
+  // The y-axis picks the smallest scale that fits the curves (and the cap), up to Y_MAX.
+  const yMax = $derived.by(() => {
+    const need = Math.max(sum.final, sum.linear, settings.cap ?? 0);
+    return SCALES.find((v) => v >= need) ?? Y_MAX;
+  });
   const x = (g: number) => L + (g / G) * PW;
-  const y = (v: number) => T + PH - (v / Y_MAX) * PH;
-  const yc = (v: number) => y(Math.min(v, Y_MAX));
-  const yTicks = Array.from({ length: 6 }, (_, i) => (Y_MAX / 5) * i);
+  const y = (v: number) => T + PH - (v / yMax) * PH;
+  const yc = (v: number) => y(Math.min(v, yMax));
+  const yTicks = $derived(Array.from({ length: 6 }, (_, i) => (yMax / 5) * i));
   const xTicks = Array.from({ length: Math.floor(G / 5) + 1 }, (_, i) => i * 5);
 
   const line = (key: 'capability' | 'linear') =>
     gens.map((p, i) => `${i ? 'L' : 'M'} ${x(p.g).toFixed(1)} ${Math.max(-400, y(p[key])).toFixed(1)}`).join(' ');
   const loopPath = $derived(line('capability'));
   const linPath = $derived(line('linear'));
-  const offChart = $derived(sum.final > Y_MAX);
-  const capLine = $derived(settings.cap !== null && settings.cap <= Y_MAX ? settings.cap : null);
+  const offChart = $derived(sum.final > yMax);
+  const capLine = $derived(settings.cap !== null && settings.cap <= yMax ? settings.cap : null);
   const flawMarks = $derived(gens.filter((p) => p.flawed));
   const reviewed = $derived(gens.filter((p) => p.reviewed));
   const chartLabel = $derived(
@@ -159,7 +166,7 @@
         <rect x={L} y={T} width={PW} height={PH} rx="6" class="plot-bg" />
         {#each yTicks as t}
           <line x1={L} x2={L + PW} y1={y(t)} y2={y(t)} class="grid" />
-          <text x={L - 8} y={y(t) + 4} text-anchor="end" class="tick mono">{t}×</text>
+          <text x={L - 8} y={y(t) + 4} text-anchor="end" class="tick mono">{+t.toFixed(1)}×</text>
         {/each}
         {#each xTicks as t}
           <text x={x(t)} y={T + PH + 18} text-anchor="middle" class="tick mono">{t}</text>
@@ -173,7 +180,7 @@
           {/each}
           {#if capLine !== null}
             <line x1={L} x2={L + PW} y1={y(capLine)} y2={y(capLine)} class="cap" />
-            <text x={L + PW - 6} y={y(capLine) - 6} text-anchor="end" class="cap-label mono">cap {capLine}×</text>
+            <text x={L + PW - 6} y={y(capLine) < T + 18 ? y(capLine) + 16 : y(capLine) - 6} text-anchor="end" class="cap-label mono">cap {capLine}×</text>
           {/if}
           <path d={linPath} class="lin" />
           <path d={loopPath} class="loop" />
@@ -188,8 +195,8 @@
 
         {#if offChart}
           <g class="off">
-            <rect x={L + PW - 214} y={T + 6} width="206" height="26" rx="13" />
-            <text x={L + PW - 111} y={T + 23.5} text-anchor="middle" class="mono">↑ off the chart: {fmt(sum.final)}×</text>
+            <rect x={L + 10} y={T + 8} width="206" height="26" rx="13" />
+            <text x={L + 113} y={T + 25.5} text-anchor="middle" class="mono">↑ off the chart: {fmt(sum.final)}×</text>
           </g>
         {/if}
       </svg>

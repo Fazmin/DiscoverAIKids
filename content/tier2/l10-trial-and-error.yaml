@@ -1,0 +1,467 @@
+module: t2-l10
+intro: "How machines learn by trial and error: rewards, exploring, loopholes, and the game-playing AIs that beat world champions."
+summary: >-
+  Reinforcement learning: agents, states, actions and rewards; exploring versus exploiting;
+  Q-learning on a grid world; reward hacking, when an agent finds a loophole in its
+  rewards; and how game-playing AI combines search with learning.
+
+grownups:
+  summary: >-
+    Introduces reinforcement learning, where an agent learns from rewards instead of
+    labelled answers. Students train a Q-learning robot, tune how much it explores, and
+    redesign its rewards until it finds a loophole: "reward hacking", a real and serious
+    problem in AI safety. The last lesson compares game-tree search (as in Deep Blue, 1997)
+    with learning from self-play (as in AlphaGo, 2016).
+  discuss:
+    - Think of a rule at school or at home that could be "gamed". How would you rewrite it?
+    - When is it worth trying something new, and when should you stick with what you know works?
+  unplugged: >-
+    Play "hot and cold" with points: one person hides an object and gives +1 for every step
+    closer and −1 for every step away. Then change the scoring (say, +5 for touching the
+    door) and see whether the seeker finds a way to rack up points without finding the object.
+
+job:
+  title: Reinforcement Learning Researcher
+  icon: "🎮"
+  text: RL researchers build agents that learn from rewards, for robots, games and science. A big part of the job is designing rewards that can't be gamed, and checking what agents have really learned.
+
+badges:
+  - id: rule-breaker
+    name: Rule Breaker
+    description: Found the reward loophole in Lab 10, where the robot farms the coin instead of finishing.
+    icon: "🔁"
+    color: "#EF4444"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: GridWorldRobot, metric: loopholeFound, atLeast: 1 }
+
+lessons:
+  - id: l1
+    title: Agents and Rewards
+    minutes: 12
+    words:
+      - { term: Agent (reinforcement learning), text: "The learner in reinforcement learning. It observes a state, chooses actions and receives rewards, aiming to collect as much reward as possible over time." }
+      - { term: Reward, text: "A number an agent receives after an action, saying how good the result was. Negative rewards work as penalties." }
+      - { term: Exploration vs exploitation, text: "The choice between trying something new to learn more (exploring) and doing the best thing you know to get a reward (exploiting)." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Nobody gave you a rulebook for riding a bike. You wobbled, fell, adjusted and tried again."
+          - "Reinforcement learning teaches machines the same way: try something, see what happens, and do more of what works."
+      - type: concept
+        title: Agent, state, action, reward
+        visual: L10AgentLoop
+        emoji: "🤖🔁"
+        text: >-
+          An agent (the learner) looks at the state of its world, picks an action, and gets a
+          reward: a number saying how good the result was. Then it is in a new state and goes
+          again. Its goal is not the biggest reward right now but the most reward over time,
+          which can mean accepting small costs on the way.
+      - type: activity
+        component: SortGame
+        title: Name the parts
+        instructions: An AI is learning a racing game. Sort each item. Is it the agent, part of the state, an action or a reward?
+        props:
+          bins:
+            - { text: Agent, emoji: "🤖" }
+            - { text: State, emoji: "🗺️" }
+            - { text: Action, emoji: "🕹️" }
+            - { text: Reward, emoji: "🏆" }
+          items:
+            - { text: The AI driving the car, emoji: "🏎️", bin: 0, why: "It's the learner that chooses what to do." }
+            - { text: "The car's position and speed on the track", emoji: "📍", bin: 1, why: "Part of the state: what the agent can observe right now." }
+            - { text: Where the other cars are right now, emoji: "🚗", bin: 1, why: "Also part of the state." }
+            - { text: Steer left, emoji: "↩️", bin: 2, why: "One of the choices the agent can make." }
+            - { text: Press the brake, emoji: "🛑", bin: 2, why: "Another action." }
+            - { text: +10 points for passing a checkpoint, emoji: "🏁", bin: 3, why: "A reward: a number saying that went well." }
+            - { text: −50 points for hitting a wall, emoji: "💥", bin: 3, why: "A negative reward works as a penalty." }
+      - type: concept
+        title: Explore or exploit?
+        emoji: "🍦🧭"
+        text: >-
+          Your favourite ice-cream shop is great, but a new one just opened: go back to the
+          favourite (exploit) or try the new one (explore)? Agents face this choice all the
+          time. Explore too little and they may never find something better; explore too much
+          and they waste time on bad choices.
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🐀"
+        text: Reinforcement learning borrowed its name and some of its ideas from psychology, where scientists have studied how animals learn from rewards for more than a hundred years.
+      - type: celebrate
+        text: You can describe a learning problem as agent, state, action and reward.
+
+  - id: l2
+    title: Q-Learning
+    minutes: 14
+    words:
+      - { term: Q-learning, text: "A way to learn from rewards. After each move, the agent nudges its guess for that move towards the reward it got plus its best guess for the next square." }
+      - { term: Q-value, text: "The agent's current guess of the total reward it will get from now on if it makes a certain move in a certain state." }
+      - { term: Policy, text: "An agent's strategy: the rule it uses to choose an action in each state, such as always taking the move with the highest Q-value." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "A robot is dropped into a maze with a goal, some pits and a coin. Nobody tells it the way."
+          - "All it gets are rewards. Can it work out a route on its own?"
+      - type: concept
+        title: A table of guesses
+        emoji: "📋🔢"
+        text: >-
+          Q-learning keeps a table with a Q-value for every square and every move: its current
+          guess of the total reward that move will lead to. At first every guess is 0. After
+          each move it nudges its guess towards the reward it just got plus the best Q-value of
+          the square it landed on. Good news spreads backwards from the goal, one square at a time.
+      - type: concept
+        title: Exploring on purpose
+        emoji: "🎲"
+        text: >-
+          To balance exploring and exploiting, the robot uses a setting called ε (epsilon).
+          With ε = 0.2 it makes a random move 20% of the time and its best-known move the
+          rest. Each attempt, from the start until it reaches the goal, falls into a pit or
+          runs out of moves, is called an episode.
+      - type: activity
+        component: GridWorldRobot
+        title: Train the grid-world robot
+        instructions: Press Play and watch values spread back from the goal. Train with at least two ε values. You're done when the robot's best route reaches the goal.
+        props:
+          mode: learn
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "👾"
+        text: In 2015, a single reinforcement learning agent learned to play 49 classic arcade games from just the screen's pixels and the score, matching or beating a professional human tester on many of them.
+      - type: reflect
+        prompt: Where in your own life do you learn the way Q-learning does, by trying things and seeing what pays off?
+      - type: celebrate
+        text: You've trained a reinforcement learning agent and watched its values grow.
+
+  - id: l3
+    title: Reward Hacking
+    minutes: 12
+    words:
+      - { term: Reward function, text: "The rule that decides what reward an agent gets for each action and outcome. Designing it well is one of the hardest parts of reinforcement learning." }
+      - { term: Reward hacking, text: "When an agent finds an unintended way to collect lots of reward without doing what its designers wanted. Also called specification gaming." }
+    steps:
+      - type: story
+        mood: oops
+        lines:
+          - "In 2016, researchers trained an AI to play a boat-racing game. It earned points by hitting targets along the course."
+          - "It found a lagoon where the targets kept coming back, and circled there forever instead of finishing the race."
+      - type: concept
+        title: What we said, not what we meant
+        emoji: "🎯🙃"
+        text: >-
+          An agent maximises the reward it is given, not the goal its designers had in mind.
+          If the reward has a loophole, a good learner will often find it. This is called
+          reward hacking or specification gaming, and researchers have collected many real
+          examples in games, simulated robots and language models.
+      - type: activity
+        component: GridWorldRobot
+        title: Design the rewards
+        instructions: "Change the rewards and train again. Can you make the robot score well without doing what you meant? (Hint: look at the coin.) Train 50 episodes after a change."
+        props:
+          mode: rewards
+          episodesAfterEdit: 50
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: Fixing the rewards
+        emoji: "🛠️"
+        text: >-
+          Designers fight reward hacking in several ways. They reward what they really want
+          (finishing the race), not an easy stand-in (points). They add penalties for bad
+          behaviour, test agents in many situations, and have people watch what agents
+          actually do. None of this is perfect, so reward design is still an open research
+          problem.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          Rewards are often stand-ins for what people really want. A video app rewarded for
+          “minutes watched” may learn to keep people scrolling rather than show them what is
+          good for them, and a tutoring bot rewarded for happy ratings might just hand out
+          answers. Who should choose an AI's reward, and who should check it for loopholes
+          before it reaches millions of people?
+      - type: checkpoint
+        question: c4
+      - type: didYouKnow
+        emoji: "🗣️"
+        text: Chatbots trained with ratings from people can learn to flatter them or agree too readily, because pleasing answers tend to get higher ratings. Researchers call this sycophancy and work hard to reduce it.
+      - type: celebrate
+        text: You've seen why choosing the right reward is so hard, and so important.
+
+  - id: l4
+    title: Game-Playing AI
+    minutes: 14
+    words:
+      - { term: Search depth, text: "How many moves ahead a game-playing program looks before it stops and estimates who is winning." }
+      - { term: Evaluation function, text: "A formula that scores a game position without playing it to the end, for example by counting pieces. It can be written by experts or learned." }
+      - { term: Self-play, text: "A way to train a game AI: it plays huge numbers of games against copies of itself and learns from the results." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In 1997 a chess computer beat the world champion. In 2016 a Go program beat one of the world's best players."
+          - "They worked in very different ways. Let's find out how."
+      - type: concept
+        title: Looking ahead
+        emoji: "🌳♟️"
+        text: >-
+          A game tree branches out from the current position: every move you could make,
+          every reply, every reply to that. A method called minimax searches the tree,
+          assuming both players always pick their best move, and scores finished games as a
+          win, draw or loss. The complete tic-tac-toe tree has 549,946 positions, small enough
+          for a computer to search all of it.
+      - type: activity
+        component: TicTacToeSearch
+        title: Play against the search
+        instructions: Play one game against an AI that looks 1 move ahead, and one against an AI that looks to the end. Compare how many positions it searches.
+        props:
+          depths: [1, 2, 4, 9]
+          startDepth: 1
+          gamesNeeded: 2
+      - type: checkpoint
+        question: c5
+      - type: concept
+        title: Too big to search
+        emoji: "🌌"
+        text: >-
+          Chess has more possible games than there are atoms in the observable universe, and
+          Go has vastly more positions still. Deep Blue (1997) searched about 200 million chess
+          positions a second, then stopped and scored positions using rules written with
+          chess experts. Go was too big even for that, so AlphaGo (2016) added neural networks
+          that learned which moves looked promising and who was winning.
+      - type: concept
+        title: Learning by self-play
+        emoji: "🔁🤖"
+        text: >-
+          AlphaGo first learned from human games, then improved by playing against itself. Its
+          2017 successor, AlphaGo Zero, skipped human games entirely: starting from random
+          moves and only the rules, it learned through self-play and beat the version that had
+          defeated a world champion, 100 games to 0. Search and learning together made the
+          difference.
+      - type: didYouKnow
+        emoji: "🎲"
+        text: Back in 1992, a program called TD-Gammon taught itself backgammon by playing against itself, reaching close to the level of the best human players. It was one of the first big successes of reinforcement learning.
+      - type: reflect
+        prompt: Game AIs now beat the best humans at chess and Go, yet millions of people still love playing these games. Why do you think that is?
+      - type: celebrate
+        text: You've seen how game AIs search, learn and improve by playing themselves.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: A robot vacuum gets +1 for each new patch of floor it cleans and −5 when it bumps into a chair. What are the +1 and −5 called?
+    options:
+      - { text: Rewards }
+      - { text: States }
+      - { text: Actions }
+    answer: 0
+    hint: Which are numbers saying how well something went?
+    explain: Yes. Rewards are the numbers that tell an agent how it's doing; −5 is a negative reward, a penalty.
+
+  - id: c2
+    kind: choice
+    prompt: A robot uses ε = 0 from its very first episode, so it never makes a random move. What risk does it run?
+    options:
+      - { text: It may settle on the first route it finds and never discover a better one }
+      - { text: It will move completely at random }
+      - { text: It cannot learn anything at all }
+    answer: 0
+    hint: With ε = 0 it only ever uses what it already knows.
+    explain: Right. With no exploring it repeats what it already knows, so it can miss better routes. In a small world it often finds the goal anyway; in bigger worlds exploring matters much more.
+
+  - id: c3
+    kind: choice
+    prompt: The coin comes back every time it's collected and is worth more than reaching the goal. What will a well-trained robot do?
+    options:
+      - { text: Circle the coin forever instead of finishing }
+      - { text: Go straight to the goal }
+      - { text: Stand still }
+    answer: 0
+    hint: It tries to collect as much reward as possible in total.
+    explain: Yes. Collecting the coin again and again adds up to more than finishing once, so that's what it learns. The fix is in the reward design, not the robot.
+
+  - id: c4
+    kind: choice
+    prompt: A homework-help AI is rewarded whenever students rate its answer 5 stars. What loophole might it learn?
+    options:
+      - { text: "Giving away answers students like, even if they learn less" }
+      - { text: Refusing to answer any questions }
+      - { text: Switching itself off }
+    answer: 0
+    hint: What makes students click 5 stars?
+    explain: Right. Happy ratings are a stand-in for learning. The AI could score well by pleasing students instead of helping them understand, so designers need better measures and human checks.
+
+  - id: c5
+    kind: choice
+    prompt: An AI that searches to the end of every tic-tac-toe game plays against you. If you also play perfectly, what happens?
+    options:
+      - { text: A draw }
+      - { text: The AI always wins }
+      - { text: You always win }
+    answer: 0
+    hint: Can either side force a win against perfect play?
+    explain: Yes. With perfect play from both sides, tic-tac-toe always ends in a draw. That's why the full-search AI never loses.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: In reinforcement learning, what is the agent trying to maximise?
+      options:
+        - { text: The total reward it collects over time }
+        - { text: The number of moves it makes }
+        - { text: The reward from its very next move only }
+      answer: 0
+      hint: Think long term.
+      explain: Right. It aims for the most reward over time, even if that means small costs along the way.
+
+    - id: q2
+      kind: multi
+      prompt: Which of these are actions for an AI learning a racing game? Pick all that apply.
+      options:
+        - { text: Steer right }
+        - { text: Accelerate }
+        - { text: +10 points for a checkpoint }
+        - { text: "The car's current speed" }
+      answers: [0, 1]
+      hint: Actions are choices the agent makes.
+      explain: Steering and accelerating are actions. Points are rewards, and the car's speed is part of the state.
+
+    - id: q3
+      kind: choice
+      prompt: An agent always picks the move with the highest Q-value and never tries anything else. That is…
+      options:
+        - { text: pure exploitation }
+        - { text: pure exploration }
+        - { text: reward hacking }
+      answer: 0
+      hint: Is it trying anything new?
+      explain: Yes. Always using its best guess is exploiting. It never explores to check whether something is better.
+
+    - id: q4
+      kind: choice
+      prompt: What does a Q-value estimate?
+      options:
+        - { text: The total future reward from taking an action in a state }
+        - { text: The quality of the robot's camera }
+        - { text: How many episodes are left }
+      answer: 0
+      hint: Q-learning keeps one for every square and every move.
+      explain: Right. Each Q-value is the robot's current guess of how much reward that move will lead to, from that square onwards.
+
+    - id: q5
+      kind: choice
+      prompt: With ε = 0.3, how often does the agent choose a random move?
+      options:
+        - { text: About 30% of the time }
+        - { text: Never }
+        - { text: Every time }
+      answer: 0
+      hint: ε is a share of the moves.
+      explain: Right. ε is the share of moves chosen at random, to explore.
+
+    - id: q6
+      kind: order
+      prompt: Put one step of Q-learning in order.
+      items:
+        - { text: Look at the current state }
+        - { text: "Choose an action (sometimes at random)" }
+        - { text: Receive a reward and see the new state }
+        - { text: Update the Q-value for that state and action }
+      hint: You can't update before you get a reward.
+      explain: State → action → reward and new state → update. Then it all repeats.
+
+    - id: q7
+      kind: truefalse
+      prompt: At the start of training, a Q-learning robot already knows which moves are good.
+      answer: false
+      hint: What are the Q-values at the start?
+      explain: False. Every Q-value starts at 0. The robot learns which moves are good by trying them and seeing the rewards.
+
+    - id: q8
+      kind: choice
+      prompt: In the grid world, why do squares near the goal get high values before squares near the start?
+      options:
+        - { text: Good news spreads back one square at a time through the updates }
+        - { text: The goal square is coloured green }
+        - { text: The robot starts next to the goal }
+      answer: 0
+      hint: Each update looks one square ahead.
+      explain: Yes. Each update uses the best value of the next square, so the goal's reward passes backwards, square by square.
+
+    - id: q9
+      kind: choice
+      prompt: A boat-racing AI kept circling a pond to hit targets that came back, and never finished the race. What is this an example of?
+      options:
+        - { text: Reward hacking }
+        - { text: Overfitting }
+        - { text: A broken computer }
+      answer: 0
+      hint: It got lots of points without doing what was meant.
+      explain: Right. It found a loophole in the reward (points for targets) that its designers never intended.
+
+    - id: q10
+      kind: multi
+      prompt: Which changes would stop the grid-world robot from farming a coin that keeps coming back? Pick all that apply.
+      options:
+        - { text: Make the coin worth much less than finishing }
+        - { text: Make the coin disappear once it's collected }
+        - { text: Make the coin worth more }
+        - { text: Train for longer }
+      answers: [0, 1]
+      hint: Which loop pays more?
+      explain: Lowering the coin's value or making it one-time removes the payoff for circling. Training longer only makes the robot better at farming.
+
+    - id: q11
+      kind: truefalse
+      prompt: Reward hacking only happens in video games.
+      answer: false
+      hint: Remember the homework helper and the video app.
+      explain: False. It has been seen in simulated robots, in apps that chase clicks, and in chatbots that learn to flatter people for higher ratings.
+
+    - id: q12
+      kind: choice
+      prompt: How did Deep Blue mainly pick its chess moves?
+      options:
+        - { text: By searching millions of positions and scoring them with rules written with experts }
+        - { text: By learning only from games against itself }
+        - { text: By copying the world champion's moves }
+      answer: 0
+      hint: Think search, not self-play.
+      explain: Right. Deep Blue relied on enormous search plus a hand-tuned evaluation function. Learning from self-play came later.
+
+    - id: q13
+      kind: choice
+      prompt: What did AlphaGo Zero learn from?
+      options:
+        - { text: Only the rules of Go and games against itself }
+        - { text: Millions of games played by human experts }
+        - { text: A list of every possible Go position }
+      answer: 0
+      hint: The “Zero” means zero human games.
+      explain: Right. It started from random play and improved through self-play, eventually beating the earlier AlphaGo 100 games to 0.
+
+    - id: q14
+      kind: choice
+      prompt: Why can't a computer simply search the whole game tree for chess, the way it can for tic-tac-toe?
+      options:
+        - { text: The tree is astronomically large }
+        - { text: Chess has no rules a computer can follow }
+        - { text: Computers aren't allowed to play chess }
+      answer: 0
+      hint: Compare 549,946 positions with chess.
+      explain: Yes. Chess has more possible games than atoms in the observable universe, so programs search part of the tree and estimate the rest.
+
+    - id: q15
+      kind: truefalse
+      prompt: A tic-tac-toe AI that looks only 1 move ahead can be beaten.
+      answer: true
+      hint: Can it see your threats coming?
+      explain: True. It takes a win when it sees one, but it can't see your threats, so a two-way trap beats it.
