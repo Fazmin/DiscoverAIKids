@@ -1,0 +1,249 @@
+module: t1-w05
+intro: "I want to learn things, but nobody wrote me rules. Can you teach me with examples?"
+summary: Machine learning means learning patterns from labelled examples. More, and more varied, examples give better guesses, and AI says how sure it is.
+
+grownups:
+  summary: >-
+    Kids act as the "teacher" of a machine-learning model: they label fruit and watch
+    Bit's guesses on new fruit improve. Bit's guesses come from its three closest
+    examples, and its confidence meter shows that AI makes guesses with a level of
+    certainty, not facts. The "peek inside Bit's brain" view shows the real pattern map.
+  discuss:
+    - What else could you teach a computer by showing it examples?
+    - Why might it help to show lots of different kinds of examples?
+    - If a computer says it is "very sure", does that mean it is right?
+  unplugged: >-
+    Play "teach the alien": one person is an alien who has never seen a chair. Show
+    examples and non-examples of chairs, and see what rule the alien guesses.
+
+job:
+  title: Machine Learning Engineer
+  icon: "🧑‍💻"
+  text: ML engineers collect examples, teach AI with them, and test whether it really learned the right patterns.
+
+lessons:
+  - id: l1
+    title: Learning from Examples
+    minutes: 6
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "I want to know what a cat looks like."
+          - "But nobody wrote me a rule for cats!"
+          - "How can I learn?"
+      - type: concept
+        title: Show, don't tell
+        emoji: "🐱🏷️"
+        text: To teach AI, we show it lots of examples. Each example has a label, like cat or dog.
+      - type: concept
+        title: Finding patterns
+        emoji: "🔍🐾"
+        text: AI looks for patterns in the examples. Cats have pointy ears and whiskers!
+      - type: activity
+        component: SortGame
+        title: Label the pictures
+        instructions: Put each animal in the right basket. You are making labelled examples!
+        props:
+          bins:
+            - { text: Cat, emoji: "🐱" }
+            - { text: Dog, emoji: "🐶" }
+          items:
+            - { text: "", emoji: "🐈", bin: 0, why: "Pointy ears and whiskers: a cat!" }
+            - { text: "", emoji: "🐕", bin: 1, why: "A waggy tail and a big nose: a dog!" }
+            - { text: "", emoji: "🐩", bin: 1, why: "A poodle is a kind of dog." }
+            - { text: "", emoji: "🐈‍⬛", bin: 0, why: "Black cats are cats too!" }
+            - { text: "", emoji: "🐕‍🦺", bin: 1, why: "A helper dog in a vest." }
+            - { text: "", emoji: "😺", bin: 0, why: "A happy cat face." }
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🏷️"
+        text: People who label examples for AI are sometimes called data labellers. It is a real job!
+      - type: celebrate
+        text: You made labelled examples, just like AI teachers do!
+
+  - id: l2
+    title: Lots of Apples
+    minutes: 7
+    steps:
+      - type: story
+        mood: think
+        emoji: "🧺"
+        lines:
+          - "I want to sort fruit, but I don't know what an apple looks like."
+          - "Can you teach me?"
+      - type: concept
+        title: More examples, better guesses
+        emoji: "🍎🍏🍌"
+        text: AI learns from examples. The more examples it sees, the better it guesses.
+      - type: activity
+        component: FruitSorter
+        title: Teach Bit
+        instructions: Tell Bit if each fruit is an apple or a banana. Then test Bit on the mystery fruit!
+        props:
+          pool: [apple:red, banana:yellow, apple:green, banana:yellow, apple:yellow]
+          count: 10
+          mystery: [apple:red, banana:yellow, apple:green]
+          completeAt: 6
+          seed: 21
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🖼️"
+        text: Some AIs learned from millions of pictures!
+      - type: celebrate
+        text: You taught Bit with lots of examples, just like real AI scientists do!
+
+  - id: l3
+    title: How Sure Is Bit?
+    minutes: 6
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Sometimes I'm very sure."
+          - "Sometimes I'm not sure at all!"
+      - type: concept
+        title: AI makes guesses
+        emoji: "🤔📊"
+        text: AI doesn't know for sure. It makes a guess and says how sure it is.
+      - type: activity
+        component: ConfidenceZoom
+        title: Help Bit see
+        instructions: Slide to help Bit look closer. Watch how sure Bit gets!
+        props:
+          rounds:
+            - emoji: "🍎"
+              stages:
+                - { upTo: 30, guess: a red ball, guessEmoji: "🔴", confidence: 25 }
+                - { upTo: 65, guess: a tomato, guessEmoji: "🍅", confidence: 55 }
+                - { upTo: 99, guess: an apple, guessEmoji: "🍎", confidence: 80 }
+                - { upTo: 100, guess: an apple, guessEmoji: "🍎", confidence: 97 }
+            - emoji: "🐢"
+              stages:
+                - { upTo: 30, guess: a rock, guessEmoji: "🪨", confidence: 20 }
+                - { upTo: 65, guess: a frog, guessEmoji: "🐸", confidence: 50 }
+                - { upTo: 99, guess: a turtle, guessEmoji: "🐢", confidence: 85 }
+                - { upTo: 100, guess: a turtle, guessEmoji: "🐢", confidence: 98 }
+      - type: concept
+        title: Sure is not the same as right
+        emoji: "✅❓"
+        text: Being sure is not the same as being right. People should check AI's guesses.
+      - type: checkpoint
+        question: c3
+      - type: celebrate
+        text: Now you know AI guesses, and says how sure it is!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: What is a label?
+    options:
+      - { text: A name that says what it is, emoji: "🏷️" }
+      - { text: A sticker for shoes, emoji: "👟" }
+      - { text: A robot's dinner, emoji: "🍽️" }
+    answer: 0
+    hint: Think about the baskets you used.
+    explain: Yes! A label tells what the example is, like "cat" or "dog".
+
+  - id: c2
+    kind: choice
+    prompt: Bit saw 1 apple. Then Bit saw 20 apples. When does Bit guess better?
+    options:
+      - { text: After 1 apple, emoji: "🍎" }
+      - { text: After 20 apples, emoji: "🍎🍎🍎" }
+    answer: 1
+    hint: Do more examples help or not?
+    explain: Right! More examples help AI learn the pattern.
+
+  - id: c3
+    kind: truefalse
+    picture: "🤖"
+    prompt: If AI is very sure, it is always right.
+    answer: false
+    hint: Could Bit be sure about the tomato and still be wrong?
+    explain: Yes! AI can be very sure and still be wrong, so people check.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: How do we teach AI?
+      options:
+        - { text: Show it lots of examples, emoji: "📚" }
+        - { text: Shout at it, emoji: "📢" }
+        - { text: Turn it off and on, emoji: "🔌" }
+      answer: 0
+      hint: How did you teach Bit about fruit?
+      explain: We teach AI by showing it lots of labelled examples.
+
+    - id: q2
+      kind: choice
+      prompt: A picture of a cat has the label "cat". What does the label do?
+      options:
+        - { text: Tells what it is, emoji: "🏷️" }
+        - { text: Makes it bigger, emoji: "🔍" }
+        - { text: Deletes the picture, emoji: "🗑️" }
+      answer: 0
+      hint: Labels are like name tags.
+      explain: A label tells the AI what the example is.
+
+    - id: q3
+      kind: choice
+      prompt: Which robot will guess better?
+      options:
+        - { text: A robot that saw 3 dogs, emoji: "🐶" }
+        - { text: A robot that saw 300 dogs, emoji: "🐶🐶🐶" }
+      answer: 1
+      hint: More examples, better guesses.
+      explain: Seeing many examples helps AI learn the pattern.
+
+    - id: q4
+      kind: truefalse
+      picture: "🎯"
+      prompt: AI always knows the right answer for sure.
+      answer: false
+      hint: Remember Bit's "how sure" meter.
+      explain: AI makes guesses. Guesses can be wrong.
+
+    - id: q5
+      kind: choice
+      prompt: Bit says "I'm not sure this is a cat." What should we do?
+      options:
+        - { text: Check it ourselves, emoji: "🔍" }
+        - { text: Believe it no matter what, emoji: "🙈" }
+      answer: 0
+      hint: Who should check AI's guesses?
+      explain: Yes! When AI isn't sure, people check.
+
+    - id: q6
+      kind: order
+      prompt: Put the steps in order to teach AI.
+      items:
+        - { text: Collect examples, emoji: "📸" }
+        - { text: Add labels, emoji: "🏷️" }
+        - { text: AI finds patterns, emoji: "🔍" }
+        - { text: AI makes a guess, emoji: "🤔" }
+      hint: You need examples before you can label them.
+      explain: Collect, label, find patterns, then guess.
+
+    - id: q7
+      kind: truefalse
+      picture: "🍎🍏"
+      prompt: Examples should be different, like red, green and yellow apples.
+      answer: true
+      hint: Are all apples the same colour?
+      explain: Different examples help AI learn what all apples look like.
+
+    - id: q8
+      kind: choice
+      prompt: What does AI look for in examples?
+      options:
+        - { text: Patterns, emoji: "🔍" }
+        - { text: Snacks, emoji: "🍪" }
+        - { text: Music, emoji: "🎵" }
+      answer: 0
+      hint: Pointy ears and whiskers are a…
+      explain: AI looks for patterns, like pointy ears on cats.

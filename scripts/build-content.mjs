@@ -280,11 +280,12 @@ for (const m of out.modules) {
 
 for (const m of out.modules) {
   const noun = m.tier === 1 ? `World ${m.number}` : m.kind === 'capstone' ? 'the Capstone' : `Lab ${m.number}`;
+  const end = /[.!?]$/.test(m.title) ? '' : '.';
   out.badges.push({
     id: m.badgeId,
     tier: m.tier,
     name: m._badge.name,
-    description: m.tier === 1 ? `Finish the quiz in ${noun}: ${m.title}.` : `Score 80% or more on the ${noun} quiz: ${m.title}.`,
+    description: m.tier === 1 ? `Finish the quiz in ${noun}: ${m.title}${end}` : `Score 80% or more on the ${noun} quiz: ${m.title}${end}`,
     icon: m._badge.icon,
     color: m.color,
     category: 'module',

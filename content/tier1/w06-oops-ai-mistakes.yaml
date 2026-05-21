@@ -1,0 +1,244 @@
+module: t1-w06
+intro: "Uh oh. I made a mistake! Can you help me find out why, and fix it?"
+summary: AI only knows what it was shown. Missing examples cause unfair mistakes, better data fixes them, and people must check AI when it matters.
+
+grownups:
+  summary: >-
+    Children see bias happen: Bit is taught only red apples and confidently calls a
+    green apple a banana. They then fix it with more varied examples. The same thing
+    happens in real AI when data leaves out some people or situations, which is why
+    testing on many kinds of examples, and human checks on important decisions, matter.
+  discuss:
+    - Can you think of a time an app or gadget didn't work well for someone?
+    - Who should check AI decisions that really matter?
+  unplugged: >-
+    Everyone draws "a shoe", then compare the drawings. Would an AI trained only on
+    your drawings recognise every kind of shoe?
+
+job:
+  title: Fairness Tester
+  icon: "⚖️"
+  text: Fairness testers check that AI works well for everyone, and find problems before they hurt people.
+
+lessons:
+  - id: l1
+    title: The Green Apple Problem
+    minutes: 7
+    steps:
+      - type: story
+        mood: oops
+        lines:
+          - "A friend taught me about apples…"
+          - "but they only showed me red ones."
+          - "What will happen with a green apple?"
+      - type: concept
+        title: AI only knows what it saw
+        emoji: "👀🍎"
+        text: AI can only learn from the examples it is given. If examples are missing, AI can make mistakes.
+      - type: activity
+        component: FruitSorter
+        title: Teach Bit (only red apples!)
+        instructions: Teach Bit with these fruits. Then test Bit on the mystery fruit.
+        props:
+          pool: [apple:red, banana:yellow]
+          count: 8
+          mystery: [apple:green]
+          completeAt: 6
+          seed: 31
+      - type: concept
+        title: Why did Bit get it wrong?
+        emoji: "🍏❓"
+        text: Bit only saw red apples. So Bit thought apples must be red!
+      - type: checkpoint
+        question: c1
+      - type: celebrate
+        text: You found an AI mistake and figured out why!
+
+  - id: l2
+    title: Fix It With Better Data
+    minutes: 7
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Can you help me fix my mistake?"
+          - "Show me more kinds of apples!"
+      - type: concept
+        title: Better examples
+        emoji: "🍎🍏🍋"
+        text: To fix AI, we give it more kinds of examples. This is called better data.
+      - type: activity
+        component: FruitSorter
+        title: Teach Bit again
+        instructions: This time there are red, green and yellow apples. Teach Bit, then test it!
+        props:
+          pool: [apple:red, apple:green, banana:yellow, apple:yellow]
+          count: 10
+          mystery: [apple:green, apple:yellow, banana:yellow]
+          completeAt: 8
+          showMap: true
+          fix: true
+          seed: 41
+      - type: concept
+        title: Fair for everyone
+        emoji: "🌍🤝"
+        text: AI should work well for everyone and everything. That means using examples of all kinds.
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🧪"
+        text: Scientists test AI on examples it has never seen before, to find mistakes early.
+      - type: celebrate
+        text: You fixed Bit with better data!
+
+  - id: l3
+    title: People Check AI
+    minutes: 6
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "I'm getting better!"
+          - "But I can still make mistakes."
+          - "That's why people check my work."
+      - type: concept
+        title: Some mistakes matter more
+        emoji: "🧁🩻"
+        text: Some AI mistakes are silly. Others can be unfair, so people must check AI carefully.
+      - type: activity
+        component: SortGame
+        title: Silly or serious?
+        instructions: Is each mistake just silly, or should a person check it carefully?
+        props:
+          bins:
+            - { text: Just silly, emoji: "😄" }
+            - { text: A person should check, emoji: "🧑‍⚖️" }
+          items:
+            - { text: AI calls a muffin a puppy, emoji: "🧁", bin: 0, why: "Funny! Nobody gets hurt." }
+            - { text: AI helps decide who wins a prize, emoji: "🏆", bin: 1, why: "That should be fair, so a person checks." }
+            - { text: AI picks a funny song, emoji: "🎵", bin: 0, why: "A silly song never hurt anyone!" }
+            - { text: AI helps a doctor read an X-ray, emoji: "🩻", bin: 1, why: "Health matters, so a doctor checks." }
+            - { text: AI picks your game avatar colour, emoji: "🎨", bin: 0, why: "Just for fun!" }
+            - { text: AI helps choose who joins a team, emoji: "⚽", bin: 1, why: "Everyone deserves a fair chance." }
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🚗"
+        text: Self-driving cars practise on pretend roads inside computers before they drive on real roads.
+      - type: reflect
+        prompt: Tell a grown-up about a time a machine or app got something wrong.
+      - type: celebrate
+        text: You're a Fairness Fixer!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: Why did Bit think the green apple was a banana?
+    options:
+      - { text: Bit never saw a green apple, emoji: "🍏" }
+      - { text: Bit was hungry, emoji: "🍽️" }
+      - { text: Green apples are bananas, emoji: "🍌" }
+    answer: 0
+    hint: What colour were all the apples Bit saw?
+    explain: Yes! Bit only saw red apples, so it got confused.
+
+  - id: c2
+    kind: truefalse
+    picture: "🍏"
+    prompt: Adding green apples helped Bit learn that apples can be green.
+    answer: true
+    hint: What changed the second time?
+    explain: Right! Better data fixed the mistake.
+
+  - id: c3
+    kind: choice
+    prompt: An AI helps pick who joins the soccer team. What should happen?
+    options:
+      - { text: A person checks the choices, emoji: "🧑‍🏫" }
+      - { text: Nobody checks, emoji: "🙈" }
+    answer: 0
+    hint: Is this a silly mistake or a serious one?
+    explain: When it matters, a person should check AI's work.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: Bit only saw red apples. What might happen with a green apple?
+      options:
+        - { text: Bit might get it wrong, emoji: "😬" }
+        - { text: Bit will surely get it right, emoji: "😎" }
+      answer: 0
+      hint: Did Bit ever see a green apple?
+      explain: Missing examples can make AI get things wrong.
+
+    - id: q2
+      kind: choice
+      prompt: How can we fix an AI that makes mistakes on green apples?
+      options:
+        - { text: Show it green apples too, emoji: "🍏" }
+        - { text: Paint all apples red, emoji: "🖌️" }
+        - { text: Turn off the lights, emoji: "💡" }
+      answer: 0
+      hint: What did you do in lesson 2?
+      explain: More kinds of examples fix the mistake.
+
+    - id: q3
+      kind: truefalse
+      picture: "📚"
+      prompt: AI can only learn from the examples it is given.
+      answer: true
+      hint: Where does AI learn from?
+      explain: Yes! AI learns only from its examples.
+
+    - id: q4
+      kind: truefalse
+      picture: "🤷"
+      prompt: AI mistakes never matter.
+      answer: false
+      hint: Think about the X-ray.
+      explain: Some AI mistakes really matter, so people check.
+
+    - id: q5
+      kind: choice
+      prompt: Which one needs a person to check carefully?
+      options:
+        - { text: AI picks a funny song, emoji: "🎵" }
+        - { text: AI helps read an X-ray, emoji: "🩻" }
+      answer: 1
+      hint: Which one is about someone's health?
+      explain: Health is important, so a doctor checks.
+
+    - id: q6
+      kind: sort
+      prompt: Silly mistake, or should a person check?
+      bins:
+        - { text: Just silly, emoji: "😄" }
+        - { text: Person checks, emoji: "🧑‍⚖️" }
+      items:
+        - { text: Calls a cat a fox, emoji: "🦊", bin: 0 }
+        - { text: Picks who wins a prize, emoji: "🏆", bin: 1 }
+        - { text: Picks a strange emoji, emoji: "🙃", bin: 0 }
+        - { text: Helps decide who gets help first, emoji: "🏥", bin: 1 }
+      hint: Could the mistake hurt someone or be unfair?
+      explain: Mistakes that could be unfair or hurt someone need a person to check.
+
+    - id: q7
+      kind: choice
+      prompt: What does "better data" mean?
+      options:
+        - { text: More kinds of examples, emoji: "🍎🍏" }
+        - { text: Bigger computers, emoji: "🖥️" }
+        - { text: Louder speakers, emoji: "🔊" }
+      answer: 0
+      hint: How did you help Bit in lesson 2?
+      explain: Better data means more kinds of examples.
+
+    - id: q8
+      kind: truefalse
+      picture: "🐕"
+      prompt: An AI that only saw big dogs might not know small dogs.
+      answer: true
+      hint: Remember the green apple.
+      explain: Yes! Missing examples can confuse AI.

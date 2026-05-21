@@ -65,7 +65,7 @@
           <span class="art-blob"><span class="emoji">{m.icon}</span></span>
         </div>
         <div class="hero-text">
-          <span class="eyebrow">{code}{#if tier === 2} · {m.kind === 'elective' ? 'Elective' : 'Core'} · {m.bigIdeas.map((b) => ideas[b] ?? b).join(', ')}{/if}</span>
+          <span class="eyebrow">{code}{#if tier === 2}{` · ${m.kind === 'elective' ? 'Elective' : 'Core'} · ${m.bigIdeas.map((b) => ideas[b] ?? b).join(', ')}`}{/if}</span>
           <h1>{m.title}</h1>
           <p class="subtitle">{m.subtitle}</p>
           {#if tier === 2 && m.summary}<p class="summary">{m.summary}</p>{/if}

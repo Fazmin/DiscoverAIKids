@@ -220,6 +220,18 @@ mod tests {
     }
 
     #[test]
+    fn every_authored_question_accepts_its_own_answer() {
+        let content = crate::content::Content::load().unwrap();
+        assert!(!content.bundle.questions.is_empty());
+        for q in &content.bundle.questions {
+            assert!(is_correct(q, &correct_answer(q)), "{} rejects its own answer", q.id);
+            let mut rng = fastrand::Rng::with_seed(3);
+            let shown = view(q, &mut rng);
+            assert_eq!(shown.id, q.id);
+        }
+    }
+
+    #[test]
     fn order_views_are_never_pre_solved() {
         let q = question(QuestionBody::Order { items: vec![opt("1"), opt("2")] });
         let mut rng = fastrand::Rng::with_seed(7);
