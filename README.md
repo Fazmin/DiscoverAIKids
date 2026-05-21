@@ -9,7 +9,7 @@ An offline desktop app that teaches children aged 7–14 how AI works, through s
 
 The research behind it is in [docs/RESEARCH.md](docs/RESEARCH.md); the product and build plan is in [docs/PLAN.md](docs/PLAN.md).
 
-**Status:** roadmap Phases 0–2 are done. **Explorers** have all 12 Worlds, recorded narration, the sticker album, the Word Bank, Memory Boost reviews, Bit's workshop (hats, antennas, colours and map themes) and Explorer Graduation with a printable certificate. **Innovators** have Labs 1 and 4 so far (Phase 3 adds the rest), with the glossary, Memory Boost and trophy case. The remaining Labs appear as "coming soon".
+**Status:** roadmap Phases 0–3 are done: every module is playable. **Explorers** have all 12 Worlds with recorded narration, the sticker album, Word Bank, Memory Boost, Bit's workshop and Explorer Graduation. **Innovators** have all 16 Labs (9 core, 7 electives, choose at least 3) and the capstone, where students build, test for fairness and document their own text classifier and print a project poster; plus the skill tree, glossary, trophy case and the Innovator Certificate. Every World and Lab has a "Fair and safe?" moment. Phase 4 (accessibility audit, performance, installer) is next.
 
 ## Stack
 
@@ -29,6 +29,8 @@ npm run tauri dev       # run the app
 ```sh
 npm run test:rust       # Rust unit tests (database, grading, rewards, unlock rules)
 npm test                # builds content, then Vitest (content ↔ app, simulations)
+                        # use this (or `node scripts/vitest.mjs`) rather than bare `npx vitest`:
+                        # on Windows a lowercase drive letter in the working folder breaks Vitest
 npm run check           # svelte-check (types + accessibility)
 npm run content         # validate and build content only
 npm run bindings        # regenerate TypeScript types from Rust
@@ -47,8 +49,8 @@ Lessons are YAML in [content/](content/): one file per World or Lab, plus `_modu
 
 ```
 src-tauri/src/   Rust core: commands/, engine/ (rules), content/, db/ (SQLite + migrations)
-src/lib/         Svelte: design/ (tokens, themes), components/, lesson/, quiz/, activities/
-src/routes/      Pages: profile picker, map, module, lesson, quiz, badges, me, grown-ups
+src/lib/         Svelte: design/ (tokens, themes), components/, lesson/, quiz/, activities/, sims/ (tested models), capstone/
+src/routes/      Pages: profile picker, map, module, lesson, quiz, review, badges, words, bit, graduation, project, me, grown-ups
 content/         Lessons, quizzes, badges and ranks (YAML)
 scripts/         Content compiler, narration recorder, type barrel, UI tour
 static/narration/ Recorded narration clips (generated; see docs/NARRATION.md)

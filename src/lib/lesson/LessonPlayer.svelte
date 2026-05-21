@@ -13,11 +13,12 @@
   import Icon from '$lib/components/Icon.svelte';
   import ProgressDots from '$lib/components/ProgressDots.svelte';
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
-  import { speak, stopSpeaking } from '$lib/narration.svelte';
+  import { narration, speak, stopSpeaking } from '$lib/narration.svelte';
   import QuestionCard from '$lib/quiz/QuestionCard.svelte';
   import { celebrate } from '$lib/state/celebrate.svelte';
   import { patchProfile, session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';
+  import { LINES, voice } from '$lib/voice';
   import ActivityStep from './ActivityStep.svelte';
   import CelebrateStep from './CelebrateStep.svelte';
   import ConceptStep from './ConceptStep.svelte';
@@ -41,6 +42,7 @@
   let done = $state<Record<number, boolean>>({});
   let rewards = $state<Rewards | null>(null);
   let nudge = $state(false);
+  let hinted = false;
 
   const step = $derived(steps[index]);
   const needsDone = $derived(step.type === 'activity' || step.type === 'checkpoint');
@@ -67,6 +69,18 @@
           if (index === i) speak(text, `step-${i}`, tier);
         }, 350);
       }
+      if (narrate && tier === 1 && s.type === 'didYouKnow') setTimeout(() => index === i && voice(LINES.didYouKnowTap), 350);
+      // A child who can't read may not know what to do next: after a quiet while on a
+      // step that's ready to leave, Bit says so (once per lesson).
+      if (narrate && tier === 1 && !hinted && s.type !== 'celebrate') {
+        const waitUntilQuiet = () => {
+          if (index !== i || hinted) return;
+          if (narration.speakingId || blocked) return void setTimeout(waitUntilQuiet, 1500);
+          hinted = true;
+          voice(LINES.tapNext);
+        };
+        setTimeout(waitUntilQuiet, 9000);
+      }
     });
   });
 
@@ -81,13 +95,14 @@
     if (blocked) {
       nudge = true;
       sfx.soft();
+      if (narrate && tier === 1) voice(LINES.finishFirst);
       setTimeout(() => (nudge = false), 600);
       return;
     }
     if (index < steps.length - 1) {
       direction = 1;
       index += 1;
-      sfx.pop();
+      sfx.whoosh();
     }
   }
 

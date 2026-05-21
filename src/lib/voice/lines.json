@@ -1,0 +1,43 @@
+{
+  "welcome": "Hi! I'm Bit, a robot made of code and drawings. Tap the big button to make your explorer.",
+  "pickProfile": "Welcome back! Who's learning today? Tap your picture.",
+  "newName": "What should I call you? Type a nickname. A grown-up can help you.",
+  "newAge": "How old are you? Tap the button with your age.",
+  "newTier": "Pick how you'd like to learn. A grown-up can help you choose.",
+  "newColor": "Pick a colour for your Bit. Then tap Let's go!",
+  "homeHint": "Tap the glowing island to keep learning.",
+  "mapLocked": "That World is still locked. Finish the World before it, and it will open.",
+  "mapSoon": "That World is coming soon.",
+  "moduleHint": "Tap the big button to start.",
+  "tapNext": "When you're ready, tap the big Next arrow.",
+  "finishFirst": "Finish the activity first. Then tap Next.",
+  "didYouKnowTap": "Tap the box to open a fun fact!",
+  "activityDone": [
+    "You did it! Tap Next to keep going.",
+    "Wonderful work! Tap Next when you're ready.",
+    "Great job! Let's keep going. Tap Next."
+  ],
+  "feedbackCorrect": ["Yes! You got it!", "Great thinking!", "Spot on!"],
+  "feedbackTryAgain": "Not quite. Try again!",
+  "feedbackRevealed": "Let's look at it together.",
+  "quizStart": "Quiz time! Listen to each question, then tap your answer. There's no timer, so take your time.",
+  "quizStars": [
+    "You finished the quiz! Every try helps your brain grow.",
+    "Two stars! Great job!",
+    "Three stars! Amazing work!"
+  ],
+  "sticker": "Wow! A new sticker for your album!",
+  "rankUp": "You levelled up! Amazing!",
+  "unlock": "Something new for Bit! Tap Try it on to see it.",
+  "memoryBoostStart": "Memory Boost! Here are a few questions from Worlds you finished.",
+  "memoryBoostDone": "Memory boosted! Your brain is getting stronger.",
+  "wordBank": "This is your Word Bank. Tap a speaker to hear a word.",
+  "stickers": "This is your sticker album. Lessons and quizzes can win you more stickers.",
+  "workshop": "Welcome to Bit's workshop! Tap something to try it on. Grey things are still locked.",
+  "workshopLocked": "That one is still locked. Keep learning to unlock it!",
+  "graduationStart": "Pass the quiz in every World to graduate. Let's start the adventure!",
+  "graduated": "Ta-da! I got an upgrade: Bit 2.0! You explored every World. You are an AI Explorer!",
+  "breakTime": "Time for a little break! Stretch, have a drink of water, then come back.",
+  "allWorlds": "You passed every World. You're an Explorer Graduate!",
+  "allExplored": "You've explored everything that's ready so far. Amazing!"
+}

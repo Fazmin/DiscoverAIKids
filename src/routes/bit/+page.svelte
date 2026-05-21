@@ -1,5 +1,6 @@
 <!-- Bit's workshop: dress up Bit with unlocked colours, hats and antennas, and pick a map theme. -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api, errorText } from '$lib/api';
   import type { CosmeticView, Slot, Wardrobe } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
@@ -27,7 +28,10 @@
     const pid = profileId;
     if (!pid) return;
     setAccent(null);
-    api.getWardrobe(pid).then((w) => (wardrobe = w));
+    api.getWardrobe(pid).then((w) => {
+      wardrobe = w;
+      if (session.profile?.tier === 1) voice(LINES.workshop);
+    });
   });
 
   const tabs = $derived(
@@ -35,7 +39,7 @@
       { slot: 'hat' as Slot, label: 'Hats', icon: '🎩' },
       { slot: 'antenna' as Slot, label: 'Antennas', icon: '📡' },
       { slot: 'color' as Slot, label: 'Colours', icon: '🎨' },
-      ...(tier === 1 ? [{ slot: 'map' as Slot, label: 'Map', icon: '🗺️' }] : []),
+      tier === 1 ? { slot: 'map' as Slot, label: 'Map', icon: '🗺️' } : { slot: 'map' as Slot, label: 'Backdrop', icon: '🖼️' },
     ].filter((t) => t.slot === 'color' || wardrobe?.items.some((i) => i.slot === t.slot)),
   );
   const items = $derived(wardrobe?.items.filter((i) => i.slot === tab) ?? []);
@@ -80,10 +84,11 @@
   function tapLocked(item: CosmeticView) {
     sfx.soft();
     toast(`${item.name}: ${item.hint}`);
+    voice(`${item.name}. ${item.hint}.`);
   }
 
-  const plainName = $derived(tab === 'hat' ? 'No hat' : tab === 'antenna' ? 'Classic antenna' : 'Sunny sea');
-  const plainIcon = $derived(tab === 'hat' ? '🚫' : tab === 'antenna' ? '🔴' : '🌊');
+  const plainName = $derived(tab === 'hat' ? 'No hat' : tab === 'antenna' ? 'Classic antenna' : tier === 1 ? 'Sunny sea' : 'Plain grid');
+  const plainIcon = $derived(tab === 'hat' ? '🚫' : tab === 'antenna' ? '🔴' : tier === 1 ? '🌊' : '▦');
 </script>
 
 {#if profile && wardrobe}
@@ -186,6 +191,21 @@
   }
   .podium.map-candy {
     --sea: #f06bc8;
+  }
+  .podium.backdrop-blueprint {
+    background:
+      linear-gradient(color-mix(in srgb, #3fb8e8 22%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, color-mix(in srgb, #3fb8e8 22%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+      color-mix(in srgb, #1d4f91 20%, var(--surface));
+  }
+  .podium.backdrop-circuit {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 38px, color-mix(in srgb, #2bb673 35%, transparent) 38px 40px),
+      repeating-linear-gradient(0deg, transparent 0 46px, color-mix(in srgb, #2bb673 25%, transparent) 46px 48px),
+      color-mix(in srgb, #0f3d2e 18%, var(--surface));
+  }
+  .podium.backdrop-night {
+    background: radial-gradient(70% 60% at 50% 100%, rgb(143 140 255 / 0.35), transparent 70%), #141a3a;
   }
   .podium.map-night {
     background:

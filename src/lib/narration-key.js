@@ -32,6 +32,29 @@ export function speechKey(text) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
+const end = (/** @type {string} */ t) => (/[.!?]$/.test(t) ? '' : '.');
+
+/** Spoken lines built from content (never from a child's name), shared by the app and the recorder. */
+export const lineFor = {
+  /** @param {number} n @param {string} title */
+  greetStart: (n, title) => `World ${n} is waiting for you: ${title}${end(title)}`,
+  /** @param {number} n @param {string} title */
+  greetContinue: (n, title) => `Welcome back! Let's keep going in World ${n}: ${title}${end(title)}`,
+  /** @param {string} title */
+  quizReady: (title) => `You finished every lesson in ${title}. Ready for the quiz?`,
+  /** @param {number} passed @param {number} total */
+  graduationProgress: (passed, total) => `You've passed ${passed} of ${total} Worlds. ${total - passed} to go until graduation!`,
+};
+
+/** Sentences inside activity props (e.g. why a card belongs in a basket), which Bit says aloud. */
+function propSentences(/** @type {any} */ v, /** @type {string[]} */ out) {
+  if (typeof v === 'string') {
+    if (/\s/.test(v.trim()) && /[.!?]["”’)]?$/.test(v.trim())) out.push(v);
+  } else if (Array.isArray(v)) v.forEach((x) => propSentences(x, out));
+  else if (v && typeof v === 'object') Object.values(v).forEach((x) => propSentences(x, out));
+  return out;
+}
+
 /**
  * Every line the app can read aloud for one tier, from the compiled content bundle.
  * Must mirror what the lesson, quiz and Word Bank screens pass to `speak()`.
@@ -39,7 +62,7 @@ export function speechKey(text) {
  * @param {number} tier
  * @returns {string[]}
  */
-export function spokenLines(bundle, tier) {
+export function spokenLines(bundle, tier, extra = /** @type {string[]} */ ([])) {
   /** @type {any[]} */
   const modules = bundle.modules;
   /** @type {any[]} */
@@ -80,6 +103,7 @@ export function spokenLines(bundle, tier) {
       }
     }
     for (const w of lesson.words ?? []) add(`${w.term}. ${w.text}`);
+    if (tier === 1) for (const step of lesson.steps) if (step.type === 'activity') propSentences(step.props, []).forEach(add);
   }
   for (const q of allQuestions) {
     if (!moduleIds.has(q.moduleId)) continue;
@@ -88,6 +112,17 @@ export function spokenLines(bundle, tier) {
     add(q.explain);
   }
   for (const m of modules) if (m.tier === tier) add(m.intro);
+  if (tier === 1) {
+    const worlds = modules.filter((m) => m.tier === 1);
+    for (const m of worlds) {
+      add(lineFor.greetStart(m.number, m.title));
+      add(lineFor.greetContinue(m.number, m.title));
+      add(lineFor.quizReady(m.title));
+    }
+    for (let passed = 1; passed < worlds.length; passed++) add(lineFor.graduationProgress(passed, worlds.length));
+  }
+  if (tier === 1) for (const c of bundle.cosmetics ?? []) if (!c.tier || c.tier === 1) add(`${c.name}. ${c.hint}.`);
+  extra.forEach(add);
   add('Lesson complete!');
   add('Hi! I am Bit. This is how I sound when I read to you.');
   return [...out].sort();

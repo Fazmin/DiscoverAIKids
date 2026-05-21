@@ -1,5 +1,6 @@
 <!-- Home: the adventure map (Explorers) or mission control (Innovators). -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { TierMap } from '$lib/api/types';
   import AdventureMap from '$lib/components/AdventureMap.svelte';
@@ -25,7 +26,10 @@
     const id = profileId;
     if (!id) return;
     setAccent(null);
-    api.getTierMap(id).then((m) => (map = m));
+    api.getTierMap(id).then((m) => {
+      map = m;
+      if (m.tier === 1) voice(spokenGreeting(m));
+    });
     api.reviewStatus(id).then((r) => (due = r.due));
   });
 
@@ -33,6 +37,18 @@
 
   const profile = $derived(session.profile);
   const current = $derived(map?.modules.find((m) => m.id === map?.currentModuleId) ?? null);
+  /** What Bit says aloud on the map: like the greeting, but without the child's name. */
+  function spokenGreeting(m: TierMap): string[] {
+    const c = m.continueLesson;
+    const here = m.modules.find((x) => x.id === m.currentModuleId);
+    const ready = m.modules.find((x) => x.status === 'completed');
+    if (!c && ready) return [lineFor.quizReady(ready.title)];
+    if (!c && m.modules.length && m.modules.every((x) => x.status === 'mastered')) return [LINES.allWorlds];
+    if (!c) return [LINES.allExplored];
+    const first = c.lessonNumber === 1 && here?.status === 'available';
+    return [first ? lineFor.greetStart(c.moduleNumber, c.moduleTitle) : lineFor.greetContinue(c.moduleNumber, c.moduleTitle), LINES.homeHint];
+  }
+
   const greeting = $derived.by(() => {
     if (!map || !profile) return '';
     const c = map.continueLesson;
@@ -50,10 +66,12 @@
   const quizLabel = $derived(quizReady ? (quizReady.number <= 12 && map?.tier === 1 ? `World ${quizReady.number}` : `Lab ${String(quizReady.number).padStart(2, '0')}`) : '');
   const core = $derived(map?.modules.filter((m) => m.kind === 'core' || m.kind === 'capstone') ?? []);
   const electives = $derived(map?.modules.filter((m) => m.kind === 'elective') ?? []);
+  const electivesMastered = $derived(map?.modules.filter((m) => m.kind === 'elective' && m.status === 'mastered').length ?? 0);
   const electivesDone = $derived(electives.filter((m) => m.status === 'completed' || m.status === 'mastered').length);
 </script>
 
 {#if profile && map}
+  {#if map.tier === 2 && profile.avatar.map}<div class="backdrop {profile.avatar.map}" aria-hidden="true"></div>{/if}
   <div class="page">
     <AppHeader xp={map.xp} />
 
@@ -128,10 +146,15 @@
             <h2>{quizReady.title}</h2>
             <p class="muted">Lessons done. Score 80% on first tries to earn the {quizReady.badge.name} badge.</p>
             <Button variant="sun" href="/quiz/{quizReady.id}-quiz"><Icon name="star" size={18} /> Take the quiz</Button>
+          {:else if map.modules.find((m) => m.kind === 'capstone')?.status === 'mastered'}
+            <span class="eyebrow">AI Innovator</span>
+            <h2>You've finished the course, capstone and all.</h2>
+            <p class="muted">Your Innovator Certificate is ready. Any Lab is open to revisit, and quizzes can be retaken for three stars.</p>
+            <Button href="/graduation"><Icon name="flag" size={18} /> My certificate</Button>
           {:else if map.modules.some((m) => m.status === 'completed' || m.status === 'mastered')}
             <span class="eyebrow">All caught up</span>
-            <h2>You've finished every Lab that's ready.</h2>
-            <p class="muted">New Labs are on the way. Try a quiz again for three stars.</p>
+            <h2>You've finished every Lab that's open.</h2>
+            <p class="muted">Try a quiz again for three stars, or explore another elective.</p>
           {:else}
             <span class="eyebrow">Coming soon</span>
             <h2>Your first Labs are being built.</h2>
@@ -150,6 +173,10 @@
             <span class="big">{map.badgesEarned}</span>
             <a href="/badges" class="small">Open trophy case →</a>
           </div>
+          <a class="stat cert-stat" href="/graduation">
+            <span class="eyebrow">Innovator Certificate</span>
+            <span class="small">{map.modules.filter((m) => m.kind === 'core' && m.status === 'mastered').length} of {map.modules.filter((m) => m.kind === 'core').length} core · {electivesMastered >= 3 ? `${electivesMastered} electives` : `${electivesMastered} of 3 electives`} · capstone {map.modules.find((m) => m.kind === 'capstone')?.status === 'mastered' ? '✓' : 'to do'} →</span>
+          </a>
           {#if due > 0}
             <a class="stat review-stat" href="/review">
               <span class="eyebrow"><Icon name="bolt" size={14} /> Memory Boost</span>
@@ -183,6 +210,31 @@
 {/if}
 
 <style>
+  /* Innovators' unlockable mission-control backdrops (Bit's workshop). */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .backdrop-blueprint {
+    background:
+      linear-gradient(color-mix(in srgb, #3fb8e8 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, color-mix(in srgb, #3fb8e8 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+      color-mix(in srgb, #1d4f91 12%, var(--bg));
+  }
+  .backdrop-circuit {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 58px, color-mix(in srgb, #2bb673 18%, transparent) 58px 60px),
+      repeating-linear-gradient(0deg, transparent 0 74px, color-mix(in srgb, #2bb673 12%, transparent) 74px 76px),
+      color-mix(in srgb, #0f3d2e 10%, var(--bg));
+  }
+  .backdrop-night {
+    background:
+      radial-gradient(60% 50% at 80% 0%, rgb(143 140 255 / 0.25), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgb(63 184 232 / 0.18), transparent 70%),
+      color-mix(in srgb, #141a3a 14%, var(--bg));
+  }
   .hero {
     display: flex;
     align-items: center;
@@ -308,6 +360,7 @@
     background: linear-gradient(90deg, #eab308, var(--coral));
     border-radius: inherit;
   }
+  .cert-stat,
   .review-stat {
     grid-column: 1 / -1;
     color: inherit;

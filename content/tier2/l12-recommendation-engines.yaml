@@ -1,0 +1,430 @@
+module: t2-l12
+intro: "How apps decide what to show you next, what they're really optimising, and how to take back control of your feed."
+summary: >-
+  Collaborative filtering and similarity scores; how predictions are averaged; choosing an
+  objective (time watched or variety); engagement loops, filter bubbles and popularity bias;
+  and the settings and choices that put you in charge.
+
+grownups:
+  summary: >-
+    Students build a small recommender from a ratings grid: they see how similarity between
+    viewers is calculated, how a predicted rating is averaged from similar people, and how
+    changing one rating changes the results. They then switch the recommender's goal from
+    "time watched" to "variety", and run a toy feed that narrows when it optimises
+    engagement alone. The Lab ends with practical ways to take control (following topics on
+    purpose, non-personalised feeds, switching off autoplay) and is honest that researchers
+    disagree about how strong filter bubbles really are. All viewers and shows are made up.
+  discuss:
+    - When an app recommends something, whose goals is it serving, yours, the creator's or the company's? Can it serve all three?
+    - What would a feed designed for your wellbeing look like, and how could anyone measure whether it worked?
+  unplugged: >-
+    Make a ratings grid on paper: each person rates six films or books from 1 to 5. Find the
+    two people whose ratings are most alike, then use one person's ratings to predict
+    something the other hasn't seen yet. Try it, and see whether the prediction was right.
+
+job:
+  title: Recommender Systems Engineer
+  icon: "🧮"
+  text: Recommender engineers design the models that choose what millions of people see next. A big part of the job is deciding what to measure, such as clicks, watch time, satisfaction or variety, and checking for side effects.
+
+badges:
+  - id: t2-l12-under-the-hood
+    name: Under the Hood
+    description: Opened three predictions in Build a Recommender to see exactly how each one was worked out.
+    icon: "🔧"
+    color: "#D946EF"
+    category: curiosity
+    hidden: false
+    rule: { type: activityMax, activity: BuildARecommender, metric: explained, atLeast: 3 }
+
+lessons:
+  - id: l1
+    title: People Like You
+    minutes: 12
+    words:
+      - { term: Collaborative filtering, text: "Recommending things using other people's ratings: find people with similar taste, then suggest what they liked." }
+      - { term: Cosine similarity, text: "A score from −1 to +1 for how alike two lists of numbers point: +1 means the same pattern, −1 the opposite." }
+      - { term: Cold-start problem, text: "A recommender has nothing to go on for a brand-new user or item, because there are no ratings to compare yet." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "You finish a series and the app instantly suggests three more. Sometimes it's spot on; sometimes it's way off."
+          - "It doesn't know you. It knows people whose ratings look like yours."
+      - type: concept
+        title: People who liked this also liked…
+        emoji: "👥🎬"
+        text: >-
+          Collaborative filtering recommends things using other people's ratings. It finds
+          people whose past ratings look like yours, then predicts how you'd rate something
+          from how they rated it. It doesn't need to understand the shows at all, only who
+          liked what.
+      - type: concept
+        title: Measuring similarity
+        visual: L12TasteMatch
+        text: >-
+          First, stars become like-or-dislike scores: 5★ is +2, 3★ is 0 and 1★ is −2. Cosine
+          similarity compares two people on the shows they both rated: +1 means the same taste,
+          0 means no pattern and −1 means opposite taste. A prediction is an average of similar
+          people's stars, where more similar people count for more.
+      - type: activity
+        component: BuildARecommender
+        title: Build a recommender
+        instructions: Pick a person to see who has similar taste. Tap a dashed cell to see how its prediction was worked out, then change a rating and watch the numbers move.
+        props:
+          mode: similar
+      - type: checkpoint
+        question: c1
+      - type: concept
+        title: The cold-start problem
+        emoji: "🧊"
+        text: >-
+          A brand-new user has rated almost nothing, so there's nobody to compare them with,
+          and a brand-new show has no ratings, so it never gets recommended. Apps work around
+          this by asking newcomers to pick a few favourites, and by using details about the
+          items themselves, such as genre. Recommending from item details is called
+          content-based filtering.
+      - type: didYouKnow
+        emoji: "🏆"
+        text: From 2006 to 2009, a film-rental company offered a 1 million dollar prize for making its rating predictions 10% more accurate. The winning team combined many models, but the company never used the full winning system, partly because it was too complex to run.
+      - type: celebrate
+        text: You built the heart of a recommender, similarity plus weighted averages.
+
+  - id: l2
+    title: What's the Feed For?
+    minutes: 12
+    words:
+      - { term: Optimisation objective, text: "The number a system is built to make as large (or small) as possible. It decides what counts as a good result." }
+      - { term: Engagement metric, text: "A measure of how much people interact with an app, such as clicks, likes, shares or minutes watched." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Two apps use the same data and the same predictions. One fills your feed with long, gripping series; the other shows a mix you'd never have picked."
+          - "The difference isn't the data. It's the goal."
+      - type: concept
+        title: Every feed optimises something
+        emoji: "🎯📈"
+        text: >-
+          A recommender ranks items by a score, and people choose what that score rewards: its
+          optimisation objective. Common choices are engagement metrics such as clicks, likes
+          or minutes watched, because they're easy to measure millions of times a day. But easy
+          to measure isn't the same as good for you.
+      - type: activity
+        component: BuildARecommender
+        title: Choose the goal
+        instructions: Slide the objective all the way to "time watched", then all the way to "variety". Compare the two feeds' expected minutes, genres and predicted stars.
+        props:
+          mode: objective
+      - type: checkpoint
+        question: c2
+      - type: concept
+        title: Mixing goals
+        emoji: "⚖️🎛️"
+        text: >-
+          Real systems blend several goals: predicted enjoyment, watch time, variety,
+          freshness, and sometimes survey answers about whether people felt their time was well
+          spent. Every blend is a choice about whose interests come first: the viewer's, the
+          creator's or the company's. Small changes to the weights can change what millions of
+          people see.
+      - type: reflect
+        prompt: If you designed the objective for a video app, what would you want it to reward, and what would you never let it reward?
+      - type: didYouKnow
+        emoji: "📊"
+        text: On some large video sites, most viewing time comes from recommendations rather than from people searching, according to the companies themselves.
+      - type: celebrate
+        text: You changed what a recommender optimises, and watched the feed change with it.
+
+  - id: l3
+    title: The Engagement Loop
+    minutes: 12
+    words:
+      - { term: Popularity bias, text: "When popular items get shown more, so they get even more views, while less-known ones are rarely shown." }
+      - { term: Persuasive design, text: "App features built to keep people using an app for longer, like autoplay, endless scrolling, streaks and alerts." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "You watch two gaming clips in a row. Tomorrow your feed is half gaming. By next week it's almost all gaming."
+          - "Did you choose that, or did the feed?"
+      - type: concept
+        title: A loop that narrows
+        emoji: "🔁"
+        text: >-
+          An engagement-only feed shows more of whatever got watched most. You can only watch
+          what you're shown, so those topics collect even more watches, while topics it stops
+          showing never get a chance to win you back. Over time the feed can narrow into what's
+          often called a filter bubble.
+      - type: activity
+        component: FeedLoop
+        title: Watch the loop
+        instructions: Robin likes four topics. Step through the days, or play all 20, and watch what an engagement-only feed shows. Compare the app's estimates with Robin's real interests.
+        props:
+          mode: watch
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: What the evidence says
+        emoji: "🔬"
+        text: >-
+          Researchers disagree about how strong filter bubbles are in real life. Several large
+          studies found that people's own choices narrow what they see at least as much as the
+          algorithms do, and that many people still meet a mix. Others found real narrowing for
+          some people and topics. What's clear is that the objective shapes the loop.
+      - type: concept
+        title: Rich get richer, and sticky design
+        emoji: "📈🧲"
+        text: >-
+          Popularity bias means popular items get shown more, so they get even more views, while
+          new or less-known creators struggle to be seen. Many apps also use persuasive design,
+          like autoplay, endless scrolling, streaks and well-timed alerts, to keep people
+          watching. Noticing these tricks is the first step to deciding for yourself.
+      - type: didYouKnow
+        emoji: "⏰"
+        text: Some apps now offer break reminders or daily time limits. Researchers are still studying how much these change what people actually do.
+      - type: celebrate
+        text: You can explain how an engagement loop narrows a feed.
+
+  - id: l4
+    title: Your Feed, Your Choice
+    minutes: 12
+    words:
+      - { term: Chronological feed, text: "A feed that shows posts in time order, newest first, instead of ranking them by predicted engagement." }
+      - { term: Digital Services Act (DSA), text: "An EU law that sets rules for online platforms, including giving users of the biggest ones a feed option that isn't based on profiling." }
+    steps:
+      - type: story
+        mood: cheer
+        lines:
+          - "Recommenders aren't all bad. They help you find music, books and creators you'd never have searched for."
+          - "The trick is making the feed work for you, not the other way round."
+      - type: concept
+        title: Ways to take control
+        emoji: "🎛️"
+        text: >-
+          Many apps let you follow topics or creators on purpose, mark things "not
+          interested", pause or clear your watch history, or turn off autoplay. Some let you
+          pick a feed in time order instead of a ranked one. Each of these puts your own
+          choices into the loop, instead of leaving it all to the engagement metric.
+      - type: activity
+        component: FeedLoop
+        title: Take control
+        instructions: Help Robin's feed keep all four of Robin's interests (♥) on day 20. Try exploring, following topics, or both, and see what each costs in watch time.
+        props:
+          mode: control
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        text: >-
+          Recommenders learn from personal data: what you watch, skip and search for. An
+          engagement-only feed can push upsetting or extreme content because it holds
+          attention, and it can bury small creators. EU law now requires the biggest platforms
+          to offer a feed not based on profiling, and bans ads aimed at children using their
+          personal data. Who should decide what a feed optimises: the company, its users or the
+          law?
+      - type: checkpoint
+        question: c4
+      - type: reflect
+        prompt: If you designed a feed for people your age, which control would you make easiest to find, and why?
+      - type: didYouKnow
+        emoji: "🎧"
+        text: Some music services build playlists of songs a listener has never heard, mixing discovery into their recommendations, a little like the explore slider.
+      - type: celebrate
+        text: You know how feeds work, and how to make one work for you.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: Ben and Ana have a similarity of +0.95, but it comes from only two shows they both rated. How much should the recommender trust it?
+    options:
+      - { text: "Only a little, because two shows is very little evidence" }
+      - { text: "Completely, because 0.95 is nearly perfect" }
+      - { text: "Not at all, because similarity is random" }
+    answer: 0
+    hint: Would you judge someone's whole taste from two shows?
+    explain: Right! A high score from very few shared ratings can easily be luck. Real systems are more careful with similarities built on little data.
+
+  - id: c2
+    kind: choice
+    prompt: A feed that maximises minutes watched can show a 20-minute comedy you'd love or a 50-minute drama you'd probably finish. Which will it rank higher?
+    options:
+      - { text: The 50-minute drama }
+      - { text: The 20-minute comedy }
+      - { text: "Neither, it picks at random" }
+    answer: 0
+    hint: What does the objective count?
+    explain: Yes! Counting minutes favours long shows, even when you'd enjoy the short one more. The objective decides what "best" means.
+
+  - id: c3
+    kind: choice
+    prompt: In the toy feed, the app's estimate for music hardly changed after the first few days. Why didn't it learn how much Robin really likes music?
+    options:
+      - { text: "It stopped showing music, so it got no new evidence" }
+      - { text: Robin hid their music likes }
+      - { text: Music posts are too long to count }
+    answer: 0
+    hint: How can the app learn about posts it never shows?
+    explain: Right! A feed only learns from what it shows. Topics it stops showing never get the chance to prove themselves.
+
+  - id: c4
+    kind: multi
+    prompt: Which of these put the viewer, rather than the engagement metric, in charge of a feed? Pick all that apply.
+    options:
+      - { text: Following topics you chose yourself }
+      - { text: Choosing a chronological feed }
+      - { text: Switching autoplay off }
+      - { text: Letting the next video start automatically }
+    answers: [0, 1, 2]
+    hint: Which ones are your own choices?
+    explain: Yes! Following, chronological feeds and switching off autoplay all put your decisions first. Autoplay is designed to keep you watching.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What does collaborative filtering use to recommend a show to you?
+      options:
+        - { text: Ratings from people whose taste is similar to yours }
+        - { text: A list of shows the company wants to promote }
+        - { text: Only the length of each show }
+      answer: 0
+      hint: '"People who liked this also liked…"'
+      explain: Collaborative filtering finds people with similar ratings and uses what they liked to predict what you'll like.
+
+    - id: q2
+      kind: choice
+      prompt: Two viewers have a cosine similarity of −0.9. What does that tell you?
+      options:
+        - { text: They tend to like what the other dislikes }
+        - { text: They have almost exactly the same taste }
+        - { text: They haven't rated any of the same shows }
+      answer: 0
+      hint: The scale runs from −1 to +1.
+      explain: Close to −1 means opposite taste. A careful recommender won't use their ratings as if their tastes were alike.
+
+    - id: q3
+      kind: choice
+      prompt: "Mia's three most similar viewers rated a film 5★, 4★ and 5★, with similarities 0.9, 0.8 and 0.3. Roughly what will the recommender predict for Mia?"
+      options:
+        - { text: About 4.6★ }
+        - { text: Exactly 3★ }
+        - { text: About 2★ }
+      answer: 0
+      hint: It's a weighted average of 5, 4 and 5.
+      explain: (0.9×5 + 0.8×4 + 0.3×5) ÷ (0.9 + 0.8 + 0.3) = 9.2 ÷ 2.0 = 4.6 stars. More similar viewers count for more.
+
+    - id: q4
+      kind: truefalse
+      prompt: To recommend shows by collaborative filtering, the app needs to know what each show is about.
+      answer: false
+      hint: What information does it actually use?
+      explain: It only uses who rated what. That's its strength (no need to understand content) and its weakness (it can't help with brand-new items).
+
+    - id: q5
+      kind: choice
+      prompt: A brand-new show has no ratings yet. Why is it hard for collaborative filtering to recommend it?
+      options:
+        - { text: "No ratings link it to anyone's taste yet: the cold-start problem" }
+        - { text: New shows are always worse }
+        - { text: The computer is too slow to read it }
+      answer: 0
+      hint: What does collaborative filtering need?
+      explain: Without ratings there's nothing to compare. Apps often use details like genre (content-based filtering) until ratings arrive.
+
+    - id: q6
+      kind: choice
+      prompt: A feed's only objective is "maximise minutes watched". Which side effect is most likely?
+      options:
+        - { text: "Long, gripping shows get pushed, even when you'd enjoy something else more" }
+        - { text: Every genre gets exactly equal space }
+        - { text: The feed stops recommending anything }
+      answer: 0
+      hint: What does that objective reward?
+      explain: An objective rewards whatever it measures. Minutes watched favours long, hard-to-stop content, not necessarily what you'd choose.
+
+    - id: q7
+      kind: multi
+      prompt: Which of these are engagement metrics? Pick all that apply.
+      options:
+        - { text: Clicks }
+        - { text: Minutes watched }
+        - { text: Likes and shares }
+        - { text: How happy you felt a week later }
+      answers: [0, 1, 2]
+      hint: Which can an app count instantly?
+      explain: Engagement metrics count actions the app sees straight away. Wellbeing is much harder to measure, which is one reason apps lean on engagement.
+
+    - id: q8
+      kind: order
+      prompt: Put the steps of an engagement loop in order.
+      items:
+        - { text: The feed shows a lot of one topic }
+        - { text: "You watch some of it, because it's what you see" }
+        - { text: The app records more watches for that topic }
+        - { text: Tomorrow's feed shows even more of it }
+      hint: Each step feeds the next one.
+      explain: Shown → watched → recorded → shown even more. That's why engagement-only feeds can narrow over time.
+
+    - id: q9
+      kind: truefalse
+      prompt: Researchers all agree that filter bubbles are the main reason people see a narrow mix of news online.
+      answer: false
+      hint: What did the large studies find?
+      explain: Researchers disagree. Several large studies found people's own choices matter at least as much as algorithms, while others found real narrowing for some people.
+
+    - id: q10
+      kind: choice
+      prompt: What is popularity bias in a recommender?
+      options:
+        - { text: "Popular items get recommended more, so they become even more popular" }
+        - { text: The recommender only shows unpopular items }
+        - { text: Users vote on which app is most popular }
+      answer: 0
+      hint: The rich get…
+      explain: Popular items gather more views and ratings, which earns them even more recommendations, while new or niche creators stay hidden.
+
+    - id: q11
+      kind: multi
+      prompt: Which features are examples of persuasive design that keep people watching? Pick all that apply.
+      options:
+        - { text: Autoplaying the next video }
+        - { text: Endless scrolling }
+        - { text: Streak counters that reset if you miss a day }
+        - { text: A button to see posts in time order }
+      answers: [0, 1, 2]
+      hint: Which ones make it harder to stop?
+      explain: Autoplay, endless scrolling and streaks all make stopping harder. A time-order button gives control back to the viewer.
+
+    - id: q12
+      kind: choice
+      prompt: In the toy feed, what kept all four of Robin's interests in the feed on day 20?
+      options:
+        - { text: "Following Robin's chosen topics, or exploring enough" }
+        - { text: Watching even more gaming }
+        - { text: "Nothing, the feed always narrows" }
+      answer: 0
+      hint: What did the controls change?
+      explain: Following guarantees chosen topics a slot, and exploring gives neglected topics a chance. Both cost a little watch time.
+
+    - id: q13
+      kind: choice
+      prompt: What does a chronological feed do?
+      options:
+        - { text: Shows posts in time order instead of ranking them by predicted engagement }
+        - { text: Shows only the oldest posts ever made }
+        - { text: Hides every post from friends }
+      answer: 0
+      hint: Chronos is Greek for time.
+      explain: A chronological feed is ordered by time, not by a prediction of what will hold your attention.
+
+    - id: q14
+      kind: choice
+      prompt: Under the EU's Digital Services Act, what must the biggest online platforms offer their users?
+      options:
+        - { text: At least one feed option that isn't based on profiling them }
+        - { text: A free phone for every user }
+        - { text: Unlimited autoplay }
+      answer: 0
+      hint: It's about choice and personal data.
+      explain: The DSA requires the very largest platforms to offer a recommendation option not based on profiling, and bans ads aimed at children using their personal data.

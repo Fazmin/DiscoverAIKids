@@ -10,7 +10,8 @@
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import NarrateButton from '$lib/components/NarrateButton.svelte';
-  import { speak } from '$lib/narration.svelte';
+  import { say } from '$lib/narration.svelte';
+  import { LINES } from '$lib/voice';
   import { sfx } from '$lib/sound';
 
   type Props = {
@@ -82,9 +83,12 @@
     try {
       const r = await check(current(), attempt);
       result = r;
-      // Explorers hear the hint or explanation too, so the quiz works without reading.
+      // Explorers hear how they did and the hint or explanation, so the quiz works without reading.
       const said = r.hint ?? r.explain;
-      if (autoRead && said) speak(said, `fb-${question.id}`, tier);
+      if (autoRead) {
+        const opener = r.outcome === 'correct' ? correctLine : r.outcome === 'tryAgain' ? LINES.feedbackTryAgain : LINES.feedbackRevealed;
+        say(tier === 1 ? [opener, said ?? ''] : [said ?? ''], { id: `fb-${question.id}`, tier });
+      }
       if (r.outcome === 'correct') {
         sfx.chime();
       } else {
@@ -151,15 +155,18 @@
     placements = next;
   }
 
+  // The same words are shown and spoken (they're recorded in src/lib/voice/lines.json).
+  const correctLine = $derived(LINES.feedbackCorrect[question.id.length % LINES.feedbackCorrect.length]);
   const feedbackTitle = $derived.by(() => {
     if (!result) return '';
-    if (result.outcome === 'correct') return tier === 1 ? ['Yes! You got it!', 'Great thinking!', 'Spot on!'][question.id.length % 3] : 'Correct';
-    if (result.outcome === 'tryAgain') return tier === 1 ? 'Not quite. Try again!' : 'Not quite. Here’s a hint:';
-    return tier === 1 ? "Let's look at it together" : 'Here’s the answer';
+    if (result.outcome === 'correct') return tier === 1 ? correctLine : 'Correct';
+    if (result.outcome === 'tryAgain') return tier === 1 ? LINES.feedbackTryAgain : 'Not quite. Here’s a hint:';
+    return tier === 1 ? LINES.feedbackRevealed : 'Here’s the answer';
   });
 
   onMount(() => {
-    if (autoRead) speak(question.prompt, `q-${question.id}`, tier);
+    // Waits for anything still being read (e.g. the last explanation), so nothing is cut off.
+    if (autoRead) say(question.prompt, { id: `q-${question.id}`, tier, after: true });
   });
 
   const itemText = (id: number) => (body.kind === 'order' || body.kind === 'sort' ? body.items.find((i) => i.id === id) : undefined);

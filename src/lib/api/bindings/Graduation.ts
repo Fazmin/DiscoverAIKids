@@ -3,6 +3,10 @@ import type { GraduationWorld } from "./GraduationWorld";
 
 export type Graduation = { nickname: string, tier: number, worlds: Array<GraduationWorld>, passed: number, total: number, 
 /**
- * When the child graduated (RFC 3339), once every World is passed.
+ * When the child graduated (RFC 3339): every World passed, or the capstone passed.
  */
-graduatedAt: string | null, };
+graduatedAt: string | null, 
+/**
+ * Innovators: the capstone project's title, for the certificate.
+ */
+projectTitle: string | null, };

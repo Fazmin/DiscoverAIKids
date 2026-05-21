@@ -1,0 +1,623 @@
+module: t2-l13
+intro: "AI makes decisions about real people. Let's audit one for fairness, protect our privacy, weigh AI's costs, and look at the rules taking shape."
+summary: >-
+  How to audit an AI system for bias and why fairness has more than one definition; what
+  personal data is and how it is collected; consent and data minimisation; AI's energy and
+  water use, jobs and misinformation; laws such as the EU AI Act; and honest AI use at school.
+
+grownups:
+  summary: >-
+    Students audit a toy model that picks students for a pretend club, find the input that
+    quietly stands in for a group, and discover that "fair" has several definitions that can
+    conflict. They role-play a school deciding about face-recognition cameras and an
+    AI-writing detector, learn what personal data is and how it is collected or inferred,
+    and practise consent, data minimisation and privacy settings. They also weigh AI's energy
+    and water use, its effects on jobs and misinformation, and how laws such as the EU AI Act
+    sort AI by risk. Different views are presented fairly; students form their own.
+  discuss:
+    - For a club with limited places, what matters more to you, equal pick rates for every group or the same rule for everyone? Why?
+    - What is one thing an app on our devices collects that it doesn't really need?
+  unplugged: >-
+    Hold a "school council" role-play. Each person takes a role (student, parent, teacher,
+    head teacher, privacy advocate, company engineer) and argues their view on cameras that
+    take attendance. Agree a recommendation with conditions, then note who is still unhappy
+    and why.
+
+job:
+  title: Algorithm Auditor
+  icon: "🔍"
+  text: Algorithm auditors test AI systems for bias, privacy and safety problems before and after launch, then explain what they found to engineers, managers and sometimes regulators. Many studied statistics, law or social science.
+
+badges:
+  - id: t2-l13-bias-buster
+    name: Bias Buster
+    description: Closed the gap in missed qualified students during the bias audit, while still filling the club.
+    icon: "📊"
+    color: "#FF6B8B"
+    category: skill
+    rule: { type: activityMax, activity: BiasAudit, metric: gapClosed, atLeast: 1 }
+
+lessons:
+  - id: l1
+    title: Auditing an Algorithm
+    minutes: 14
+    words:
+      - { term: Bias audit, text: "A careful check of how an AI system treats different groups, such as comparing who it picks and who it wrongly misses." }
+      - { term: Proxy variable, text: "An input that looks harmless but closely tracks a group. A model can use it to treat groups differently without ever seeing the group." }
+      - { term: Historical bias, text: "Unfairness built into data because past decisions were unfair. A model trained to copy those decisions learns the unfairness too." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In 2020, exams in England were cancelled, so an algorithm estimated students' grades. It leaned heavily on each school's past results."
+          - "Many students at schools with lower past results were marked down. After protests, the algorithm's grades were scrapped. How could anyone have checked it first?"
+      - type: concept
+        title: Where bias comes from
+        emoji: "🗄️⚖️"
+        text: >-
+          AI models learn from data about the past. If past decisions were unfair, if some
+          groups are missing from the data, or if an innocent-looking input tracks a group,
+          the model can copy that unfairness. It then repeats it at scale, and can look
+          objective while doing it.
+      - type: concept
+        title: What an audit measures
+        emoji: "📊🔍"
+        text: >-
+          A bias audit runs a model on many cases and compares the results by group. Two key
+          numbers are the selection rate (the share of each group picked) and the false-negative
+          rate (the share of qualified people wrongly missed). Real audits check groups such as
+          sex, ethnicity, disability, age and income. New York City, for example, requires
+          yearly independent bias audits of automated tools that screen job applicants.
+      - type: activity
+        component: BiasAudit
+        title: The robotics club audit
+        instructions: A toy model picked 140 of 400 applicants for a pretend robotics club. Find who it treats unfairly and why, then try all three fixes and watch the four checks.
+        props:
+          seed: 7
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        text: >-
+          Which definition should the club use? Equal pick rates treat the neighbourhoods alike,
+          equal miss rates protect qualified students, and one threshold treats every individual
+          alike. When groups differ in how many are ready, these can't all hold at once, and
+          reasonable people disagree about which matters most. Who should decide: the school,
+          the club, or the students affected?
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📄"
+        text: In 2018, a large tech company scrapped an experimental hiring tool after finding it marked down CVs containing the word “women's”, as in “women's chess club captain”. It had learned from ten years of mostly male hires.
+      - type: celebrate
+        text: You audited a model, found a proxy, and saw why fairness takes judgement.
+
+  - id: l2
+    title: Privacy and Surveillance
+    minutes: 14
+    words:
+      - { term: Personal data, text: "Anything about a person who can be identified. That includes a name, face, voice or location, and small clues that can be joined together." }
+      - { term: Informed consent, text: "A real yes: you understand what will happen to your data, you could say no without being punished, and you can change your mind later." }
+      - { term: Data minimisation, text: "Collecting only the data a task truly needs, and keeping it only as long as needed. It is a core principle of many privacy laws." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Your phone knows where you've been. A video app knows what you watched, and for how long. A smart speaker waits for its wake word."
+          - "None of that is magic. It's data, and AI runs on it. Who decides how it's used?"
+      - type: concept
+        title: What counts as personal data
+        emoji: "🪪🧩"
+        text: >-
+          Personal data is anything about a person who can be identified: their name, face,
+          voice, location, school, even a phone's ID number. Small clues add up: one famous
+          study found that ZIP code, birth date and sex alone pick out most people in the US.
+          Faces, fingerprints and voices are biometric data. They need extra care, because you
+          can't change your face like a password.
+      - type: activity
+        component: SortGame
+        title: How did they get it?
+        instructions: Sort each piece of data by how it was collected. Watch for the fourth kind, things AI guessed about you that you never said.
+        props:
+          bins:
+            - { text: You shared it, emoji: "📤" }
+            - { text: A sensor recorded it, emoji: "📡" }
+            - { text: Your behaviour revealed it, emoji: "👣" }
+            - { text: AI inferred it, emoji: "🔮" }
+          items:
+            - { text: A photo you posted of your football team, emoji: "📸", bin: 0, why: "You chose to share it, but posts can stay online for years and may be used to train AI." }
+            - { text: The bio on your gaming profile, emoji: "🎮", bin: 0, why: "Shared by you. Profiles are often public by default, so check the settings." }
+            - { text: "Your phone's location trail on the way to school", emoji: "📍", bin: 1, why: "Recorded by the GPS sensor, often for several apps at once. Location can reveal where you live and study." }
+            - { text: A doorbell camera filming people walking past, emoji: "🚪", bin: 1, why: "A sensor, and it records people who never agreed. That's why some places limit where cameras can point." }
+            - { text: How long you paused on each video, emoji: "⏸️", bin: 2, why: "Nobody typed this: your behaviour revealed it. Apps use it to predict what will keep you watching." }
+            - { text: Songs you skipped after five seconds, emoji: "⏭️", bin: 2, why: "Every skip is a signal about your taste, collected without you thinking about it." }
+            - { text: "An app's guess that you're feeling low, from late-night scrolling", emoji: "🌙", bin: 3, why: "You never said it. The app inferred it, and inferences can be wrong yet still be stored and used." }
+            - { text: A guess at your age from how you type and what you watch, emoji: "🎂", bin: 3, why: "An inference. Some services use age guesses to decide what to show you, so errors matter." }
+      - type: concept
+        title: Consent and data minimisation
+        emoji: "✍️✂️"
+        text: >-
+          Real consent is informed (you understand what will happen), free (you could really
+          say no), specific, and can be taken back. In 2019, Sweden's privacy regulator fined a
+          town council after its school tried face scanning to take the register. Families had
+          agreed, but the regulator said consent isn't truly free when a school has power over
+          its students, and that simpler ways existed. That second point is data minimisation:
+          collect only what the task needs.
+      - type: activity
+        component: StakeholderCards
+        title: Cameras at the school doors?
+        instructions: Hear all six voices and weigh each concern. Then make a recommendation with up to three conditions, and see whose concerns your plan answers. There's no single right answer.
+        props:
+          scenario:
+            title: Face-recognition cameras for attendance
+            icon: "📷"
+            text: A pretend school, Brookfield, is offered a free one-year trial of door cameras that recognise each student's face and mark attendance automatically. The head teacher wants your recommendation.
+          stakeholders:
+            - id: student
+              role: Student
+              icon: "🧑‍🎓"
+              says: Registration eats ten minutes every morning, so faster would be nice. But I don't love a camera logging exactly when I walk through every door, all day.
+              concern: Being tracked all day, not just at registration.
+            - id: parent
+              role: Parent
+              icon: "👪"
+              says: Nobody asked me. Where is my child's face stored, who can see it, and for how long? I'd want a real choice to say no, without my child being treated differently.
+              concern: Real consent, and a way to opt out.
+            - id: teacher
+              role: Teacher
+              icon: "🧑‍🏫"
+              says: The register takes time I'd rather spend teaching. But if the system marks someone absent who's sitting in my class, who sorts it out? I don't want to spend my day checking a machine.
+              concern: Mistakes, and who fixes them.
+            - id: head
+              role: Head teacher
+              icon: "🏫"
+              says: In a fire we must know who is in the building, and chasing absences is slow. The trial is free, but I'm responsible if it breaks the law or loses families' trust.
+              concern: Safety and saving staff time, within the law.
+            - id: advocate
+              role: Privacy advocate
+              icon: "🛡️"
+              says: A face can't be changed like a password if it leaks. Many data-protection laws treat face data as specially protected. Is there a less intrusive way to take attendance?
+              concern: Collecting sensitive face data when simpler options exist.
+            - id: engineer
+              role: Company engineer
+              icon: "🧑‍💻"
+              says: Our system is accurate in our tests, and the data is encrypted. Accuracy can drop in poor lighting and for faces under-represented in training data, so we'd want to test it with these students first.
+              concern: Checking it works equally well for every student.
+          options:
+            - { text: Install cameras at every door, icon: "📷", helps: [head] }
+            - { text: Trial cameras at one entrance for a term, icon: "🧪", helps: [head, engineer] }
+            - { text: Use tap-in cards at registration instead, icon: "💳", helps: [head, advocate, engineer] }
+            - { text: Keep the paper register, icon: "📋", helps: [advocate, parent, student, engineer], conditions: false }
+          conditions:
+            - { text: "Ask families first, and offer an opt-out with no penalty", helps: [parent, student] }
+            - { text: "Collect only what attendance needs; delete it each summer", helps: [parent, advocate] }
+            - { text: A named staff member fixes any wrong mark within a day, helps: [teacher] }
+            - { text: Test that it works equally well for every student, helps: [engineer] }
+            - { text: An independent privacy check before starting, helps: [advocate, head] }
+            - { text: "Use it only at registration, not all day", helps: [student] }
+            - { text: "Review after one term, and stop if it isn't working", helps: [head, parent, teacher] }
+          maxConditions: 3
+      - type: checkpoint
+        question: c2
+      - type: concept
+        title: Your privacy toolkit
+        emoji: "🧰🔒"
+        text: >-
+          Check app permissions, and switch off location, microphone, camera or contacts for
+          apps that don't need them. Before you share, ask what's collected, why, who sees it
+          and for how long. Don't type passwords, addresses or other people's private details
+          into chatbots, because conversations may be stored, read by staff or used for training.
+          In many places you have a legal right to see the data a company holds about you, and
+          to ask for it to be deleted.
+      - type: didYouKnow
+        emoji: "💻"
+        text: This app works offline. Your progress and notes stay on this computer, and it never asks for your real name or birthday.
+      - type: celebrate
+        text: You can spot personal data, question consent, and protect your privacy.
+
+  - id: l3
+    title: Costs, Jobs and Truth
+    minutes: 13
+    words:
+      - { term: Data centre, text: "A building full of computers that store data and run online services, including AI. Data centres need lots of electricity, and often water for cooling." }
+      - { term: Disinformation, text: "False information spread on purpose to mislead. Misinformation is false information shared by mistake, often by people who believed it." }
+      - { term: "Liar's dividend", text: "When fakes are common, people can wave away real evidence by claiming it's probably fake. It is a hidden cost of convincing AI fakes." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Every AI answer runs on real computers. They sit in big buildings that need power and cooling."
+          - "AI is also changing the work people do and the news they see. Let's weigh the costs and benefits honestly."
+      - type: concept
+        title: Energy and water
+        emoji: "⚡💧"
+        text: >-
+          AI runs in data centres, which use an estimated 1–2% of the world's electricity, and
+          AI is the fastest-growing part. Training one large model can use as much electricity
+          as hundreds or even thousands of homes use in a year; one chatbot answer uses far
+          less, but billions add up. Cooling can use lots of water, so where data centres are
+          built, and how they're powered, matters. AI can also help save energy, for example by
+          balancing power grids.
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: Jobs
+        emoji: "🧑‍🔧🤖"
+        text: >-
+          AI tends to change tasks before whole jobs: it drafts, summarises, translates and
+          codes, while people check, decide and handle the unusual. Some roles will shrink,
+          others will grow and new ones will appear; one large survey of employers expects more
+          jobs to be created than lost by 2030. Economists disagree about how fast this will
+          happen and who will benefit most. Past technologies created new work overall, but the
+          change was hard for many workers.
+      - type: concept
+        title: Misinformation at scale
+        emoji: "📰🎭"
+        text: >-
+          AI can produce convincing fake text, images and voices in seconds, so false stories
+          are cheaper to make and harder to spot. There's a quieter danger too: when fakes are
+          common, people can dismiss real evidence as “probably AI”, which is called the liar's
+          dividend. AI also helps fact-checkers find and trace fakes faster. The best defence
+          is still a habit: pause, and check before you share.
+      - type: activity
+        component: SortGame
+        title: Check before you share
+        instructions: A shocking post is going around. Sort each move. Does it actually help you check whether the post is true, or is it not enough on its own?
+        props:
+          bins:
+            - { text: Helps you check, emoji: "🔎" }
+            - { text: Not enough on its own, emoji: "🤷" }
+          items:
+            - { text: Search what other trusted sources say about it, emoji: "🧭", bin: 0, why: "This is lateral reading, what professional fact-checkers do first: leave the post and see what others report." }
+            - { text: Find the original source or the full video, emoji: "🎞️", bin: 0, why: "Clips and screenshots often cut out the context. The original shows what really happened." }
+            - { text: "Check the date: is it old news?", emoji: "📅", bin: 0, why: "Old stories and photos are often re-shared as if they were new." }
+            - { text: Look for content credentials or a watermark, emoji: "🏷️", bin: 0, why: "Some tools label AI-made or edited media. Useful when present, but a missing label doesn't prove it's real." }
+            - { text: "It has thousands of likes, so it must be true", emoji: "👍", bin: 1, why: "Popularity isn't evidence. False stories often spread faster than true ones." }
+            - { text: It looks just like a real photo, emoji: "🖼️", bin: 1, why: "AI images can look completely real, so looks alone prove nothing." }
+            - { text: Ask a chatbot and accept its answer, emoji: "💬", bin: 1, why: "A chatbot can help you start, but it can be wrong or out of date. Check the sources it points to." }
+            - { text: Share it so others can decide, emoji: "📤", bin: 1, why: "Sharing spreads it before anyone has checked. Pause first." }
+      - type: reflect
+        prompt: AI has real costs (energy, water, changing jobs) and real benefits. Pick one use of AI. Is it worth its costs? What would change your mind?
+      - type: didYouKnow
+        emoji: "🔌"
+        text: Estimates for one chatbot answer range from a fraction of a watt-hour to a few watt-hours, about what a microwave uses in a few seconds. They vary because companies measure differently and many don't publish their numbers.
+      - type: celebrate
+        text: You can weigh AI's costs and benefits, and check before you share.
+
+  - id: l4
+    title: Rules and Honest Use
+    minutes: 13
+    words:
+      - { term: EU AI Act, text: "A European Union law, in force since August 2024, that sorts AI systems by risk and sets stricter rules for riskier uses. Its rules phase in over several years." }
+      - { term: High-risk AI system, text: "AI used for important decisions about people, such as marking exams, school admissions, hiring or loans. The EU AI Act requires testing, records and human oversight." }
+      - { term: Academic integrity, text: "Being honest about your work: doing it yourself, crediting other people's ideas, and saying when and how you used tools such as AI." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Cars must pass safety tests. Medicines are trialled before they're sold. What about AI that helps decide who gets a job, a loan or a school place?"
+          - "Around the world, governments are writing those rules right now."
+      - type: concept
+        title: The EU AI Act
+        visual: L13RiskPyramid
+        text: >-
+          The European Union's AI Act came into force in August 2024, the first broad law of
+          its kind. It sorts AI by risk: a few uses are banned, such as social scoring or
+          reading students' emotions. High-risk uses, like marking exams or screening job
+          applicants, must be tested, documented and overseen by people, and chatbots must say
+          they're AI. Its rules phase in from 2025 to 2027, and some dates are still being
+          debated.
+      - type: activity
+        component: SortGame
+        title: Sort by risk
+        instructions: Sort each use of AI into the EU AI Act's risk levels. Read the reason after each one; real cases can be harder to call.
+        props:
+          bins:
+            - { text: Banned, emoji: "🚫" }
+            - { text: High risk, emoji: "⚠️" }
+            - { text: Must be labelled, emoji: "🏷️" }
+            - { text: Minimal risk, emoji: "✅" }
+          items:
+            - { text: "Scoring people's trustworthiness from their behaviour, to decide what services they get", emoji: "🧮", bin: 0, why: "Social scoring is banned: it can punish people for things unrelated to the decision." }
+            - { text: "A camera that reads students' emotions during lessons", emoji: "😐", bin: 0, why: "Emotion recognition in schools and workplaces is banned, except for medical or safety reasons. The science behind it is also disputed." }
+            - { text: A talking toy that pushes children into risky dares, emoji: "🧸", bin: 0, why: "AI that manipulates vulnerable people, such as children, in harmful ways is banned." }
+            - { text: AI that marks exams or decides school admissions, emoji: "📝", bin: 1, why: "Education decisions shape lives, so they are high-risk: tested, documented and overseen by people." }
+            - { text: AI that screens job applications, emoji: "💼", bin: 1, why: "Hiring is high-risk. Remember the hiring tool that learned to mark down CVs mentioning women's clubs." }
+            - { text: A customer-service chatbot, emoji: "💬", bin: 2, why: "Chatbots must tell people they are talking to an AI." }
+            - { text: A realistic AI-made video of a real person, emoji: "🎬", bin: 2, why: "Deepfakes must be clearly labelled as AI-generated." }
+            - { text: An email spam filter, emoji: "📧", bin: 3, why: "Minimal risk: no new duties, though ordinary laws still apply." }
+            - { text: Computer opponents in a video game, emoji: "🎮", bin: 3, why: "Minimal risk. Most AI systems in use fall into this group." }
+      - type: concept
+        title: Rules around the world
+        emoji: "🌍📜"
+        text: >-
+          Other places are making rules too: China has rules for AI-made content, South Korea
+          passed a broad AI law in 2024, and several US states have their own. Many countries
+          have also signed international agreements on AI, and privacy laws such as Europe's
+          GDPR already apply. People disagree about how strict rules should be. Too loose risks
+          harm; too strict could slow useful inventions, or favour big companies that can
+          afford the paperwork.
+      - type: checkpoint
+        question: c4
+      - type: concept
+        title: Honest AI use at school
+        emoji: "🎓🤝"
+        text: >-
+          Schools' rules on AI differ, so check yours first. Honest use means saying when and
+          how you used AI, and using it to learn rather than to skip learning: ask it to
+          explain, quiz you or give feedback, instead of handing in its words as yours. Keep
+          your drafts and notes to show your thinking. AI-writing detectors are unreliable, and
+          studies have found they wrongly flag more work by people writing in a second language.
+      - type: activity
+        component: StakeholderCards
+        title: An AI-writing detector?
+        instructions: The school is deciding whether to scan homework with an AI-writing detector. Hear every voice, weigh their concerns, then recommend a plan with conditions.
+        props:
+          scenario:
+            title: An AI-writing detector for homework
+            icon: "📝"
+            text: Brookfield's teachers worry that some homework is being written by chatbots. A company offers software that scans every essay and scores how likely it is to be AI-written.
+          stakeholders:
+            - id: student
+              role: Student
+              icon: "🧑‍🎓"
+              says: I write my own essays, but English is my second language and my style is quite plain. What if the detector flags me? How would I prove I didn't cheat?
+              concern: Being falsely accused, with no way to prove it.
+            - id: parent
+              role: Parent
+              icon: "👪"
+              says: I want my child to learn to use AI well, the way they'll use it at work, not to be banned from it. But copying isn't learning.
+              concern: Learning to use AI well, not just banning it.
+            - id: teacher
+              role: Teacher
+              icon: "🧑‍🏫"
+              says: I can't always tell which essays a student really wrote. I need some way to know they're learning, without spending every evening as a detective.
+              concern: Knowing that students are really learning.
+            - id: head
+              role: Head teacher
+              icon: "🏫"
+              says: Right now every teacher handles AI differently, and families are confused. We need one clear rule that is fair to everyone.
+              concern: One clear, fair rule for every class.
+            - id: advocate
+              role: Privacy advocate
+              icon: "🛡️"
+              says: Every essay would be uploaded to a company's servers, and students' writing can reveal a lot about their lives. Will it be kept, or used to train other products?
+              concern: Students' writing being stored or reused.
+            - id: engineer
+              role: Company engineer
+              icon: "🧑‍💻"
+              says: Our detector gives a probability, not proof. Short texts and simple writing styles cause more false alarms. A score should start a conversation, never decide a punishment on its own.
+              concern: The score being treated as proof.
+          options:
+            - { text: Scan every essay and treat high scores as cheating, icon: "🚨", helps: [teacher] }
+            - { text: "Scan essays, but a score only starts a conversation", icon: "💬", helps: [teacher, engineer] }
+            - { text: "No detector: redesign tasks with drafts and in-class writing", icon: "✍️", helps: [teacher, advocate, engineer] }
+            - { text: Ban AI tools for all homework, icon: "🚫", helps: [head, advocate, engineer] }
+          conditions:
+            - { text: Students say when and how they used AI in a short note, helps: [head, parent] }
+            - { text: Students keep drafts and notes that show their process, helps: [student, teacher] }
+            - { text: Essays are deleted after scanning and never used for training, helps: [advocate] }
+            - { text: "Teach students to use AI to learn: explain, quiz, give feedback", helps: [parent, teacher] }
+            - { text: "One written AI policy for every class, made with students", helps: [head] }
+            - { text: "Test any detector on our own students' writing first, including English learners", helps: [student] }
+          maxConditions: 3
+      - type: reflect
+        prompt: Write one rule for using AI in schoolwork that you think is fair to both students and teachers.
+      - type: celebrate
+        text: You know how AI rules work and how to use AI honestly. Ethics Champion material!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: In the club audit, removing the kit input evened out missed students, but pick rates still differed. Why?
+    options:
+      - { text: "Fewer Riverside students were ready right now, so a fair score still picks fewer of them" }
+      - { text: The model secretly used neighbourhood }
+      - { text: The audit made a counting mistake }
+    answer: 0
+    hint: Look at the “Truly qualified” numbers for each neighbourhood.
+    explain: >-
+      Right. When different shares of each group are ready, equal miss rates and equal pick
+      rates can't both hold. Many argue the gap itself comes from unequal chances to practise,
+      which is one reason some people prefer equal pick rates.
+
+  - id: c2
+    kind: choice
+    prompt: A free app asks for your contacts, location and microphone just to run a study timer. Which choice best fits data minimisation?
+    options:
+      - { text: "Allow only what the timer needs, which is probably none of these" }
+      - { text: "Allow everything, since the app is free" }
+      - { text: "Allow everything, then delete the app later" }
+    answer: 0
+    hint: What does a timer actually need in order to work?
+    explain: >-
+      Yes. A timer needs none of those. Free apps are often paid for with data, so deny
+      permissions a feature doesn't need; you can usually change them later in settings.
+
+  - id: c3
+    kind: multi
+    prompt: Which of these change how much environmental impact an AI system has?
+    options:
+      - { text: Where its electricity comes from }
+      - { text: How its data centre is cooled }
+      - { text: How many times people use it }
+      - { text: The colour of the app's logo }
+    answers: [0, 1, 2]
+    hint: Think about power, cooling and scale.
+    explain: >-
+      Right. Clean or fossil-fuel power, thirsty or efficient cooling, and the number of uses
+      all add up. Efficiency keeps improving, but some experts point out that cheaper AI tends
+      to get used more.
+
+  - id: c4
+    kind: choice
+    prompt: Under the EU AI Act, a school wants AI to help decide which students get places on a popular course. What does that mean?
+    options:
+      - { text: "It's high-risk: it must be tested, documented and overseen by people" }
+      - { text: "It's banned completely" }
+      - { text: It needs no special rules }
+    answer: 0
+    hint: Decisions about education shape people's lives. Which level fits?
+    explain: >-
+      Yes. AI for admissions is high-risk under the Act: allowed, but only with testing, records
+      and human oversight. Rules for high-risk systems are among the last to phase in.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: A model never sees applicants' neighbourhood, yet treats the neighbourhoods differently. What is the most likely cause?
+      options:
+        - { text: "An input that closely tracks neighbourhood: a proxy" }
+        - { text: The model is broken }
+        - { text: Pure chance }
+      answer: 0
+      hint: Remember the robotics kit.
+      explain: Right. Inputs such as postcode, school or a hobby can stand in for a group. Deleting the group column doesn't delete its proxies.
+
+    - id: q2
+      kind: truefalse
+      prompt: A model trained to copy past human decisions will be fair as long as its code has no bugs.
+      answer: false
+      hint: Where did the training labels come from?
+      explain: False. Bug-free code can still learn historical bias. If past decisions were unfair, a model that copies them is unfair too.
+
+    - id: q3
+      kind: multi
+      prompt: Which of these are definitions of fairness that can conflict with each other?
+      options:
+        - { text: Equal selection rates across groups }
+        - { text: Equal miss rates for qualified people in each group }
+        - { text: The same rule or threshold for everyone }
+        - { text: Whatever gives the highest overall accuracy }
+      answers: [0, 1, 2]
+      hint: Which one says nothing about how people or groups are treated?
+      explain: Yes. Equal selection rates, equal miss rates and one rule for everyone are all fairness ideas, and they can pull apart. Overall accuracy says nothing about who bears the mistakes.
+
+    - id: q4
+      kind: choice
+      prompt: After removing a proxy, a model agreed less with past decisions but was better at spotting qualified students. What does that show?
+      options:
+        - { text: Accuracy measured against biased decisions can hide unfairness }
+        - { text: The fix made the model worse }
+        - { text: Past decisions are always the best guide }
+      answer: 0
+      hint: What were the past decisions themselves based on?
+      explain: Right. If the yardstick is biased, matching it isn't the same as being right.
+
+    - id: q5
+      kind: multi
+      prompt: Which of these count as personal data?
+      options:
+        - { text: Your face in a class photo }
+        - { text: "Your phone's location history" }
+        - { text: "An app's guess about your mood" }
+        - { text: "Last July's average temperature in your town" }
+      answers: [0, 1, 2]
+      hint: Can it be linked to one particular person?
+      explain: Yes. Photos, location and even guesses made about you are personal data. A town's weather average isn't about any one person.
+
+    - id: q6
+      kind: truefalse
+      prompt: ZIP code, birth date and sex together can be enough to identify most people in the US.
+      answer: true
+      hint: Remember the famous study from the privacy lesson.
+      explain: True. Those three alone single out most people, which is why "anonymous" data can often be traced back to individuals.
+
+    - id: q7
+      kind: choice
+      prompt: A school asks students to agree to face scanning, but anyone who says no gets extra paperwork and a later lunch slot. Why is this consent questionable?
+      options:
+        - { text: "Saying no has a cost, so the consent isn't freely given" }
+        - { text: Students always have to agree to school rules }
+        - { text: Consent only matters for adults }
+      answer: 0
+      hint: One of the features of real consent is missing.
+      explain: Right. Consent must be free. If refusing is punished, it isn't a real choice, which was part of the reasoning in the Swedish school case.
+
+    - id: q8
+      kind: choice
+      prompt: What does data minimisation mean?
+      options:
+        - { text: "Collect only what a task needs, and keep it only as long as needed" }
+        - { text: Compress data so it takes up less space }
+        - { text: Delete all data every day }
+      answer: 0
+      hint: The minimum amount of what?
+      explain: Yes. It is a core principle of privacy laws such as the GDPR, and of good design.
+
+    - id: q9
+      kind: multi
+      prompt: You're chatting with an AI homework helper. Which of these should you keep out of the chat?
+      options:
+        - { text: Your passwords }
+        - { text: "A friend's private secret" }
+        - { text: Your home address }
+        - { text: "The maths topic you're stuck on" }
+      answers: [0, 1, 2]
+      hint: Which could harm you or someone else if stored or seen?
+      explain: Right. Chats may be stored, reviewed or used for training. Share the problem, not private details, whether they're yours or other people's.
+
+    - id: q10
+      kind: choice
+      prompt: Why do estimates of the energy used per chatbot answer vary so much?
+      options:
+        - { text: "Companies measure differently, and many don't publish their data" }
+        - { text: "Electricity can't be measured" }
+        - { text: Every answer uses exactly the same energy }
+      answer: 0
+      hint: Who actually has the numbers?
+      explain: Yes. Results also depend on the model, the task, and how the data centre is powered and cooled.
+
+    - id: q11
+      kind: truefalse
+      prompt: Experts agree on exactly how many jobs AI will replace by 2030.
+      answer: false
+      hint: What did the jobs screen say about economists?
+      explain: False. Forecasts differ widely. Most expect tasks within many jobs to change, with some roles shrinking, others growing and new ones appearing.
+
+    - id: q12
+      kind: choice
+      prompt: A real video shows an official behaving badly. The official says “That's just AI.” What is this an example of?
+      options:
+        - { text: "The liar's dividend" }
+        - { text: Data minimisation }
+        - { text: A proxy variable }
+      answer: 0
+      hint: Who benefits when fakes are everywhere?
+      explain: Right. When fakes are common, real evidence is easier to deny. Checking the original source helps.
+
+    - id: q13
+      kind: sort
+      prompt: Sort these uses of AI by their EU AI Act risk level.
+      bins:
+        - { text: Banned }
+        - { text: High risk }
+        - { text: Minimal risk }
+      items:
+        - { text: Social scoring of citizens, bin: 0 }
+        - { text: Emotion recognition in classrooms, bin: 0 }
+        - { text: AI that screens CVs for a job, bin: 1 }
+        - { text: AI that marks exam answers, bin: 1 }
+        - { text: A spam filter, bin: 2 }
+      hint: Banned uses threaten people's rights; high-risk uses make big decisions about people.
+      explain: Social scoring and classroom emotion recognition are banned; hiring and exam marking are high-risk; a spam filter is minimal risk.
+
+    - id: q14
+      kind: choice
+      prompt: Your school allows AI for brainstorming but not for writing final answers. You brainstormed with AI. What's the honest thing to do?
+      options:
+        - { text: Write your own answer and note that you brainstormed with AI }
+        - { text: "Say nothing, since brainstorming doesn't count" }
+        - { text: "Paste in the AI's answer, since you used it anyway" }
+      answer: 0
+      hint: Honest use has two parts, following the rules and being open.
+      explain: Yes. Following your school's rules and saying how you used AI keeps your work honest, and shows your teacher your real thinking.
+
+    - id: q15
+      kind: truefalse
+      prompt: AI-writing detectors are reliable enough to prove that a student cheated.
+      answer: false
+      hint: What did the company engineer say in the role-play?
+      explain: False. Detectors give a probability, not proof, and studies have found they wrongly flag more writing by people using a second language. A score should only start a conversation.

@@ -89,7 +89,9 @@ mod tests {
     #[test]
     fn tier_one_items_stay_in_tier_one() {
         let content = Content::load().unwrap();
-        assert!(content.cosmetics_for(2).iter().all(|c| c.slot != Slot::Map), "map themes are for the Explorer map");
-        assert!(content.cosmetics_for(1).len() > content.cosmetics_for(2).len());
+        // The map slot is the Explorer map theme in Tier 1 and the mission-control backdrop in Tier 2.
+        assert!(content.cosmetics_for(1).iter().filter(|c| c.slot == Slot::Map).all(|c| c.id.starts_with("map-")));
+        assert!(content.cosmetics_for(2).iter().filter(|c| c.slot == Slot::Map).all(|c| c.id.starts_with("backdrop-")));
+        assert!(content.cosmetics_for(2).iter().any(|c| c.slot == Slot::Map));
     }
 }

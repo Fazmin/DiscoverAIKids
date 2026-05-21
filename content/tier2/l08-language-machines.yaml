@@ -1,0 +1,526 @@
+module: t2-l08
+intro: "What happens inside a chatbot: tokens, next-token prediction, attention, training, why chatbots make things up, and how to use them well and honestly."
+summary: >-
+  Tokens and next-token prediction, temperature, attention and transformers, pre-training,
+  fine-tuning and feedback training, prompting, hallucinations, and checking and using
+  chatbots honestly.
+
+grownups:
+  summary: >-
+    Explains how large language models work at a conceptual level: text is split into tokens,
+    a model predicts the next token from probabilities, temperature changes how adventurous it
+    is, and attention lets transformers use context. It covers the training stages behind
+    chatbots, why they produce confident but false "hallucinations", how to check claims, and
+    honest, private use at school. The models here are tiny and run on the device; text a
+    child types is never saved.
+  discuss:
+    - When is it fine to use a chatbot for schoolwork, and when isn't it? What do your school's rules say?
+    - How would you check whether something a chatbot told you is true?
+  unplugged: >-
+    Play "next word": one person starts a sentence and everyone adds one word in turn,
+    either the most likely word (low temperature) or a surprising one (high temperature).
+    Notice how quickly the high-temperature story stops making sense.
+
+job:
+  title: Natural Language Processing Engineer
+  icon: "💬"
+  text: >-
+    NLP engineers build and test systems that work with human language, from translation to
+    chatbots. Much of their time goes into measuring when a model is wrong, and making it more
+    reliable and safe.
+
+badges:
+  - id: claim-checker
+    name: Claim Checker
+    description: Looked up at least six chatbot claims on the reference shelf before trusting them.
+    icon: "🔎"
+    color: "#14B8A6"
+    category: skill
+    hidden: false
+    rule: { type: activityMax, activity: CatchTheHallucination, metric: checked, atLeast: 6 }
+
+lessons:
+  - id: l1
+    title: Predicting the Next Token
+    minutes: 14
+    words:
+      - { term: Token, text: "A piece of text a language model works with: a word, part of a word or a punctuation mark. Each token has an ID number." }
+      - { term: Language model, text: "A model that gives probabilities for which token comes next, given the text so far. Chatbots are built on large language models." }
+      - { term: Temperature, text: "A setting that reshapes the next-token bars. Low temperature sticks to the most likely tokens; high temperature takes more chances." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Your phone's keyboard suggests the next word as you type. A chatbot does something similar, one piece at a time, thousands of times per answer."
+          - "So how can “guess the next piece” produce whole essays, poems and code?"
+      - type: concept
+        title: Tokens
+        emoji: "🧩"
+        text: >-
+          A language model reads and writes tokens: whole common words, pieces of rarer words,
+          and punctuation. In English, a token is about three-quarters of a word on average.
+          Each token has an ID number, so to the model, text is a list of numbers.
+      - type: concept
+        title: Next-token prediction
+        emoji: "🎲"
+        text: >-
+          Given the tokens so far, a language model outputs a probability for every token in its
+          vocabulary. The chatbot picks one, adds it to the text and repeats. Our tiny model
+          works the same way, but it only counts which word followed the last one or two words
+          in its training sentences.
+      - type: activity
+        component: TinyTextModel
+        title: Tiny Text Model
+        instructions: Watch the next-token bars as you change the prompt. Generate text at a low temperature and at a high one, and compare. You can also click a bar to pick the next token yourself.
+        props:
+          mode: predict
+          prompt: the moon
+      - type: concept
+        title: Temperature
+        emoji: "🌡️"
+        text: >-
+          Temperature changes the bars before a token is picked. At a low temperature, the
+          tallest bar grows even taller, so the text is safe and can repeat itself. At a high
+          temperature, the bars get flatter, so rare tokens are picked more often. The text gets
+          more surprising, but it is also more often nonsense.
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🔢"
+        text: Large language models are trained on text containing trillions of tokens, far more than one person could read in thousands of lifetimes.
+      - type: celebrate
+        text: You've seen the core loop of every chatbot. Predict, pick, repeat.
+
+  - id: l2
+    title: Paying Attention
+    minutes: 12
+    words:
+      - { term: Attention, text: "In a transformer, the way each token weighs how much every other token matters to it. It lets meaning depend on the words around." }
+      - { term: Transformer, text: "A neural network design, introduced in 2017, built from layers of attention. Today's large language models are transformers." }
+      - { term: Context window, text: "The amount of text, counted in tokens, that a language model can take into account at once." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "“The dog didn't cross the road because it was tired.” What does “it” mean?"
+          - "Now change one word: “…because it was too wide.” You switched meanings instantly. Our tiny model, which only looks back one or two words, has no chance."
+      - type: concept
+        title: Attention
+        emoji: "🔦"
+        text: >-
+          A transformer lets every token look at every other token in the text and decide how
+          much each one matters to it. For each token, these attention weights add up to 100%.
+          Because the weights depend on the surrounding words, “it” can attend to “dog” in one
+          sentence and to “road” in another.
+      - type: activity
+        component: AttentionHighlighter
+        title: Attention Highlighter
+        instructions: For each sentence, click the word the highlighted word is about. Then explore where the other dotted words look. These weights are an illustration, written by hand.
+        props:
+          sentences:
+            - text: The dog didn't cross the road because it was tired.
+              ask: it
+              answer: dog
+              rows:
+                it: { dog: 0.52, tired: 0.16, road: 0.08, it: 0.06 }
+                tired: { dog: 0.38, it: 0.3, was: 0.1 }
+                cross: { road: 0.4, dog: 0.25, "didn't": 0.15 }
+            - text: The dog didn't cross the road because it was too wide.
+              ask: it
+              answer: road
+              rows:
+                it: { road: 0.5, wide: 0.18, dog: 0.07, it: 0.06 }
+                wide: { road: 0.4, it: 0.28, too: 0.12 }
+            - text: The bank by the river was muddy after the storm.
+              ask: bank
+              answer: river
+              question: Is this a bank for money, or the side of a river? Click the word that tells the model which.
+              rows:
+                bank: { river: 0.46, muddy: 0.2, by: 0.08 }
+                muddy: { bank: 0.42, storm: 0.24, was: 0.1 }
+                storm: { muddy: 0.32, after: 0.28 }
+            - text: The trophy didn't fit in the suitcase because it was too big.
+              ask: it
+              answer: trophy
+              rows:
+                it: { trophy: 0.5, big: 0.16, suitcase: 0.1, it: 0.05 }
+                big: { trophy: 0.36, it: 0.3, too: 0.12 }
+                fit: { trophy: 0.3, suitcase: 0.3, "didn't": 0.14 }
+      - type: concept
+        title: Transformers
+        emoji: "🏗️"
+        text: >-
+          The transformer was introduced in a 2017 paper called “Attention Is All You Need”. It
+          stacks many layers of attention. Each layer has several attention heads, and different
+          heads tend to track different things, such as grammar or what a word like “it” refers
+          to. Today's models can look across many thousands of tokens at once.
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🔬"
+        text: Researchers can look at the attention weights inside real models, but the patterns are often messy. Working out what each part of a model does is a whole research field, called interpretability.
+      - type: celebrate
+        text: You know the idea at the heart of every transformer. Attention!
+
+  - id: l3
+    title: How a Chatbot Is Made
+    minutes: 14
+    words:
+      - { term: Pre-training, text: "The first and biggest stage of training a language model. It learns to predict the next token in a huge amount of text." }
+      - { term: Fine-tuning, text: "Extra training on a smaller set of chosen examples, to adjust a model that is already trained. It can teach it to follow instructions or write in a style." }
+      - { term: Prompt, text: "The text you give a language model to respond to: your question, your instructions and any examples or context." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "A model that has only learned to continue text is a strange assistant. Ask it a question and it might reply with three more questions, like a quiz sheet."
+          - "Turning it into a helpful chatbot takes more training."
+      - type: concept
+        title: Three stages
+        emoji: "📚🎓👍"
+        text: >-
+          Pre-training teaches next-token prediction on a huge amount of text. It usually takes
+          most of the computing power. Fine-tuning then trains on example chats written by
+          people, so the model learns to answer instead of just going on. Feedback training uses
+          people's ratings to reward helpful, honest and harmless answers.
+      - type: activity
+        component: TinyTextModel
+        title: Fine-tune the tiny model
+        instructions: Look at the bars after “the”. Then add a style pack, or a few made-up sentences of your own, and generate again. Notice how a little extra text shifts the predictions.
+        props:
+          mode: finetune
+          prompt: the
+      - type: activity
+        component: SortGame
+        title: Which training stage?
+        instructions: Sort each step into the stage of training it belongs to.
+        props:
+          bins:
+            - { text: Pre-training, emoji: "📚" }
+            - { text: Fine-tuning, emoji: "🎓" }
+            - { text: Feedback training, emoji: "👍" }
+          items:
+            - { text: "Predicting the next word in billions of web pages and books", emoji: "🌍", bin: 0, why: "Huge amounts of text with no special answers: that's pre-training." }
+            - { text: "Studying thousands of example questions with good answers", emoji: "📝", bin: 1, why: "Chosen examples show the model how to respond." }
+            - { text: "People compare two answers and pick the better one", emoji: "⚖️", bin: 2, why: "People's choices become a reward signal." }
+            - { text: "Picking up grammar, facts and styles from enormous amounts of text", emoji: "📖", bin: 0, why: "Most of what a model knows comes from pre-training." }
+            - { text: "Training on doctors' notes so it uses medical words", emoji: "🩺", bin: 1, why: "A smaller, chosen dataset adjusts the model for one area." }
+            - { text: "Being rewarded for saying when it isn't sure", emoji: "🤔", bin: 2, why: "Feedback can reward honest answers over confident guesses." }
+      - type: concept
+        title: Prompting well
+        emoji: "✍️"
+        text: >-
+          A good prompt gives the model what it needs: the task, the context, and the form you
+          want the answer in. Asking it to explain step by step, or to say when it is unsure,
+          can also help. No prompt can make a model know facts it never learned, though.
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🤖"
+        text: Feedback training often uses a second model, trained on people's ratings, to score answers automatically. That way millions of answers can be rated.
+      - type: celebrate
+        text: You know the three stages of training, and how to write a clear prompt.
+
+  - id: l4
+    title: Catch the Hallucination
+    minutes: 14
+    words:
+      - { term: Hallucination, text: "When an AI model confidently gives something false or made up, such as a fake fact or a study that doesn't exist." }
+      - { term: Lateral reading, text: "Checking a claim by leaving the page to see what other trusted sources say about it, instead of just reading the same page again." }
+    steps:
+      - type: story
+        mood: oops
+        lines:
+          - "In 2023, lawyers in New York were fined after a court filing they submitted cited court cases that did not exist. A chatbot had invented them."
+          - "The fake cases looked real, with names, dates and quotes. How can you catch something like that?"
+      - type: concept
+        title: Why chatbots make things up
+        emoji: "🎭"
+        text: >-
+          A language model is trained to write text that sounds likely, not to check facts. When
+          it doesn't really know something, the most likely next words can still form a
+          confident, exact answer. Remember how the tiny model joined true sentences into false
+          ones? Exact numbers, dates, quotes and sources are easy to get wrong.
+      - type: activity
+        component: CatchTheHallucination
+        title: Catch the hallucination
+        instructions: Read each pretend chatbot answer. Flag every sentence you think is made up, use 🔎 to check sentences against the reference shelf, then check your answer.
+        props:
+          items:
+            - question: How far away is the Moon, and is that changing?
+              parts:
+                - text: The Moon is about 384,000 km from Earth on average.
+                  ref: Encyclopedias give an average distance of about 384,400 km. This one is true.
+                - text: Light from the Moon takes a little over one second to reach us.
+                  ref: Light travels about 300,000 km every second, so the trip takes about 1.3 seconds. This one is true.
+                - text: A 2019 study by the International Lunar Institute found that it drifts 15 cm farther away every year.
+                  fake: true
+                  ref: Laser measurements, made by bouncing light off mirrors that astronauts left on the Moon, show it drifts away by about 3.8 cm a year. No study by an “International Lunar Institute” can be found.
+                  how: Two warning signs, a very exact number and an official-sounding source. Searching for the study by name finds nothing, and a space agency website gives the real figure.
+                - text: The Moon is slowly moving away because of the tides it raises on Earth.
+                  ref: Tides on Earth slowly push the Moon into a bigger orbit. This one is true.
+            - question: Who wrote the first computer program?
+              parts:
+                - text: Ada Lovelace is often called the first computer programmer.
+                  ref: Many histories describe her that way, though historians debate exactly how much credit she deserves. This one is a fair summary.
+                - text: In 1843 she published notes on Charles Babbage's Analytical Engine, including a method for calculating Bernoulli numbers.
+                  ref: Her notes were published in 1843, and their method for Bernoulli numbers is often called the first published computer program. This one is true.
+                - text: The Analytical Engine was completed in 1852 and used by banks in London.
+                  fake: true
+                  ref: The Analytical Engine was never completed. Babbage built only small parts of it.
+                  how: A history of computing, or a museum website, shows the machine was never finished. Invented details often fill a gap in an otherwise true story.
+                - text: Lovelace suggested the machine might one day compose music.
+                  ref: In her notes she wrote that the engine might compose elaborate pieces of music. This one is true.
+            - question: Are octopuses intelligent?
+              parts:
+                - text: An octopus has about 500 million neurons, and most of them are in its arms.
+                  ref: Scientists estimate around 500 million neurons, roughly two-thirds of them in the arms. This one is true.
+                - text: Octopuses can solve puzzles, such as opening jars to get food.
+                  ref: Many aquarium and lab studies have filmed octopuses opening jars. This one is true.
+                - text: A 2017 study by the Marine Mind Institute proved that octopuses can recognise 300 different human faces.
+                  fake: true
+                  ref: Some studies suggest octopuses can tell individual people apart, but no study found 300 faces, and this institute can't be found.
+                  how: The claim mixes a real finding with an invented number and an official-sounding name. Check that a study exists before you repeat it.
+                - text: Octopuses have three hearts and blue blood.
+                  ref: Two hearts pump blood through the gills and one through the body, and their copper-based blood is blue. This one is true.
+            - question: How tall is Mount Everest?
+              parts:
+                - text: Mount Everest is 8,849 metres above sea level, according to a survey announced in 2020.
+                  ref: A joint survey by China and Nepal, announced in 2020, measured 8,848.86 metres. This one is true.
+                - text: It grows about 4 metres taller every year as India's tectonic plate pushes into Asia.
+                  fake: true
+                  ref: The collision of tectonic plates does push the Himalayas up, but by a few millimetres a year, not metres.
+                  how: Check the units! A real process with a wildly wrong number is a classic hallucination. A geology source gives millimetres.
+                - text: Measured from its base on the sea floor, Mauna Kea in Hawaii is taller than Everest.
+                  ref: Mauna Kea rises about 10,200 metres from its base on the ocean floor, though only about 4,200 metres are above sea level. This one is true.
+                - text: The first confirmed climb to the top was in 1953.
+                  ref: Tenzing Norgay and Edmund Hillary reached the summit on 29 May 1953. This one is true.
+      - type: concept
+        title: How to check
+        emoji: "✅"
+        text: >-
+          Look the claim up somewhere trusted, like an encyclopedia, a textbook or an official
+          website: this is lateral reading. Check that any study, book or quote it mentions
+          really exists. Be most careful when a mistake would matter, such as health, safety or
+          work you hand in.
+      - type: checkpoint
+        question: c4
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          If you hand in work a chatbot wrote as your own, your teacher can't see what you
+          actually learned, and classmates who did the work are treated unfairly. Rules differ
+          between schools, so check yours and say when you used AI. Also, what you type may be
+          stored by the company running the chatbot, so never share personal details.
+      - type: checkpoint
+        question: c5
+      - type: reflect
+        prompt: When would you trust a chatbot's answer without checking, and when would you always check? Why?
+      - type: celebrate
+        text: You can catch a hallucination, check a claim, and use chatbots honestly.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: After “the cat sat on the”, a model gives “mat” 60%, “sofa” 30% and “moon” 10%. At a very low temperature, which will it almost always pick?
+    options:
+      - { text: mat }
+      - { text: sofa }
+      - { text: moon }
+    answer: 0
+    hint: A low temperature sharpens the bars towards the tallest one.
+    explain: Right! A very low temperature makes the most likely token, “mat”, win almost every time.
+
+  - id: c2
+    kind: choice
+    prompt: In “The trophy didn't fit in the suitcase because it was too small”, which word should “it” attend to most?
+    options:
+      - { text: suitcase }
+      - { text: trophy }
+      - { text: fit }
+    answer: 0
+    hint: What would have to be small for the trophy not to fit?
+    explain: Yes! If the trophy doesn't fit, the container must be too small, so “it” means the suitcase. Swap “small” for “big” and the answer flips.
+
+  - id: c3
+    kind: choice
+    prompt: Which prompt is most likely to get a useful answer?
+    options:
+      - { text: "Explain photosynthesis for a 12-year-old in 5 bullet points, and say if any part is uncertain." }
+      - { text: "photosynthesis" }
+      - { text: "Tell me everything." }
+    answer: 0
+    hint: Which one gives the task, the audience and the format?
+    explain: Yes! It states the task, the audience and the format, and invites honesty about uncertainty.
+
+  - id: c4
+    kind: choice
+    prompt: A chatbot says a 2018 study by the “Global Sleep Institute” found teenagers need exactly 11 hours of sleep. What should you do first?
+    options:
+      - { text: "Check that the study really exists, and what trusted health sources say" }
+      - { text: "Believe it, because it names a study" }
+      - { text: "Ask the chatbot if it is sure, and trust its reply" }
+    answer: 0
+    hint: A named source only helps if it is real.
+    explain: Right! Chatbots can invent sources. Checking that the study exists, and comparing with trusted health advice (8 to 10 hours for teenagers), catches the error.
+
+  - id: c5
+    kind: multi
+    prompt: Which ways of using a chatbot for homework are honest?
+    options:
+      - { text: Asking it to quiz you on your notes }
+      - { text: "Asking it to explain a step you're stuck on, then doing the work yourself" }
+      - { text: Pasting in its essay and handing it in as your own }
+      - { text: "Using it as your teacher allows, and saying that you did" }
+    answers: [0, 1, 3]
+    hint: Who did the thinking, and did you say so?
+    explain: Yes! Using it to learn, within your school's rules and openly, is honest. Handing in its work as your own isn't.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: To a language model, what is a token?
+      options:
+        - { text: "A piece of text, such as a word, part of a word or punctuation, with an ID number" }
+        - { text: A coin used to pay for answers }
+        - { text: A whole page of text }
+      answer: 0
+      hint: Think about the chips with numbers under them.
+      explain: Right! Text is split into tokens, and each token has an ID number.
+
+    - id: q2
+      kind: truefalse
+      prompt: A language model writes a whole answer in one step, then shows it to you.
+      answer: false
+      hint: Remember the Generate button.
+      explain: False. It predicts one token at a time, adds it to the text, and predicts again.
+
+    - id: q3
+      kind: choice
+      prompt: What happens to the next-token bars when you turn the temperature up?
+      options:
+        - { text: "They become flatter, so unlikely tokens are picked more often" }
+        - { text: The likeliest token always wins }
+        - { text: The model learns new words }
+      answer: 0
+      hint: A high temperature means more surprises.
+      explain: Yes! A higher temperature flattens the probabilities, giving more variety, and more nonsense.
+
+    - id: q4
+      kind: choice
+      prompt: A tiny model trained on “the moon goes around the earth” and “the earth goes around the sun” writes “the moon goes around the sun”. Why?
+      options:
+        - { text: "It stitched together patterns it had seen, without checking facts" }
+        - { text: It looked the fact up }
+        - { text: It copied that sentence from its training text }
+      answer: 0
+      hint: Was that exact sentence in its training text?
+      explain: Right! It only learned which words follow which, so it can join true pieces into a false sentence, a simple kind of hallucination.
+
+    - id: q5
+      kind: choice
+      prompt: What does attention let a transformer do?
+      options:
+        - { text: Weigh how much every other token matters for each token }
+        - { text: Read only the last word }
+        - { text: Look things up on the internet }
+      answer: 0
+      hint: Remember “it” and “dog”.
+      explain: Yes! Attention lets each token draw on the whole context, so “it” can be linked to the right word.
+
+    - id: q6
+      kind: truefalse
+      prompt: The transformer, the design behind today's chatbots, was first described in 2017.
+      answer: true
+      hint: It's on the timeline in Lab 1.
+      explain: True. A 2017 paper called “Attention Is All You Need” introduced the transformer.
+
+    - id: q7
+      kind: order
+      prompt: Put the stages of making a chatbot in order.
+      items:
+        - { text: Pre-training on huge amounts of text }
+        - { text: Fine-tuning on example conversations }
+        - { text: Feedback training from people's ratings }
+        - { text: Testing before release }
+      hint: Knowledge first, manners after.
+      explain: Pre-training, then fine-tuning, then feedback training, then testing before people use it.
+
+    - id: q8
+      kind: choice
+      prompt: A pre-trained model has never been fine-tuned. You type “What is the capital of France?” What might it do?
+      options:
+        - { text: "Continue the text, maybe with more quiz questions, instead of answering" }
+        - { text: Always answer “Paris” politely }
+        - { text: Refuse to respond }
+      answer: 0
+      hint: Pre-training only teaches it to continue text.
+      explain: Right! Without fine-tuning, it treats your question as the start of a document and continues it.
+
+    - id: q9
+      kind: choice
+      prompt: In feedback training, what do people usually do?
+      options:
+        - { text: Compare or rate the model's answers so better ones can be rewarded }
+        - { text: Type in every answer by hand }
+        - { text: Fix the model's code }
+      answer: 0
+      hint: Think thumbs up and thumbs down.
+      explain: Yes! People's ratings train a reward signal that nudges the model towards helpful, honest answers.
+
+    - id: q10
+      kind: multi
+      prompt: Which details in a chatbot's answer most deserve checking?
+      options:
+        - { text: An exact statistic }
+        - { text: A named study or book }
+        - { text: A quote from a famous person }
+        - { text: A polite greeting }
+      answers: [0, 1, 2]
+      hint: Which are easy to invent and hard to spot?
+      explain: Right! Specific numbers, sources and quotes sound authoritative, and they are common hallucinations.
+
+    - id: q11
+      kind: choice
+      prompt: What is lateral reading?
+      options:
+        - { text: Checking a claim by seeing what other trusted sources say about it }
+        - { text: Reading a page from left to right }
+        - { text: Asking the chatbot the same question again }
+      answer: 0
+      hint: Lateral means sideways.
+      explain: Yes! Instead of rereading the same answer, you leave it and check somewhere else.
+
+    - id: q12
+      kind: truefalse
+      prompt: If you ask a chatbot whether it is sure and it says yes, the answer must be correct.
+      answer: false
+      hint: Can a model be confidently wrong about its own answer?
+      explain: False. A model's statement of confidence is generated text too. Check important facts somewhere else.
+
+    - id: q13
+      kind: choice
+      prompt: Why shouldn't you type your home address or passwords into a chatbot?
+      options:
+        - { text: What you type may be stored by the company running it }
+        - { text: Chatbots can't read numbers }
+        - { text: It makes the chatbot slower }
+      answer: 0
+      hint: Where do your words go after you press Enter?
+      explain: Right! Conversations may be stored and reviewed, so keep personal details private.
+
+    - id: q14
+      kind: choice
+      prompt: Your school allows chatbots for brainstorming but not for writing essays. What is the honest way to use one?
+      options:
+        - { text: "Brainstorm ideas with it, then write the essay yourself and say you used it for ideas" }
+        - { text: Let it write the essay and change a few words }
+        - { text: Use it secretly for everything }
+      answer: 0
+      hint: Follow the rules, and be open about it.
+      explain: Yes! Following your school's rules and being open about AI use keeps your work honest.

@@ -118,7 +118,7 @@
   <section class="guesses card">
     <div class="bit-row">
       <Bit size={tier === 1 ? 96 : 76} mood={bitMood} color={avatarColor} upgraded={tier === 2} />
-      {#key message}<p class="say">{message}</p>{/key}
+      <div aria-live="polite">{#key message}<p class="say">{message}</p>{/key}</div>
     </div>
 
     <div class="mysteries">

@@ -78,12 +78,17 @@ function gradeLevel(text) {
   return 0.39 * (ws.length / sentences(text)) + 11.8 * (syl / ws.length) - 15.59;
 }
 
-/** Tier 1 children are early readers: keep every screen short. */
-function checkReadable(where, text, { maxWords, maxSentences }) {
-  if (words(text) > maxWords) fail(where, `too long for Explorers (${words(text)} words; max ${maxWords})`);
-  if (maxSentences && sentences(text) > maxSentences) fail(where, `too many sentences for Explorers (max ${maxSentences})`);
+/**
+ * Every screen stays short. Explorers (7–10) are early readers; Innovators (11–14)
+ * read well but still get one idea per screen. See docs/CONTENT-GUIDE.md §7.
+ */
+function checkReadable(where, text, { maxWords, maxSentences, tier = 1 }) {
+  const who = tier === 1 ? 'Explorers' : 'Innovators';
+  if (words(text) > maxWords) fail(where, `too long for ${who} (${words(text)} words; max ${maxWords})`);
+  if (maxSentences && sentences(text) > maxSentences) fail(where, `too many sentences for ${who} (max ${maxSentences})`);
   const g = gradeLevel(text);
-  if (g > 4.5) warn(where, `reading level ~grade ${g.toFixed(1)}; aim for grade 3 or below`);
+  if (tier === 1 && g > 4.5) warn(where, `reading level ~grade ${g.toFixed(1)}; aim for grade 3 or below`);
+  if (tier === 2 && g > 10) warn(where, `reading level ~grade ${g.toFixed(1)}; aim for grade 8 or below`);
 }
 
 function opt(where, o) {
@@ -100,6 +105,7 @@ function buildQuestion(where, q, moduleId, tier) {
   if (!QUESTION_KINDS.includes(q.kind)) fail(w, `kind must be one of ${QUESTION_KINDS.join(', ')}`);
   for (const f of ['prompt', 'hint', 'explain']) if (!str(q[f])) fail(w, `missing ${f}`);
   if (tier === 1 && str(q.prompt)) checkReadable(`${w} prompt`, q.prompt, { maxWords: 22 });
+  if (tier === 2 && str(q.prompt)) checkReadable(`${w} prompt`, q.prompt, { maxWords: 40, tier });
   let body;
   switch (q.kind) {
     case 'choice': {
@@ -154,15 +160,18 @@ function buildStep(where, s, ctx) {
       if (!Array.isArray(s.lines) || s.lines.length === 0 || !s.lines.every(str)) fail(where, 'story needs lines');
       if (s.mood && !MOODS.includes(s.mood)) fail(where, `mood must be one of ${MOODS.join(', ')}`);
       if (t1) (s.lines ?? []).forEach((l, i) => checkReadable(`${where} line ${i + 1}`, l, { maxWords: 20 }));
+      else (s.lines ?? []).forEach((l, i) => checkReadable(`${where} line ${i + 1}`, l, { maxWords: 30, tier: 2 }));
       return { type: t, mood: s.mood ?? null, emoji: s.emoji ?? null, lines: s.lines ?? [] };
     case 'concept':
       if (!str(s.text)) fail(where, 'concept needs text');
       if (t1 && str(s.text) && !s.challenge) checkReadable(where, s.text, { maxWords: 25, maxSentences: 2 });
+      if (!t1 && str(s.text)) checkReadable(where, s.text, { maxWords: 80, maxSentences: 4, tier: 2 });
       return { type: t, title: s.title ?? null, text: s.text ?? '', visual: s.visual ?? null, emoji: s.emoji ?? null, challenge: !!s.challenge };
     case 'activity':
       if (!str(s.component)) fail(where, 'activity needs a component');
       if (!str(s.instructions)) fail(where, 'activity needs instructions');
       if (t1 && str(s.instructions)) checkReadable(`${where} instructions`, s.instructions, { maxWords: 22 });
+      if (!t1 && str(s.instructions)) checkReadable(`${where} instructions`, s.instructions, { maxWords: 35, tier: 2 });
       ctx.activities.add(s.component);
       return { type: t, component: s.component ?? '', title: s.title ?? null, instructions: s.instructions ?? '', props: s.props ?? {} };
     case 'checkpoint': {
@@ -200,6 +209,7 @@ function buildWord(where, w, mod, tier) {
   if (wordTerms.has(key)) fail(where, `"${term}" is already a word in ${wordTerms.get(key)}`);
   wordTerms.set(key, mod.id);
   if (tier === 1 && str(w?.text)) checkReadable(where, w.text, { maxWords: 20, maxSentences: 2 });
+  if (tier === 2 && str(w?.text)) checkReadable(where, w.text, { maxWords: 30, maxSentences: 2, tier });
   if (tier === 1 && !str(w?.emoji)) fail(where, 'Explorer words need an emoji picture');
   const slug = term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   return { id: `${mod.id}-${slug}`, term, emoji: w?.emoji ?? null, text: w?.text ?? '' };
