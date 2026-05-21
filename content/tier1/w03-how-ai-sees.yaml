@@ -1,0 +1,302 @@
+module: t1-w03
+intro: "Computers don't have eyes like you. So how can AI see? Let's zoom in and find out!"
+summary: Cameras are AI's eyes. Pictures are made of tiny squares called pixels, which are really numbers, and AI finds edges and corners to spot shapes.
+
+grownups:
+  summary: >-
+    This World shows how a computer "sees". A camera turns light into a grid of tiny
+    coloured squares called pixels, and the computer stores each pixel as a number.
+    Kids zoom into a picture until the pixels and their numbers appear, paint a pixel
+    picture while its numbers update beside it, and help Bit find edges (where one
+    colour changes to another) and corners (where edges meet), which is how computer
+    vision starts to recognise shapes. To keep it simple we use one colour number per
+    pixel; real screens usually store three numbers, for red, green and blue light.
+  discuss:
+    - If a picture is only numbers to a computer, how could it tell a cat from a dog?
+    - When might a computer get confused about what is in a picture?
+  unplugged: >-
+    On squared paper, colour a small picture and write a number in each square for its
+    colour. Give a friend only the numbers. Can they draw the same picture?
+
+job:
+  title: Computer Vision Engineer
+  icon: "📷"
+  text: They teach computers to find things in pictures and videos. Their work helps doctors, farmers and robots.
+
+badges:
+  - id: edge-explorer
+    name: Edge Explorer
+    description: Looked at a picture the way a computer does, with the edge finder.
+    icon: "🔍"
+    color: "#3FB8E8"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: ShapeHunt, metric: edgeView, atLeast: 1 }
+
+lessons:
+  - id: l1
+    title: Camera Eyes
+    minutes: 6
+    words:
+      - { term: Camera, emoji: "📷", text: A tool that catches light to make a picture. Cameras are AI's eyes. }
+      - { term: Pixel, emoji: "🟦", text: A tiny square of colour. Pictures on a screen are made of lots of them. }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "How can a computer see?"
+          - "It doesn't have eyes like yours."
+          - "Let's find out!"
+      - type: concept
+        title: Camera eyes
+        emoji: "📷👀"
+        text: AI uses a camera as its eyes. It turns light into a picture.
+      - type: concept
+        title: Tiny squares
+        emoji: "🟥🟨🟦"
+        text: Every picture on a screen is made of tiny squares. Each square is called a pixel.
+      - type: activity
+        component: PixelZoom
+        title: Zoom in!
+        instructions: Tap the plus or use the slider to zoom in on the apple. Keep going until you see numbers!
+        props:
+          picture: apple
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📱"
+        text: A photo from a phone can have millions of pixels!
+      - type: celebrate
+        text: You zoomed in and found the pixels!
+
+  - id: l2
+    title: Pictures Are Numbers
+    minutes: 8
+    words:
+      - { term: Digital, emoji: "🔢", text: Stored as numbers. A photo on a phone is digital. }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Here is a secret about pictures."
+          - "Inside, a picture is just lots of numbers!"
+      - type: concept
+        title: Colours as numbers
+        visual: PixelGrid
+        emoji: "🔢"
+        text: Each pixel gets a number for its colour. The computer keeps the numbers, not the picture.
+      - type: activity
+        component: PixelPainter
+        title: Paint a heart
+        instructions: Pick red, then tap or drag on the squares to copy the heart. Watch the numbers change!
+        props:
+          colors: [0, 1]
+          target:
+            - "00000000"
+            - "01101100"
+            - "11111110"
+            - "11111110"
+            - "01111100"
+            - "00111000"
+            - "00010000"
+            - "00000000"
+      - type: checkpoint
+        question: c2
+      - type: activity
+        component: PixelPainter
+        title: Paint your own
+        instructions: Paint any picture you like. Look at the numbers the computer keeps!
+        props:
+          goal: 10
+      - type: didYouKnow
+        emoji: "🌈"
+        text: Most screens make every colour by mixing just three lights. They are red, green and blue!
+      - type: reflect
+        prompt: Tell a grown-up how a computer keeps a picture.
+      - type: celebrate
+        text: You turned a picture into numbers!
+
+  - id: l3
+    title: Edges and Corners
+    minutes: 7
+    words:
+      - { term: Edge, emoji: "✏️", text: A line where one colour stops and a new one starts. }
+      - { term: Computer vision, emoji: "👁️", text: AI that finds things in pictures, like faces, cars or cats. }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "I see lots and lots of numbers."
+          - "How can I find shapes in them?"
+      - type: concept
+        title: Edges
+        emoji: "✏️🟥"
+        text: An edge is where one colour stops and another starts. AI looks for edges first.
+      - type: concept
+        title: Corners
+        emoji: "📐"
+        text: A corner is where two straight edges meet. Edges and corners make shapes.
+      - type: activity
+        component: ShapeHunt
+        title: Shape Hunt
+        instructions: Tap every corner you can find. Try the edge finder to see what Bit sees!
+        props: {}
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: Shapes help AI guess
+        emoji: "🟥🔺🏠"
+        text: Shapes help AI guess what it sees. A box with a triangle on top might be a house!
+      - type: checkpoint
+        question: c4
+      - type: celebrate
+        text: You found edges and corners, just like computer vision does!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: What are pictures on a screen made of?
+    options:
+      - { text: Tiny squares, emoji: "🟦" }
+      - { text: Tiny bugs, emoji: "🐜" }
+      - { text: Grains of sand, emoji: "🏖️" }
+    answer: 0
+    hint: What did you see when you zoomed in close?
+    explain: Yes! Screen pictures are made of tiny squares called pixels.
+
+  - id: c2
+    kind: truefalse
+    picture: "🖼️"
+    prompt: Each pixel's colour is a number. So a picture is a grid of numbers.
+    answer: true
+    hint: Look at the grid beside your painting.
+    explain: Right! Each pixel is kept as a number, so a picture is a grid of numbers.
+
+  - id: c3
+    kind: choice
+    prompt: How many corners does a triangle have?
+    options:
+      - { text: "3", emoji: "🔺" }
+      - { text: "4", emoji: "🟥" }
+      - { text: "0", emoji: "⚪" }
+    answer: 0
+    hint: Count the pointy bits on the triangle in Shape Hunt.
+    explain: Yes! A triangle has 3 corners, where its 3 edges meet.
+
+  - id: c4
+    kind: truefalse
+    picture: "🤖"
+    prompt: AI can make a mistake about what is in a picture.
+    answer: true
+    hint: Does AI know for sure, or does it guess?
+    explain: Yes! AI guesses from shapes and patterns. Guesses can be wrong, so people check.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What does AI use as its eyes?
+      options:
+        - { text: A camera, emoji: "📷" }
+        - { text: A spoon, emoji: "🥄" }
+        - { text: A pillow, emoji: "🛏️" }
+      answer: 0
+      hint: What catches light to make a picture?
+      explain: Yes! A camera catches light and turns it into a picture for the computer.
+
+    - id: q2
+      kind: truefalse
+      picture: "🔍"
+      prompt: If you zoom in very close on a screen picture, you can see tiny squares.
+      answer: true
+      hint: Remember the apple you zoomed into.
+      explain: Right! Up close, you can see the pixels that make the picture.
+
+    - id: q3
+      kind: choice
+      prompt: What is a pixel?
+      options:
+        - { text: A tiny square of colour, emoji: "🟦" }
+        - { text: A little fairy, emoji: "🧚" }
+        - { text: A kind of pencil, emoji: "✏️" }
+      answer: 0
+      hint: Pictures are made of lots of them.
+      explain: Yes! A pixel is one tiny square of colour in a picture.
+
+    - id: q4
+      kind: choice
+      prompt: Each pixel has a colour. What does the computer keep it as?
+      options:
+        - { text: A number, emoji: "🔢" }
+        - { text: A smell, emoji: "👃" }
+        - { text: A song, emoji: "🎵" }
+      answer: 0
+      hint: What did you see beside your pixel painting?
+      explain: Right! Every colour is kept as a number.
+
+    - id: q5
+      kind: choice
+      prompt: Where is an edge in a picture?
+      options:
+        - { text: Where one colour changes to another, emoji: "🖍️" }
+        - { text: In the middle of one colour, emoji: "⬜" }
+        - { text: Nowhere at all, emoji: "🤷" }
+      answer: 0
+      hint: Think about what the edge finder showed.
+      explain: Yes! An edge is where one colour stops and another starts.
+
+    - id: q6
+      kind: sort
+      prompt: Sort the shapes. Does each one have corners, or no corners?
+      bins:
+        - { text: Has corners, emoji: "📐" }
+        - { text: No corners, emoji: "🫧" }
+      items:
+        - { text: Square, emoji: "🟥", bin: 0 }
+        - { text: Circle, emoji: "🔵", bin: 1 }
+        - { text: Triangle, emoji: "🔺", bin: 0 }
+        - { text: Oval, emoji: "🥚", bin: 1 }
+      hint: Does the shape have any pointy bits?
+      explain: Yes! Squares and triangles have corners. Circles and ovals are smooth all the way round.
+
+    - id: q7
+      kind: order
+      prompt: Put the steps in order for how AI looks at a picture.
+      items:
+        - { text: The camera takes a picture, emoji: "📷" }
+        - { text: The picture becomes pixels, emoji: "🟦" }
+        - { text: AI finds edges and corners, emoji: "📐" }
+        - { text: AI makes a guess, emoji: "🤔" }
+      hint: What has to happen before there are any pixels?
+      explain: Right! Camera, pixels, edges and corners, then a guess.
+
+    - id: q8
+      kind: truefalse
+      picture: "🖼️"
+      prompt: AI always knows for sure what is in a picture.
+      answer: false
+      hint: Does AI guess, or does it always know?
+      explain: AI makes guesses, and guesses can be wrong. That's why people check.
+
+    - id: q9
+      kind: choice
+      prompt: How many corners does a square have?
+      options:
+        - { text: "4", emoji: "🟥" }
+        - { text: "3", emoji: "🔺" }
+        - { text: "0", emoji: "⚪" }
+      answer: 0
+      hint: Count where the edges meet.
+      explain: Yes! A square has 4 edges and 4 corners.
+
+    - id: q10
+      kind: choice
+      prompt: Bit sees a box with a triangle on top. What might it be?
+      options:
+        - { text: A house, emoji: "🏠" }
+        - { text: A banana, emoji: "🍌" }
+        - { text: A cloud, emoji: "☁️" }
+      answer: 0
+      hint: What has walls and a pointy roof?
+      explain: Yes! Shapes help AI guess. A box with a triangle on top might be a house.

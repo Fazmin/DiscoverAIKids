@@ -17,6 +17,7 @@
   requireProfile();
 
   let map = $state<TierMap | null>(null);
+  let due = $state(0);
 
   const profileId = $derived(session.profile?.id);
 
@@ -25,7 +26,10 @@
     if (!id) return;
     setAccent(null);
     api.getTierMap(id).then((m) => (map = m));
+    api.reviewStatus(id).then((r) => (due = r.due));
   });
+
+  const passedWorlds = $derived(map?.modules.filter((m) => m.status === 'mastered').length ?? 0);
 
   const profile = $derived(session.profile);
   const current = $derived(map?.modules.find((m) => m.id === map?.currentModuleId) ?? null);
@@ -33,6 +37,8 @@
     if (!map || !profile) return '';
     const c = map.continueLesson;
     if (!c && quizReady) return `Hi ${profile.nickname}! You finished every lesson in ${quizReady.title}. Ready for the quiz?`;
+    if (!c && map.tier === 1 && map.modules.length > 0 && map.modules.every((m) => m.status === 'mastered'))
+      return `Hi ${profile.nickname}! You passed every World. You're an Explorer Graduate!`;
     if (!c) return `Hi ${profile.nickname}! You've explored everything that's ready so far. Amazing!`;
     const title = /[.!?]$/.test(c.moduleTitle) ? c.moduleTitle : `${c.moduleTitle}.`;
     if (c.lessonNumber === 1 && current?.status === 'available')
@@ -68,6 +74,8 @@
                 <Button size={map.continueLesson ? 'md' : 'lg'} variant="sun" href="/quiz/{quizReady.id}-quiz">
                   <Icon name="star" size={20} /> {quizLabel} quiz
                 </Button>
+              {:else if !map.continueLesson && passedWorlds === map.modules.length}
+                <Button size="lg" variant="sun" href="/graduation"><Icon name="flag" size={20} /> My certificate</Button>
               {/if}
             </div>
           </div>
@@ -85,7 +93,27 @@
         </a>
       </section>
 
-      <AdventureMap {map} avatarColor={profile.avatar.color} />
+      {#if due > 0}
+        <a class="boost card fade-up" href="/review">
+          <span class="boost-icon"><Icon name="bolt" size={30} /></span>
+          <span class="boost-text">
+            <b>Memory Boost</b>
+            <small>{Math.min(3, due)} quick {Math.min(3, due) === 1 ? 'question' : 'questions'} from Worlds you finished. Help the ideas stick!</small>
+          </span>
+          <span class="boost-go"><Icon name="next" size={26} /></span>
+        </a>
+      {/if}
+
+      <AdventureMap {map} avatarColor={profile.avatar.color} theme={profile.avatar.map ?? null} />
+
+      <a class={['grad card', { ready: passedWorlds === map.modules.length }]} href="/graduation">
+        <span class="grad-flag"><Icon name="flag" size={28} /></span>
+        <span class="grad-text">
+          <b>Explorer Graduation</b>
+          <small>{passedWorlds === map.modules.length ? 'You passed every World! Open your certificate.' : `Pass every World's quiz to graduate · ${passedWorlds} of ${map.modules.length} done`}</small>
+        </span>
+        <span class="grad-meter" aria-hidden="true"><span style="width: {(passedWorlds / Math.max(1, map.modules.length)) * 100}%"></span></span>
+      </a>
     {:else}
       <section class="mc-top fade-up">
         <div class="continue card">
@@ -122,6 +150,12 @@
             <span class="big">{map.badgesEarned}</span>
             <a href="/badges" class="small">Open trophy case →</a>
           </div>
+          {#if due > 0}
+            <a class="stat review-stat" href="/review">
+              <span class="eyebrow"><Icon name="bolt" size={14} /> Memory Boost</span>
+              <span class="small">{Math.min(3, due)} questions due · keep ideas fresh →</span>
+            </a>
+          {/if}
         </div>
       </section>
 
@@ -198,6 +232,87 @@
     color: var(--ink-soft);
   }
 
+  .boost,
+  .grad {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 22px 14px 14px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform var(--dur) var(--ease-spring);
+  }
+  .boost {
+    margin: 0 0 18px;
+    background: linear-gradient(100deg, color-mix(in srgb, var(--sun) 26%, var(--surface)), var(--surface) 70%);
+  }
+  .boost:hover,
+  .grad:hover {
+    transform: translateY(-2px);
+  }
+  .boost-icon,
+  .grad-flag {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .boost-icon {
+    background: var(--sun);
+    color: #1e2245;
+  }
+  .boost-text,
+  .grad-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    font-family: var(--font-heading);
+    font-size: var(--fs-body);
+  }
+  .boost-text small,
+  .grad-text small {
+    font-family: var(--font-body);
+    font-size: var(--fs-tiny);
+    color: var(--ink-soft);
+  }
+  .boost-go {
+    color: var(--ink-soft);
+  }
+  .grad {
+    margin: 22px 0 8px;
+  }
+  .grad-flag {
+    background: color-mix(in srgb, #eab308 22%, var(--surface-2));
+    color: #a16207;
+  }
+  :global([data-theme='dark']) .grad-flag {
+    color: #facc15;
+  }
+  .grad.ready .grad-flag {
+    background: #eab308;
+    color: #1e2245;
+  }
+  .grad-meter {
+    width: 220px;
+    height: 12px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 2px var(--line);
+    overflow: hidden;
+  }
+  .grad-meter span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #eab308, var(--coral));
+    border-radius: inherit;
+  }
+  .review-stat {
+    grid-column: 1 / -1;
+    color: inherit;
+    text-decoration: none;
+  }
   .mc-top {
     display: grid;
     grid-template-columns: 1.7fr 1fr;

@@ -65,6 +65,7 @@
             <button class={['swatch', { sel: p.avatar.color.toLowerCase() === c.toLowerCase() }]} style="--c: {c}" aria-label="Colour {c}" aria-pressed={p.avatar.color.toLowerCase() === c.toLowerCase()} onclick={() => { sfx.pop(); void patchProfile({ avatar: { color: c } }); }}></button>
           {/each}
         </div>
+        <Button variant="secondary" size="sm" href="/bit">🎩 More for Bit: hats, antennas and colours</Button>
       </section>
 
       <section class="card prefs">

@@ -12,12 +12,20 @@
 
 <div class="celebrate tier-{tier}">
   <Confetti />
-  <Bit size={tier === 1 ? 220 : 150} mood="cheer" color={avatarColor} upgraded={tier === 2} />
+  <Bit size={(tier === 1 ? 220 : 150) - (rewards?.newWords.length ? 40 : 0)} mood="cheer" color={avatarColor} upgraded={tier === 2} />
   <p class="eyebrow">Lesson {view.lesson.number} of {view.lessonCount} complete</p>
   <h1>{tier === 1 ? 'Hooray!' : 'Lesson complete'}</h1>
   {#if step.text}<p class="text">{step.text}</p>{/if}
   {#if rewards && rewards.xpGained > 0}
     <p class="points"><Icon name="sparkle" size={22} /> +{rewards.xpGained} {pointsName(tier)}</p>
+  {/if}
+  {#if rewards?.newWords.length}
+    <a class="new-words" href="/words">
+      <span class="nw-label"><Icon name="book" size={20} /> {tier === 1 ? 'New in your Word Bank:' : 'Added to your glossary:'}</span>
+      {#each rewards.newWords as w (w.id)}
+        <span class="word-chip">{#if w.emoji}<span class="emoji">{w.emoji}</span>{/if} {w.term}</span>
+      {/each}
+    </a>
   {/if}
   <div class="actions">
     <Button variant="secondary" href="/module/{view.lesson.moduleId}"><Icon name="back" /> {tier === 1 ? 'Back to the World' : 'Back to the Lab'}</Button>
@@ -30,6 +38,36 @@
 </div>
 
 <style>
+  .new-words {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0 4px;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--sky) 12%, var(--surface));
+    color: var(--ink);
+    text-decoration: none;
+    animation: fade-up var(--dur) var(--ease-out) 400ms both;
+  }
+  .nw-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+  }
+  .word-chip {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
   .celebrate {
     position: relative;
     display: flex;

@@ -6,6 +6,7 @@ use ts_rs::TS;
 use crate::db;
 use crate::engine::grading::{self, Answer, CheckResult, QuestionView};
 use crate::engine::quiz::QuizSession;
+use crate::engine::review;
 use crate::engine::rewards::{Rewards, Tally};
 use crate::engine::xp;
 use crate::error::{AppError, AppResult, invalid};
@@ -93,8 +94,11 @@ pub fn finish_quiz(state: State<'_, AppState>, attempt_id: String) -> AppResult<
     let content = &state.content;
     let session = {
         let mut sessions = state.quizzes();
-        let finished = sessions.get(&attempt_id).ok_or_else(|| AppError::NotFound("quiz attempt".into()))?.is_finished();
-        if !finished {
+        let session = sessions.get(&attempt_id).ok_or_else(|| AppError::NotFound("quiz attempt".into()))?;
+        if session.is_review() {
+            return Err(invalid("a Memory Boost is finished with finish_review"));
+        }
+        if !session.is_finished() {
             return Err(invalid("answer every question first"));
         }
         sessions.remove(&attempt_id).expect("checked above")
@@ -128,6 +132,9 @@ pub fn finish_quiz(state: State<'_, AppState>, attempt_id: String) -> AppResult<
         tally.award(&tx, "quiz_star", &format!("quiz:{}:star{star}", session.quiz_id), per_star)?;
     }
     let rewards = tally.finish(&tx, content)?;
+    if score.passed {
+        review::enroll(&tx, profile.id, content.quiz(&session.quiz_id)?, &db::today())?;
+    }
     tx.commit()?;
 
     Ok(QuizResult {

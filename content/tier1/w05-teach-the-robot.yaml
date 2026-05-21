@@ -1,5 +1,5 @@
 module: t1-w05
-intro: "I want to learn things, but nobody wrote me rules. Can you teach me with examples?"
+intro: "Nobody wrote me rules for this World. Can you teach me with examples instead?"
 summary: Machine learning means learning patterns from labelled examples. More, and more varied, examples give better guesses, and AI says how sure it is.
 
 grownups:
@@ -25,11 +25,14 @@ lessons:
   - id: l1
     title: Learning from Examples
     minutes: 6
+    words:
+      - { term: Label, emoji: "🏷️", text: A name we give an example, like cat or dog. }
+      - { term: Pattern, emoji: "🔁", text: Something that shows up again and again, like pointy ears on cats. }
     steps:
       - type: story
         mood: think
         lines:
-          - "I want to know what a cat looks like."
+          - "My job is to spot cats, but I don't know what a cat looks like."
           - "But nobody wrote me a rule for cats!"
           - "How can I learn?"
       - type: concept
@@ -66,12 +69,14 @@ lessons:
   - id: l2
     title: Lots of Apples
     minutes: 7
+    words:
+      - { term: Training, emoji: "🏋️", text: Teaching an AI by showing it lots of examples. }
     steps:
       - type: story
         mood: think
         emoji: "🧺"
         lines:
-          - "I want to sort fruit, but I don't know what an apple looks like."
+          - "My job is to sort fruit, but I don't know what an apple looks like."
           - "Can you teach me?"
       - type: concept
         title: More examples, better guesses
@@ -98,6 +103,9 @@ lessons:
   - id: l3
     title: How Sure Is Bit?
     minutes: 6
+    words:
+      - { term: Guess, emoji: "🤔", text: The AIs best idea about an answer. A guess can be right or wrong. }
+      - { term: Sure, emoji: "📊", text: How much the AI thinks its guess is right. Sure is not the same as right! }
     steps:
       - type: story
         mood: think

@@ -27,7 +27,8 @@ const QUESTION_KINDS = ['choice', 'truefalse', 'multi', 'order', 'sort'];
 const MOODS = ['idle', 'talk', 'think', 'cheer', 'oops', 'wave'];
 const KINDS = ['world', 'core', 'elective', 'capstone'];
 const BADGE_CATEGORIES = ['module', 'skill', 'curiosity', 'steady', 'surprise'];
-const RULE_TYPES = ['modulePassed', 'lessonsCompleted', 'quizStars', 'activityTotal', 'activityMax', 'distinctDays', 'curiosityCards'];
+const RULE_TYPES = ['modulePassed', 'lessonsCompleted', 'quizStars', 'activityTotal', 'activityMax', 'distinctDays', 'curiosityCards', 'wordsCollected', 'modulesPassed', 'xpAtLeast', 'badgeEarned', 'reviewsRemembered'];
+const SLOTS = ['color', 'hat', 'antenna', 'map'];
 
 const sources = [];
 function load(file) {
@@ -168,9 +169,24 @@ function buildStep(where, s, ctx) {
 
 // ---------------------------------------------------------------- load
 
-const out = { version: '', modules: [], lessons: [], questions: [], quizzes: [], badges: [], ranks: [] };
+const out = { version: '', modules: [], lessons: [], questions: [], quizzes: [], badges: [], ranks: [], cosmetics: [] };
 const modulesById = new Map();
-const tierStats = { 1: { cards: 0, lessons: 0, activities: new Set() }, 2: { cards: 0, lessons: 0, activities: new Set() } };
+const tierStats = { 1: { cards: 0, lessons: 0, words: 0, activities: new Set() }, 2: { cards: 0, lessons: 0, words: 0, activities: new Set() } };
+const moduleBadges = [];
+const wordTerms = new Map();
+
+/** A Word Bank (Tier 1) or glossary (Tier 2) entry, collected when its lesson is finished. */
+function buildWord(where, w, mod, tier) {
+  if (!w || !str(w.term) || !str(w.text)) fail(where, 'a word needs term and text');
+  const term = String(w?.term ?? '').trim();
+  const key = `${tier}:${term.toLowerCase()}`;
+  if (wordTerms.has(key)) fail(where, `"${term}" is already a word in ${wordTerms.get(key)}`);
+  wordTerms.set(key, mod.id);
+  if (tier === 1 && str(w?.text)) checkReadable(where, w.text, { maxWords: 20, maxSentences: 2 });
+  if (tier === 1 && !str(w?.emoji)) fail(where, 'Explorer words need an emoji picture');
+  const slug = term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return { id: `${mod.id}-${slug}`, term, emoji: w?.emoji ?? null, text: w?.text ?? '' };
+}
 
 for (const tier of [1, 2]) {
   const dir = join(contentDir, `tier${tier}`);
@@ -203,6 +219,7 @@ for (const tier of [1, 2]) {
       summary: null,
       grownups: null,
       job: null,
+      updated: null,
       _badge: m.badge,
     };
     modulesById.set(m.id, mod);
@@ -224,6 +241,11 @@ for (const tier of [1, 2]) {
     mod.summary = doc.summary ?? null;
     mod.grownups = doc.grownups ?? null;
     mod.job = doc.job ?? null;
+    if (doc.updated !== undefined) {
+      if (!/^\d{4}-\d{2}(-\d{2})?$/.test(String(doc.updated))) fail(where, 'updated must be a date like 2026-12 or 2026-12-21');
+      mod.updated = String(doc.updated);
+    }
+    for (const b of doc.badges ?? []) moduleBadges.push({ where: `${where} badge ${b?.id ?? '?'}`, badge: { tier, ...b } });
     if (!str(doc.intro)) fail(where, 'needs an intro line for Bit');
     if (!doc.grownups || !str(doc.grownups.summary) || !Array.isArray(doc.grownups.discuss)) fail(where, 'needs grownups: { summary, discuss: [...] }');
     if (!doc.job || !str(doc.job.title) || !str(doc.job.text) || !str(doc.job.icon)) fail(where, 'needs job: { title, icon, text }');
@@ -246,10 +268,12 @@ for (const tier of [1, 2]) {
       if (steps.length < 3) fail(lw, 'a lesson needs at least 3 steps');
       if (steps.at(-1)?.type !== 'celebrate') steps.push({ type: 'celebrate', text: null });
       if (steps.slice(0, -1).some((s) => s.type === 'celebrate')) fail(lw, 'celebrate must be the last step');
+      const lessonWords = (l.words ?? []).map((w, k) => buildWord(`${lw} word ${k + 1}`, w, mod, tier));
+      tierStats[tier].words += lessonWords.length;
       tierStats[tier].cards += steps.filter((s) => s.type === 'didYouKnow').length;
       tierStats[tier].lessons += 1;
       mod.lessonIds.push(lessonId);
-      out.lessons.push({ id: lessonId, moduleId: mod.id, number: i + 1, title: l.title ?? '', minutes: l.minutes ?? 5, steps });
+      out.lessons.push({ id: lessonId, moduleId: mod.id, number: i + 1, title: l.title ?? '', minutes: l.minutes ?? 5, steps, words: lessonWords });
     });
     if (mod.lessonIds.length === 0) fail(where, 'needs at least one lesson');
     for (const id of checkpointIds) if (!ctx.usedCheckpoints.has(id)) warn(where, `checkpoint ${id} is never used`);
@@ -276,6 +300,14 @@ for (const m of out.modules) {
   for (const p of m.prereqs) if (!modulesById.has(p)) fail(`module ${m.id}`, `unknown prerequisite ${p}`);
 }
 
+// A question is recognised by its prompt (in reports and by the UI tour), so prompts are unique.
+const prompts = new Map();
+for (const q of out.questions) {
+  const key = q.prompt.trim().toLowerCase();
+  if (prompts.has(key)) fail(`question ${q.id}`, `same prompt as ${prompts.get(key)}: "${q.prompt}"`);
+  else prompts.set(key, q.id);
+}
+
 // ---------------------------------------------------------------- badges & ranks
 
 for (const m of out.modules) {
@@ -296,8 +328,8 @@ for (const m of out.modules) {
 }
 
 const badgeDoc = load(join(contentDir, 'badges.yaml'));
-for (const b of badgeDoc?.badges ?? []) {
-  const where = `badges.yaml ${b.id ?? '?'}`;
+const extraBadges = [...(badgeDoc?.badges ?? []).map((b) => ({ where: `badges.yaml ${b?.id ?? '?'}`, badge: b })), ...moduleBadges];
+for (const { where, badge: b } of extraBadges) {
   if (!str(b.id) || !str(b.name) || !str(b.description) || !str(b.icon) || !/^#[0-9a-f]{6}$/i.test(b.color ?? '')) fail(where, 'needs id, name, description, icon, color');
   if (!BADGE_CATEGORIES.includes(b.category)) fail(where, `category must be one of ${BADGE_CATEGORIES.join(', ')}`);
   if (!RULE_TYPES.includes(b.rule?.type)) fail(where, `rule.type must be one of ${RULE_TYPES.join(', ')}`);
@@ -309,11 +341,30 @@ for (const b of badgeDoc?.badges ?? []) {
     const r = b.rule ?? {};
     if (r.type === 'curiosityCards' && s.cards < r.atLeast) warn(where, `tier ${t} has only ${s.cards} "Did you know?" cards; needs ${r.atLeast}`);
     if (r.type === 'lessonsCompleted' && s.lessons < r.atLeast) warn(where, `tier ${t} has only ${s.lessons} lessons so far`);
+    if (r.type === 'wordsCollected' && s.words < r.atLeast) warn(where, `tier ${t} has only ${s.words} words so far; needs ${r.atLeast}`);
     if ((r.type === 'activityTotal' || r.type === 'activityMax') && !s.activities.has(r.activity)) {
       if (b.tier) warn(where, `no tier ${t} lesson uses the ${r.activity} activity yet`);
     }
   }
   out.badges.push({ id: b.id, tier: b.tier ?? null, name: b.name, description: b.description, icon: b.icon, color: b.color, category: b.category, hidden: !!b.hidden, rule: b.rule });
+}
+
+for (const b of out.badges) {
+  if (b.rule?.type === 'badgeEarned' && !out.badges.some((x) => x.id === b.rule.badge)) fail(`badge ${b.id}`, `unknown badge ${b.rule.badge}`);
+}
+
+// ---------------------------------------------------------------- cosmetics
+
+const cosmeticDoc = load(join(contentDir, 'cosmetics.yaml'));
+for (const c of cosmeticDoc?.items ?? []) {
+  const where = `cosmetics.yaml ${c?.id ?? '?'}`;
+  if (!str(c?.id) || !str(c?.name) || !str(c?.icon) || !str(c?.hint)) fail(where, 'needs id, name, icon and hint');
+  if (!SLOTS.includes(c?.slot)) fail(where, `slot must be one of ${SLOTS.join(', ')}`);
+  if (c?.slot === 'color' && !/^#[0-9a-f]{6}$/i.test(c?.value ?? '')) fail(where, 'a colour needs value: "#rrggbb"');
+  if (!RULE_TYPES.includes(c?.unlock?.type)) fail(where, `unlock.type must be one of ${RULE_TYPES.join(', ')}`);
+  if (c?.unlock?.type === 'badgeEarned' && !out.badges.some((x) => x.id === c.unlock.badge)) fail(where, `unknown badge ${c.unlock.badge}`);
+  if (out.cosmetics.some((x) => x.id === c?.id)) fail(where, 'duplicate id');
+  out.cosmetics.push({ id: c.id, slot: c.slot, tier: c.tier ?? null, name: c.name, icon: c.icon, value: c.value ?? null, hint: c.hint, unlock: c.unlock });
 }
 
 const rankDoc = load(join(contentDir, 'ranks.yaml'));

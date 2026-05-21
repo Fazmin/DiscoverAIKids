@@ -1,0 +1,316 @@
+module: t1-w11
+intro: "Let's learn to be smart, safe and kind with AI. You'll be a picture detective too!"
+summary: Keep personal information private, ask a grown-up first, check whether a picture might be fake, and be kind online.
+
+grownups:
+  summary: >-
+    Children practise four habits: keep personal information private (home address,
+    passwords, full name, school, phone number and photos), ask a grown-up before
+    sharing, check whether a picture might be made or changed with AI, and be kind
+    online. The picture detective game uses drawn scenes with clues such as extra
+    fingers, melted letters or a shadow pointing the wrong way. It also includes real
+    pictures with no clues, because not every picture is fake, and some fakes have
+    no clues anyone can see. The habit to remember: if you're not sure, ask a grown-up.
+  discuss:
+    - What information should we never share online without asking each other first?
+    - If you saw a picture online and weren't sure it was real, what would you do?
+  unplugged: >-
+    Play "Share or Keep?": a grown-up calls out pieces of information (favourite food,
+    home address, pet's name, password…). Children give a thumbs up for "okay to
+    share" or cross their arms for "keep private and ask a grown-up".
+
+job:
+  title: Trust and Safety Expert
+  icon: "🛡️"
+  text: They help keep apps and websites safe and kind. They look for fake or unkind posts and help take them down.
+
+badges:
+  - id: sharp-eyes
+    name: Sharp Eyes
+    description: Found five clues in pretend fake pictures.
+    icon: "🔎"
+    color: "#3B82F6"
+    category: skill
+    rule: { type: activityTotal, activity: RealOrFake, metric: clues, atLeast: 5 }
+
+lessons:
+  - id: l1
+    title: Safe or Share?
+    minutes: 6
+    words:
+      - { term: Private, emoji: "🔒", text: Just for you and your family. Private things should not be shared online. }
+      - { term: Password, emoji: "🔑", text: A secret word that keeps your things safe. Only share it with your grown-up. }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Some things are fine to share."
+          - "Other things should stay private."
+          - "Let's learn which is which!"
+      - type: concept
+        title: Personal information
+        emoji: "🪪"
+        text: Some things tell people who you are or where you live. This is called personal information.
+      - type: concept
+        title: Ask a grown-up first
+        emoji: "🧑‍🤝‍🧑"
+        text: If an app or a chatbot asks who you are or where you live, stop. Ask a grown-up first.
+      - type: activity
+        component: SortGame
+        title: Safe or share?
+        instructions: Is it okay to share? Or should you keep it private and ask a grown-up first?
+        props:
+          bins:
+            - { text: Okay to share, emoji: "👍" }
+            - { text: Keep private, ask a grown-up, emoji: "🔒" }
+          items:
+            - { text: Favourite colour, emoji: "🎨", bin: 0, why: "Lots of people like blue! It doesn't tell anyone where you are." }
+            - { text: Favourite animal, emoji: "🐼", bin: 0, why: "Saying you love pandas is fine to share." }
+            - { text: Home address, emoji: "🏠", bin: 1, why: "Your address tells people where you live. Keep it private." }
+            - { text: Password, emoji: "🔑", bin: 1, why: "Passwords are secret. Only you and your grown-ups should know them." }
+            - { text: Full name, emoji: "🪪", bin: 1, why: "Online, use a nickname instead of your full name." }
+            - { text: School name, emoji: "🏫", bin: 1, why: "Your school tells people where you are each day." }
+            - { text: Phone number, emoji: "📞", bin: 1, why: "Only share your number when a grown-up says it's okay." }
+            - { text: Photos of you, emoji: "🤳", bin: 1, why: "Photos show your face and maybe where you are. Ask a grown-up first." }
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🦸"
+        text: A nickname is a pretend name you can use online. It keeps your real name private.
+      - type: celebrate
+        text: You know what to keep private!
+
+  - id: l2
+    title: Real or Fake?
+    minutes: 8
+    words:
+      - { term: Fake picture, emoji: "🎭", text: A picture that looks real but isn't. AI can make them or change real photos. }
+      - { term: Clue, emoji: "🔍", text: A small sign that helps you find out what is true. }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "AI can make pictures that look real."
+          - "But some pictures have clues!"
+          - "Let's be picture detectives."
+      - type: concept
+        title: AI can make pictures
+        emoji: "🖼️🤖"
+        text: AI can make new pictures, or change real photos. Some of them look very real!
+      - type: concept
+        title: Look for clues
+        emoji: "🔍✋"
+        text: Some AI pictures have small mistakes. Look closely at hands, legs, words and shadows.
+      - type: activity
+        component: RealOrFake
+        title: Picture detective
+        instructions: Tap anything that looks strange. Then decide, real or fake? If you're not sure, ask a grown-up!
+        props:
+          scenes: [cat, park, street, kitchen, hand]
+      - type: concept
+        title: Not every picture is fake
+        emoji: "📷🤔"
+        text: Lots of pictures are real, and some fakes hide their clues well. If you're not sure, ask a grown-up.
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🏷️"
+        text: Some AI tools add a hidden mark to the pictures they make. It helps people check where a picture came from.
+      - type: celebrate
+        text: You're a picture detective!
+
+  - id: l3
+    title: Be Kind, Get Help
+    minutes: 6
+    words:
+      - { term: Trusted grown-up, emoji: "🤝", text: A grown-up you know well who helps keep you safe, like a parent or teacher. }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Sometimes something online feels wrong."
+          - "Or someone is unkind."
+          - "Here's what to do!"
+      - type: concept
+        title: Tell a grown-up
+        emoji: "🧑‍🤝‍🧑"
+        text: If something online feels wrong, scary or strange, stop. Tell a grown-up you trust.
+      - type: concept
+        title: Be kind online
+        emoji: "💖"
+        text: Words online can hurt, just like words at school. Be kind, and don't share mean things.
+      - type: activity
+        component: SortGame
+        title: What should you do?
+        instructions: Something online feels wrong, or someone is unkind. Is this a good idea or not?
+        props:
+          bins:
+            - { text: Good idea, emoji: "👍" }
+            - { text: Not a good idea, emoji: "🙅" }
+          items:
+            - { text: Tell a grown-up you trust, emoji: "🧑‍🤝‍🧑", bin: 0, why: "Yes! A grown-up can help you." }
+            - { text: Send a friend a kind message, emoji: "💌", bin: 0, why: "Kind words help people feel better." }
+            - { text: Ask a grown-up if a story is true, emoji: "📰", bin: 0, why: "Great checking! Grown-ups can help you find out." }
+            - { text: Close the app and get help, emoji: "✋", bin: 0, why: "Stopping is smart. Then tell a grown-up." }
+            - { text: Share a mean picture, emoji: "📤", bin: 1, why: "Sharing mean things spreads the hurt. Don't share it." }
+            - { text: Keep a scary message secret, emoji: "🤫", bin: 1, why: "Scary secrets should be told to a grown-up." }
+            - { text: Say something mean back, emoji: "😠", bin: 1, why: "Mean words make it worse. Tell a grown-up instead." }
+            - { text: Give a chatbot your address, emoji: "🏠", bin: 1, why: "Your address is private. Keep it safe." }
+      - type: checkpoint
+        question: c3
+      - type: checkpoint
+        question: c4
+      - type: reflect
+        prompt: Tell a grown-up who you would go to if something online felt wrong.
+      - type: celebrate
+        text: You're a Safety Star! Smart, safe and kind.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    picture: "💬"
+    prompt: A game asks, "What is your home address?" What should you do?
+    options:
+      - { text: Stop and ask a grown-up, emoji: "🧑‍🤝‍🧑" }
+      - { text: Type my address, emoji: "🏠" }
+    answer: 0
+    hint: Is a home address personal information?
+    explain: Yes! Your address is private, so you ask a grown-up first.
+
+  - id: c2
+    kind: truefalse
+    picture: "🖼️"
+    prompt: All the pictures you see online are fake.
+    answer: false
+    hint: Remember the dog in the park.
+    explain: Right! Lots of pictures are real. If you're not sure, ask a grown-up.
+
+  - id: c3
+    kind: choice
+    picture: "🎁"
+    prompt: A message says, "Tell me where you live and I'll send you a prize!" What do you do?
+    options:
+      - { text: Tell a grown-up, emoji: "🧑‍🤝‍🧑" }
+      - { text: Send my address, emoji: "📮" }
+    answer: 0
+    hint: Is where you live private?
+    explain: Yes! Never share where you live. Tell a grown-up about the message.
+
+  - id: c4
+    kind: choice
+    picture: "😢"
+    prompt: Someone posts a mean comment about your friend. What is a kind thing to do?
+    options:
+      - { text: Tell a grown-up and be kind to my friend, emoji: "💖" }
+      - { text: Share the mean comment, emoji: "📤" }
+      - { text: Add another mean comment, emoji: "😠" }
+    answer: 0
+    hint: Which choice helps your friend feel better?
+    explain: Yes! Being kind and telling a grown-up helps.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: sort
+      prompt: Okay to share online, or keep it private?
+      bins:
+        - { text: Okay to share, emoji: "👍" }
+        - { text: Keep private, emoji: "🔒" }
+      items:
+        - { text: Favourite colour, emoji: "🎨", bin: 0 }
+        - { text: Home address, emoji: "🏠", bin: 1 }
+        - { text: Favourite animal, emoji: "🐼", bin: 0 }
+        - { text: Password, emoji: "🔑", bin: 1 }
+      hint: Which ones tell someone who you are or where to find you?
+      explain: Favourite things are fine. Your address and password stay private.
+
+    - id: q2
+      kind: choice
+      prompt: A chatbot asks for your password. What should you do?
+      options:
+        - { text: Don't share it, and tell a grown-up, emoji: "🔒" }
+        - { text: Type it in, emoji: "⌨️" }
+      answer: 0
+      hint: Who should know your password?
+      explain: Right! Passwords are secret. Only your grown-ups should know them.
+
+    - id: q3
+      kind: choice
+      prompt: Which one is a clue that a picture might be fake?
+      options:
+        - { text: A hand with seven fingers, emoji: "✋" }
+        - { text: A dog with four legs, emoji: "🐕" }
+        - { text: A blue sky, emoji: "🌤️" }
+      answer: 0
+      hint: Count how many fingers a real hand has.
+      explain: Yes! Real hands have five fingers, so seven fingers is a clue.
+
+    - id: q4
+      kind: truefalse
+      picture: "🤔"
+      prompt: If you're not sure a picture is real, you can ask a grown-up.
+      answer: true
+      hint: What does a good picture detective do when they're not sure?
+      explain: Yes! Asking a grown-up is a smart thing to do.
+
+    - id: q5
+      kind: truefalse
+      picture: "🎭"
+      prompt: AI can make pictures that look real.
+      answer: true
+      hint: Remember the cat with six legs.
+      explain: Yes! AI can make or change pictures, so we look for clues.
+
+    - id: q6
+      kind: choice
+      prompt: Which name is safest to use in an online game?
+      options:
+        - { text: A fun nickname, emoji: "🦸" }
+        - { text: My full name, emoji: "🪪" }
+      answer: 0
+      hint: Which one keeps your real name private?
+      explain: Right! A nickname keeps your real name private.
+
+    - id: q7
+      kind: sort
+      prompt: Something online feels wrong. Good idea or not?
+      bins:
+        - { text: Good idea, emoji: "👍" }
+        - { text: Not a good idea, emoji: "🙅" }
+      items:
+        - { text: Tell a grown-up, emoji: "🧑‍🤝‍🧑", bin: 0 }
+        - { text: Keep it a secret, emoji: "🤫", bin: 1 }
+        - { text: Be kind, emoji: "💖", bin: 0 }
+        - { text: Share a mean post, emoji: "📤", bin: 1 }
+      hint: Which choices keep you and others safe?
+      explain: Telling a grown-up and being kind are great choices.
+
+    - id: q8
+      kind: order
+      prompt: You see a strange picture online. Put the detective steps in order.
+      items:
+        - { text: Look closely for clues, emoji: "🔍" }
+        - { text: Decide, real or fake?, emoji: "🤔" }
+        - { text: Not sure? Ask a grown-up, emoji: "🧑‍🤝‍🧑" }
+      hint: What do you do before you decide?
+      explain: Yes! Look first, then decide, and ask a grown-up when you're not sure.
+
+    - id: q9
+      kind: truefalse
+      picture: "🌞"
+      prompt: A shadow that points at the sun can be a clue that a picture is fake.
+      answer: true
+      hint: Which way do shadows point, toward the sun or away?
+      explain: Right! Real shadows point away from the sun.
+
+    - id: q10
+      kind: choice
+      prompt: Your friend gets a mean message. What is the kind thing to do?
+      options:
+        - { text: Help my friend tell a grown-up, emoji: "🤝" }
+        - { text: Laugh about it, emoji: "😂" }
+        - { text: Send it to everyone, emoji: "📤" }
+      answer: 0
+      hint: Which choice helps your friend?
+      explain: Yes! Being kind and getting help is the right thing to do.

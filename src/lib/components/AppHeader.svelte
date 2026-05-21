@@ -26,6 +26,8 @@
   const links = $derived([
     { href: '/home', label: tier === 1 ? 'Map' : 'Labs', icon: tier === 1 ? 'map' : 'grid' },
     { href: '/badges', label: tier === 1 ? 'Stickers' : 'Trophies', icon: 'trophy' },
+    { href: '/words', label: tier === 1 ? 'Words' : 'Glossary', icon: 'book' },
+    { href: '/bit', label: 'Bit', icon: 'wand' },
     { href: '/me', label: 'Me', icon: 'settings' },
   ] as const);
 </script>

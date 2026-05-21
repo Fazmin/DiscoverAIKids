@@ -55,7 +55,11 @@ export async function setTheme(page, theme) {
 export async function quiet(page) {
   await page.evaluate(() => {
     window.speechSynthesis?.cancel();
-    // Pretend each utterance finishes at once, so read-aloud buttons settle.
+    // Pretend each utterance (and recorded clip) finishes at once, so read-aloud buttons settle.
     window.speechSynthesis.speak = (u) => setTimeout(() => u.onend?.(new Event('end')), 20);
+    HTMLMediaElement.prototype.play = function () {
+      setTimeout(() => this.dispatchEvent(new Event('ended')), 20);
+      return Promise.resolve();
+    };
   });
 }

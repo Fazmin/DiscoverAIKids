@@ -82,6 +82,9 @@
     try {
       const r = await check(current(), attempt);
       result = r;
+      // Explorers hear the hint or explanation too, so the quiz works without reading.
+      const said = r.hint ?? r.explain;
+      if (autoRead && said) speak(said, `fb-${question.id}`, tier);
       if (r.outcome === 'correct') {
         sfx.chime();
       } else {
@@ -277,6 +280,9 @@
         <strong>{feedbackTitle}</strong>
         <p>{result.hint ?? result.explain}</p>
       </div>
+      {#if result.hint ?? result.explain}
+        <NarrateButton text={result.hint ?? result.explain ?? ''} id="fb-{question.id}" label={false} />
+      {/if}
       {#if resolved && onnext}
         <Button onclick={onnext}>{nextLabel} <Icon name="next" /></Button>
       {/if}

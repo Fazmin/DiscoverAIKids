@@ -22,6 +22,9 @@ lessons:
   - id: l1
     title: Meet Bit
     minutes: 5
+    words:
+      - { term: AI, emoji: "🤖", text: Short for Artificial Intelligence. Computer programs that learn patterns and make guesses. }
+      - { term: Artificial, emoji: "🧑‍🔬", text: Made by people, not by nature. }
     steps:
       - type: story
         mood: wave
@@ -54,6 +57,9 @@ lessons:
   - id: l2
     title: Rules or Learning?
     minutes: 6
+    words:
+      - { term: Rule, emoji: "📏", text: An exact step a machine follows the same way every time. }
+      - { term: Example, emoji: "📚", text: One thing we show a computer so it can learn, like one picture of a cat. }
     steps:
       - type: story
         mood: think
@@ -92,6 +98,8 @@ lessons:
   - id: l3
     title: Smart or Not?
     minutes: 6
+    words:
+      - { term: Machine, emoji: "⚙️", text: A thing people build to do a job, like a toaster or a computer. }
     steps:
       - type: story
         mood: cheer
@@ -182,7 +190,7 @@ quiz:
 
     - id: q3
       kind: choice
-      prompt: Which one uses AI?
+      prompt: Which of these uses AI?
       options:
         - { text: Calculator, emoji: "🧮" }
         - { text: Photo app that finds faces, emoji: "📸" }
@@ -226,7 +234,7 @@ quiz:
 
     - id: q7
       kind: choice
-      prompt: Who makes AI?
+      prompt: Who builds AI and teaches it?
       options:
         - { text: People, emoji: "🧑‍💻" }
         - { text: Robots from space, emoji: "👽" }

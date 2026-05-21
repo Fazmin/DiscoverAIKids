@@ -3,7 +3,7 @@
   export type IconName =
     | 'back' | 'next' | 'close' | 'speaker' | 'speaker-off' | 'sun' | 'moon' | 'lock' | 'check'
     | 'star' | 'home' | 'settings' | 'trophy' | 'users' | 'play' | 'retry' | 'sparkle' | 'info'
-    | 'clock' | 'shield' | 'map' | 'grid';
+    | 'clock' | 'shield' | 'map' | 'grid' | 'book' | 'bolt' | 'wand' | 'flag' | 'print';
 </script>
 
 <script lang="ts">
@@ -42,6 +42,11 @@
   {:else if name === 'sparkle'}<path fill="currentColor" stroke-width="1.2" d="M12 2.5l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
   {:else if name === 'info'}<circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7.5v.5" />
   {:else if name === 'clock'}<circle cx="12" cy="12" r="9.5" /><path d="M12 7v5l3 2" />
+  {:else if name === 'book'}<path d="M4 4.5A1.5 1.5 0 015.5 3H11v17H5.5A1.5 1.5 0 014 18.5zM20 4.5A1.5 1.5 0 0018.5 3H13v17h5.5a1.5 1.5 0 001.5-1.5z" />
+  {:else if name === 'bolt'}<path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12z" />
+  {:else if name === 'wand'}<path d="M4 20L15 9M13 7l4 4" /><path d="M18 2.5v3M16.5 4h3M20.5 7.5v2M19.5 8.5h2M9 3v2M8 4h2" />
+  {:else if name === 'flag'}<path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+  {:else if name === 'print'}<path d="M6 9V3h12v6M6 18H4a1 1 0 01-1-1v-6a2 2 0 012-2h14a2 2 0 012 2v6a1 1 0 01-1 1h-2" /><rect x="6" y="14" width="12" height="7" rx="1" />
   {:else if name === 'shield'}<path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" />
   {:else if name === 'map'}<path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20" />
   {:else if name === 'grid'}<rect x="3" y="3" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" /><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />

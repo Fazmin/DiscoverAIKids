@@ -1,8 +1,13 @@
 <!--
   Bit, the guide. A friendly robot drawn in code, honest about being a program:
   it never claims to feel. Moods: idle · talk · think · cheer · oops · wave.
+  Hats and antennas are cosmetic items (content/cosmetics.yaml). When they aren't
+  passed in, Bit wears whatever the current child picked in Bit's workshop; pass
+  `null` for plain Bit.
 -->
 <script lang="ts">
+  import { session } from '$lib/state/session.svelte';
+
   type Mood = 'idle' | 'talk' | 'think' | 'cheer' | 'oops' | 'wave';
   let {
     mood = 'idle',
@@ -10,9 +15,21 @@
     size = 160,
     upgraded = false,
     label = 'Bit the robot',
-  }: { mood?: Mood | string | null; color?: string; size?: number; upgraded?: boolean; label?: string } = $props();
+    hat = undefined,
+    antenna = undefined,
+  }: {
+    mood?: Mood | string | null;
+    color?: string;
+    size?: number;
+    upgraded?: boolean;
+    label?: string;
+    hat?: string | null;
+    antenna?: string | null;
+  } = $props();
 
   const uid = $props.id();
+  const hatId = $derived(hat === undefined ? (session.profile?.avatar.hat ?? null) : hat);
+  const antennaId = $derived(antenna === undefined ? (session.profile?.avatar.antenna ?? null) : antenna);
   const m = $derived((mood ?? 'idle') as Mood);
   const happyEyes = $derived(m === 'cheer' || m === 'wave');
 </script>
@@ -41,8 +58,21 @@
 
   <g class="float">
     <!-- antenna -->
-    <line x1="100" y1="46" x2="100" y2="22" class="deep-stroke" stroke-width="6" stroke-linecap="round" />
-    <circle class="antenna" cx="100" cy="17" r="10" fill="url(#glow-{uid})" />
+    {#if antennaId === 'antenna-swirl'}
+      <path d="M100 46 q-9 -4 0 -8 q9 -4 0 -8 q-9 -4 0 -8" class="deep-stroke" stroke-width="5" stroke-linecap="round" fill="none" />
+      <circle class="antenna" cx="100" cy="15" r="9" fill="url(#glow-{uid})" />
+    {:else}
+      <line x1="100" y1="46" x2="100" y2="22" class="deep-stroke" stroke-width="6" stroke-linecap="round" />
+      {#if antennaId === 'antenna-star'}
+        <path class="antenna part" d="M100 1 l4.4 9 9.9 1.4 -7.2 7 1.7 9.8 -8.8 -4.6 -8.8 4.6 1.7 -9.8 -7.2 -7 9.9 -1.4z" fill="#FFC23D" />
+      {:else if antennaId === 'antenna-heart'}
+        <path class="antenna part" d="M100 28 C86 18 86 6 94 5 C97 4.5 99 6 100 8.5 C101 6 103 4.5 106 5 C114 6 114 18 100 28z" fill="#FF6B8B" />
+      {:else if antennaId === 'antenna-bolt'}
+        <path class="antenna part" d="M104 0 L90 17 H99 L95 30 L110 12 H101 Z" fill="#FFC23D" />
+      {:else}
+        <circle class="antenna" cx="100" cy="17" r="10" fill="url(#glow-{uid})" />
+      {/if}
+    {/if}
 
     <!-- arms (behind the body) -->
     <g class="arm arm-left"><rect x="37" y="160" width="18" height="44" rx="9" class="deep" /></g>
@@ -98,6 +128,55 @@
 
       {#if m === 'oops'}
         <path d="M156 58 q6 10 0 14 q-6 -4 0 -14z" class="drop" />
+      {/if}
+
+      <!-- hat (cosmetic) -->
+      {#if hatId === 'hat-party'}
+        <g class="part" transform="translate(66 50) rotate(-20)">
+          <path d="M-22 6 L0 -52 L22 6 Z" fill="#FF7A59" />
+          <path d="M-14 -16 L14 -16 M-8 -34 L8 -34" stroke="#FFC23D" stroke-width="6" stroke-linecap="round" />
+          <circle cx="0" cy="-54" r="8" fill="#FFC23D" />
+        </g>
+      {:else if hatId === 'hat-bow'}
+        <g class="part" transform="translate(140 48) rotate(14)">
+          <path d="M0 0 L-24 -14 Q-30 0 -24 14 Z M0 0 L24 -14 Q30 0 24 14 Z" fill="#FF6B8B" />
+          <circle r="7" fill="#E0457B" />
+        </g>
+      {:else if hatId === 'hat-flower'}
+        <g class="part" transform="translate(140 50)">
+          {#each [0, 72, 144, 216, 288] as a}
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="#FFFFFF" stroke="#F2C94C" stroke-width="2" transform="rotate({a})" />
+          {/each}
+          <circle r="8" fill="#FFC23D" />
+        </g>
+      {:else if hatId === 'hat-headphones'}
+        <g class="part">
+          <path d="M30 96 C30 20 170 20 170 96" fill="none" stroke="#2E3359" stroke-width="10" stroke-linecap="round" />
+          <rect x="14" y="76" width="28" height="50" rx="13" fill="#2E3359" />
+          <rect x="158" y="76" width="28" height="50" rx="13" fill="#2E3359" />
+          <rect x="20" y="84" width="16" height="34" rx="8" fill="#FF7A59" />
+          <rect x="164" y="84" width="16" height="34" rx="8" fill="#FF7A59" />
+        </g>
+      {:else if hatId === 'hat-cap'}
+        <g class="part">
+          <path d="M46 60 Q48 20 100 20 Q152 20 154 60 Z" fill="#3FB8E8" />
+          <path d="M138 56 Q172 50 186 62 Q164 70 140 64 Z" fill="#2A8FC0" />
+          <circle cx="100" cy="21" r="6" fill="#2A8FC0" />
+        </g>
+      {:else if hatId === 'hat-crown'}
+        <g class="part" transform="translate(70 46) rotate(-16)">
+          <path d="M-26 6 L-26 -22 L-13 -8 L0 -30 L13 -8 L26 -22 L26 6 Z" fill="#FFC23D" stroke="#E5A000" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="0" cy="-4" r="4.5" fill="#FF6B8B" />
+          <circle cx="-15" cy="-1" r="3.5" fill="#3FB8E8" />
+          <circle cx="15" cy="-1" r="3.5" fill="#2BB673" />
+        </g>
+      {:else if hatId === 'hat-wizard'}
+        <g class="part" transform="translate(132 50) rotate(18)">
+          <path d="M-30 6 Q0 -4 30 6 L6 -66 Q2 -72 -2 -64 Z" fill="#6F52D9" />
+          <path d="M-34 8 Q0 -6 34 8 Q0 18 -34 8 Z" fill="#5440B0" />
+          <path d="M-6 -22 l2 5 5 1 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -1z" fill="#FFC23D" />
+          <circle cx="8" cy="-42" r="3" fill="#FFC23D" />
+        </g>
       {/if}
     </g>
 

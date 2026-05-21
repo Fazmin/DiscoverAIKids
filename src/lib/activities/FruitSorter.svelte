@@ -13,8 +13,8 @@
   import Button from '$lib/components/Button.svelte';
   import { guess, makeBatch, type Example, type FruitKind } from '$lib/sims/fruit';
   import { sfx } from '$lib/sound';
-  import FruitSvg from './FruitSvg.svelte';
-  import PatternMap from './PatternMap.svelte';
+  import FruitSvg from './parts/FruitSvg.svelte';
+  import PatternMap from './parts/PatternMap.svelte';
   import type { ActivityProps } from './types';
 
   let { props, tier, avatarColor, oncomplete }: ActivityProps = $props();

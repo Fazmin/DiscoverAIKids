@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "content": "node scripts/build-content.mjs",
+    "narration": "node scripts/build-narration.mjs",
     "dev": "npm run content && vite dev",
     "build": "npm run content && vite build",
     "preview": "vite preview",

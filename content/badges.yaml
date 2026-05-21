@@ -65,6 +65,32 @@ badges:
     category: steady
     rule: { type: distinctDays, atLeast: 5 }
 
+  - id: word-collector
+    tier: 1
+    name: Word Collector
+    description: Collected 25 words in your Word Bank.
+    icon: "📖"
+    color: "#3B82F6"
+    category: curiosity
+    rule: { type: wordsCollected, atLeast: 25 }
+
+  - id: memory-master
+    name: Memory Master
+    description: Remembered 10 answers in Memory Boost.
+    icon: "🧠"
+    color: "#9B6BFF"
+    category: steady
+    rule: { type: reviewsRemembered, atLeast: 10 }
+
+  - id: explorer-graduate
+    tier: 1
+    name: Explorer Graduate
+    description: Finished every World of the adventure. Bit got an upgrade!
+    icon: "🎓"
+    color: "#EAB308"
+    category: skill
+    rule: { type: modulesPassed, atLeast: 12 }
+
   - id: kind-teacher
     tier: 1
     name: Kind Teacher

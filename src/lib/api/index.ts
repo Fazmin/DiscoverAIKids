@@ -7,6 +7,13 @@ import type { AppInfo } from './bindings/AppInfo';
 import type { AppSettings } from './bindings/AppSettings';
 import type { BadgeAlbum } from './bindings/BadgeAlbum';
 import type { CheckResult } from './bindings/CheckResult';
+import type { Graduation } from './bindings/Graduation';
+import type { ReviewResult } from './bindings/ReviewResult';
+import type { ReviewStart } from './bindings/ReviewStart';
+import type { ReviewStatus } from './bindings/ReviewStatus';
+import type { Slot } from './bindings/Slot';
+import type { Wardrobe } from './bindings/Wardrobe';
+import type { WordBank } from './bindings/WordBank';
 import type { ChildReport } from './bindings/ChildReport';
 import type { LessonView } from './bindings/LessonView';
 import type { ModuleDetail } from './bindings/ModuleDetail';
@@ -52,8 +59,20 @@ export const api = {
     invoke<CheckResult>('check_answer', { attemptId, questionId, answer }),
   finishQuiz: (attemptId: string) => invoke<QuizResult>('finish_quiz', { attemptId }),
 
-  // badges
+  // Memory Boost (reviews reuse checkAnswer)
+  reviewStatus: (profileId: number) => invoke<ReviewStatus>('review_status', { profileId }),
+  startReview: (profileId: number) => invoke<ReviewStart>('start_review', { profileId }),
+  finishReview: (attemptId: string) => invoke<ReviewResult>('finish_review', { attemptId }),
+  /** Debug builds only. */
+  devSkipDays: (profileId: number, days: number) => invoke<void>('dev_skip_days', { profileId, days }),
+
+  // collections
   listBadges: (profileId: number) => invoke<BadgeAlbum>('list_badges', { profileId }),
+  getWordBank: (profileId: number) => invoke<WordBank>('get_word_bank', { profileId }),
+  getWardrobe: (profileId: number) => invoke<Wardrobe>('get_wardrobe', { profileId }),
+  setAvatarPart: (profileId: number, slot: Slot, itemId: string | null) =>
+    invoke<Profile>('set_avatar_part', { profileId, slot, itemId }),
+  getGraduation: (profileId: number) => invoke<Graduation>('get_graduation', { profileId }),
 
   // grown-ups
   hasPin: () => invoke<boolean>('has_pin'),

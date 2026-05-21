@@ -13,12 +13,14 @@ pub struct XpTable {
     pub quiz_star: i64,
     pub curiosity: i64,
     pub checkpoint: i64,
+    /// Each question in a Memory Boost.
+    pub review: i64,
 }
 
 pub fn table(tier: u8) -> XpTable {
     match tier {
-        1 => XpTable { lesson: 10, activity: 5, quiz_star: 5, curiosity: 2, checkpoint: 2 },
-        _ => XpTable { lesson: 30, activity: 15, quiz_star: 15, curiosity: 5, checkpoint: 5 },
+        1 => XpTable { lesson: 10, activity: 5, quiz_star: 5, curiosity: 2, checkpoint: 2, review: 2 },
+        _ => XpTable { lesson: 30, activity: 15, quiz_star: 15, curiosity: 5, checkpoint: 5, review: 5 },
     }
 }
 

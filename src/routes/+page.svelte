@@ -31,7 +31,7 @@
 <main class="picker page">
   <header class="top">
     <div class="brand">
-      <span class="logo"><Bit size={46} /></span>
+      <span class="logo"><Bit size={46} hat={null} antenna={null} /></span>
       <span class="name">Discover <b>AI</b></span>
     </div>
     <ThemeToggle />
@@ -41,7 +41,7 @@
     <p class="loading">Loading…</p>
   {:else if profiles.length === 0}
     <section class="welcome fade-up">
-      <Bit size={260} mood="wave" />
+      <Bit size={260} mood="wave" hat={null} antenna={null} />
       <div class="welcome-text">
         <SpeechBubble>Hi! I'm Bit, a friendly robot made of code and drawings.</SpeechBubble>
         <SpeechBubble delay={500}>Let's set up your explorer profile and start learning about AI!</SpeechBubble>
@@ -62,7 +62,7 @@
             onblur={() => (hovered = null)}
           >
             <span class="bit-bg" style="--c: {p.profile.avatar.color}">
-              <Bit size={120} color={p.profile.avatar.color} mood={hovered === p.profile.id ? 'wave' : 'idle'} upgraded={p.profile.tier === 2} />
+              <Bit size={120} color={p.profile.avatar.color} hat={p.profile.avatar.hat ?? null} antenna={p.profile.avatar.antenna ?? null} mood={hovered === p.profile.id ? 'wave' : 'idle'} upgraded={p.profile.tier === 2} />
             </span>
             <span class="nick">{p.profile.nickname}</span>
             <span class="chip"><span class="emoji">{p.rankIcon}</span> {p.profile.tier === 1 ? 'Explorer' : 'Innovator'} · {p.rankName}</span>

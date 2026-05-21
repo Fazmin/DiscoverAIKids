@@ -13,3 +13,6 @@ vite.config.ts.timestamp-*
 /content-dist
 # Verification screenshots and scratch output
 /.verify
+
+# build-time tools (Piper narration generator)
+/.tools

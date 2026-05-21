@@ -1,5 +1,6 @@
 <!-- Points toasts, plus one badge or rank-up moment at a time. -->
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { celebration, dismissMoment } from '$lib/state/celebrate.svelte';
   import { session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';
@@ -16,6 +17,20 @@
   $effect(() => {
     if (moment) sfx.fanfare();
   });
+
+  // Show the first new hat or antenna on Bit, so the child sees it straight away.
+  const preview = $derived.by(() => {
+    if (moment?.kind !== 'unlock') return null;
+    const hat = moment.items.find((i) => i.slot === 'hat')?.id ?? null;
+    const antenna = moment.items.find((i) => i.slot === 'antenna')?.id ?? null;
+    const color = moment.items.find((i) => i.slot === 'color')?.value ?? session.profile?.avatar.color;
+    return { hat, antenna, color };
+  });
+
+  function tryOn() {
+    dismissMoment();
+    void goto('/bit');
+  }
 </script>
 
 <div class="toasts" aria-live="polite">
@@ -45,10 +60,48 @@
       <h2>You're now a {moment.rank.name}!</h2>
       <Button size="lg" onclick={dismissMoment}>{tier === 1 ? 'Awesome!' : 'Continue'}</Button>
     </div>
+  {:else if moment?.kind === 'unlock' && preview}
+    <div class="moment">
+      <Confetti />
+      <p class="eyebrow">{tier === 1 ? 'New things for Bit!' : 'Unlocked for Bit'}</p>
+      <div class="pop">
+        <Bit size={130} mood="cheer" color={preview.color} upgraded={tier === 2} hat={preview.hat ?? session.profile?.avatar.hat ?? null} antenna={preview.antenna ?? session.profile?.avatar.antenna ?? null} />
+      </div>
+      <ul class="unlocks">
+        {#each moment.items as item (item.id)}
+          <li><span class="emoji">{item.icon}</span> {item.name}</li>
+        {/each}
+      </ul>
+      <div class="two">
+        <Button variant="secondary" onclick={dismissMoment}>Later</Button>
+        <Button size="lg" onclick={tryOn}>Try it on!</Button>
+      </div>
+    </div>
   {/if}
 </Modal>
 
 <style>
+  .unlocks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .unlocks li {
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+  .two {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
   .toasts {
     position: fixed;
     top: 18px;
