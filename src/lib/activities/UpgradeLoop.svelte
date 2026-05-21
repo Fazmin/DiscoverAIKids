@@ -58,7 +58,7 @@
       message = { mood: 'cheer', text: `A person checked Robot ${n} and caught a sneaky mistake! Fixed.` };
     } else if (r.mistake) {
       sfx.soft();
-      message = { mood: 'oops', text: `Oops! A tiny mistake got into Robot ${n}. Robot ${n} will copy it.` };
+      message = { mood: 'oops', text: `Oops! A tiny mistake got into Robot ${n}. The robots after it will copy it.` };
     } else if (r.bugs > 0) {
       sfx.pop();
       message = { mood: 'think', text: `Robot ${n} is better, but it copied the old mistake.` };

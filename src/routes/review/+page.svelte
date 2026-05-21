@@ -13,6 +13,7 @@
   import { requireProfile } from '$lib/state/guard.svelte';
   import { pointsName, session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';
+  import { LINES, voice } from '$lib/voice';
 
   requireProfile();
 
@@ -29,7 +30,10 @@
     setAccent(null);
     api
       .startReview(pid)
-      .then((r) => (review = r))
+      .then((r) => {
+        if (r.tier === 1) voice(LINES.memoryBoostStart);
+        review = r;
+      })
       .catch((e) => (error = errorText(e)));
   });
 
@@ -55,6 +59,7 @@
     try {
       result = await api.finishReview(review.attemptId);
       sfx.fanfare();
+      if (tier === 1) voice(LINES.memoryBoostDone);
       celebrate(result.rewards, tier);
     } catch (e) {
       error = errorText(e);

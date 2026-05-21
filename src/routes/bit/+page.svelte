@@ -1,5 +1,6 @@
 <!-- Bit's workshop: dress up Bit with unlocked colours, hats and antennas, and pick a map theme. -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api, errorText } from '$lib/api';
   import type { CosmeticView, Slot, Wardrobe } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
@@ -27,7 +28,10 @@
     const pid = profileId;
     if (!pid) return;
     setAccent(null);
-    api.getWardrobe(pid).then((w) => (wardrobe = w));
+    api.getWardrobe(pid).then((w) => {
+      wardrobe = w;
+      if (session.profile?.tier === 1) voice(LINES.workshop);
+    });
   });
 
   const tabs = $derived(
@@ -80,6 +84,7 @@
   function tapLocked(item: CosmeticView) {
     sfx.soft();
     toast(`${item.name}: ${item.hint}`);
+    voice(`${item.name}. ${item.hint}.`);
   }
 
   const plainName = $derived(tab === 'hat' ? 'No hat' : tab === 'antenna' ? 'Classic antenna' : tier === 1 ? 'Sunny sea' : 'Plain grid');

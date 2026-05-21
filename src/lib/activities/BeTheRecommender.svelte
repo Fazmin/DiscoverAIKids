@@ -129,7 +129,7 @@
         text:
           popped === 1
             ? `Pop! You tried ${aShowOf(kind)}. Now the shelf has lots of kinds again!`
-            : `Pop! You tried ${aShowOf(kind)}. You popped the bubble ${popped} times!`,
+            : `Pop! You tried ${aShowOf(kind)}. You popped the bubble again!`,
       };
       oncomplete({ popped, sameInARow: longest });
       return;

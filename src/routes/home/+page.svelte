@@ -1,5 +1,6 @@
 <!-- Home: the adventure map (Explorers) or mission control (Innovators). -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { TierMap } from '$lib/api/types';
   import AdventureMap from '$lib/components/AdventureMap.svelte';
@@ -25,7 +26,10 @@
     const id = profileId;
     if (!id) return;
     setAccent(null);
-    api.getTierMap(id).then((m) => (map = m));
+    api.getTierMap(id).then((m) => {
+      map = m;
+      if (m.tier === 1) voice(spokenGreeting(m));
+    });
     api.reviewStatus(id).then((r) => (due = r.due));
   });
 
@@ -33,6 +37,18 @@
 
   const profile = $derived(session.profile);
   const current = $derived(map?.modules.find((m) => m.id === map?.currentModuleId) ?? null);
+  /** What Bit says aloud on the map: like the greeting, but without the child's name. */
+  function spokenGreeting(m: TierMap): string[] {
+    const c = m.continueLesson;
+    const here = m.modules.find((x) => x.id === m.currentModuleId);
+    const ready = m.modules.find((x) => x.status === 'completed');
+    if (!c && ready) return [lineFor.quizReady(ready.title)];
+    if (!c && m.modules.length && m.modules.every((x) => x.status === 'mastered')) return [LINES.allWorlds];
+    if (!c) return [LINES.allExplored];
+    const first = c.lessonNumber === 1 && here?.status === 'available';
+    return [first ? lineFor.greetStart(c.moduleNumber, c.moduleTitle) : lineFor.greetContinue(c.moduleNumber, c.moduleTitle), LINES.homeHint];
+  }
+
   const greeting = $derived.by(() => {
     if (!map || !profile) return '';
     const c = map.continueLesson;

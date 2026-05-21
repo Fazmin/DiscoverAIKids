@@ -13,6 +13,7 @@
 //   npm run narration -- --check               report what's missing (and the characters it would send)
 //   npm run narration -- --voice <name>        switch voice (re-renders everything)
 //   npm run narration -- --list-voices         list the ElevenLabs voices on the account
+//   npm run narration -- --lines               every spoken line and its clip key, as JSON
 //   npm run narration -- --model <id>          ElevenLabs model (default eleven_multilingual_v2)
 //
 // Piper setup (build machines only; nothing here ships in the app):
@@ -28,6 +29,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { speechKey, spokenLines } from '../src/lib/narration-key.js';
+import { activityVariants } from '../src/lib/voice/variants.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -49,8 +51,13 @@ if (args.includes('--list-voices')) {
 }
 
 // Tier 1 (Explorers, ages 7–10) is fully narrated. Innovators use the system voice.
-const lines = spokenLines(bundle, 1);
+const lines = spokenLines(bundle, 1, extraLines());
 const wanted = new Map(lines.map((text) => [speechKey(text), text]));
+if (args.includes('--lines')) {
+  // Every spoken line with its clip key, as JSON (for checking recordings).
+  console.log(JSON.stringify([...wanted]));
+  process.exit(0);
+}
 const clipsIn = (dir) => new Set(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.ogg')).map((f) => f.slice(0, -4)) : []);
 // A new voice is rendered into a staging folder and only replaces the old clips once
 // every line is done, so an interrupted run never leaves two voices mixed. Running the
@@ -96,18 +103,61 @@ const keys = [...wanted.keys()].filter((k) => existsSync(join(audioDir, `${k}.og
 writeFileSync(manifestFile, JSON.stringify(model ? { voice, model, keys } : { voice, keys }, null, 0) + '\n');
 console.log(`narration: ${keys.length} clips ready`);
 
+// ---------------------------------------------------------------- extra lines
+
+/**
+ * Lines that don't come from lesson content: spoken guidance (src/lib/voice/lines.json),
+ * lines heard during a full UI tour (src/lib/voice/harvested.json, refreshed by
+ * scripts/ui/harvest-narration.mjs), and Bit's sentences written inside the Explorer
+ * activities themselves (found in their source, so even rarely-seen replies get a clip).
+ * Replies built from templates ("Up! That's block 3.") come from src/lib/voice/variants.js,
+ * which lists every form each one can take. spokenLines() cleans and de-duplicates them all.
+ */
+function extraLines() {
+  const out = [...activityVariants(bundle)];
+  const flat = (v) => (Array.isArray(v) ? v.forEach(flat) : typeof v === 'string' ? out.push(v) : v && typeof v === 'object' ? Object.values(v).forEach(flat) : null);
+  flat(JSON.parse(readFileSync(join(root, 'src', 'lib', 'voice', 'lines.json'), 'utf8')));
+  const harvested = join(root, 'src', 'lib', 'voice', 'harvested.json');
+  if (existsSync(harvested)) flat(JSON.parse(readFileSync(harvested, 'utf8')));
+  const t1 = new Set(bundle.modules.filter((m) => m.tier === 1).map((m) => m.id));
+  const components = new Set(bundle.lessons.filter((l) => t1.has(l.moduleId)).flatMap((l) => l.steps.filter((s) => s.type === 'activity').map((s) => s.component)));
+  for (const c of components) {
+    const file = join(root, 'src', 'lib', 'activities', `${c}.svelte`);
+    if (!existsSync(file)) continue;
+    const src = readFileSync(file, 'utf8').replace(/<style[\s\S]*?<\/style>/, '');
+    // Whole sentences in quotes (no ${…} placeholders): what Bit says in this activity.
+    for (const m of src.matchAll(/(['"`])((?:(?!\1)[^\\\n$]|\\.){12,200}?)\1/g)) {
+      const text = m[2].replace(/\\(['"`])/g, '$1');
+      if (/^[A-Z"“]/.test(text) && /\s/.test(text) && /[.!?]["”’)]?$/.test(text) && !/[<>{}=]|https?:/.test(text)) out.push(text);
+    }
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- ElevenLabs
 
 /** Spoken-only fixes (the key comes from the display text, so these never change it). */
 function spoken(text) {
-  return text.replace(/\bk-NN\b/g, 'K N N').replace(/\bBit 2\.0\b/g, 'Bit two point oh');
+  return text.replace(/\bAIs\b/g, "A I's").replace(/\bk-NN\b/g, 'K N N').replace(/\bBit 2\.0\b/g, 'Bit two point oh');
 }
 
+/**
+ * The key comes from ELEVENLABS_API_KEY, or from a .env file named by ELEVENLABS_ENV_FILE
+ * (so it can stay in one place), or from .tools/elevenlabs.key. It is never printed.
+ */
 function apiKey() {
+  const fromEnvFile = (path) => {
+    if (!path || !existsSync(path)) return '';
+    const m = readFileSync(path, 'utf8').match(/^\s*(?:ELEVENLABS_API_KEY|ELEVEVENLAB_API_KEY|XI_API_KEY)\s*=\s*["']?([^"'\r\n]+)/m);
+    return m?.[1]?.trim() ?? '';
+  };
   const file = join(root, '.tools', 'elevenlabs.key');
-  const key = process.env.ELEVENLABS_API_KEY?.trim() || (existsSync(file) ? readFileSync(file, 'utf8').trim() : '');
+  const key =
+    process.env.ELEVENLABS_API_KEY?.trim() ||
+    fromEnvFile(process.env.ELEVENLABS_ENV_FILE) ||
+    (existsSync(file) ? readFileSync(file, 'utf8').trim() : '');
   if (!key) {
-    console.error('No ElevenLabs API key: set ELEVENLABS_API_KEY or put it in .tools/elevenlabs.key');
+    console.error('No ElevenLabs API key: set ELEVENLABS_API_KEY or ELEVENLABS_ENV_FILE, or put it in .tools/elevenlabs.key');
     process.exit(1);
   }
   return key;
@@ -141,8 +191,10 @@ async function renderElevenLabs(jobs) {
         body: JSON.stringify({
           text: spoken(text),
           model_id: model,
-          // Warm and steady, a little slower than normal for early readers.
-          voice_settings: { stability: 0.55, similarity_boost: 0.8, style: 0.15, use_speaker_boost: true, speed: 0.92 },
+          // Warm and steady, a little slower than normal for early readers (the settings the
+          // voice was auditioned with). A fixed seed keeps the delivery even from line to line.
+          voice_settings: { stability: 0.6, similarity_boost: 0.8, style: 0.1, use_speaker_boost: true, speed: 0.92 },
+          seed: 7,
         }),
       });
       if (res.ok) {

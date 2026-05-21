@@ -1,5 +1,6 @@
 <!-- A World (Tier 1) or Lab (Tier 2): its lessons, quiz, badge, a job card and grown-up notes. -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { page } from '$app/state';
   import { api } from '$lib/api';
   import type { LessonCard, ModuleDetail } from '$lib/api/types';
@@ -31,6 +32,7 @@
       .then((d) => {
         detail = d;
         setAccent(d.module.color);
+        if (d.module.tier === 1 && d.module.intro) voice([d.module.intro, LINES.moduleHint]);
       })
       .catch((e) => (error = String(e)));
   });

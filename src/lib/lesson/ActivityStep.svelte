@@ -2,6 +2,10 @@
   import { activities } from '$lib/activities';
   import type { Step } from '$lib/api/types';
   import NarrateButton from '$lib/components/NarrateButton.svelte';
+  import { say } from '$lib/narration.svelte';
+  import { session } from '$lib/state/session.svelte';
+  import { sfx } from '$lib/sound';
+  import { LINES, pick } from '$lib/voice';
 
   type Props = {
     step: Extract<Step, { type: 'activity' }>;
@@ -16,9 +20,62 @@
 
   const Activity = $derived(activities[step.component]);
   const spoken = $derived([step.title, step.instructions].filter(Boolean).join('. '));
+
+  let host = $state<HTMLElement>();
+  const narrate = $derived(tier === 1 && !!session.profile?.settings.narration);
+
+  // Read Bit's replies inside the activity aloud as they appear (Explorers), so a child
+  // who can't read yet hears every hint. Activities show these in an aria-live region.
+  $effect(() => {
+    const el = host;
+    if (!el || !narrate) return;
+    const textOf = (n: Element) => ((n as HTMLElement).innerText ?? n.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const seen = new Map<Element, string>();
+    for (const r of el.querySelectorAll('[aria-live]')) seen.set(r, textOf(r));
+    // Bit's opening words often say how to play: read them once the step's own
+    // instructions (started by the lesson player) are done.
+    const opening = [...seen.values()].filter((t) => t && !spoken.includes(t));
+    const intro = opening.length ? setTimeout(() => say(opening, { id: `${stepId}-bit`, tier, after: true }), 700) : undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new MutationObserver((records) => {
+      const regions = new Set<Element>();
+      for (const rec of records) {
+        const node = rec.target instanceof Element ? rec.target : rec.target.parentElement;
+        const region = node?.closest('[aria-live]');
+        if (region && el.contains(region)) regions.add(region);
+      }
+      if (!regions.size) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        for (const r of regions) {
+          const text = textOf(r);
+          if (!text || text === seen.get(r)) continue;
+          seen.set(r, text);
+          say(text, { id: `${stepId}-bit`, tier });
+        }
+      }, 250);
+    });
+    observer.observe(el, { subtree: true, childList: true, characterData: true });
+    return () => {
+      clearTimeout(intro);
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  });
+
+  // Finishing an activity gets a happy tune and, for Explorers, a spoken "tap Next".
+  // svelte-ignore state_referenced_locally
+  let celebrated = done; // coming back to a finished step isn't a new success
+  $effect(() => {
+    if (!done || celebrated) return;
+    celebrated = true;
+    sfx.complete();
+    // After Bit's own reply (read a moment later), not over it.
+    if (narrate) setTimeout(() => say(pick(LINES.activityDone), { id: `${stepId}-done`, tier, after: true }), 700);
+  });
 </script>
 
-<section class="activity tier-{tier}">
+<section class="activity tier-{tier}" bind:this={host}>
   <header>
     <div>
       {#if step.title}<h2>{step.title}</h2>{/if}

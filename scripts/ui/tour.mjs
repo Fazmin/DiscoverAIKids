@@ -5,6 +5,9 @@
 //   node scripts/ui/tour.mjs            whole tour
 //   node scripts/ui/tour.mjs innovator  one section
 
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { speechKey } from '../../src/lib/narration-key.js';
 import { connect, go as navigate, quiet, setTheme, shot } from './cdp.mjs';
 import { answerQuestion, bundle, dismissMoments, lessons, next, playLesson, playQuiz } from './solver.mjs';
 
@@ -52,6 +55,23 @@ const lesson = async (id, hooks) => {
   await playLesson(page, id, hooks);
   await dismissMoments(page);
 };
+
+/**
+ * Saves every Explorer line the app read aloud without a recording into
+ * src/lib/voice/harvested.json, so `npm run narration` records it next time.
+ * Lines with the tour's nicknames are left out: names are never recorded.
+ */
+async function harvestNarration() {
+  const misses = await page.evaluate(() => window.__narrationMisses ?? []);
+  const file = join(process.cwd(), 'src', 'lib', 'voice', 'harvested.json');
+  const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+  // The page may have loaded before the last recording run: check against the manifest on disk.
+  const recorded = new Set(JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'narration-manifest.json'), 'utf8')).keys);
+  const fresh = misses.filter((t) => !/\b(Maya|Sam)\b/.test(t) && !recorded.has(speechKey(t)));
+  const all = [...new Set([...old, ...fresh])].sort();
+  if (all.length !== old.length) writeFileSync(file, JSON.stringify(all, null, 2) + '\n');
+  console.log(`narration: ${misses.length} unrecorded lines heard, ${all.length - old.length} new saved to harvested.json`);
+}
 
 async function section(name, fn) {
   if (only && only !== name) return;
@@ -351,6 +371,7 @@ try {
     await shot(page, '30-diagnostics');
   });
 } finally {
+  await harvestNarration().catch((e) => console.log('narration harvest skipped:', e.message));
   if (errors.length) console.log('PAGE ERRORS:\n' + errors.join('\n'));
   await browser.close().catch(() => {});
 }

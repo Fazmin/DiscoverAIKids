@@ -1,5 +1,6 @@
 <!-- Explorer Graduation: progress toward it, then Bit's upgrade and a printable certificate. -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { Graduation } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
@@ -27,7 +28,8 @@
     api.getGraduation(pid).then((g) => {
       grad = g;
       // Bit upgrades a moment after the page opens, so the child sees it happen.
-      if (g.graduatedAt) setTimeout(() => ((upgraded = true), sfx.fanfare()), 900);
+      if (g.graduatedAt) setTimeout(() => ((upgraded = true), sfx.levelUp(), g.tier === 1 && voice(LINES.graduated)), 900);
+      else if (g.tier === 1) voice(g.passed === 0 ? LINES.graduationStart : lineFor.graduationProgress(g.passed, g.total));
     });
   });
 
