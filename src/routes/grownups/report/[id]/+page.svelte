@@ -4,6 +4,7 @@
   (or saves as PDF from the print dialog).
 -->
 <script lang="ts">
+  import { printPage } from '$lib/print';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { api, errorText } from '$lib/api';
@@ -55,7 +56,7 @@
 <main class="page report">
   <nav class="top no-print">
     <Button variant="ghost" href="/grownups"><Icon name="back" /> Grown-ups</Button>
-    {#if report}<Button onclick={() => window.print()}><Icon name="print" size={20} /> Print or save as PDF</Button>{/if}
+    {#if report}<Button onclick={printPage}><Icon name="print" size={20} /> Print or save as PDF</Button>{/if}
   </nav>
 
   {#if error}

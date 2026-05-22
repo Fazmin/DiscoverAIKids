@@ -125,7 +125,7 @@
   </div>
   <div class="spec">
     <canvas bind:this={specCanvas} onclick={pick} aria-hidden="true"></canvas>
-    <svg viewBox="0 0 {W} {SPEC_H}" role="img" aria-label="Spectrogram. The chosen slice at {(frame * HOP / rate).toFixed(2)} seconds peaks at {Math.round(peak.hz)} hertz.">
+    <svg viewBox="0 0 {W} {SPEC_H}" preserveAspectRatio="none" role="img" aria-label="Spectrogram. The chosen slice at {(frame * HOP / rate).toFixed(2)} seconds peaks at {Math.round(peak.hz)} hertz.">
       {#each guides as g (g.label)}
         <line x1="0" x2={W} y1={yOf(g.f)} y2={yOf(g.f)} class="guide" />
         <text x={W - 4} y={yOf(g.f) - 3} class="glabel">{g.label}</text>
@@ -274,5 +274,17 @@
     font-size: 12.5px;
     color: var(--ink);
     text-align: center;
+  }
+
+  /* iPad held upright: a narrower plot. Clicks are measured against the drawn size, and the
+     overlay stretches with the canvas (preserveAspectRatio="none"). */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .plot {
+      grid-template-columns: 56px 500px 120px;
+    }
+    .wave,
+    .spec {
+      width: 500px;
+    }
   }
 </style>

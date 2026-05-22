@@ -47,6 +47,7 @@ export function applyAppearance(profile: Profile | null) {
   html.dataset.motion = reduced ? 'reduced' : 'full';
 
   void syncWindowTheme(pref);
+  void syncNativeChrome(dark);
 
   if (!listening) {
     listening = true;
@@ -63,6 +64,18 @@ async function syncWindowTheme(pref: ThemePref) {
     await getCurrentWindow().setTheme(pref === 'system' ? null : pref);
   } catch {
     /* older platforms without theme support */
+  }
+}
+
+/** iPad: the strip behind the status bar, and the status bar's text, follow the page. */
+async function syncNativeChrome(dark: boolean) {
+  if (!isTauri()) return;
+  const background = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  try {
+    const { api } = await import('$lib/api');
+    await api.setNativeAppearance(dark, background);
+  } catch {
+    /* only iPad has anything to change */
   }
 }
 

@@ -606,4 +606,11 @@
     font-size: var(--fs-small);
     animation: fade-up var(--dur) var(--ease-out) both;
   }
+
+  /* iPad held upright: the tree gets the full width (deep trees need it), the questions go below. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .tb {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

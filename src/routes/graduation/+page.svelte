@@ -1,5 +1,6 @@
 <!-- Explorer Graduation: progress toward it, then Bit's upgrade and a printable certificate. -->
 <script lang="ts">
+  import { printPage } from '$lib/print';
   import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { Graduation } from '$lib/api/types';
@@ -87,7 +88,7 @@
         </div>
         <div class="actions">
           <Button variant="secondary" href="/project"><Icon name="book" size={20} /> My project poster</Button>
-          <Button size="lg" onclick={() => window.print()}><Icon name="print" size={20} /> Print my certificate</Button>
+          <Button size="lg" onclick={printPage}><Icon name="print" size={20} /> Print my certificate</Button>
         </div>
       </section>
 
@@ -155,7 +156,7 @@
         </div>
         <div class="actions">
           <Button variant="secondary" href="/home"><Icon name="map" size={20} /> Back to the map</Button>
-          <Button size="lg" onclick={() => window.print()}><Icon name="print" size={20} /> Print my certificate</Button>
+          <Button size="lg" onclick={printPage}><Icon name="print" size={20} /> Print my certificate</Button>
         </div>
         <p class="note">Ready for more? Ask a grown-up about becoming an <b>Innovator</b> (ages 11 and up). They can switch you in the Grown-ups area.</p>
       </section>
@@ -382,5 +383,12 @@
   @page {
     size: landscape;
     margin: 10mm;
+  }
+
+  /* iPad held upright: the Labs fit in rows of six. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .worlds.labs {
+      grid-template-columns: repeat(6, 1fr);
+    }
   }
 </style>

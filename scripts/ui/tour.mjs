@@ -8,7 +8,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { speechKey } from '../../src/lib/narration-key.js';
-import { connect, go as navigate, quiet, setTheme, shot } from './cdp.mjs';
+import { connect, go as navigate, quiet, scroll, setTheme, shot } from './cdp.mjs';
 import { answerQuestion, bundle, dismissMoments, lessons, next, playLesson, playQuiz } from './solver.mjs';
 
 const only = process.argv[2];
@@ -203,7 +203,7 @@ try {
     await shot(page, '70-map-all-worlds', { wait: 1500 });
     await go('/graduation');
     await shot(page, '71-graduation', { wait: 2200 });
-    await page.mouse.wheel(0, 700);
+    await scroll(page, 700);
     await shot(page, '72-certificate', { wait: 800 });
     await go('/words');
     await shot(page, '73-word-bank', { wait: 1000 });
@@ -337,7 +337,7 @@ try {
     await shot(page, '51-project-poster', { wait: 1200 });
     await go('/graduation');
     await shot(page, '52-innovator-certificate', { wait: 1500 });
-    await page.mouse.wheel(0, 700);
+    await scroll(page, 700);
     await shot(page, '53-innovator-certificate-full', { wait: 800 });
     await go('/words');
     await shot(page, '54-glossary', { wait: 1000 });
@@ -363,7 +363,7 @@ try {
       await page.waitForTimeout(500);
     }
     await shot(page, '61-grownups-dashboard', { wait: 1000 });
-    await page.mouse.wheel(0, 900);
+    await scroll(page, 900);
     await shot(page, '62-grownups-settings', { wait: 700 });
   });
   await section('diagnostics', async () => {

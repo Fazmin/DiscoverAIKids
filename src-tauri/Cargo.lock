@@ -767,8 +767,10 @@ name = "discover-ai-kids"
 version = "0.1.0"
 dependencies = [
  "argon2",
+ "block2",
  "chrono",
  "fastrand",
+ "objc2",
  "password-hash",
  "rusqlite",
  "serde",

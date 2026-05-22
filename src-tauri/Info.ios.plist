@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Merged into the iPad app's Info.plist by Tauri (`tauri ios dev` / `tauri ios build`).
+  - Camera and microphone: iPadOS shows these sentences the first time an activity uses
+    them, after a grown-up has turned them on in the app.
+  - File sharing: backups are saved in the app's Documents folder, which the Files app
+    shows under On My iPad › Discover AI Kids, so grown-ups can copy them elsewhere.
+-->
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>Some activities let a child teach the app with the camera. A grown-up turns this on, and pictures never leave this iPad.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Some activities let a child record claps, whistles and words. A grown-up turns this on, and sounds never leave this iPad.</string>
+  <key>UIFileSharingEnabled</key>
+  <true/>
+  <key>LSSupportsOpeningDocumentsInPlace</key>
+  <true/>
+</dict>
+</plist>

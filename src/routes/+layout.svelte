@@ -19,8 +19,12 @@
   import Captions from '$lib/components/Captions.svelte';
   import Celebration from '$lib/components/Celebration.svelte';
   import { initSession, session } from '$lib/state/session.svelte';
+  import { fitViewport } from '$lib/state/viewport';
 
   let { children } = $props();
+
+  // Before the first screen draws: an upright iPad gets the 1024 px layout, scaled to fit.
+  fitViewport();
 
   onMount(() => {
     void initSession();

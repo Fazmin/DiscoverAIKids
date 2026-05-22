@@ -166,6 +166,9 @@
   }
   .chain {
     display: flex;
+    /* Wraps only when the window is too narrow for the whole chain (an upright iPad). */
+    flex-wrap: wrap;
+    row-gap: 12px;
     align-items: stretch;
     justify-content: center;
     gap: 6px;
@@ -312,4 +315,5 @@
     font-family: var(--font-body);
     font-weight: 400;
   }
+
 </style>

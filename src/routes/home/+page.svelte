@@ -427,4 +427,11 @@
     grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
     gap: 14px;
   }
+
+  /* iPad held upright: the sticker card goes under Bit instead of off the edge. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .hero {
+      flex-wrap: wrap;
+    }
+  }
 </style>

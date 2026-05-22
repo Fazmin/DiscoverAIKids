@@ -595,4 +595,14 @@
     font-size: var(--fs-small);
     animation: fade-up var(--dur) var(--ease-out) both;
   }
+
+  /* iPad held upright: the neuron above the controls. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .nl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .nl > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

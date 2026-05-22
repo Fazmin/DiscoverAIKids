@@ -549,4 +549,15 @@
   .progress {
     text-align: right;
   }
+
+  /* iPad held upright: the two pictures side by side, the kernels below. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .fs {
+      grid-template-columns: 272px 272px;
+      justify-content: center;
+    }
+    .side {
+      grid-column: 1 / -1;
+    }
+  }
 </style>

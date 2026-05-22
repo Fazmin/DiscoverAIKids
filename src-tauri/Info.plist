@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Merged into the macOS app's Info.plist by Tauri. macOS shows these sentences when a
+  grown-up has turned the camera or microphone on and an activity first uses it.
+-->
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>Some activities let a child teach the computer with the camera. A grown-up turns this on, and pictures never leave this computer.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Some activities let a child record claps, whistles and words. A grown-up turns this on, and sounds never leave this computer.</string>
+</dict>
+</plist>

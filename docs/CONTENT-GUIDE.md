@@ -217,7 +217,8 @@ type ActivityProps = {
 - `[data-motion='reduced']` turns animations off globally; animations driven by JavaScript (requestAnimationFrame) should check `matchMedia('(prefers-reduced-motion: reduce)')` or `document.documentElement.dataset.motion === 'reduced'` and jump to the end state.
 - The app has **no network**. Never fetch anything. Build pictures from SVG, emoji or canvas drawing. Anything "pre-rendered" is generated in code.
 - **Camera and microphone are off** unless a grown-up allows them, and every such activity must work fully without them (use synthesised or drawn examples). Don't use them in Phase 2.
-- The activity area is about 1080 × 520 px at the smallest window size; don't rely on scrolling.
+- The activity area is about 1080 × 520 px at the smallest window size; don't rely on scrolling. On an iPad held upright it is about 700 px wide and much taller: add a `@media (max-width: 1000px)` rule that puts the picture above the controls instead of beside them (see `RoverRescue.svelte`), and check it with `scripts/ui/layout.mjs` at `UI_DEVICE=744x1133` (see [APPLE.md](APPLE.md#testing-on-a-mac)).
+- Dragging uses pointer events with `touch-action: none` on the drag area and `setPointerCapture`, so it works with a finger on iPad as well as a mouse.
 - Put non-trivial logic in `src/lib/sims/` with a Vitest test.
 
 ## 9. Concept visuals
@@ -252,3 +253,5 @@ npm run test:rust # cargo test: includes "every authored question accepts its ow
 npm run narration # records narration for new or changed Explorer lines (see NARRATION.md)
 node scripts/ui/a11y.mjs  # with the app running: WCAG 2.2 A/AA and keyboard focus on every screen and activity
 ```
+
+On a Mac, run the tour and the audit with `UI_ENGINE=webkit` (and the tour once more with `UI_DEVICE="iPad (gen 7)"` for the iPad layout check); see [APPLE.md](APPLE.md#testing-on-a-mac).

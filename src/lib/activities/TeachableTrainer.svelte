@@ -423,4 +423,14 @@
   .wait {
     padding: 8px 0;
   }
+
+  /* iPad held upright: the training set above the test. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .tt {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tt > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

@@ -3,7 +3,7 @@
   1 pick what they're into (1–3 interests), 2 choose skills to grow (suggested ones are
   marked; any can be chosen), 3 pick a first step for each skill, 4 see the finished
   map: interests → skills and first steps → roles to explore. The map can be printed
-  (window.print with a print stylesheet that prints only the map). Nothing personal is
+  (printPage, with a print stylesheet that prints only the map). Nothing personal is
   asked for. Done when the map is shown; choices can be changed afterwards.
 
   props: {
@@ -15,6 +15,7 @@
   metrics: { interests, skills, steps }
 -->
 <script lang="ts">
+  import { printPage } from '$lib/print';
   import Bit from '$lib/components/Bit.svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
@@ -189,7 +190,7 @@
     </div>
     <div class="foot">
       <Button variant="ghost" class="edit-map" onclick={() => go(0)}>← Change my choices</Button>
-      <Button class="print" onclick={() => window.print()}><Icon name="print" size={20} /> Print my map</Button>
+      <Button class="print" onclick={printPage}><Icon name="print" size={20} /> Print my map</Button>
     </div>
 
     <!-- Printed instead of the app (see the print styles below); hidden on screen. -->

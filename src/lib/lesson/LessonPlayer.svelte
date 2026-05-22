@@ -289,4 +289,19 @@
     box-shadow: none;
     border: 1px solid var(--line);
   }
+
+  /* iPad held upright: more of the width for the activity. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .bar,
+    .controls {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    .stage {
+      padding: 10px 20px 20px;
+    }
+    .checkpoint {
+      padding: 26px 24px 30px;
+    }
+  }
 </style>

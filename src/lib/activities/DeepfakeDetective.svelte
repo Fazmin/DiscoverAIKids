@@ -314,4 +314,11 @@
     margin: 0;
     font-size: var(--fs-small);
   }
+
+  /* iPad held upright: the card above the evidence. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .dd {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

@@ -338,4 +338,14 @@
   :global([data-tier='2']) .tab {
     min-height: 44px;
   }
+
+  /* iPad held upright: Bit above the wardrobe, and the tabs may wrap. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .workshop {
+      grid-template-columns: 1fr;
+    }
+    .tabs {
+      flex-wrap: wrap;
+    }
+  }
 </style>

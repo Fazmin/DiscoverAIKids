@@ -214,4 +214,26 @@
   :global([data-tier='2']) nav a {
     border-radius: var(--radius-sm);
   }
+
+  /* Narrower than any desktop window (an iPad held upright): the tabs get a row of their
+     own, so nothing overlaps or runs off the edge. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .app-header {
+      flex-wrap: wrap;
+      row-gap: 12px;
+    }
+    .end {
+      margin-left: auto;
+    }
+    nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+    nav a {
+      flex: 1;
+      justify-content: center;
+      padding: 0 10px;
+    }
+  }
 </style>

@@ -400,4 +400,14 @@
     font-size: var(--fs-small);
     line-height: 1.4;
   }
+
+  /* iPad held upright: the feed above the controls. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .feed-loop {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feed-loop > :first-child {
+      justify-self: center;
+    }
+  }
 </style>
