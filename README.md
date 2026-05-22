@@ -10,7 +10,11 @@ An offline learning app for ages 7–14 · Windows · Mac · iPad
 
 </div>
 
-![The Explorers' adventure map, with Bit the robot](docs/screenshots/explorer-map.jpg)
+<p align="center">
+  <a href="docs/video/discover-ai-kids.mp4"><img src="docs/video/cover.jpg" width="100%" alt="Play the 60-second tour of Discover AI Kids"></a>
+  <br>
+  <a href="docs/video/discover-ai-kids.mp4"><b>▶ Watch the 60-second tour</b></a>
+</p>
 
 ## What is it?
 
@@ -18,7 +22,11 @@ Discover AI Kids takes children from "What is AI?" to understanding today's AI w
 
 Every lesson is short, and every lesson has something to **do**. Children sort, build, train and test, guided by **Bit**, a friendly robot that is honest about being made of code and drawings. Quizzes check what stuck, and stickers and trophies celebrate it.
 
+The whole app looks like a comic: ink lines, bright colours and speech bubbles. Younger children get a bouncy Sunday comic, and older ones a sharper graphic novel.
+
 It works completely offline. There are no accounts, no ads and no tracking.
+
+![The Explorers' adventure map, with Bit the robot](docs/screenshots/explorer-map.jpg)
 
 ## Two journeys in one app
 
@@ -48,9 +56,9 @@ There are 58 different activities in all, from painting pixels and sorting fruit
 | | |
 |---|---|
 | ![A lesson: Bit introduces itself](docs/screenshots/lesson-meet-bit.jpg) | ![Quiz feedback that explains the answer](docs/screenshots/quiz-feedback.jpg) |
-| One idea per screen, read aloud for younger children. | Every answer is explained. A wrong answer gets a hint and another try, never a penalty. |
+| One idea per screen, read aloud for younger children. | Every answer is explained, and read aloud too. A wrong answer gets a hint and another try, never a penalty. |
 | ![Innovators' mission control](docs/screenshots/mission-control.jpg) | ![The sticker album in dark mode](docs/screenshots/sticker-album-dark.jpg) |
-| Innovators choose their electives in mission control. | Rewards recognise learning: no streaks to lose, no leaderboards, no loot boxes. Light and dark themes. |
+| Innovators choose their electives in mission control. | Rewards recognise learning: no streaks to lose, no leaderboards, no loot boxes. |
 
 ## On iPad, upright or sideways
 
@@ -87,13 +95,13 @@ Every World and Lab page also has a **For grown-ups** section: what it teaches, 
 
 ## Made for every child
 
-- Bit reads every Explorer screen aloud in a recorded voice, so children who can't read yet can still play.
-- Everything Bit says is also on screen, as highlighted text or a caption. There are text size settings, an easy-read font, and a reduced-motion option.
+- Bit reads every Explorer screen aloud, so children who can't read yet can still play. There are two recorded voices to choose from: British or American.
+- Everything Bit says is also on screen, as highlighted text or a caption. There are text size settings, an easy-read font, a reduced-motion option, and light and dark themes.
 - Works with a keyboard, a mouse or a finger. Checked against WCAG 2.2 AA on every screen and activity, in light and dark.
 
 ## What's inside
 
-**29** modules (12 Worlds, 16 Labs and a capstone) · **103** lessons · **58** hands-on activities · **483** quiz questions · **66** badges · **1,673** narrated lines
+**29** modules (12 Worlds, 16 Labs and a capstone) · **103** lessons · **58** hands-on activities · **483** quiz questions · **66** badges · **1,674** narrated lines, each in two voices
 
 The curriculum follows the [AI4K12 Five Big Ideas](https://ai4k12.org/) and is shaped by research on how children learn, which is summarised in [docs/RESEARCH.md](docs/RESEARCH.md).
 
