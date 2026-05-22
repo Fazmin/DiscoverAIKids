@@ -1,0 +1,451 @@
+module: t2-l03
+intro: "Every AI is built from data. Let's see what data is made of, how pictures, sounds and words become numbers, and why bad data makes bad AI."
+summary: >-
+  Datasets, features and labels; choosing features that actually help; how images, sound
+  and text become numbers; data quality, representation and consent; and embeddings, where
+  similar meanings sit close together.
+
+grownups:
+  summary: >-
+    Students learn that an AI only knows what its data shows. They spot common data problems,
+    choose features to separate cats from dogs (and find that some features are useless), see
+    how pictures, sounds and words are stored as numbers, and explore a simplified "map of
+    meaning" like the embeddings inside modern AI. The fairness and privacy focus: who is
+    missing from a dataset, and whether people agreed to their data being used.
+  discuss:
+    - If an app learned what "normal" teenagers are like only from people in one city, what might it get wrong?
+    - Photos and posts shared online are sometimes used to train AI. Should companies have to ask first?
+  unplugged: >-
+    Make a feature table of ten objects at home, such as fruit or shoes: weigh them, measure
+    their length and note their colour. Which column would best tell two groups apart? Which
+    is useless?
+
+job:
+  title: Data Scientist
+  icon: "🧮"
+  text: >-
+    Data scientists collect, clean and explore data, choose features and check whether a
+    dataset fairly represents the people it will affect. Many say preparing data takes more of
+    their time than building models.
+
+badges:
+  - id: double-meaning
+    name: Double Meaning
+    description: Found all three two-meaning words hiding between the groups on the word map.
+    icon: "🔀"
+    color: "#3FB8E8"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: WordMap, metric: bridges, atLeast: 3 }
+
+lessons:
+  - id: l1
+    title: Datasets and Labels
+    minutes: 12
+    words:
+      - { term: Dataset, text: "A collection of examples, often a table. Each row is one example, and each column is one measurement or label." }
+      - { term: Label, text: "The answer attached to a training example, such as cat or spam. A model learns to predict labels for new examples." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "A vet clinic wants an app that tells cats from dogs."
+          - "Before anyone writes a line of code, there's a bigger question: what data will the app learn from?"
+      - type: concept
+        title: Rows, features and labels
+        emoji: "📋🐾"
+        text: >-
+          A dataset is often a table. Each row is one example, such as one pet. Most columns
+          are features, measurements like weight or snout length. One column is the label, the
+          answer we want the model to learn to predict, such as cat or dog.
+      - type: concept
+        title: Garbage in, garbage out
+        emoji: "🗑️➡️🗑️"
+        text: >-
+          A model can only learn what its data shows. If labels are wrong, values are missing,
+          or some kinds of example are rare, the model learns those problems too. Real datasets
+          are messy: a 2021 study of ten widely used datasets estimated that about 3% of their
+          test labels were wrong.
+      - type: activity
+        component: SortGame
+        title: Spot the data problem
+        instructions: Each card describes a problem in a dataset. Sort it into the right kind of problem.
+        props:
+          bins:
+            - { text: Wrong label, emoji: "🏷️" }
+            - { text: Missing values, emoji: "❓" }
+            - { text: Not representative, emoji: "⚖️" }
+          items:
+            - { text: A photo of a dog is labelled cat, emoji: "🐕", bin: 0, why: "The label doesn't match the example, so the model learns a mistake." }
+            - { text: Half the pets have no weight recorded, emoji: "🗒️", bin: 1, why: "Blank cells: the model can't learn from what isn't there." }
+            - { text: Every dog photo shows a big dog, emoji: "🐕‍🦺", bin: 2, why: "Small dogs are missing, so the model may call them cats." }
+            - { text: A tired labeller clicked spam on a friend's email, emoji: "📧", bin: 0, why: "A human slip gave a wrong label. Labelling is done by people, and people make mistakes." }
+            - { text: Many people skipped the age question on a survey, emoji: "📝", bin: 1, why: "Skipped answers leave gaps in the data." }
+            - { text: A voice app trained almost only on adults' voices, emoji: "🎙️", bin: 2, why: "Children's voices are under-represented, so it may understand them less well." }
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          Data comes from people, so ask who is missing and whether they agreed. A 2021 review
+          of public skin-photo datasets found very few images of darker skin, so tools trained
+          on them may work worse for many patients. Photos and posts are sometimes collected
+          without their owners knowing, which is one reason many countries have data-protection
+          laws.
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🖼️"
+        text: ImageNet, the dataset behind the 2012 deep-learning breakthrough, has more than 14 million images, labelled by tens of thousands of people working online.
+      - type: celebrate
+        text: You can read a dataset like a data scientist, and spot what's wrong with it.
+
+  - id: l2
+    title: Picking Good Features
+    minutes: 14
+    words:
+      - { term: Feature selection, text: "Choosing which measurements a model should use. Useful features separate the classes; useless ones only add noise." }
+      - { term: Scatter plot, text: "A chart that shows each example as a dot placed by two of its features, so you can see patterns, groups and overlaps." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Cats and dogs differ in lots of ways: size, ears, snouts, tails, fur colour."
+          - "If a model could measure only two things, which two would you choose?"
+      - type: concept
+        title: Not every feature helps
+        emoji: "📏🐶"
+        text: >-
+          A feature is useful only if its values differ between the classes. Snout length helps
+          because most dogs have longer snouts than most cats. Fur colour doesn't, because both
+          come in every shade. Useless features waste effort and can add noise that hides the
+          useful ones.
+      - type: activity
+        component: FeaturePicker
+        title: Feature Picker
+        instructions: Choose two features for the axes. The model learns from the dots shown and is tested on 60 held-out animals. Try at least three pairs. Which features are useless?
+        props:
+          start: [tail, fur]
+      - type: concept
+        title: How this model decides
+        emoji: "➗📍"
+        text: >-
+          This model finds the average cat and the average dog, then labels a new animal by
+          whichever average is closer. The dashed line is its boundary. Real models draw more
+          flexible boundaries, but they still depend on good features.
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🐺"
+        text: In a 2016 experiment, researchers trained a model on wolf photos taken in snow and husky photos without snow. It learned to spot snow, not wolves.
+      - type: celebrate
+        text: You've chosen features like a data scientist, and found the useless ones.
+
+  - id: l3
+    title: Everything Is Numbers
+    minutes: 12
+    words:
+      - { term: RGB, text: "A way to store a pixel's colour as three numbers for red, green and blue light, usually each from 0 to 255." }
+      - { term: Sample rate, text: "How many times per second a sound wave is measured. CD-quality audio uses 44,100 measurements every second." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "A computer can't see a photo, hear a song or read a word. All it stores is numbers."
+          - "So how does a model look at a cat?"
+      - type: concept
+        title: Pictures
+        visual: L03PixelNumbers
+        emoji: "🖼️🔢"
+        text: >-
+          A digital photo is a grid of pixels. Each pixel's colour is stored as three numbers,
+          for red, green and blue light, each from 0 to 255. A small 100 × 100 photo is already
+          30,000 numbers, and a phone photo can be tens of millions.
+      - type: concept
+        title: Sound
+        emoji: "🎵📈"
+        text: >-
+          A microphone measures air pressure thousands of times a second. CD-quality audio takes
+          44,100 measurements per second for each channel, so one minute from one microphone is
+          over 2.6 million numbers.
+          Speech models often turn these into a picture of which pitches are loud at each
+          moment, called a spectrogram.
+      - type: concept
+        title: Words and categories
+        emoji: "🔤🔢"
+        text: >-
+          Text is split into pieces called tokens: whole words, parts of words or single
+          characters. Each token gets an ID number from a fixed vocabulary, often tens of
+          thousands of tokens long. Categories like fur colour become numbers too, for example
+          one column per colour, set to 1 or 0.
+      - type: activity
+        component: SortGame
+        title: Which kind of data?
+        instructions: Each card is a list of numbers. Did it come from a picture, a sound or some text?
+        props:
+          bins:
+            - { text: Picture, emoji: "🖼️" }
+            - { text: Sound, emoji: "🔊" }
+            - { text: Text, emoji: "🔤" }
+          items:
+            - { text: "A grid of numbers from 0 to 255, three for each square", emoji: "🟥", bin: 0, why: "Red, green and blue values for every pixel." }
+            - { text: "44,100 numbers for every second", emoji: "〰️", bin: 1, why: "Air-pressure measurements at CD quality." }
+            - { text: "A list of IDs like 4821, 17, 902", emoji: "🆔", bin: 2, why: "Each ID stands for one token from a vocabulary." }
+            - { text: A 28 × 28 grid of grey levels, emoji: "🔲", bin: 0, why: "A small black-and-white picture, like a scanned handwritten digit." }
+            - { text: "Loudness at each pitch, changing over time", emoji: "🎚️", bin: 1, why: "That's a spectrogram, a picture of sound." }
+            - { text: How often each word appears in an email, emoji: "📧", bin: 2, why: "Word counts were the features in early spam filters." }
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "✍️"
+        text: "MNIST, a 1998 dataset of 70,000 handwritten digits, stores each one as a 28 × 28 grid of grey levels: 784 numbers. It's still used to teach machine learning."
+      - type: celebrate
+        text: Pictures, sounds and words are all numbers to you now.
+
+  - id: l4
+    title: Maps of Meaning
+    minutes: 14
+    words:
+      - { term: Embedding, text: "A list of numbers that stands for a word, picture or sound. Similar things get similar numbers." }
+      - { term: Vector, text: "An ordered list of numbers, such as (3, 7). It can be drawn as a point or an arrow in space." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Is puppy closer in meaning to dog or to pizza? You know straight away."
+          - "But to a computer, puppy is just a token ID. How could it learn which words are alike?"
+      - type: concept
+        title: Meaning as a location
+        emoji: "🗺️🔤"
+        text: >-
+          An embedding gives each word a list of numbers, like coordinates on a map. Words used
+          in similar ways get similar numbers, so they sit close together. The numbers are
+          learned from which words appear near each other in huge amounts of text: puppy and
+          dog turn up in similar sentences.
+      - type: activity
+        component: WordMap
+        title: Word Map
+        instructions: Select words to see their nearest neighbours and distances. Open words from at least three groups, then find an odd one out, a word that sits between two groups.
+        props: {}
+      - type: concept
+        title: Directions with meaning
+        emoji: "➡️👑"
+        text: >-
+          On a good map, directions can mean something. Here, every baby animal sits the same
+          step to the left of its grown-up. Real embeddings show patterns like this, roughly: in
+          a famous 2013 result, king minus man plus woman landed closest to queen.
+      - type: concept
+        title: Real embeddings
+        emoji: "🧭🌐"
+        text: >-
+          Our map has 2 dimensions and about 60 words, placed by hand. Real embeddings have
+          hundreds or thousands of dimensions and can cover words, pictures and sounds. They
+          help power search, recommendations and chatbots. They also soak up patterns from their
+          text, including unfair stereotypes, which researchers measure and try to reduce.
+      - type: checkpoint
+        question: c4
+      - type: reflect
+        prompt: Embeddings learn from text that people write. What could go wrong if most of that text came from one country or one age group?
+      - type: celebrate
+        text: You've explored how AI turns meaning into numbers.
+
+checkpoints:
+  - id: c1
+    kind: multi
+    prompt: A school wants to train a homework helper on students' old essays. What should happen before the essays are used? Pick all that apply.
+    options:
+      - { text: Ask students and their families for permission }
+      - { text: Remove names and other personal details }
+      - { text: Check that essays from many kinds of students are included }
+      - { text: Use them quietly so nobody worries }
+    answers: [0, 1, 2]
+    hint: Think about consent, privacy and who is represented.
+    explain: Yes. Asking permission, removing personal details and checking who is represented all protect students. Using their writing secretly breaks their trust.
+
+  - id: c2
+    kind: choice
+    prompt: With tail length and fur darkness, the model scored about 50% on held-out animals. What does that tell you?
+    options:
+      - { text: "These features barely separate cats from dogs, so it's like guessing" }
+      - { text: The model needs a few more seconds to think }
+      - { text: Cats and dogs must be the same animal }
+    answer: 0
+    hint: With two classes, what score would a coin toss get?
+    explain: Right. Cats and dogs have the same spread of tail lengths and fur colours in this data, so those features carry no useful information. A coin toss would also score about 50%.
+
+  - id: c3
+    kind: choice
+    prompt: How many numbers does a 10 × 10 colour picture contain, if each pixel has red, green and blue values?
+    options:
+      - { text: "100" }
+      - { text: "300" }
+      - { text: "30" }
+    answer: 1
+    hint: First count the pixels, then the numbers per pixel.
+    explain: Yes! 10 × 10 = 100 pixels, and each one has 3 numbers, so 300 numbers in total.
+
+  - id: c4
+    kind: choice
+    prompt: On the word map, bat sits between the animals and the sports words. Why?
+    options:
+      - { text: "It has two meanings: a flying animal and the stick you hit a ball with" }
+      - { text: Someone made a typing mistake }
+      - { text: Bats are good at sport }
+    answer: 0
+    hint: What does the word bat mean in a cricket or baseball game?
+    explain: Right. One word, two meanings, but only one spot on the map. Real embeddings face the same problem, and newer models give a word different numbers depending on the sentence it's in.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: In a table of pets, the column that says cat or dog is the…
+      options:
+        - { text: label }
+        - { text: feature }
+        - { text: row }
+      answer: 0
+      hint: It's the answer the model learns to predict.
+      explain: Yes. The label is the answer; features like weight and snout length are the clues.
+
+    - id: q2
+      kind: choice
+      prompt: Which feature would best help a model tell cats from dogs?
+      options:
+        - { text: Snout length }
+        - { text: Fur darkness }
+        - { text: Age }
+      answer: 0
+      hint: Which one has different values for most cats and most dogs?
+      explain: Right. Most dogs have longer snouts than most cats. Fur darkness and age vary just as much within each group, so they don't help.
+
+    - id: q3
+      kind: truefalse
+      prompt: Adding more features always makes a model more accurate.
+      answer: false
+      hint: Remember tail length and fur darkness.
+      explain: False. Useless features add noise and can hide the useful ones. Good features matter more than lots of features.
+
+    - id: q4
+      kind: choice
+      prompt: A model scores 97% on held-out animals. What does held-out mean here?
+      options:
+        - { text: Animals the model never saw while learning }
+        - { text: Animals with missing measurements }
+        - { text: The heaviest animals }
+      answer: 0
+      hint: They were held back on purpose.
+      explain: Yes. Held-out examples are kept back from training, so the score shows how the model does on animals that are new to it.
+
+    - id: q5
+      kind: choice
+      prompt: How is a pixel's colour usually stored in a computer?
+      options:
+        - { text: "As three numbers for red, green and blue light" }
+        - { text: As the name of the colour }
+        - { text: As a tiny photo }
+      answer: 0
+      hint: RGB.
+      explain: Right. Each pixel has a red, a green and a blue value, usually from 0 to 255.
+
+    - id: q6
+      kind: choice
+      prompt: CD-quality sound takes 44,100 measurements per second. What is that number called?
+      options:
+        - { text: The sample rate }
+        - { text: The pixel count }
+        - { text: The volume }
+      answer: 0
+      hint: How often the sound is sampled.
+      explain: Yes. The sample rate is how many times per second the sound wave is measured.
+
+    - id: q7
+      kind: choice
+      prompt: Before a language model reads text, the text is usually…
+      options:
+        - { text: "split into tokens, and each token becomes an ID number" }
+        - { text: printed out and scanned }
+        - { text: turned into a song }
+      answer: 0
+      hint: Models only work with numbers.
+      explain: Right. Text is split into tokens (words or pieces of words), and each token gets a number from the vocabulary.
+
+    - id: q8
+      kind: sort
+      prompt: Sort each dataset problem into its type.
+      bins:
+        - { text: Wrong label }
+        - { text: Missing value }
+        - { text: Not representative }
+      items:
+        - { text: A cat photo tagged dog, bin: 0 }
+        - { text: No weight recorded for some pets, bin: 1 }
+        - { text: A face dataset of almost only adults, bin: 2 }
+        - { text: An apple photo tagged banana, bin: 0 }
+      hint: Is the answer wrong, is something blank, or is a group left out?
+      explain: Wrong tags are label errors, blanks are missing values, and a dataset that leaves out a group of people isn't representative.
+
+    - id: q9
+      kind: multi
+      prompt: A dataset of pet photos will train an app for vets everywhere. Which checks matter? Pick all that apply.
+      options:
+        - { text: "Are many breeds, sizes and colours included?" }
+        - { text: Are the labels correct? }
+        - { text: Did the photo owners agree to this use? }
+        - { text: Are the file names in alphabetical order? }
+      answers: [0, 1, 2]
+      hint: Think about representation, accuracy and consent.
+      explain: Yes. Variety, correct labels and permission all matter. File names make no difference to what the model learns.
+
+    - id: q10
+      kind: choice
+      prompt: In an embedding, words with similar meanings…
+      options:
+        - { text: "get similar numbers, so they sit close together" }
+        - { text: always start with the same letter }
+        - { text: are deleted to save space }
+      answer: 0
+      hint: Think of the word map.
+      explain: Right. Similar meanings get nearby coordinates, which is how models can tell that puppy is close to dog.
+
+    - id: q11
+      kind: truefalse
+      prompt: Real word embeddings usually have just two dimensions, like the map in this lab.
+      answer: false
+      hint: Two dimensions is just enough to draw on a screen.
+      explain: False. Real embeddings have hundreds or thousands of dimensions. Our map uses two so we can see it.
+
+    - id: q12
+      kind: choice
+      prompt: Embeddings learned from lots of online text can pick up stereotypes. Why?
+      options:
+        - { text: "They copy patterns from the text, including unfair ones" }
+        - { text: Computers have their own opinions }
+        - { text: Stereotypes make the maths easier }
+      answer: 0
+      hint: Where do embeddings learn from?
+      explain: Yes. An embedding reflects the text it learned from. If that text contains stereotypes, so can the embedding, which is why researchers test for and reduce them.
+
+    - id: q13
+      kind: choice
+      prompt: A cat-or-dog model was trained only on photos of large dogs. What will it most likely say about a small, pointy-eared dog?
+      options:
+        - { text: It's a cat }
+        - { text: It's a dog }
+        - { text: It will refuse to answer }
+      answer: 0
+      hint: What did small, pointy-eared animals look like in its training data?
+      explain: It will probably say cat. Small dogs were missing from the data, so a small, pointy-eared animal looks most like the cats it saw.
+
+    - id: q14
+      kind: order
+      prompt: Put these steps for building a dataset in order.
+      items:
+        - { text: Decide what you want to predict }
+        - { text: Collect examples (with permission) }
+        - { text: Label each example }
+        - { text: Check for errors and missing groups }
+      hint: You need to know your goal before you collect anything.
+      explain: Goal first, then collect, label and check. Checking often sends you back to collect more examples.

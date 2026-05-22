@@ -1,0 +1,309 @@
+module: t1-w10
+intro: "Why does an app show you some things and not others? Let's find out!"
+summary: Apps guess what you might like from what you watched before. Picking only more of the same makes a bubble, and you can always choose for yourself.
+
+grownups:
+  summary: >-
+    Children play the part of a recommender: they suggest shows to three pretend
+    friends based on what each one liked before, and Bit explains every guess. Then
+    they see how always choosing "more of the same" narrows what an app shows (a
+    filter bubble), and pop it by trying something new. The World ends on choice:
+    a recommendation is only a guess, autoplay can be stopped, and children can
+    choose for themselves, ask friends and try new things.
+  discuss:
+    - Which apps or websites show you suggestions? Are their guesses usually good?
+    - What is something new you'd like to try that an app would never guess?
+  unplugged: >-
+    Play "Human Recommender": everyone writes down three favourite books, games or
+    shows. Swap lists, then suggest one new thing to each person and say why you
+    picked it.
+
+job:
+  title: Recommendation Engineer
+  icon: "🎯"
+  text: They build the apps that suggest songs, shows and books. They try to make good guesses that also help people find new things.
+
+badges:
+  - id: bubble-popper
+    name: Bubble Popper
+    description: Popped the filter bubble three times by trying something new.
+    icon: "🫧"
+    color: "#D946EF"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: BeTheRecommender, metric: popped, atLeast: 3 }
+
+lessons:
+  - id: l1
+    title: Good Guesses
+    minutes: 6
+    words:
+      - { term: Recommendation, emoji: "👉", text: A guess about what you might like. Apps make them from what you liked before. }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "My friend Zara watched two space shows."
+          - "Then the app showed Zara a new space show!"
+          - "How did it guess?"
+      - type: concept
+        title: Apps make guesses
+        emoji: "📺🤔"
+        text: Some apps guess what you might like. They look at what you watched before.
+      - type: concept
+        title: A recommendation
+        emoji: "👉🎬"
+        text: 'When an app says "You might like this", that is a recommendation. It is just a guess.'
+      - type: activity
+        component: BeTheRecommender
+        title: Be the recommender!
+        instructions: Look at the shows each friend liked. Then tap a show to suggest to them.
+        props:
+          friends:
+            - name: Zara
+              emoji: "👧🏾"
+              liked:
+                - { title: Moon Trip, emoji: "🌙", tags: [space] }
+                - { title: Rocket Club, emoji: "🚀", tags: [space] }
+                - { title: Puppy School, emoji: "🐶", tags: [animals] }
+            - name: Leo
+              emoji: "👦🏻"
+              liked:
+                - { title: Soccer Stars, emoji: "⚽", tags: [sports] }
+                - { title: Swim Fast, emoji: "🏊", tags: [sports] }
+                - { title: Drum Fun, emoji: "🥁", tags: [music] }
+            - name: Mia
+              emoji: "🧒🏽"
+              liked:
+                - { title: Pizza Night, emoji: "🍕", tags: [cooking] }
+                - { title: Cake Lab, emoji: "🎂", tags: [cooking] }
+                - { title: Paint Splash, emoji: "🎨", tags: [art] }
+          shelf:
+            - { title: Lion Cubs, emoji: "🦁", tags: [animals] }
+            - { title: Bike Race, emoji: "🚴", tags: [sports] }
+            - { title: Crayon Town, emoji: "🖍️", tags: [art] }
+            - { title: Star Hunt, emoji: "⭐", tags: [space] }
+            - { title: Sing Along, emoji: "🎤", tags: [music] }
+            - { title: Taco Time, emoji: "🌮", tags: [cooking] }
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🎵"
+        text: Music apps, video apps and online shops all make guesses like this. People call them recommenders.
+      - type: celebrate
+        text: You made good guesses, just like a recommender app!
+
+  - id: l2
+    title: The Bubble
+    minutes: 6
+    words:
+      - { term: Filter bubble, emoji: "🫧", text: When an app shows you only one kind of thing. Trying new things pops it! }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "What if you only watch one kind of show?"
+          - "Let's find out what the app does!"
+      - type: concept
+        title: More of the same
+        emoji: "🔁"
+        text: Watch one kind of show again and again. The app shows you more and more of it.
+      - type: activity
+        component: BeTheRecommender
+        title: Make a bubble
+        instructions: Pick a show. Tap "More of the same" a few times and watch the shelf. Then try something new!
+        props:
+          mode: bubble
+          size: 5
+          seed: 7
+      - type: concept
+        title: A filter bubble
+        emoji: "🫧"
+        text: When an app only shows you one kind of thing, that is a filter bubble. You can pop it by trying new things!
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🧭"
+        text: Every time you pick something, the app learns a little more about what you like. Your choices teach it!
+      - type: celebrate
+        text: You made a bubble, and then you popped it!
+
+  - id: l3
+    title: You Choose!
+    minutes: 6
+    words:
+      - { term: Autoplay, emoji: "⏭️", text: When the next show starts all by itself. You can always stop it and choose. }
+    steps:
+      - type: story
+        mood: cheer
+        lines:
+          - "Apps can make good guesses."
+          - "But you get to choose!"
+      - type: concept
+        title: You are the boss
+        emoji: "🙋"
+        text: An app's guess is just an idea. You can say yes, say no, or pick something else.
+      - type: concept
+        title: Shows that start by themselves
+        emoji: "⏭️✋"
+        text: Some apps start the next show by themselves. You can stop and choose what to do next.
+      - type: activity
+        component: SortGame
+        title: Who is choosing?
+        instructions: Is this a way to choose for yourself? Or is the app picking everything?
+        props:
+          bins:
+            - { text: I choose, emoji: "🙋" }
+            - { text: The app picks it all, emoji: "📱" }
+          items:
+            - { text: Pick a show you really want, emoji: "🌟", bin: 0, why: "You chose! The app's guess is just one idea." }
+            - { text: Ask a friend what they liked, emoji: "🧑‍🤝‍🧑", bin: 0, why: "Friends have great ideas too!" }
+            - { text: Try something brand new, emoji: "🌈", bin: 0, why: "New things can be fun, and it pops the bubble!" }
+            - { text: Stop and go play outside, emoji: "🛝", bin: 0, why: "Stopping is a choice too!" }
+            - { text: "Watch whatever plays next, again and again", emoji: "⏭️", bin: 1, why: "The app is choosing for you. You can stop and pick!" }
+            - { text: Only watch what the app shows, emoji: "📲", bin: 1, why: "That lets the app pick it all." }
+            - { text: Keep tapping more of the same, emoji: "🔁", bin: 1, why: "That makes a bubble!" }
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🔀"
+        text: Some apps mix in new kinds of things on purpose, so people don't get stuck in a bubble.
+      - type: reflect
+        prompt: Tell a grown-up about a new kind of show, book or game you want to try.
+      - type: celebrate
+        text: You're a Choice Champion! You know how apps guess, and that you get to choose.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    picture: "🐼"
+    prompt: Kai watched three animal shows. What might the app show Kai next?
+    options:
+      - { text: An animal show, emoji: "🐨" }
+      - { text: A cooking show, emoji: "🍳" }
+      - { text: A sports show, emoji: "🏀" }
+    answer: 0
+    hint: Which kind of show did Kai watch the most?
+    explain: Yes! The app guesses from what Kai watched before.
+
+  - id: c2
+    kind: truefalse
+    picture: "🫧"
+    prompt: You can pop a filter bubble when you try new things.
+    answer: true
+    hint: What happened when you tapped "Try something new"?
+    explain: Right! New choices bring new kinds of things back.
+
+  - id: c3
+    kind: choice
+    picture: "⏭️"
+    prompt: A show ends, and the next one starts by itself. What can you do?
+    options:
+      - { text: Stop and choose for myself, emoji: "🙋" }
+      - { text: "Nothing, the app is the boss", emoji: "📱" }
+    answer: 0
+    hint: Who gets to choose what you watch?
+    explain: Yes! You can always stop and choose for yourself.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: How does a video app guess what you might like?
+      options:
+        - { text: From what you watched before, emoji: "📺" }
+        - { text: By reading your mind, emoji: "🔮" }
+        - { text: By asking the moon, emoji: "🌙" }
+      answer: 0
+      hint: Think about how you picked shows for Zara, Leo and Mia.
+      explain: Yes! Apps look for patterns in what you watched before.
+
+    - id: q2
+      kind: truefalse
+      picture: "👉"
+      prompt: When an app says you might like a show, it is always right.
+      answer: false
+      hint: Is a recommendation a guess or a promise?
+      explain: Right! It is just a guess, and guesses can be wrong.
+
+    - id: q3
+      kind: choice
+      prompt: Leo liked a soccer show and a basketball show. Which new show is the best guess for Leo?
+      options:
+        - { text: Tennis Time, emoji: "🎾" }
+        - { text: Cake Lab, emoji: "🎂" }
+        - { text: Moon Trip, emoji: "🌙" }
+      answer: 0
+      hint: What kind of shows does Leo like?
+      explain: Yes! Leo likes sports shows, so a sports show is a good guess.
+
+    - id: q4
+      kind: truefalse
+      picture: "🫧"
+      prompt: In a filter bubble, an app shows you just one kind of thing.
+      answer: true
+      hint: Remember the shelf that was all one kind.
+      explain: Yes! That is a filter bubble.
+
+    - id: q5
+      kind: sort
+      prompt: Is this you choosing, or the app picking it all?
+      bins:
+        - { text: I choose, emoji: "🙋" }
+        - { text: The app picks it all, emoji: "📱" }
+      items:
+        - { text: Try a new kind of show, emoji: "🌈", bin: 0 }
+        - { text: Watch whatever plays next, emoji: "⏭️", bin: 1 }
+        - { text: Ask a friend for an idea, emoji: "🧑‍🤝‍🧑", bin: 0 }
+        - { text: Only watch what the app shows, emoji: "📲", bin: 1 }
+      hint: Who is making the choice each time?
+      explain: Trying new things and asking friends are your choices. Letting it play on lets the app choose.
+
+    - id: q6
+      kind: order
+      prompt: Put these in order. How does an app make a guess?
+      items:
+        - { text: You watch some shows, emoji: "📺" }
+        - { text: The app looks for a pattern, emoji: "🔍" }
+        - { text: The app guesses a new show, emoji: "👉" }
+      hint: What does the app need to see first?
+      explain: Right! First you watch, then the app finds a pattern, then it guesses.
+
+    - id: q7
+      kind: choice
+      prompt: How can you pop a filter bubble?
+      options:
+        - { text: Try something new, emoji: "🌈" }
+        - { text: Watch more of the same, emoji: "🔁" }
+        - { text: Turn up the sound, emoji: "🔊" }
+      answer: 0
+      hint: What did you tap to pop the bubble?
+      explain: Yes! Trying something new brings back lots of kinds of things.
+
+    - id: q8
+      kind: truefalse
+      picture: "🙋"
+      prompt: You always have to watch what the app picks for you.
+      answer: false
+      hint: Who is the boss of your choices?
+      explain: Right! An app's guess is just an idea. You can choose.
+
+    - id: q9
+      kind: choice
+      prompt: Sam watched two cooking shows. Then the app showed a new cooking show. Why?
+      options:
+        - { text: It saw a pattern in what Sam watched, emoji: "🔍" }
+        - { text: It knew Sam was hungry, emoji: "🍕" }
+        - { text: It picked by magic, emoji: "🪄" }
+      answer: 0
+      hint: What did the app look at?
+      explain: Yes! The app found a pattern in Sam's shows. It's not magic.
+
+    - id: q10
+      kind: truefalse
+      picture: "🛠️"
+      prompt: People make the apps that guess what you might like.
+      answer: true
+      hint: Who makes apps and AI?
+      explain: Yes! People build recommenders to make guesses.

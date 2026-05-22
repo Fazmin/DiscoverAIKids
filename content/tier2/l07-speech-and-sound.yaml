@@ -1,0 +1,439 @@
+module: t2-l07
+intro: "How computers turn sound into pictures, tell sounds apart, turn speech into text and text into speech, and why copying a voice needs consent."
+summary: >-
+  Waveforms and frequency, the Fourier transform and spectrograms, sound classifiers built
+  on measured features, speech recognition and wake words, text-to-speech, and voice
+  cloning and consent.
+
+grownups:
+  summary: >-
+    Covers how sound becomes numbers, how a fast Fourier transform turns a waveform into a
+    spectrogram, how a simple classifier tells claps, snaps and whistles apart from measured
+    features, how speech recognition and wake words work, how voices are synthesised, and
+    the consent questions raised by voice cloning. Every sound is generated in code; the
+    microphone is never used, and sounds only play if the profile's sound setting is on.
+  discuss:
+    - If someone wanted to copy your voice with AI, what should they have to ask you first?
+    - Voice assistants listen for their wake word all the time. How do you feel about that?
+  unplugged: >-
+    Agree a family "safe word" that a real relative would know but a scammer using a cloned
+    voice wouldn't. Then say "ee" and "ah" at the same pitch and feel how your tongue and
+    jaw move: that is what changes the formants.
+
+job:
+  title: Speech Recognition Engineer
+  icon: "🎙️"
+  text: >-
+    Speech recognition engineers build systems that turn spoken words into text, for
+    captions, voice typing and assistants. They test with many accents, ages and noisy
+    places, because a system that only understands some voices leaves people out.
+
+badges:
+  - id: window-switcher
+    name: Window Switcher
+    description: Compared short and long FFT windows to see the time and frequency trade-off.
+    icon: "🪟"
+    color: "#A855F7"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: SpectrogramViewer, metric: windows, atLeast: 3 }
+
+lessons:
+  - id: l1
+    title: Seeing Sound
+    minutes: 13
+    words:
+      - { term: Frequency, text: "How many times a wave repeats each second, measured in hertz (Hz). High-pitched sounds have high frequencies." }
+      - { term: Spectrogram, text: "A picture of sound: time runs left to right, frequency runs bottom to top, and brightness shows how loud each frequency is." }
+      - { term: Fast Fourier transform (FFT), text: "A quick method for splitting a short slice of a wave into the frequencies it contains." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "A microphone turns sound into a wobbling voltage. A computer measures it thousands of times a second; speech systems often take 16,000 measurements every second."
+          - "That's just a long list of numbers. How can a computer tell a whistle from a word?"
+      - type: concept
+        title: Waves and frequency
+        emoji: "〰️🎵"
+        text: >-
+          Sound is air pressure wobbling back and forth. How fast it wobbles is its frequency,
+          measured in hertz (Hz): a low hum might be 100 Hz and a whistle 2,000 Hz. People
+          hear roughly 20 to 20,000 Hz. Most sounds mix many frequencies at once.
+      - type: concept
+        title: From waveform to spectrogram
+        emoji: "🌈🔊"
+        text: >-
+          In 1822, Joseph Fourier showed that complicated waves can be built by adding simple
+          waves of different frequencies. An FFT works backwards on a short slice of sound,
+          measuring how much of each frequency it contains. Do that every few milliseconds,
+          line the results up side by side, and you get a spectrogram.
+      - type: activity
+        component: SpectrogramViewer
+        title: Spectrogram Viewer
+        instructions: Look at every sound as a waveform and as a spectrogram. Click the spectrogram to see the spectrum of one slice, and compare the short and long FFT windows.
+        props:
+          mode: explore
+          sounds: [whistle, claps, chord, ah]
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📞"
+        text: Phone calls have traditionally carried only about 300 to 3,400 Hz. That's enough to understand words, and it's why “s” and “f” can be hard to tell apart on the phone.
+      - type: celebrate
+        text: You can read a spectrogram, the picture many speech systems start from.
+
+  - id: l2
+    title: Teach It to Listen
+    minutes: 13
+    words:
+      - { term: Spectral centroid, text: "The balance point of a sound's frequencies, in hertz. Bright, hissy sounds have a high centroid; deep, dull ones have a low one." }
+      - { term: Zero-crossing rate, text: "How many times per second a waveform crosses zero. Hissy sounds and high notes cross more often." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "A smart speaker could notice a smoke alarm. A wildlife recorder could pick out bird calls from wind and rain."
+          - "Both need a sound classifier. Let's build a tiny one for claps, snaps and whistles."
+      - type: concept
+        title: Sounds as features
+        emoji: "📏🔊"
+        text: >-
+          Instead of comparing whole recordings, we measure a few numbers from each sound.
+          Energy says how loud it is overall, in decibels (dB). The spectral centroid says how
+          bright it is, in hertz. The zero-crossing rate counts how often the wave crosses zero
+          each second.
+      - type: concept
+        title: Nearest centroid
+        emoji: "🎯"
+        text: >-
+          Our classifier averages the features of each class's training sounds to find that
+          class's centre. A new sound gets the label of the nearest centre. The features are
+          first rescaled so that hertz and decibels count equally.
+      - type: activity
+        component: SoundSorter
+        title: Sound Sorter
+        instructions: Pick a pair of features and test the sorter on 9 new sounds, including tricky ones. Do this for every pair. Which pair works best, and why?
+        props:
+          pairs: 3
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🐦"
+        text: Researchers use sound classifiers to count birds, frogs and even whales from long recordings, without disturbing the animals.
+      - type: reflect
+        prompt: Think of a sound you'd like a computer to recognise to help someone. What features might tell it apart from other sounds?
+      - type: celebrate
+        text: You built and tested a sound classifier, and chose its features.
+
+  - id: l3
+    title: From Speech to Text
+    minutes: 13
+    words:
+      - { term: Phoneme, text: "One of the small units of sound that make up words in a language, like the k sound in cat. English has around 40." }
+      - { term: Formant, text: "A band of frequencies boosted by the shape of your throat and mouth. Formants are what make ee sound different from ah." }
+      - { term: Speech recognition, text: "Turning spoken words into text, also called speech-to-text. It powers captions, voice typing and voice assistants." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Live captions, voice typing, talking to a car: they all turn sound into words."
+          - "Your voice makes the same buzz for every vowel. So what tells “ee” from “ah”?"
+      - type: concept
+        title: Pitch and formants
+        emoji: "🗣️"
+        text: >-
+          Your vocal folds buzz at your pitch, about 100 to 300 times a second, which makes
+          harmonics at whole-number multiples of it. Your throat and mouth then boost some bands
+          of frequencies, called formants. Moving your tongue and jaw moves the formants, and
+          that is what changes the vowel.
+      - type: activity
+        component: SpectrogramViewer
+        title: Vowel detective
+        instructions: Compare the three vowels on the spectrogram. Then name the two mystery vowels. They are said in other voices, so look at the bright bands, not the spacing of the lines.
+        props:
+          mode: vowels
+      - type: concept
+        title: How speech recognition works
+        emoji: "🎙️📝"
+        text: >-
+          A recogniser slices audio into frames about 10 milliseconds apart and turns each one
+          into features, much like a spectrogram column. A neural network maps the frames to
+          likely sounds and words. A language model, like the ones in Lab 8, helps choose
+          between phrases that sound alike, such as “recognise speech” and “wreck a nice beach”.
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: Wake words
+        emoji: "👂💡"
+        text: >-
+          A voice assistant runs a small model on the device that keeps checking the last
+          second or so of sound for its wake word. Only after hearing it does the assistant
+          fully process what you say, often on distant servers. The model uses a threshold: too
+          low and it wakes by accident, too high and it ignores you.
+      - type: checkpoint
+        question: c4
+      - type: didYouKnow
+        emoji: "🧒"
+        text: Speech recognisers usually make more mistakes with children's voices, partly because far fewer children's recordings are used in training. Collecting them fairly and safely is an active research area.
+      - type: celebrate
+        text: You know what a speech recogniser listens for, and why it sometimes mishears.
+
+  - id: l4
+    title: Voices from Code
+    minutes: 13
+    words:
+      - { term: Text-to-speech (TTS), text: "Turning written text into spoken audio. Modern systems use neural networks trained on many hours of recorded speech." }
+      - { term: Voice cloning, text: "Using AI to make speech that sounds like a particular real person, often from a short recording of their voice." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Screen readers speak web pages aloud for blind users. Sat-navs read out directions."
+          - "Some people who are losing their voice to illness record it first, so a computer can later speak for them in their own voice."
+      - type: concept
+        title: Building a voice
+        emoji: "🧩🔊"
+        text: >-
+          Early text-to-speech built vowels from formants with simple maths, which is why old
+          computer voices sounded robotic. Later systems glued together tiny pieces of recorded
+          speech. Since about 2016, neural networks trained on hours of recordings have
+          generated speech directly, and they can sound very natural.
+      - type: activity
+        component: SpectrogramViewer
+        title: Voice builder
+        instructions: Build each target vowel by setting its two formants, F1 and F2, with the sliders or by clicking the vowel chart. If sounds are on, press Play to hear it.
+        props:
+          mode: build
+          targets: [ee, oo, ah]
+      - type: concept
+        title: Cloning a voice
+        emoji: "🧬🎤"
+        text: >-
+          Some systems can imitate a person's voice from a short recording, sometimes under a
+          minute long. That can help, for example by giving back a voice someone has lost. It
+          can also be misused: scammers have phoned families using the cloned voice of a
+          relative who urgently needs money.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          Your voice is part of who you are, like your face. Many people argue that cloning a
+          voice should need its owner's clear permission, and that cloned speech should be
+          labelled. Laws are catching up: in 2024, US regulators ruled that robocalls using AI
+          voices need the consent of the person called. Who should decide how a voice is used
+          after its owner has died?
+      - type: checkpoint
+        question: c5
+      - type: didYouKnow
+        emoji: "🔐"
+        text: Some families agree on a secret safe word. If a caller who sounds like a relative asks for money urgently, asking for the safe word can expose a voice-cloning scam.
+      - type: reflect
+        prompt: Should voice-cloning tools be allowed to copy any voice they hear, or only with permission? Explain your view.
+      - type: celebrate
+        text: You can build a vowel from two numbers, and you know why voices need consent.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: On a spectrogram, a sound shows up as one bright line that climbs from the bottom left to the top right. What is it?
+    options:
+      - { text: "A note sliding from low to high, like a rising whistle" }
+      - { text: A loud clap }
+      - { text: Silence }
+    answer: 0
+    hint: Higher up the picture means a higher frequency.
+    explain: Yes! One line means one main frequency, and climbing means the pitch rises over time.
+
+  - id: c2
+    kind: choice
+    prompt: A clap recorded far from the microphone was labelled a snap by a sorter that uses energy. Why?
+    options:
+      - { text: "Far-away sounds are quieter, and snaps are quiet" }
+      - { text: Claps and snaps are the same sound }
+      - { text: The sorter needs a faster computer }
+    answer: 0
+    hint: What does energy measure, and what changes with distance?
+    explain: Right! Energy depends on how far away the sound was, not just on what made it. Features that ignore loudness avoid that trap.
+
+  - id: c3
+    kind: choice
+    prompt: A person with a deep voice and a person with a high voice both say “ee”. What is most similar in their spectrograms?
+    options:
+      - { text: Where the bright formant bands sit }
+      - { text: The spacing of the harmonic lines }
+      - { text: Nothing at all }
+    answer: 0
+    hint: The spacing of the lines comes from the pitch.
+    explain: Yes! Pitch sets the line spacing, but the formants, set by the mouth shape, sit in similar places for the same vowel.
+
+  - id: c4
+    kind: choice
+    prompt: A smart speaker keeps waking up when the TV is on. What change to its wake-word model would help, and what does it cost?
+    options:
+      - { text: "Raise the threshold, but it may miss you more often" }
+      - { text: "Lower the threshold, so it never misses you" }
+      - { text: Make the wake word shorter }
+    answer: 0
+    hint: It's the same trade-off as the face detector's threshold.
+    explain: Right! A stricter threshold cuts false wake-ups, but quiet or unusual voices may now be missed.
+
+  - id: c5
+    kind: choice
+    prompt: A classmate wants to clone a teacher's voice for a funny video, without asking. What is the fairest choice?
+    options:
+      - { text: "Ask the teacher first, and don't post it without a clear yes" }
+      - { text: "Do it, because it's only a joke" }
+      - { text: "Do it, but don't tell anyone it's fake" }
+    answer: 0
+    hint: Whose voice is it?
+    explain: Yes! A voice belongs to its owner. Asking first, and labelling anything fake, respects people and stops a joke from turning into harm.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: A whistle's wave repeats 2,000 times every second. What is its frequency?
+      options:
+        - { text: "2,000 Hz" }
+        - { text: "2,000 dB" }
+        - { text: "2 seconds" }
+      answer: 0
+      hint: Hertz means “per second”.
+      explain: Right! Frequency counts repeats per second, in hertz. Decibels measure loudness instead.
+
+    - id: q2
+      kind: choice
+      prompt: What does one column of a spectrogram show?
+      options:
+        - { text: The frequencies in one short slice of time }
+        - { text: The loudness of the whole sound }
+        - { text: One single measurement from the microphone }
+      answer: 0
+      hint: Time runs from left to right.
+      explain: Yes! Each column is the spectrum (one FFT) of a short slice, and the columns are lined up in time order.
+
+    - id: q3
+      kind: truefalse
+      prompt: On a spectrogram, a single clap shows up as a tall, thin stripe.
+      answer: true
+      hint: A clap is very short but contains many frequencies.
+      explain: True. It is brief, so it's thin in time, and it spreads across many frequencies, so it's tall.
+
+    - id: q4
+      kind: choice
+      prompt: Why does a longer FFT window make the lines of a chord sharper, but the start of a clap blurrier?
+      options:
+        - { text: "A longer slice pins down frequency better, but mixes more moments together" }
+        - { text: Longer windows make the sound louder }
+        - { text: The computer gets tired }
+      answer: 0
+      hint: Think about what a longer slice of time contains.
+      explain: Right! That's the time–frequency trade-off. A longer slice measures frequency more precisely but smears out timing.
+
+    - id: q5
+      kind: multi
+      prompt: Which of these did the Sound Sorter measure for each sound?
+      options:
+        - { text: Energy (loudness) }
+        - { text: Spectral centroid (brightness) }
+        - { text: Zero-crossing rate }
+        - { text: The colour of the sound }
+      answers: [0, 1, 2]
+      hint: There were three numbers per sound.
+      explain: Yes! Energy, spectral centroid and zero-crossing rate. Sounds don't have colours, although spectrograms do use colour to show loudness.
+
+    - id: q6
+      kind: choice
+      prompt: Why is loudness (energy) a risky feature for telling sounds apart?
+      options:
+        - { text: It changes with how far the sound was from the microphone }
+        - { text: Computers cannot measure it }
+        - { text: All sounds are equally loud }
+      answer: 0
+      hint: Remember the far-away clap.
+      explain: Right! The same clap can be loud or quiet depending on distance, so loudness alone can mislead a classifier.
+
+    - id: q7
+      kind: choice
+      prompt: How does a nearest-centroid classifier choose a label for a new sound?
+      options:
+        - { text: It picks the class whose average features are closest }
+        - { text: It picks the loudest class }
+        - { text: It asks a person every time }
+      answer: 0
+      hint: What did each big + on the map show?
+      explain: Yes! It compares the new sound's features with each class's average (its centroid) and picks the nearest one.
+
+    - id: q8
+      kind: choice
+      prompt: What mainly makes the vowel “ee” sound different from “ah”?
+      options:
+        - { text: "The formants, set by the shape of your mouth and throat" }
+        - { text: How loudly you say it }
+        - { text: Your pitch }
+      answer: 0
+      hint: You can say both at exactly the same pitch.
+      explain: Right! Tongue and jaw positions move the formants. “Ee” has a low F1 and a high F2; “ah” has a much higher F1.
+
+    - id: q9
+      kind: order
+      prompt: Put the steps of speech recognition in order.
+      items:
+        - { text: A microphone measures the air pressure }
+        - { text: The audio is sliced into short frames }
+        - { text: "Each frame becomes features, like a spectrogram column" }
+        - { text: A neural network finds likely sounds and words }
+        - { text: A language model picks the most likely sentence }
+      hint: Sound goes in first; text comes out last.
+      explain: Microphone, frames, features, acoustic model, then language model, and out comes the text.
+
+    - id: q10
+      kind: truefalse
+      prompt: A smart speaker usually listens for its wake word with a small model that runs on the speaker itself.
+      answer: true
+      hint: Sending every sound to a server all the time would be slow and less private.
+      explain: True. A small on-device model listens for the wake word, and fuller processing usually starts only after it is heard. Accidental wake-ups do still happen.
+
+    - id: q11
+      kind: choice
+      prompt: Old computer voices often sounded robotic because they…
+      options:
+        - { text: Built speech from simple formant maths instead of learning from recordings }
+        - { text: Were recorded by robots }
+        - { text: Used too many microphones }
+      answer: 0
+      hint: Think about the voice builder.
+      explain: Yes! Formant synthesis uses a few numbers per sound. It is clear but unnatural; networks trained on real speech sound far more human.
+
+    - id: q12
+      kind: multi
+      prompt: Which uses of voice cloning respect consent?
+      options:
+        - { text: "Rebuilding the voice of someone who lost it, at their request" }
+        - { text: "An actor licensing their voice for a game, with a contract" }
+        - { text: Copying a classmate's voice from a video without asking }
+        - { text: Phoning someone's grandparent in a cloned voice to ask for money }
+      answers: [0, 1]
+      hint: Did the owner of the voice agree?
+      explain: Right! The first two have the owner's clear permission. The others use someone's voice without consent, and the last one is a crime.
+
+    - id: q13
+      kind: choice
+      prompt: A caller who sounds exactly like your cousin asks for money urgently. What is a good first step?
+      options:
+        - { text: "Hang up and call your cousin back on a number you know, or ask for your family's safe word" }
+        - { text: Send the money quickly }
+        - { text: Share your passwords to prove who you are }
+      answer: 0
+      hint: Check through a channel you already trust.
+      explain: Yes! Calling back on a known number, or asking for a safe word, checks who is really there. Urgency is a common scam trick.
+
+    - id: q14
+      kind: truefalse
+      prompt: Speech recognisers work equally well for every age and accent.
+      answer: false
+      hint: Whose voices fill most of the training data?
+      explain: False. Systems often make more mistakes with children's voices and less common accents, usually because those voices are under-represented in training data.

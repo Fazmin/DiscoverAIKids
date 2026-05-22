@@ -1,0 +1,424 @@
+module: t2-l02
+intro: "Before machines learned from data, people wrote the rules. Let's build some rules, watch them break, and see how computers search for answers."
+summary: >-
+  Algorithms as precise steps; decision trees; expert systems and why hand-written rules
+  break on cases nobody expected; and search: breadth-first, depth-first and A* through a
+  maze, and game trees in chess.
+
+grownups:
+  summary: >-
+    Students build a decision tree to classify animals, then watch it fail on penguins, bats,
+    whales and crocodiles. They watch breadth-first, depth-first and A* search explore a
+    maze and compare how much each explores. The big idea: hand-written rules are
+    predictable and easy to check, but brittle, which is one reason most modern AI learns
+    from data instead. A real case shows why automatic rules that affect people need human
+    checks and a way to appeal.
+  discuss:
+    - Think of a rule at home or at school that works most of the time. When does it break?
+    - Should decisions that affect people, like who owes money, be made by fixed rules, by people, or by both?
+  unplugged: >-
+    Play Twenty Questions using only yes/no questions. Afterwards, draw the questions you
+    asked as a tree. Which question split the possibilities most evenly?
+
+job:
+  title: Game AI Programmer
+  icon: "🎮"
+  text: >-
+    Game AI programmers write the search and decision rules that move characters through a
+    level. A* pathfinding, published in 1968, still guides characters in many games today.
+
+badges:
+  - id: dead-end-designer
+    name: Dead End Designer
+    description: Built a maze with no way through, and watched search prove it.
+    icon: "🧱"
+    color: "#FF7A59"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: Pathfinder, metric: noPath, atLeast: 1 }
+
+lessons:
+  - id: l1
+    title: Questions in a Tree
+    minutes: 12
+    words:
+      - { term: Decision tree, text: "A flowchart of yes/no questions. Each answer leads to another question or to a final answer at a leaf." }
+      - { term: Leaf node, text: "The end of a branch in a decision tree, where no more questions are asked and the tree gives its answer." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Twenty Questions: “Is it alive? Can it fly? Is it bigger than a cat?” Each answer rules out a whole group of possibilities."
+          - "Computers can play the same game. Their questions form a tree."
+      - type: concept
+        title: An algorithm you can draw
+        emoji: "🌳❓"
+        text: >-
+          An algorithm is a precise list of steps. A decision tree is one you can draw: start at
+          the top, answer a yes/no question, follow that branch, and repeat until you reach a
+          leaf with an answer.
+      - type: concept
+        title: Good questions split well
+        emoji: "✂️🃏"
+        text: >-
+          A good question splits the cards into groups that are each mostly one kind. Asking
+          about feathers separates every bird from everything else in one go. Asking about eggs
+          is less useful here, because birds, fish and reptiles all lay them.
+      - type: activity
+        component: TreeBuilder
+        title: Build a decision tree
+        instructions: Select a node and choose a yes/no question to split the 12 animal cards. Sort all 12 correctly, then test your tree on animals it has never seen.
+        props:
+          mode: build
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🩺"
+        text: Many medical checklists and triage guides are written as decision trees, because every step can be read, checked and argued about.
+      - type: celebrate
+        text: You built a working decision tree, and found where its rules stop working.
+
+  - id: l2
+    title: When Rules Break
+    minutes: 12
+    words:
+      - { term: Expert system, text: "A program built from hundreds or thousands of IF-THEN rules written down from human experts. They were popular in the 1980s." }
+      - { term: Edge case, text: "An unusual situation that the designers of a system did not plan for. Systems often go wrong on edge cases." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In the 1980s, companies paid experts to write their knowledge down as rules. One famous system used thousands of rules to set up computer orders."
+          - "It worked well, until customers asked for things its rules had never seen."
+      - type: concept
+        title: Expert systems
+        emoji: "📋🧑‍🔬"
+        text: >-
+          An expert system stores knowledge as IF-THEN rules: IF it has feathers THEN it is a
+          bird. Rules are easy to read and check. But every rule has to be written, tested and
+          updated by hand, and the world keeps producing cases nobody thought of.
+      - type: activity
+        component: TreeBuilder
+        title: Fix a broken tree
+        instructions: This tree sorts the training cards perfectly but gets every tricky animal wrong. Rebuild it so every animal is sorted correctly. The expert questions may help.
+        props:
+          mode: fix
+          start: { "": fly, n: water, nn: fur }
+      - type: concept
+        title: Better rules, or learning?
+        emoji: "🔬📈"
+        text: >-
+          Biologists group mammals by milk, not by fur or where they live, and finding rules
+          like that took centuries. Machine learning takes another route: instead of experts
+          writing every rule, a program finds patterns in many labelled examples. It can still
+          be fooled by examples unlike anything it learned from.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          Rules feel fair, but people choose them. In one country, a computer used a simple
+          averaging rule to decide if people had been paid too much in benefits. The rule was
+          wrong for people whose pay went up and down, yet hundreds of thousands of people got
+          debt letters. A court and a public inquiry later found the scheme unlawful.
+      - type: checkpoint
+        question: c2
+      - type: reflect
+        prompt: Think of a rule at your school that works most of the time. What edge case breaks it, and how would you change the rule?
+      - type: celebrate
+        text: You can explain why hand-written rules break, and what should protect people when they do.
+
+  - id: l3
+    title: Searching a Maze
+    minutes: 14
+    words:
+      - { term: Breadth-first search, text: "A search that explores everything one step away, then two steps away, and so on. It always finds a shortest path." }
+      - { term: Depth-first search, text: "A search that follows one route as far as it can and backs up only at dead ends. It finds a path, but often a long one." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "A delivery robot has to cross a busy warehouse. It has the map, but not the route."
+          - "How can a computer find a way through without guessing?"
+      - type: concept
+        title: Search
+        emoji: "🗺️🔍"
+        text: >-
+          Many AI problems are search problems: finding a route, a puzzle solution or a good
+          chess move. The computer keeps a frontier, the places it has found but not explored
+          yet. Each step, it takes one place off the frontier, explores it and adds its
+          neighbours. The order it picks from the frontier changes everything.
+      - type: concept
+        title: Ripple or dive?
+        emoji: "🌊🤿"
+        text: >-
+          Breadth-first search takes the oldest place on the frontier, so it spreads out like a
+          ripple and always finds a shortest path. Depth-first search takes the newest place, so
+          it dives down one corridor at a time. It may reach the goal sooner, but its path can
+          wander.
+      - type: activity
+        component: Pathfinder
+        title: Watch search explore
+        instructions: Run breadth-first and depth-first search on the same maze. Step through or press Play, then compare the cells explored and the path lengths. You can edit the walls too.
+        props:
+          algorithms: [bfs, dfs]
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🧱"
+        text: Search can also prove that something is impossible. If every reachable cell has been explored and the goal never turned up, there is no way through.
+      - type: celebrate
+        text: You've watched two classic search algorithms at work and compared them fairly.
+
+  - id: l4
+    title: Smarter Search and Game Trees
+    minutes: 14
+    words:
+      - { term: Heuristic, text: "A quick estimate or rule of thumb used to guide a search. In a maze, one is the number of steps to the goal if there were no walls." }
+      - { term: Game tree, text: "A tree of every possible move, every reply to each move, every reply to those, and so on. Game-playing programs search it to choose moves." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "You're lost in a city, but you can see a tall tower right next to where you're going."
+          - "You don't know the streets, but you'd still head towards the tower. That hunch has a name."
+      - type: concept
+        title: "A*: search with a guess"
+        emoji: "⭐🧭"
+        text: >-
+          A* (say “A star”) adds a heuristic, a guess of the distance left. It explores the
+          place where steps taken plus estimated steps left is smallest. If the guess never
+          overestimates, A* still finds a shortest path, usually after exploring far fewer
+          places. Published in 1968, it still guides characters in many video games.
+      - type: activity
+        component: Pathfinder
+        title: Search with a guess
+        instructions: Run breadth-first search and A* on the same maze. Compare how many cells each explores and how long each path is. Then try depth-first search or edit the walls.
+        props:
+          algorithms: [bfs, dfs, astar]
+          require: [bfs, astar]
+      - type: concept
+        title: Game trees
+        visual: L02GameTree
+        emoji: "♟️🌳"
+        text: >-
+          In a game, each move leads to the opponent's possible replies, then to your replies to
+          those, forming a game tree. Noughts and crosses has 255,168 possible games, so a
+          computer can search them all. Chess has far more possible games than there are atoms
+          in the observable universe, so chess programs look only a few moves ahead and
+          estimate who is winning.
+      - type: concept
+        title: From search to learning
+        emoji: "🏆🤖"
+        text: >-
+          In 1997 the chess computer Deep Blue beat the world champion. It scored positions with
+          hand-tuned rules and used special chips to search about 200 million positions a
+          second. In 2016 AlphaGo added neural networks that had learned which moves looked
+          promising, so it could search far less in a game with even more possibilities.
+      - type: checkpoint
+        question: c4
+      - type: reflect
+        prompt: A* uses a hunch to search faster. When do you use a rule of thumb to decide quickly? When could it lead you wrong?
+      - type: celebrate
+        text: You've seen how a good guess makes search smarter, from mazes to world-champion chess.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: "A tree's first question is “Lives in water?”, and every yes is labelled fish. Which animal will this rule get wrong?"
+    options:
+      - { text: Salmon }
+      - { text: Whale }
+      - { text: Owl }
+    answer: 1
+    hint: Which of these lives in water but isn't a fish?
+    explain: Yes! A whale lives in water but is a mammal. It breathes air and feeds its young milk, so the rule sends it to the wrong leaf.
+
+  - id: c2
+    kind: multi
+    prompt: Which safeguards could have caught the faulty benefits rule sooner? Pick all that apply.
+    options:
+      - { text: Testing the rule on people whose pay goes up and down }
+      - { text: A person checking cases before a debt letter is sent }
+      - { text: "An easy, free way for people to challenge a decision" }
+      - { text: Running the rule on a faster computer }
+    answers: [0, 1, 2]
+    hint: Speed wasn't the problem. What would catch a wrong answer?
+    explain: Right. Testing on edge cases, human review and a fair way to appeal all catch mistakes. A faster computer would only send wrong letters sooner.
+
+  - id: c3
+    kind: choice
+    prompt: In the maze, breadth-first search explored more cells than depth-first search. So why is breadth-first search often the better choice for finding routes?
+    options:
+      - { text: It always finds a shortest path }
+      - { text: It always explores fewer cells }
+      - { text: It doesn't need to know where the walls are }
+    answer: 0
+    hint: Compare the path lengths, not the cells explored.
+    explain: Yes! Breadth-first search explores in rings of equal distance, so the first path it finds to the goal is a shortest one. Depth-first search may explore less but often finds a long, winding path.
+
+  - id: c4
+    kind: choice
+    prompt: A computer can search every possible game of noughts and crosses, but not every possible game of chess. Why?
+    options:
+      - { text: Chess has astronomically more possible games }
+      - { text: Chess pieces are harder for computers to see }
+      - { text: Computers can't follow the rules of chess }
+    answer: 0
+    hint: Think about how fast a game tree grows with each move.
+    explain: Right. Noughts and crosses has 255,168 possible games; chess has far more than there are atoms in the observable universe. So chess programs search a few moves ahead and estimate the rest.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What is a decision tree?
+      options:
+        - { text: A flowchart of yes/no questions that ends in an answer }
+        - { text: A list of random guesses }
+        - { text: A drawing of a computer's circuits }
+      answer: 0
+      hint: You built one to sort animals.
+      explain: Yes! Each question sends an example down a branch until it reaches a leaf with an answer.
+
+    - id: q2
+      kind: choice
+      prompt: "A tree asks only “Can it fly?”: yes means bird, no means mammal. What will it say about a bat?"
+      options:
+        - { text: Bird }
+        - { text: Mammal }
+        - { text: It can't decide }
+      answer: 0
+      hint: Follow the rule exactly, even if the answer is wrong.
+      explain: It says bird, because bats fly. The rule is too simple. Flying isn't what makes a bird, so the tree gets the bat wrong.
+
+    - id: q3
+      kind: truefalse
+      prompt: An expert system learns its rules by itself from thousands of examples.
+      answer: false
+      hint: Who writes an expert system's rules?
+      explain: False. Expert systems use rules written by people, usually after interviewing human experts. Finding patterns in examples automatically is machine learning.
+
+    - id: q4
+      kind: choice
+      prompt: Why did many expert systems of the 1980s become hard to keep working?
+      options:
+        - { text: "New cases kept appearing that no rule covered, and every fix was written by hand" }
+        - { text: The computers forgot their rules overnight }
+        - { text: They needed an internet connection }
+      answer: 0
+      hint: Think about edge cases.
+      explain: Right. Rules are brittle. Each surprise needed new hand-written rules, and thousands of rules can clash with each other.
+
+    - id: q5
+      kind: multi
+      prompt: Which are strengths of hand-written rules? Pick all that apply.
+      options:
+        - { text: Easy for people to read and check }
+        - { text: Behave the same way every time }
+        - { text: Adapt automatically to new situations }
+        - { text: Never miss an unusual case }
+      answers: [0, 1]
+      hint: Two are strengths; two are exactly what rules struggle with.
+      explain: Yes. Rules are clear and predictable, which is why banks and doctors still use them. But they don't adapt by themselves, and they miss cases nobody planned for.
+
+    - id: q6
+      kind: choice
+      prompt: On a maze, breadth-first search is guaranteed to…
+      options:
+        - { text: "find a shortest path, if there is one" }
+        - { text: explore the fewest cells }
+        - { text: go straight to the goal }
+      answer: 0
+      hint: It spreads out in rings, one step at a time.
+      explain: Yes! Because it explores everything 1 step away, then 2, then 3, the first time it reaches the goal is by a shortest path.
+
+    - id: q7
+      kind: choice
+      prompt: Which search follows one corridor as far as it can before backing up?
+      options:
+        - { text: Depth-first search }
+        - { text: Breadth-first search }
+        - { text: A* search }
+      answer: 0
+      hint: It goes deep before it goes wide.
+      explain: Depth-first search dives down one route until it hits a dead end, then backs up to the most recent choice.
+
+    - id: q8
+      kind: choice
+      prompt: In a search algorithm, what is the frontier?
+      options:
+        - { text: Places that have been found but not explored yet }
+        - { text: The walls of the maze }
+        - { text: The goal }
+      answer: 0
+      hint: In Pathfinder, these cells were yellow.
+      explain: Right. Each step takes one place off the frontier, explores it and adds its new neighbours. Which place it takes is what makes each algorithm different.
+
+    - id: q9
+      kind: choice
+      prompt: What extra information does A* use that breadth-first search doesn't?
+      options:
+        - { text: An estimate of the distance left to the goal }
+        - { text: A faster computer }
+        - { text: Random moves }
+      answer: 0
+      hint: Think of the tall tower you could see from far away.
+      explain: Yes! A* adds a heuristic, a guess of the distance left, so it explores the places that look most promising first.
+
+    - id: q10
+      kind: choice
+      prompt: "A*'s guess is “steps to the goal if there were no walls”. Why can it still find a shortest path?"
+      options:
+        - { text: "Walls only make routes longer, so the guess is never too big" }
+        - { text: The guess is always exactly right }
+        - { text: It explores every cell anyway }
+      answer: 0
+      hint: Can a wall ever make the real route shorter than the guess?
+      explain: Right. A guess that never overestimates is called admissible, and with it A* is guaranteed to find a shortest path while usually exploring far less.
+
+    - id: q11
+      kind: choice
+      prompt: Why do chess programs search only a few moves ahead instead of every possible game?
+      options:
+        - { text: There are far too many possible games to search them all }
+        - { text: The rules of chess forbid looking further ahead }
+        - { text: Looking further ahead never helps }
+      answer: 0
+      hint: How fast does the game tree grow?
+      explain: Yes. The chess game tree is astronomically large, so programs look a few moves ahead and use a score to estimate who is winning.
+
+    - id: q12
+      kind: order
+      prompt: Put the parts of one search step in order.
+      items:
+        - { text: Take a place off the frontier }
+        - { text: Check whether it is the goal }
+        - { text: Add its unexplored neighbours to the frontier }
+      hint: You can't add neighbours of a place you haven't taken yet.
+      explain: Take a place, check it, then add its neighbours. Search repeats this until it finds the goal or the frontier is empty.
+
+    - id: q13
+      kind: choice
+      prompt: An automatic rule says a family owes money back, but their situation is unusual. What is the fairest next step?
+      options:
+        - { text: "A person reviews the case, and the family can easily challenge it" }
+        - { text: "Send the bill anyway, because a computer worked it out" }
+        - { text: Quietly change the rule and say nothing }
+      answer: 0
+      hint: Rules can be wrong on edge cases. Who should check?
+      explain: Yes. When rules affect people's lives, a human review and a fair, easy way to appeal catch mistakes the rule can't see.
+
+    - id: q14
+      kind: multi
+      prompt: Which of these are search problems? Pick all that apply.
+      options:
+        - { text: Finding a route between two towns }
+        - { text: Choosing a chess move by looking ahead }
+        - { text: Solving a sliding-tile puzzle }
+        - { text: Reading the temperature on a thermometer }
+      answers: [0, 1, 2]
+      hint: Which ones involve exploring possible steps towards a goal?
+      explain: Routes, chess moves and puzzles all mean exploring possible steps to reach a goal. Reading a thermometer is a single measurement, with nothing to search.

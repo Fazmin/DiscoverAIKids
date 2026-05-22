@@ -1,0 +1,341 @@
+module: t1-w07
+intro: "Let's peek inside a chatbot and see how it picks its words!"
+summary: Chatbots write by guessing the next word from patterns in lots of writing, so they can sound smart and still make things up.
+
+grownups:
+  summary: >-
+    Children play with a tiny word-pattern model that only counts which word came after
+    which in about 40 short sentences, and builds silly stories from its top guesses.
+    Real chatbots work on the same idea, with vastly more writing and far more complex
+    maths. Because they predict likely words rather than look facts up, they can say
+    made-up things in a very confident way, so the World ends with a game about spotting
+    a made-up fact and checking with a book or a trusted adult.
+  discuss:
+    - How is a chatbot guessing the next word like you finishing a friend's sentence?
+    - If a chatbot tells you a fact, how could you check it?
+  unplugged: >-
+    Play "one word each": go around the table and add one word at a time to a story.
+    Then play again, but only use words that someone already said. What patterns do
+    you notice?
+
+job:
+  title: Conversation Designer
+  icon: "💬"
+  text: Conversation designers plan how a chatbot talks. They help it be clear and kind, and honest when it doesn't know.
+
+badges:
+  - id: story-spinner
+    name: Story Spinner
+    description: Made a story of 10 words or more with Bit's word guesses.
+    icon: "📜"
+    color: "#14B8A6"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: NextWordStory, metric: words, atLeast: 10 }
+
+lessons:
+  - id: l1
+    title: Guess the Next Word
+    minutes: 6
+    words:
+      - { term: Chatbot, emoji: "💬", text: A computer program you can chat with. It writes answers one word at a time. }
+    steps:
+      - type: story
+        mood: wave
+        lines:
+          - "Can you finish this? Once upon a…"
+          - "Did you think of “time”?"
+          - "You used a pattern!"
+      - type: concept
+        title: What is a chatbot?
+        emoji: "💬🤖"
+        text: A chatbot is a computer program you can chat with. It writes its answer one word at a time.
+      - type: concept
+        title: Next-word guessing
+        emoji: "➡️🔤"
+        text: A chatbot guesses the next word. It picks words that often came next in lots of writing.
+      - type: activity
+        component: NextWordStory
+        title: Guess like a chatbot
+        instructions: Pick the word you think comes next. Then see which word Bit saw most!
+        props:
+          mode: guess
+          seed: 3
+          rounds:
+            - start: Once upon a
+              options: [{ word: time, emoji: "⏰" }, { word: banana, emoji: "🍌" }, { word: sock, emoji: "🧦" }]
+            - start: Brush your
+              options: [{ word: teeth, emoji: "🦷" }, { word: hair, emoji: "💇" }, { word: cloud, emoji: "☁️" }]
+            - start: Happy
+              options: [{ word: birthday, emoji: "🎂" }, { word: pickle, emoji: "🥒" }, { word: rain, emoji: "🌧️" }]
+            - start: Good
+              options: [{ word: night, emoji: "🌙" }, { word: morning, emoji: "🌅" }, { word: potato, emoji: "🥔" }]
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📚"
+        text: Real chatbots learned from more writing than a person could read in a whole life!
+      - type: celebrate
+        text: You guessed next words, just like a chatbot!
+
+  - id: l2
+    title: Word Patterns
+    minutes: 7
+    words:
+      - { term: "Word pattern", emoji: "🔁", text: "Words that often go together, like “brush your teeth”." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "I read a small pile of sentences."
+          - "I counted which word came after each word."
+          - "Now I can make guesses!"
+      - type: concept
+        title: Counting words
+        emoji: "🔢📖"
+        text: Bit counts which words come after each word. The word it saw most is its top guess.
+      - type: activity
+        component: NextWordStory
+        title: Silly story maker
+        instructions: Pick one of Bit's guesses to add the next word. Tap Peek to see where the guesses came from!
+        props:
+          mode: story
+          goal: 4
+          maxWords: 14
+          seed: 7
+      - type: concept
+        title: Lots more writing
+        emoji: "🌍📚"
+        text: Bit read just 40 sentences. Real chatbots count patterns in a huge pile of writing, so they sound very smart.
+      - type: checkpoint
+        question: c2
+      - type: reflect
+        prompt: Tell a grown-up the silliest story you made with Bit.
+      - type: celebrate
+        text: You made a story from word patterns!
+
+  - id: l3
+    title: Spot the Fib
+    minutes: 7
+    words:
+      - { term: "Made-up fact", emoji: "🦄", text: "Something that sounds like a fact, but is not true." }
+    steps:
+      - type: story
+        mood: oops
+        lines:
+          - "Chatbots can sound very sure."
+          - "But sometimes they say things that are not true!"
+      - type: concept
+        title: Sounds right, but is it?
+        emoji: "🤔✅"
+        text: A chatbot picks words that sound right. It does not always check if they are true.
+      - type: activity
+        component: SpotTheFib
+        title: Spot the fib
+        instructions: The chatbot answered each question. One answer is made up. Tap the fib!
+        props:
+          seed: 9
+          rounds:
+            - ask: Tell me about the Moon!
+              askEmoji: "👧"
+              answers:
+                - { text: The Moon goes around the Earth., why: "The Moon really does go around the Earth." }
+                - { text: People have walked on the Moon., why: "Astronauts really walked on the Moon!" }
+                - { text: The Moon is made of cheese., fib: true, why: "The Moon is made of rock, not cheese!" }
+            - ask: Tell me about octopuses!
+              askEmoji: "👦"
+              answers:
+                - { text: An octopus has eight arms., why: "An octopus really has eight arms." }
+                - { text: An octopus has three hearts., why: "It really does! Surprising facts can be true." }
+                - { text: An octopus has a hundred eyes., fib: true, why: "An octopus has two eyes, not a hundred!" }
+            - ask: Tell me about the Sun!
+              askEmoji: "🧒"
+              answers:
+                - { text: The Sun is a star., why: "The Sun is the closest star to us." }
+                - { text: The Sun is very hot., why: "The Sun is super hot!" }
+                - { text: The Sun goes out every night., fib: true, why: "The Sun keeps shining. At night, our side of the Earth faces away from it." }
+            - ask: Tell me about penguins!
+              askEmoji: "👧"
+              answers:
+                - { text: Penguins are birds., why: "Penguins really are birds." }
+                - { text: Penguins are great swimmers., why: "Penguins zoom through the water!" }
+                - { text: Penguins fly south every winter., fib: true, why: "Penguins can't fly at all! They swim and waddle instead." }
+      - type: concept
+        title: Check it!
+        emoji: "📚🧑"
+        text: If a chatbot tells you a fact, check it. Ask a grown-up or look in a good book.
+      - type: checkpoint
+        question: c3
+      - type: checkpoint
+        question: c4
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "A chatbot is not a person or a friend. Keep private things private, and tell a grown-up if a chat feels strange."
+      - type: checkpoint
+        question: c5
+      - type: celebrate
+        text: You are a great fib finder!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: How does a chatbot pick its next word?
+    options:
+      - { text: It picks a word that often comes next, emoji: "🔢" }
+      - { text: It asks a friend, emoji: "🧑" }
+      - { text: It reads your mind, emoji: "🧠" }
+    answer: 0
+    hint: Think about how Bit made its guesses.
+    explain: Yes! A chatbot picks words that often came next in lots of writing.
+
+  - id: c2
+    kind: choice
+    prompt: After “peanut”, Bit saw “butter” 5 times and “dog” 1 time. What will Bit guess?
+    options:
+      - { text: butter, emoji: "🧈" }
+      - { text: dog, emoji: "🐶" }
+    answer: 0
+    hint: Which word did Bit see more times?
+    explain: Right! Bit guesses the word it saw most often.
+
+  - id: c3
+    kind: truefalse
+    picture: "🤖"
+    prompt: If a chatbot sounds very sure, its answer must be true.
+    answer: false
+    hint: Did the made-up facts sound sure too?
+    explain: Right! A chatbot can sound sure and still be wrong, so we check.
+
+  - id: c4
+    kind: choice
+    prompt: A chatbot tells you a fact for your school project. What should you do?
+    options:
+      - { text: Check it in a book or with a grown-up, emoji: "📚" }
+      - { text: Copy it without checking, emoji: "📋" }
+    answer: 0
+    hint: Chatbots can make things up.
+    explain: Yes! Checking facts is a smart thing to do.
+
+  - id: c5
+    kind: choice
+    prompt: A chatbot asks where you live. What should you do?
+    options:
+      - { text: "Don't tell, and ask a grown-up", emoji: "🙋" }
+      - { text: Type my address, emoji: "🏠" }
+      - { text: Keep chatting about it, emoji: "💬" }
+    answer: 0
+    hint: Where you live is private.
+    explain: Yes! Keep it private and tell a grown-up you trust.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What is a chatbot?
+      options:
+        - { text: A computer program you can chat with, emoji: "💬" }
+        - { text: A robot that eats chips, emoji: "🍟" }
+        - { text: A kind of cat, emoji: "🐱" }
+      answer: 0
+      hint: You talk to it by typing or speaking.
+      explain: Yes! A chatbot is a computer program that writes answers.
+
+    - id: q2
+      kind: truefalse
+      picture: "🔤"
+      prompt: A chatbot writes its answer one word at a time.
+      answer: true
+      hint: Think about how Bit made a story.
+      explain: Right! It guesses one word, then the next, then the next.
+
+    - id: q3
+      kind: choice
+      prompt: "Finish the pattern: Once upon a…"
+      options:
+        - { text: time, emoji: "⏰" }
+        - { text: shoe, emoji: "👟" }
+        - { text: pickle, emoji: "🥒" }
+      answer: 0
+      hint: Think of how lots of stories start.
+      explain: Yes! You know this pattern from lots of stories, just like a chatbot.
+
+    - id: q4
+      kind: truefalse
+      picture: "🤥"
+      prompt: Chatbots never make things up.
+      answer: false
+      hint: Remember the Moon made of cheese.
+      explain: Right! Chatbots can make things up, so we check their facts.
+
+    - id: q5
+      kind: order
+      prompt: How does a chatbot learn to write? Put the steps in order.
+      items:
+        - { text: Read lots of writing, emoji: "📚" }
+        - { text: Count which words come next, emoji: "🔢" }
+        - { text: Guess the next word, emoji: "➡️" }
+        - { text: Write an answer, emoji: "💬" }
+      hint: It needs to read before it can count.
+      explain: Yes! Read, count patterns, guess the next word, and write.
+
+    - id: q6
+      kind: sort
+      prompt: Is it a true fact or a made-up fact?
+      bins:
+        - { text: "True", emoji: "✅" }
+        - { text: Made up, emoji: "🦄" }
+      items:
+        - { text: Fish live in water, emoji: "🐟", bin: 0 }
+        - { text: The Sun is a star, emoji: "☀️", bin: 0 }
+        - { text: Cows can fly, emoji: "🐄", bin: 1 }
+        - { text: Snow is hot, emoji: "❄️", bin: 1 }
+      hint: Which ones would a book say are true?
+      explain: Right! Fish live in water and the Sun is a star. Cows can't fly, and snow is cold.
+
+    - id: q7
+      kind: choice
+      prompt: Where do a chatbot's words come from?
+      options:
+        - { text: Patterns in lots of writing, emoji: "📚" }
+        - { text: Its own feelings, emoji: "💖" }
+        - { text: Magic, emoji: "🪄" }
+      answer: 0
+      hint: What did Bit count?
+      explain: Yes! A chatbot uses word patterns it learned from lots of writing.
+
+    - id: q8
+      kind: truefalse
+      picture: "🧑‍🏫"
+      prompt: It is smart to check a chatbot's facts with a book or a grown-up.
+      answer: true
+      hint: Can a chatbot make a mistake?
+      explain: Right! Checking helps you find made-up facts.
+
+    - id: q9
+      kind: choice
+      prompt: After “happy”, Bit saw “birthday” 6 times and “banana” 1 time. Which word comes next?
+      options:
+        - { text: birthday, emoji: "🎂" }
+        - { text: banana, emoji: "🍌" }
+      answer: 0
+      hint: Bit picks the word it saw more often.
+      explain: Yes! Bit saw “birthday” the most, so that is its guess.
+
+    - id: q10
+      kind: truefalse
+      picture: "✍️"
+      prompt: Chatbots learned to write from lots of writing made by people.
+      answer: true
+      hint: Where did Bit's sentences come from?
+      explain: Right! People wrote the words that chatbots learn from.
+
+    - id: q11
+      kind: truefalse
+      picture: "💬"
+      prompt: A chatbot is made of code. It is not a real friend.
+      answer: true
+      hint: Remember how a chatbot picks its words.
+      explain: Right! It guesses words from patterns. It can be useful, but it is not a person.

@@ -1,0 +1,405 @@
+module: t2-l04
+intro: "Three ways machines learn, the simplest learning algorithm there is, and how a model rolls downhill to get better."
+summary: >-
+  Supervised, unsupervised and reinforcement learning; k-nearest neighbours; why we test on
+  data the model never saw; overfitting; and gradient descent, the "downhill" idea behind
+  nearly all modern AI training.
+
+grownups:
+  summary: >-
+    Covers the three main kinds of machine learning, k-nearest neighbours, train/test splits,
+    overfitting and gradient descent, each with a simulation to play with. Some light maths
+    (averages and squared distances) appears visually rather than as formulas.
+  discuss:
+    - What's the difference between memorising and understanding, for people and for machines?
+    - Where in your life do you learn by trial and error?
+  unplugged: >-
+    Play "hot and cold" with a blindfolded finder who only hears "warmer" or "colder". That
+    is gradient descent: small steps in whichever direction makes things better.
+
+job:
+  title: Machine Learning Engineer
+  icon: "🛠️"
+  text: ML engineers choose algorithms, prepare data, train models and, crucially, test them honestly on data they have never seen.
+
+lessons:
+  - id: l1
+    title: Three Ways to Learn
+    minutes: 12
+    words:
+      - { term: Supervised learning, text: "Learning from examples that come with the right answers (labels), like photos tagged cat or dog." }
+      - { term: Unsupervised learning, text: "Finding structure, such as groups, in data that has no labels." }
+      - { term: Reinforcement learning, text: "Learning by trial and error: an agent tries actions and gets rewards or penalties." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "How do you learn? Sometimes a teacher shows you the answers. Sometimes you notice patterns on your own. Sometimes you try things and see what happens."
+          - "Machines learn in the same three ways."
+      - type: concept
+        title: Supervised learning
+        emoji: "🏷️📸"
+        text: >-
+          The model learns from labelled examples: photos tagged "cat" or "dog", emails marked
+          "spam" or "not spam". Afterwards it predicts labels for new examples it has never seen.
+      - type: concept
+        title: Unsupervised learning
+        emoji: "🧩🔍"
+        text: >-
+          No labels at all. The model looks for structure by itself, for example grouping
+          shoppers with similar habits, or news stories about the same event.
+      - type: concept
+        title: Reinforcement learning
+        emoji: "🎮🏆"
+        text: >-
+          An agent takes actions and gets rewards or penalties, like points in a game. Over many
+          tries it learns which actions lead to the most reward.
+      - type: activity
+        component: SortGame
+        title: Which kind of learning?
+        instructions: Sort each example into supervised, unsupervised or reinforcement learning.
+        props:
+          bins:
+            - { text: Supervised, emoji: "🏷️" }
+            - { text: Unsupervised, emoji: "🧩" }
+            - { text: Reinforcement, emoji: "🎮" }
+          items:
+            - { text: Spotting spam from emails marked spam or not, emoji: "📧", bin: 0, why: "Every training email came with a label." }
+            - { text: "Grouping songs that sound alike, with no labels", emoji: "🎵", bin: 1, why: "It finds groups on its own." }
+            - { text: A robot dog gets points for staying upright, emoji: "🐕", bin: 2, why: "Trial and error, guided by rewards." }
+            - { text: Predicting house prices from past sales, emoji: "🏠", bin: 0, why: "Each past sale is an example with a known answer (the price)." }
+            - { text: Finding unusual patterns in bank payments, emoji: "💳", bin: 1, why: "It learns what normal looks like and flags the odd ones, often without labels." }
+            - { text: An AI learning a video game by maximising its score, emoji: "🕹️", bin: 2, why: "The score is the reward." }
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🐶"
+        text: Chatbots are trained in stages that use all three kinds, including reinforcement learning from human feedback, where people rate answers.
+      - type: celebrate
+        text: You know the three big ways machines learn.
+
+  - id: l2
+    title: Nearest Neighbours
+    minutes: 14
+    words:
+      - { term: k-nearest neighbours (k-NN), text: "Classifying a new point by a vote of the k closest training examples." }
+      - { term: Feature, text: "A measurable property of an example that a model uses, such as weight, colour or word count." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "A new kid joins your school. You don't know them yet, but they always hang out with the chess club…"
+          - "You'd probably guess they like chess. That's the idea behind one of the simplest learning algorithms."
+      - type: concept
+        title: k-nearest neighbours
+        emoji: "📍🗳️"
+        text: >-
+          To classify something new, k-NN finds the k most similar examples it has already seen
+          (its "nearest neighbours") and lets them vote. With k = 3, the three closest examples
+          decide.
+      - type: activity
+        component: KnnPlayground
+        title: The k-NN playground
+        instructions: Drag the "?" animal around, try different values of k, and add your own cats and dogs. Watch the decision map change.
+        props:
+          mode: explore
+      - type: concept
+        title: Choosing k
+        emoji: "⚖️"
+        text: >-
+          A small k follows every little bump in the data, even mistakes. A large k smooths
+          things out but can miss real detail. Choosing k is a trade-off.
+      - type: checkpoint
+        question: c2
+      - type: celebrate
+        text: You've built intuition for your first machine-learning algorithm.
+
+  - id: l3
+    title: Training vs Testing
+    minutes: 12
+    words:
+      - { term: Overfitting, text: "When a model memorises its training data, quirks and all, and does worse on new data." }
+      - { term: Test set, text: "Examples held back from training, used to check how well a model works on data it has never seen." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "If you memorise the answers to last year's test, you'll ace last year's test."
+          - "But will you pass this year's?"
+      - type: concept
+        title: Hold some data back
+        emoji: "✂️📊"
+        text: >-
+          To find out whether a model really learned, we split the data. The model trains on
+          most of it; then we test it on examples it has never seen. Only the test score tells
+          us how it will do in the real world.
+      - type: concept
+        title: Overfitting
+        emoji: "🧠📏"
+        text: >-
+          A model that fits its training data too perfectly, memorising noise and mistakes, often
+          does worse on new data. That's overfitting. A model that is too simple underfits: it
+          misses real patterns.
+      - type: activity
+        component: KnnPlayground
+        title: Find the best k
+        instructions: Try at least three values of k. Compare the training score with the test score. Which k would you trust?
+        props:
+          mode: testing
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🏁"
+        text: Many AI competitions keep their test data secret, so teams can't accidentally tune their models to it.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "A single accuracy score can hide unfairness. A model that is 95% accurate overall may be much worse for a group that was rare in its training data. Responsible teams test results for each group, not just the average, and keep testing after release."
+      - type: checkpoint
+        question: c5
+      - type: celebrate
+        text: You can spot overfitting, a skill real ML engineers use every day.
+
+  - id: l4
+    title: Learning by Going Downhill
+    minutes: 14
+    words:
+      - { term: Loss, text: "A number that measures how wrong a model's predictions are. Training tries to make it small." }
+      - { term: Gradient descent, text: "Improving a model step by step by nudging its settings in the direction that lowers the loss most." }
+      - { term: Learning rate, text: "How big each gradient descent step is. Too small is slow; too big overshoots the minimum." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "You're on a foggy mountain and want to reach the valley."
+          - "You can't see far, but you can feel which way the ground slopes. So you take a step downhill. Then another."
+      - type: concept
+        title: Measuring error
+        emoji: "📏🎯"
+        text: >-
+          To learn, a model needs a score for how wrong it is: the loss. For a line through some
+          points, a common loss is the average squared distance from each point to the line.
+      - type: concept
+        title: Gradient descent
+        emoji: "⛰️⚽"
+        text: >-
+          Gradient descent nudges the model's settings a little in whichever direction lowers
+          the loss, again and again. The learning rate sets the step size: too small is slow,
+          too big overshoots.
+      - type: activity
+        component: DownhillBall
+        title: Roll down the error valley
+        instructions: Fit the line by hand first. Then let the computer learn, and try all three learning rates.
+        props: {}
+      - type: checkpoint
+        question: c4
+      - type: reflect
+        prompt: Gradient descent only feels the slope right where it is standing. When might that get it stuck?
+      - type: didYouKnow
+        emoji: "🧮"
+        text: Large AI models are trained with versions of this same downhill idea, adjusting billions of settings at once.
+      - type: celebrate
+        text: You've seen how machines actually learn, one downhill step at a time.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: An app groups your photos into albums of similar faces, without you ever naming anyone. Which kind of learning is that?
+    options:
+      - { text: Supervised }
+      - { text: Unsupervised }
+      - { text: Reinforcement }
+    answer: 1
+    hint: Were there any labels?
+    explain: Grouping without labels is unsupervised learning (clustering).
+
+  - id: c2
+    kind: choice
+    prompt: With k = 1, the prediction depends on…
+    options:
+      - { text: Just the single closest example }
+      - { text: Every example equally }
+      - { text: The newest example }
+    answer: 0
+    hint: How many neighbours vote?
+    explain: With k = 1, the one closest example decides, so a single odd example can flip the answer.
+
+  - id: c3
+    kind: choice
+    prompt: Model A scores 100% on training data but 70% on test data. Model B scores 88% on training and 86% on test. Which would you trust on new data?
+    options:
+      - { text: Model A }
+      - { text: Model B }
+    answer: 1
+    hint: Which score predicts real-world performance?
+    explain: Model A has overfitted. Model B's test score is higher, and its two scores agree.
+
+  - id: c4
+    kind: choice
+    prompt: The ball keeps bouncing across the valley and never settles. What should you change?
+    options:
+      - { text: Make the learning rate smaller }
+      - { text: Make the learning rate bigger }
+      - { text: Delete some data }
+    answer: 0
+    hint: The steps are overshooting.
+    explain: A smaller learning rate takes smaller steps, so the ball stops jumping over the bottom.
+
+  - id: c5
+    kind: truefalse
+    prompt: If a model scores 95% on the whole test set, it must work equally well for every group of people.
+    answer: false
+    hint: An average can hide big differences.
+    explain: False. A model can be excellent for most people and poor for a smaller group. Check results group by group.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: Training a model on emails labelled "spam" or "not spam" is…
+      options:
+        - { text: Supervised learning }
+        - { text: Unsupervised learning }
+        - { text: Reinforcement learning }
+      answer: 0
+      hint: Are there labels?
+      explain: Labelled examples mean supervised learning.
+
+    - id: q2
+      kind: choice
+      prompt: A robot learns to walk by getting points for staying upright. That's…
+      options:
+        - { text: Supervised learning }
+        - { text: Unsupervised learning }
+        - { text: Reinforcement learning }
+      answer: 2
+      hint: Points are a kind of…
+      explain: Learning from rewards through trial and error is reinforcement learning.
+
+    - id: q3
+      kind: choice
+      prompt: In k-NN with k = 5, how is a new point classified?
+      options:
+        - { text: By a vote of its 5 nearest training examples }
+        - { text: By the 5 newest examples }
+        - { text: By flipping a coin 5 times }
+      answer: 0
+      hint: The key word is “nearest”.
+      explain: The 5 closest training examples vote.
+
+    - id: q4
+      kind: truefalse
+      prompt: A model that scores 100% on its training data is guaranteed to do well on new data.
+      answer: false
+      hint: Think about memorising last year's test.
+      explain: A perfect training score can be a sign of overfitting. Only the test score shows real-world performance.
+
+    - id: q5
+      kind: choice
+      prompt: Why do we keep a test set the model never trains on?
+      options:
+        - { text: "To check how well it handles new, unseen examples" }
+        - { text: To make training faster }
+        - { text: Because there is too much data }
+      answer: 0
+      hint: What does the real world give the model?
+      explain: The test set stands in for the real world, data the model hasn't seen.
+
+    - id: q6
+      kind: choice
+      prompt: What is "loss"?
+      options:
+        - { text: A score for how wrong the model's predictions are }
+        - { text: Data that got deleted }
+        - { text: When the model loses a game }
+      answer: 0
+      hint: Gradient descent tries to make it smaller.
+      explain: Loss measures error; training tries to reduce it.
+
+    - id: q7
+      kind: choice
+      prompt: During gradient descent, the loss jumps up and down wildly. The learning rate is probably…
+      options:
+        - { text: Too big }
+        - { text: Too small }
+        - { text: Exactly right }
+      answer: 0
+      hint: Remember the bouncing ball.
+      explain: Steps that are too big overshoot the bottom of the valley.
+
+    - id: q8
+      kind: multi
+      prompt: Which are signs of overfitting?
+      options:
+        - { text: "Great training score, poor test score" }
+        - { text: The model memorised noise in the data }
+        - { text: Similar training and test scores }
+        - { text: The model is too simple to fit anything }
+      answers: [0, 1]
+      hint: Overfitting means fitting the training data too closely.
+      explain: A big gap between training and test scores, and memorised noise, both point to overfitting.
+
+    - id: q9
+      kind: choice
+      prompt: Grouping customers by similar shopping habits, with no labels, is…
+      options:
+        - { text: Supervised learning }
+        - { text: Unsupervised learning }
+        - { text: Reinforcement learning }
+      answer: 1
+      hint: No labels at all.
+      explain: Finding groups without labels is unsupervised learning.
+
+    - id: q10
+      kind: order
+      prompt: Put the machine-learning workflow in order.
+      items:
+        - { text: Collect and label data }
+        - { text: Split into training and test sets }
+        - { text: Train the model }
+        - { text: Evaluate on the test set }
+      hint: You can't test before you train.
+      explain: Collect → split → train → evaluate on data the model never saw.
+
+    - id: q11
+      kind: choice
+      prompt: A face-recognition model is 98% accurate overall but much less accurate for people with darker skin. What is the most likely cause?
+      options:
+        - Too few examples of those faces in the training data
+        - The learning rate was too small
+        - The test set was too large
+      answer: 0
+      hint: Models learn what they are shown.
+      explain: Right. Under-represented groups get fewer examples, so the model learns them less well. Real audits have found exactly this gap.
+
+    - id: q12
+      kind: choice
+      prompt: What does the learning rate control in gradient descent?
+      options:
+        - How big each step downhill is
+        - How many examples are in the test set
+        - How many neighbours k-NN uses
+      answer: 0
+      hint: Think about the ball rolling in the error valley.
+      explain: Right. Too small and training crawls; too big and it overshoots the minimum.
+
+    - id: q13
+      kind: truefalse
+      prompt: Unsupervised learning needs every example to come with a correct label.
+      answer: false
+      hint: What does "unsupervised" mean?
+      explain: False. Unsupervised learning finds structure, like groups, in data that has no labels.
+
+    - id: q14
+      kind: choice
+      prompt: Your k-NN model scores 62% on new data with k = 1 and 88% with k = 7. What does that suggest?
+      options:
+        - k = 1 was overfitting to noisy training points
+        - k = 7 is memorising the training data
+        - The test set must be broken
+      answer: 0
+      hint: With k = 1, a single odd point decides the answer.
+      explain: Right. A larger k averages over neighbours, so one noisy example can't flip the prediction.

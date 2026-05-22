@@ -1,0 +1,124 @@
+# Tier 1 — Explorers (ages 7–10): the 12 Worlds of the adventure map.
+# Worlds 1–5 open in order, 6–11 in any order after World 5, and 12 comes last.
+# A World appears as "coming soon" until it has a content file in this folder.
+
+modules:
+  - id: t1-w01
+    number: 1
+    title: Hello, AI!
+    subtitle: Meet AI and find it all around you
+    icon: "👋"
+    color: "#5B5BD6"
+    bigIdeas: [S, R]
+    badge: { name: AI Spotter, icon: "🔍" }
+    prereqs: []
+
+  - id: t1-w02
+    number: 2
+    title: Robot Recipes
+    subtitle: Computers follow exact steps
+    icon: "🧩"
+    color: "#FF7A59"
+    bigIdeas: [R]
+    badge: { name: Instruction Ace, icon: "🧭" }
+    prereqs: [t1-w01]
+
+  - id: t1-w03
+    number: 3
+    title: How AI Sees
+    subtitle: Pixels, shapes and patterns
+    icon: "👀"
+    color: "#3FB8E8"
+    bigIdeas: [P]
+    badge: { name: Super Sight, icon: "🔭" }
+    prereqs: [t1-w02]
+
+  - id: t1-w04
+    number: 4
+    title: How AI Hears & Talks
+    subtitle: Sound waves, wake words and voices
+    icon: "👂"
+    color: "#9B6BFF"
+    bigIdeas: [P, N]
+    badge: { name: Super Ears, icon: "🎧" }
+    prereqs: [t1-w03]
+
+  - id: t1-w05
+    number: 5
+    title: Teach the Robot
+    subtitle: AI learns from examples
+    icon: "🍎"
+    color: "#2BB673"
+    bigIdeas: [L]
+    badge: { name: Robot Teacher, icon: "🎓" }
+    prereqs: [t1-w04]
+
+  - id: t1-w06
+    number: 6
+    title: Oops! AI Mistakes
+    subtitle: Missing examples cause mistakes
+    icon: "🙈"
+    color: "#FF6B8B"
+    bigIdeas: [L, S]
+    badge: { name: Fairness Fixer, icon: "⚖️" }
+    prereqs: [t1-w05]
+
+  - id: t1-w07
+    number: 7
+    title: Chatting with Computers
+    subtitle: How chatbots guess the next word
+    icon: "💬"
+    color: "#14B8A6"
+    bigIdeas: [N]
+    badge: { name: Word Wizard, icon: "🪄" }
+    prereqs: [t1-w05]
+
+  - id: t1-w08
+    number: 8
+    title: AI the Artist
+    subtitle: Making new pictures and music
+    icon: "🎨"
+    color: "#F59E0B"
+    bigIdeas: [L, S]
+    badge: { name: Creative Spark, icon: "✨" }
+    prereqs: [t1-w05]
+
+  - id: t1-w09
+    number: 9
+    title: Robots in the Real World
+    subtitle: Sense, think, act
+    icon: "🛰️"
+    color: "#84CC16"
+    bigIdeas: [P, R]
+    badge: { name: Robot Engineer, icon: "🔧" }
+    prereqs: [t1-w05]
+
+  - id: t1-w10
+    number: 10
+    title: Why Did It Pick That?
+    subtitle: How apps guess what you'll like
+    icon: "🎬"
+    color: "#D946EF"
+    bigIdeas: [L, S]
+    badge: { name: Choice Champion, icon: "🏅" }
+    prereqs: [t1-w05]
+
+  - id: t1-w11
+    number: 11
+    title: Smart & Safe with AI
+    subtitle: Privacy, fakes and kindness
+    icon: "🛡️"
+    color: "#3B82F6"
+    bigIdeas: [S]
+    badge: { name: Safety Star, icon: "⭐" }
+    prereqs: [t1-w05]
+
+  - id: t1-w12
+    number: 12
+    title: AI Today & Tomorrow
+    subtitle: AI helpers, and the future you'll shape
+    icon: "🌍"
+    color: "#EAB308"
+    bigIdeas: [S]
+    badge: { name: Future Builder, icon: "🚀" }
+    prereqs: [t1-w06, t1-w07, t1-w08, t1-w09, t1-w10, t1-w11]
