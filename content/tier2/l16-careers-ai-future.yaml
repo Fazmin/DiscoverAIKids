@@ -1,0 +1,517 @@
+module: t2-l16
+intro: "Who builds AI, how is it changing work, and where could you fit in?"
+summary: >-
+  Seven kinds of AI job seen through day-in-the-life scenarios, an honest look at how AI
+  changes other jobs (some tasks shrink, many jobs change, new ones appear), and a personal
+  learning path of skills you can start building now.
+
+grownups:
+  summary: >-
+    Introduces real AI roles (machine learning engineer, data scientist, robotics engineer,
+    AI safety researcher, AI ethicist, product designer and policy maker) through scenario
+    cards with no right answers. It then looks honestly at how technology changes work:
+    history shows some tasks shrinking, many jobs changing and new kinds of work appearing,
+    and economists disagree about how fast AI will change things. Students finish by
+    building a printable learning path of skills and first steps. The framing is hopeful
+    and about choices, and nothing asks for personal details.
+  discuss:
+    - Think of a job someone in our family does. Which of its tasks could AI help with, and which need a person?
+    - What's one skill you'd like to get better at this year, and how could we help?
+  unplugged: >-
+    Interview a grown-up about their job: which tasks fill their day, which have changed
+    since they started, and what they wish they had learned at your age. Then draw their
+    job as a "bundle of tasks" and circle the ones AI might help with.
+
+job:
+  title: AI Product Manager
+  icon: "🧭"
+  text: They decide what an AI product should do and who it is for, and bring engineers, designers and safety experts together to build it. Much of their time is spent listening to users.
+
+badges:
+  - id: role-explorer
+    name: Role Explorer
+    description: Read about all seven roles in Career Quest.
+    icon: "🔎"
+    color: "#EAB308"
+    category: skill
+    rule: { type: activityMax, activity: CareerQuest, metric: explored, atLeast: 7 }
+
+lessons:
+  - id: l1
+    title: Who Builds AI?
+    minutes: 12
+    words:
+      - { term: Interdisciplinary team, text: "A team that mixes people from different fields, like engineering, design, law and science. Together they can solve problems none of them could solve alone." }
+      - { term: Prototype, text: "An early, rough version of an idea, built quickly so that it can be tested and improved." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Behind every AI system is a team of people. Many of them aren't who you'd picture when you hear the words AI job."
+          - "Let's spend a few workdays with them."
+      - type: concept
+        title: Many kinds of AI work
+        emoji: "🧑‍💻🧑‍⚖️"
+        text: >-
+          Building AI takes more than coders. Machine learning engineers train and test models,
+          data scientists question the data and robotics engineers build machines that move.
+          Safety researchers and ethicists look for harms, product designers make AI useful and
+          clear, and policy makers help write the rules. Most AI projects are built by
+          interdisciplinary teams.
+      - type: activity
+        component: CareerQuest
+        title: Career Quest
+        instructions: "Seven workdays, seven situations. In each one, choose what you'd most like to do. There are no wrong answers: your choices show which roles fit your interests."
+        props:
+          roles:
+            - id: mle
+              title: Machine learning engineer
+              emoji: "🛠️"
+              text: They build, train and test AI models, and make them work reliably inside real apps. Expect lots of coding, experiments and debugging.
+              day: "Preparing a dataset, starting a training run, and working out why accuracy suddenly dropped."
+              paths: "Many studied computer science, maths or engineering. Some taught themselves to code first."
+            - id: ds
+              title: Data scientist
+              emoji: "📊"
+              text: They ask questions of data, check whether it can be trusted, and explain what it shows with charts and statistics.
+              day: "Spotting gaps in a dataset, testing a hunch with statistics, and presenting results to the team."
+              paths: "Many studied maths, statistics, a science or economics."
+            - id: robo
+              title: Robotics engineer
+              emoji: "🦾"
+              text: They design machines that sense and move in the real world, from motors and sensors to the software that controls them.
+              day: "Testing a gripper, fixing a sensor, and trying a robot in a simulation before the real thing."
+              paths: "Many studied mechanical, electrical or computer engineering."
+            - id: safety
+              title: AI safety researcher
+              emoji: "🦺"
+              text: They test AI systems for harmful or unexpected behaviour and invent ways to make them more reliable and honest. The job is part scientist, part detective.
+              day: "Red-teaming a new model, writing up what went wrong, and testing a fix."
+              paths: "Many studied computer science, maths or a science. Some come from philosophy or psychology."
+            - id: ethics
+              title: AI ethicist
+              emoji: "⚖️"
+              text: They ask who an AI system could help or harm, and work with teams to make it fairer, more private and more accountable.
+              day: "Reviewing a project plan, talking to people it will affect, and recommending changes."
+              paths: "Many studied philosophy, law, social science or computer science."
+            - id: design
+              title: Product designer
+              emoji: "🎨"
+              text: They work out what people really need, and design how an AI app looks, behaves and explains itself.
+              day: "Interviewing users, sketching screens, and testing a prototype to see what confuses people."
+              paths: "Many studied design, psychology or computing."
+            - id: policy
+              title: Policy maker
+              emoji: "🏛️"
+              text: They help write the rules for AI in governments and organisations, by researching options, listening to experts and the public, and weighing trade-offs.
+              day: "Reading research, meeting experts and members of the public, and drafting a clear briefing."
+              paths: "Many studied law, politics, economics or a science."
+          cards:
+            - emoji: "🐦"
+              scene: Your team's bird-spotting app works brilliantly in daylight but keeps getting night-time photos wrong. Users are posting complaints.
+              choices:
+                - { text: Count how many night photos were in the training data, role: ds }
+                - { text: "Show users a clear “not sure” message when it's too dark", role: design }
+                - { text: Retrain the model with new night photos and test it again, role: mle }
+            - emoji: "🏥"
+              scene: A hospital wants a robot that carries medicines along busy corridors, past patients, beds and visitors. You're on the project team.
+              choices:
+                - { text: Choose its sensors and test that it always stops for people, role: robo }
+                - { text: Check that patients agree before its cameras record them, role: ethics }
+                - { text: Work out who is responsible if the robot bumps into someone, role: policy }
+            - emoji: "💬"
+              scene: Your company's chatbot sometimes invents confident answers. It launches to millions of people next month.
+              choices:
+                - { text: "Try hard to make it fail, then report every weakness", role: safety }
+                - { text: "Measure how often it's wrong on 1,000 real questions", role: ds }
+                - { text: Make its answers easier to check with sources and warnings, role: design }
+            - emoji: "🏙️"
+              scene: A city plans to use AI to decide which streets get repaired first, using road sensors and complaints from residents.
+              choices:
+                - { text: Train and tune the model that ranks the streets, role: mle }
+                - { text: Check whether areas that complain less would be left behind, role: ethics }
+                - { text: Write the city's rules for explaining decisions and hearing appeals, role: policy }
+            - emoji: "🍓"
+              scene: A farm wants a machine that picks ripe strawberries without squashing them.
+              choices:
+                - { text: Train a vision model to tell ripe berries from unripe ones, role: mle }
+                - { text: Build a soft gripper and test it on hundreds of berries, role: robo }
+                - { text: "Ask how the change will affect the pickers' jobs, and how to share the benefits", role: ethics }
+            - emoji: "🖥️"
+              scene: A new AI agent can plan and carry out tasks on a computer by itself. Before it's released, the team asks for your help.
+              choices:
+                - { text: Advise lawmakers on rules for AI that acts on its own, role: policy }
+                - { text: Test whether it ever takes risky actions nobody asked for, role: safety }
+                - { text: Design clear Allow and Deny screens so people stay in control, role: design }
+            - emoji: "🧪"
+              scene: A research team is building an AI that suggests new chemicals for medicines and materials.
+              choices:
+                - { text: Build a robot lab arm that mixes and tests the chemicals, role: robo }
+                - { text: Compare the AI's suggestions with real lab results, role: ds }
+                - { text: "Test whether it could help someone make something dangerous, and block that", role: safety }
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🎓"
+        text: Many AI ethicists and policy advisers studied philosophy, law or social science rather than computer science. AI teams need many kinds of thinkers.
+      - type: reflect
+        prompt: Which AI role surprised you most, and why?
+      - type: celebrate
+        text: You've met seven kinds of people who build and shape AI.
+
+  - id: l2
+    title: How AI Changes Work
+    minutes: 12
+    words:
+      - { term: Augmentation, text: "When technology helps a person do a task better or faster, rather than doing the whole task instead of them." }
+      - { term: AI exposure, text: "How many of a job's tasks AI could help with or do. High exposure can mean that a job changes, not that it disappears." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In 1950, hundreds of thousands of people in the US worked as telephone operators. They connected calls by hand."
+          - "Today that job has almost vanished, yet many new jobs grew up around phones and the internet. How does that happen?"
+      - type: concept
+        title: Jobs are bundles of tasks
+        emoji: "🧺"
+        text: >-
+          A job is a bundle of tasks. New technology usually changes tasks first: some shrink,
+          some grow and new ones appear. Over time, whole new kinds of work emerge. One study
+          found that about 6 in 10 US workers in 2018 had kinds of jobs that did not exist in 1940.
+      - type: activity
+        component: SortGame
+        title: Shrank, changed or new?
+        instructions: Sort each job by what mostly happened to it when new technology arrived.
+        props:
+          bins:
+            - { text: Shrank a lot, emoji: "📉" }
+            - { text: Changed, emoji: "🔄" }
+            - { text: Brand new, emoji: "🌱" }
+          items:
+            - { text: Telephone switchboard operator, emoji: "☎️", bin: 0, why: "Automatic exchanges took over connecting calls, so this job almost disappeared." }
+            - { text: Office typist, emoji: "⌨️", bin: 0, why: "Once people typed their own documents on computers, far fewer typists were needed." }
+            - { text: Street lamplighter, emoji: "🏮", bin: 0, why: "Electric street lights switch on by themselves." }
+            - { text: Bank teller after cash machines, emoji: "🏦", bin: 1, why: "For decades, teller numbers kept growing. The job moved from handing out cash to helping customers." }
+            - { text: Accountant after spreadsheets, emoji: "🧮", bin: 1, why: "Spreadsheets took over hand calculations, so accountants spent more time on analysis and advice." }
+            - { text: Doctor who reads scans with AI's help, emoji: "🩻", bin: 1, why: "AI can flag spots worth checking. The doctor still decides and talks with the patient." }
+            - { text: App developer, emoji: "📱", bin: 2, why: "Smartphone apps barely existed before about 2008. Now millions of people build them." }
+            - { text: Data labeller for AI, emoji: "🏷️", bin: 2, why: "Training AI needs labelled examples, and that created a new kind of work." }
+            - { text: AI safety researcher, emoji: "🦺", bin: 2, why: "As AI grew more capable, a whole new research field grew up to make it safe." }
+      - type: checkpoint
+        question: c2
+      - type: concept
+        title: AI at work today
+        emoji: "🤝🤖"
+        text: >-
+          AI tools can now draft writing, write code, sum up documents and analyse images. In one
+          large study, support workers using an AI helper solved about 14% more problems per hour,
+          and newer workers gained the most. Other studies find smaller or mixed effects, and AI's
+          mistakes still need checking. Economists disagree about how fast AI will change jobs,
+          and which ones.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        text: >-
+          In 2018, news reports said a large company had dropped an experimental AI for sorting
+          job applications. It had learned from ten years of mostly male hires, and it marked
+          down applications that mentioned women's teams or colleges. If AI helps decide who gets
+          a job, who could be harmed, and who should check it?
+      - type: checkpoint
+        question: c3
+      - type: celebrate
+        text: You can explain how technology reshapes work, honestly and without panic.
+
+  - id: l3
+    title: Your Learning Path
+    minutes: 14
+    words:
+      - { term: AI literacy, text: "Knowing how AI works, what it can and can't do, and how to use it wisely, honestly and safely." }
+      - { term: Transferable skill, text: "A skill that is useful in many different jobs, such as clear writing, teamwork or problem-solving." }
+    steps:
+      - type: story
+        mood: cheer
+        lines:
+          - "Nobody knows exactly which jobs will exist when you're 25."
+          - "That's not a reason to worry. It means there's room for people who keep learning, and you've already started."
+      - type: concept
+        title: Skills that last
+        emoji: "🧰🌱"
+        text: >-
+          Tools change fast, but some skills keep their value: maths and logic, clear writing,
+          asking good questions, teamwork and judging whether information can be trusted. AI
+          literacy, knowing how AI works and where it fails, is becoming useful in almost every
+          job. You've been building it in these Labs.
+      - type: activity
+        component: SkillMap
+        title: Your Skill Map
+        instructions: Pick what you're into, choose skills to grow and pick a first step for each. Then look at your map, and print it if you like.
+        props:
+          everyone: ai
+          minSkills: 3
+          maxSkills: 5
+          maxInterests: 3
+          interests:
+            - { id: build, text: Building and fixing things, emoji: "🔧", skills: [maths, coding, science], roles: [Robotics engineer, Machine learning engineer] }
+            - { id: puzzles, text: Puzzles and maths, emoji: "🧩", skills: [maths, coding], roles: [Data scientist, Machine learning engineer, AI safety researcher] }
+            - { id: writing, text: Writing and stories, emoji: "✍️", skills: [writing, communication], roles: [Policy maker, AI ethicist, Product designer] }
+            - { id: art, text: Art and design, emoji: "🎨", skills: [design, communication], roles: [Product designer] }
+            - { id: people, text: Helping people, emoji: "🤝", skills: [communication, ethics], roles: [Product designer, AI ethicist, Policy maker] }
+            - { id: nature, text: Nature and science, emoji: "🔬", skills: [science, maths], roles: [Data scientist, Robotics engineer] }
+            - { id: fairness, text: Fairness and big questions, emoji: "⚖️", skills: [ethics, writing], roles: [AI ethicist, Policy maker, AI safety researcher] }
+            - { id: games, text: Games and coding, emoji: "🎮", skills: [coding, maths], roles: [Machine learning engineer, Data scientist] }
+          skills:
+            - id: maths
+              text: Maths
+              emoji: "➗"
+              why: The language AI models are built in.
+              steps: [Try a few puzzle problems each week, Learn how averages and graphs can mislead, Join a maths club or challenge]
+            - id: coding
+              text: Coding
+              emoji: "💻"
+              why: Turns your ideas into working programs.
+              steps: [Finish a block-coding project, Make a small game in a text language, Join a coding club]
+            - id: writing
+              text: Writing
+              emoji: "✍️"
+              why: Clear writing is clear thinking.
+              steps: [Keep a short learning journal, Write an explainer about how something works, Enter a writing competition]
+            - id: ethics
+              text: Ethics
+              emoji: "⚖️"
+              why: "Asking “should we?”, not just “can we?”"
+              steps: [Debate a tech question with family or friends, List who a tech decision in the news affects, Join a debate club]
+            - id: design
+              text: Design
+              emoji: "🎨"
+              why: Makes technology useful and clear.
+              steps: [Sketch an app idea and test it on a friend, Redesign something confusing, Make a poster that explains an idea]
+            - id: science
+              text: A science
+              emoji: "🔬"
+              why: AI helps every science, and needs people who know one.
+              steps: [Do a home experiment and record the data, Find out how AI is used in one science, Visit a science fair or museum]
+            - id: communication
+              text: Communication
+              emoji: "🗣️"
+              why: Teams need people who explain and listen.
+              steps: [Explain something you learned to a younger kid, Give a short talk in class, Interview a grown-up about their job]
+            - id: ai
+              text: AI literacy
+              emoji: "🧭"
+              why: Useful in almost every job now.
+              steps: [Check an AI answer against a trusted source, Spot AI in an app and ask how it learned, Finish the Innovator Labs]
+      - type: checkpoint
+        question: c4
+      - type: concept
+        title: You can start now
+        emoji: "🚀"
+        text: >-
+          You don't need to wait for university. Coding clubs, maths challenges, science fairs,
+          debate teams and making things at home all count, and so does finishing these Labs.
+          Small, regular steps add up over the years. And your plan can change as often as your
+          interests do.
+      - type: reflect
+        prompt: What is one small step from your skill map that you could try this month?
+      - type: celebrate
+        text: You've mapped a path into your AI future. It's yours to change any time.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: A chatbot keeps giving confident wrong answers about medicines. Whose main job is to test for problems like this before release?
+    options:
+      - { text: An AI safety researcher }
+      - { text: A robotics engineer }
+      - { text: A policy maker }
+    answer: 0
+    hint: Who looks for harmful or unexpected behaviour?
+    explain: Yes! Safety researchers red-team systems and test for harmful behaviour. Designers and policy makers help too, in different ways.
+
+  - id: c2
+    kind: choice
+    prompt: After cash machines arrived, what mostly happened to bank tellers' work over the next few decades?
+    options:
+      - { text: "It changed, with fewer cash tasks and more helping customers" }
+      - { text: The job vanished almost overnight }
+      - { text: Nothing about it changed }
+    answer: 0
+    hint: Think of a job as a bundle of tasks.
+    explain: Right! Machines took over handing out cash, and tellers did more advice and customer help. For years their numbers even grew.
+
+  - id: c3
+    kind: choice
+    prompt: An AI helps a company shortlist job applicants. Which plan does most to keep it fair?
+    options:
+      - { text: Check its results for different groups of applicants and let people appeal }
+      - { text: "Trust it, because computers can't be biased" }
+      - { text: Keep how it works secret from everyone }
+    answer: 0
+    hint: An AI can learn unfair patterns from past data.
+    explain: Yes! Checking results by group and keeping a way to appeal can catch unfair patterns that the AI learned from past decisions.
+
+  - id: c4
+    kind: multi
+    prompt: Which of these skills would help in almost any AI-related job?
+    options:
+      - { text: Explaining your ideas clearly }
+      - { text: Checking whether information can be trusted }
+      - { text: Memorising the names of this year's AI apps }
+      - { text: Working well in a team }
+    answers: [0, 1, 3]
+    hint: Which skills still matter when the tools change?
+    explain: Yes! Clear communication, checking information and teamwork travel with you. App names change every year.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: Which role mainly trains, tests and improves AI models, and gets them working inside real apps?
+      options:
+        - { text: Machine learning engineer }
+        - { text: Policy maker }
+        - { text: AI ethicist }
+      answer: 0
+      hint: Think about coding, experiments and debugging.
+      explain: Right! Machine learning engineers build, train and test models and make them work reliably.
+
+    - id: q2
+      kind: choice
+      prompt: A team needs someone to find out whether its dataset is missing whole groups of people, and to explain the results with charts. Who?
+      options:
+        - { text: A data scientist }
+        - { text: A robotics engineer }
+        - { text: A product designer }
+      answer: 0
+      hint: Who asks questions of the data?
+      explain: Yes! Data scientists check whether data can be trusted and explain what it shows.
+
+    - id: q3
+      kind: choice
+      prompt: Who designs machines that sense and move in the real world, like a strawberry-picking arm?
+      options:
+        - { text: A robotics engineer }
+        - { text: A data scientist }
+        - { text: A policy maker }
+      answer: 0
+      hint: Motors, sensors and grippers.
+      explain: Right! Robotics engineers design the hardware and the software that controls it.
+
+    - id: q4
+      kind: choice
+      prompt: Which role focuses on who an AI system could help or harm, and on making it fairer?
+      options:
+        - { text: An AI ethicist }
+        - { text: A robotics engineer }
+        - { text: A data labeller }
+      answer: 0
+      hint: Fairness, privacy and accountability.
+      explain: Yes! AI ethicists ask who is affected and work with teams to make systems fairer and more accountable.
+
+    - id: q5
+      kind: truefalse
+      prompt: To work in AI, you have to be a computer programmer.
+      answer: false
+      hint: Remember the seven roles in Career Quest.
+      explain: Right, that's false. AI teams also need designers, ethicists, policy makers, scientists and good communicators.
+
+    - id: q6
+      kind: choice
+      prompt: A product designer working on an AI app would most likely…
+      options:
+        - { text: Interview users and test a prototype of how the app explains its answers }
+        - { text: "Write the country's AI laws" }
+        - { text: "Build the robot's motors" }
+      answer: 0
+      hint: Designers start with what people need.
+      explain: Yes! Designers talk to users, sketch, build prototypes and test them.
+
+    - id: q7
+      kind: choice
+      prompt: What does a policy maker do in AI?
+      options:
+        - { text: "Helps write fair, workable rules after listening to experts and the public" }
+        - { text: Trains models on graphics chips }
+        - { text: Labels photos for training }
+      answer: 0
+      hint: Rules, trade-offs and public input.
+      explain: Right! Policy makers research options, listen widely and weigh trade-offs when writing rules.
+
+    - id: q8
+      kind: sort
+      prompt: Sort these jobs. Did new technology mostly shrink them, or create them?
+      bins:
+        - { text: Shrank }
+        - { text: Created }
+      items:
+        - { text: Switchboard operator, bin: 0 }
+        - { text: Office typist, bin: 0 }
+        - { text: App developer, bin: 1 }
+        - { text: Data labeller, bin: 1 }
+      hint: Which jobs existed before computers and smartphones?
+      explain: Automatic exchanges and computers shrank switchboard and typing jobs. Smartphones and AI created app developers and data labellers.
+
+    - id: q9
+      kind: truefalse
+      prompt: New technology usually changes some of the tasks in a job before it changes whole jobs.
+      answer: true
+      hint: A job is a bundle of tasks.
+      explain: Right! Technology tends to take over or help with particular tasks first, and jobs change shape around them.
+
+    - id: q10
+      kind: choice
+      prompt: In the large study of customer-support workers using an AI helper, who gained the most?
+      options:
+        - { text: "Newer, less experienced workers" }
+        - { text: Only the managers }
+        - { text: "Nobody, because work slowed down" }
+      answer: 0
+      hint: The AI shared what the best workers did.
+      explain: Yes! On average, workers solved about 14% more problems per hour, and newer workers improved most.
+
+    - id: q11
+      kind: multi
+      prompt: Which are honest statements about AI and jobs?
+      options:
+        - { text: Some tasks will shrink }
+        - { text: New kinds of jobs are likely to appear }
+        - { text: "Economists know exactly which jobs will disappear, and when" }
+        - { text: Many jobs will change rather than vanish }
+      answers: [0, 1, 3]
+      hint: What do economists agree on, and what do they still debate?
+      explain: Right! Tasks shrink, jobs change and new work appears, but nobody knows exactly how fast or which jobs.
+
+    - id: q12
+      kind: choice
+      prompt: What does "augmentation" mean when people talk about AI and work?
+      options:
+        - { text: Technology helping a person do a task better or faster }
+        - { text: Technology replacing every worker }
+        - { text: Making a model bigger }
+      answer: 0
+      hint: The person is still doing the task.
+      explain: Yes! Augmentation means AI helps people work, rather than doing the whole task for them.
+
+    - id: q13
+      kind: choice
+      prompt: A company's hiring AI learned from years of mostly male hires. What is the most likely problem?
+      options:
+        - { text: It may unfairly mark down women who apply }
+        - { text: It will run too slowly }
+        - { text: It will refuse to choose anyone }
+      answer: 0
+      hint: A model copies the patterns in its training data.
+      explain: Right! Biased past decisions become biased patterns. That's why hiring AI needs checking by group, and a way to appeal.
+
+    - id: q14
+      kind: multi
+      prompt: Which of these are good first steps toward an AI career, at your age?
+      options:
+        - { text: Joining a coding or maths club }
+        - { text: Practising explaining ideas clearly }
+        - { text: Checking AI answers against trusted sources }
+        - { text: Waiting until university to learn anything }
+      answers: [0, 1, 2]
+      hint: Small steps now all count.
+      explain: Yes! Clubs, communication and AI literacy are all great starts. You don't need to wait.

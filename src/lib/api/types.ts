@@ -33,6 +33,7 @@ export type { Profile } from './bindings/Profile';
 export type { ProfilePatch } from './bindings/ProfilePatch';
 export type { ProfileSettings } from './bindings/ProfileSettings';
 export type { ProfileSummary } from './bindings/ProfileSummary';
+export type { Project } from './bindings/Project';
 export type { QuestionView } from './bindings/QuestionView';
 export type { QuestionViewBody } from './bindings/QuestionViewBody';
 export type { QuizCard } from './bindings/QuizCard';

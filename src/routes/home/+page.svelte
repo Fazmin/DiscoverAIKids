@@ -50,10 +50,12 @@
   const quizLabel = $derived(quizReady ? (quizReady.number <= 12 && map?.tier === 1 ? `World ${quizReady.number}` : `Lab ${String(quizReady.number).padStart(2, '0')}`) : '');
   const core = $derived(map?.modules.filter((m) => m.kind === 'core' || m.kind === 'capstone') ?? []);
   const electives = $derived(map?.modules.filter((m) => m.kind === 'elective') ?? []);
+  const electivesMastered = $derived(map?.modules.filter((m) => m.kind === 'elective' && m.status === 'mastered').length ?? 0);
   const electivesDone = $derived(electives.filter((m) => m.status === 'completed' || m.status === 'mastered').length);
 </script>
 
 {#if profile && map}
+  {#if map.tier === 2 && profile.avatar.map}<div class="backdrop {profile.avatar.map}" aria-hidden="true"></div>{/if}
   <div class="page">
     <AppHeader xp={map.xp} />
 
@@ -150,6 +152,10 @@
             <span class="big">{map.badgesEarned}</span>
             <a href="/badges" class="small">Open trophy case →</a>
           </div>
+          <a class="stat cert-stat" href="/graduation">
+            <span class="eyebrow">Innovator Certificate</span>
+            <span class="small">{map.modules.filter((m) => m.kind === 'core' && m.status === 'mastered').length} of {map.modules.filter((m) => m.kind === 'core').length} core · {electivesMastered} of 3 electives · capstone {map.modules.find((m) => m.kind === 'capstone')?.status === 'mastered' ? '✓' : 'to do'} →</span>
+          </a>
           {#if due > 0}
             <a class="stat review-stat" href="/review">
               <span class="eyebrow"><Icon name="bolt" size={14} /> Memory Boost</span>
@@ -183,6 +189,31 @@
 {/if}
 
 <style>
+  /* Innovators' unlockable mission-control backdrops (Bit's workshop). */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .backdrop-blueprint {
+    background:
+      linear-gradient(color-mix(in srgb, #3fb8e8 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, color-mix(in srgb, #3fb8e8 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px,
+      color-mix(in srgb, #1d4f91 12%, var(--bg));
+  }
+  .backdrop-circuit {
+    background:
+      repeating-linear-gradient(90deg, transparent 0 58px, color-mix(in srgb, #2bb673 18%, transparent) 58px 60px),
+      repeating-linear-gradient(0deg, transparent 0 74px, color-mix(in srgb, #2bb673 12%, transparent) 74px 76px),
+      color-mix(in srgb, #0f3d2e 10%, var(--bg));
+  }
+  .backdrop-night {
+    background:
+      radial-gradient(60% 50% at 80% 0%, rgb(143 140 255 / 0.25), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgb(63 184 232 / 0.18), transparent 70%),
+      color-mix(in srgb, #141a3a 14%, var(--bg));
+  }
   .hero {
     display: flex;
     align-items: center;
@@ -308,6 +339,7 @@
     background: linear-gradient(90deg, #eab308, var(--coral));
     border-radius: inherit;
   }
+  .cert-stat,
   .review-stat {
     grid-column: 1 / -1;
     color: inherit;

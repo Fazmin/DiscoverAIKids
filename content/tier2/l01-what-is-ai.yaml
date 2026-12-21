@@ -176,6 +176,13 @@ lessons:
       - type: didYouKnow
         emoji: "🧾"
         text: Many banks still combine learned fraud detectors with strict hand-written rules, because rules are easy to audit.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "AI is built, tested and switched on by people and organisations, so responsibility stays with people. When an AI tool makes a harmful mistake, like a wrong medical flag or an unfair rejection, ask who chose the data, who tested it, and who decided to use it. \"The computer did it\" is never the whole answer."
+      - type: checkpoint
+        question: c4
       - type: celebrate
         text: You can tell rule-based systems from learning systems.
 
@@ -213,6 +220,17 @@ checkpoints:
     answer: 1
     hint: Which approach can learn new patterns from fresh examples?
     explain: A learning system can be retrained on new examples, though simple rules still help with clear-cut cases.
+
+  - id: c4
+    kind: choice
+    prompt: A school's AI tool wrongly flags a student's essay as copied. Who is responsible for putting it right?
+    options:
+      - The people who chose, tested and use the tool
+      - Nobody, because computers make mistakes
+      - The student who wrote the essay
+    answer: 0
+    hint: Think about who decided to use the tool, and how.
+    explain: Right. The school chose the tool and acts on its output, so people must check flags and fix mistakes. A tool can't be held responsible.
 
 quiz:
   show: 7
@@ -323,3 +341,44 @@ quiz:
       answer: 0
       hint: Think of AlphaFold.
       explain: AlphaFold's protein-structure predictions help biologists around the world.
+
+    - id: q11
+      kind: choice
+      prompt: An AI hiring tool rejects many applicants from one town. Which question matters most first?
+      options:
+        - What data was it trained on, and was it tested for each group?
+        - How fast does the tool run?
+        - Which programming language was it written in?
+      answer: 0
+      hint: Unfair patterns usually come from data and testing.
+      explain: Right. Skewed training data and testing only the average are the usual causes. Responsible teams test results for different groups before and after launch.
+
+    - id: q12
+      kind: truefalse
+      prompt: Most modern AI systems learn patterns from data instead of following only rules a programmer wrote by hand.
+      answer: true
+      hint: Think about how image recognition and chatbots are built today.
+      explain: True. Hand-written rules still matter, but most of today's AI learns from large amounts of data.
+
+    - id: q13
+      kind: order
+      prompt: Order these four AI milestones from earliest to latest.
+      items:
+        - Turing proposes the "imitation game" (1950)
+        - The Dartmouth workshop names "artificial intelligence" (1956)
+        - Deep Blue beats the world chess champion (1997)
+        - AlphaGo beats a top Go professional (2016)
+      hint: The name "artificial intelligence" came a few years after Turing's paper.
+      explain: Right. 1950, 1956, 1997, 2016. Notice the long gaps, including the AI winters.
+
+    - id: q14
+      kind: multi
+      prompt: Which of these are examples of narrow AI? Pick all that apply.
+      options:
+        - A spam filter
+        - A chess engine
+        - A phone's face-unlock feature
+        - A system that can learn any job a person can do
+      answers: [0, 1, 2]
+      hint: Narrow AI is built for one kind of task.
+      explain: The first three each do one job well. A system that can learn any human job would be general AI (AGI), which doesn't exist today.

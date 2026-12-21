@@ -1,9 +1,10 @@
 <!-- The sticker album (Explorers) or trophy case (Innovators). Unearned badges show how to earn them. -->
 <script lang="ts">
   import { api } from '$lib/api';
-  import type { BadgeAlbum, BadgeCategory } from '$lib/api/types';
+  import type { BadgeAlbum, BadgeCategory, TierMap } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
   import BadgeIcon from '$lib/components/BadgeIcon.svelte';
+  import SkillTree from '$lib/components/SkillTree.svelte';
   import { setAccent } from '$lib/state/appearance';
   import { requireProfile } from '$lib/state/guard.svelte';
   import { session } from '$lib/state/session.svelte';
@@ -11,6 +12,7 @@
   requireProfile();
 
   let album = $state<BadgeAlbum | null>(null);
+  let map = $state<TierMap | null>(null);
   const profileId = $derived(session.profile?.id);
 
   $effect(() => {
@@ -18,6 +20,7 @@
     if (!pid) return;
     setAccent(null);
     api.listBadges(pid).then((a) => (album = a));
+    if (session.profile?.tier === 2) api.getTierMap(pid).then((m) => (map = m));
   });
 
   const tier = $derived(album?.tier ?? 1);
@@ -39,6 +42,13 @@
       <p class="count"><b>{album.earned}</b> of {album.total} {tier === 1 ? 'stickers collected' : 'badges earned'}</p>
       <div class="meter" aria-hidden="true"><span style="width: {(album.earned / Math.max(1, album.total)) * 100}%"></span></div>
     </header>
+
+    {#if tier === 2 && map}
+      <section class="group tree-sec fade-up">
+        <h2>Skill tree</h2>
+        <SkillTree modules={map.modules} />
+      </section>
+    {/if}
 
     {#each groups as g}
       {const list = $derived(album.badges.filter((b) => b.category === g.key))}
