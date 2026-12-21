@@ -11,10 +11,14 @@
 
   let { map, avatarColor, theme = null }: { map: TierMap; avatarColor: string; theme?: string | null } = $props();
 
+  // Everything on the map is laid out in map units (the map is W units wide), and the
+  // islands are sized in the same units (--u in the CSS), so the trail, the islands and
+  // their labels line up at every window size. Each point is the centre of an island's
+  // circle; its label hangs below. Columns leave equal margins left and right.
   const W = 1000;
-  const H = 660;
-  const cols = [125, 375, 625, 875];
-  const rows = [105, 335, 565];
+  const H = 770;
+  const cols = [140, 380, 620, 860];
+  const rows = [130, 365, 600];
 
   function pos(i: number) {
     const r = Math.floor(i / 4);
@@ -33,8 +37,10 @@
         const lift = i % 2 ? -42 : 42;
         d += ` C ${a.x + (b.x - a.x) / 3} ${a.y + lift}, ${a.x + (2 * (b.x - a.x)) / 3} ${b.y + lift}, ${b.x} ${b.y}`;
       } else {
+        // Down to the next row: a loop out past the end island's label, still well
+        // inside the map's edge (its widest point is 3/4 of the way to the controls).
         const dir = a.x > W / 2 ? 1 : -1;
-        d += ` C ${a.x + 115 * dir} ${a.y}, ${b.x + 115 * dir} ${b.y}, ${b.x} ${b.y}`;
+        d += ` C ${a.x + 135 * dir} ${a.y + 60}, ${b.x + 135 * dir} ${b.y - 60}, ${b.x} ${b.y}`;
       }
     }
     return d;
@@ -115,7 +121,7 @@
         {#if m.status === 'soon'}<span class="tag soon">Soon</span>{/if}
         {#if m.status === 'completed' || m.status === 'mastered'}<span class="tag done"><Icon name="check" size={18} /></span>{/if}
       </span>
-      <span class="title">{m.title}</span>
+      <span class="title"><span>{m.title}</span></span>
       {#if m.status === 'mastered'}
         <span class="stars"><Stars value={m.quizBestStars} size={17} /></span>
       {:else if m.status === 'inProgress'}
@@ -137,6 +143,10 @@
     --glow-b: var(--mint);
     position: relative;
     width: 100%;
+    container-type: inline-size;
+    /* One map unit (the map is 1000 units wide): positions (in %) and island sizes (in
+       --u) share one scale. cqi resolves where --u is used, inside this container. */
+    --u: calc(100cqi / 1000);
     border-radius: var(--radius-lg);
     background:
       radial-gradient(60% 70% at 30% 20%, color-mix(in srgb, var(--glow-a) 20%, transparent), transparent 70%),
@@ -215,12 +225,15 @@
   }
   .island {
     position: absolute;
-    transform: translate(-50%, -38%);
+    z-index: 1;
+    /* Centre the circle (not the whole island) on its point. A separate translate keeps
+       it centred while the pop-in animation (which sets transform) plays. */
+    translate: -50% calc(var(--u) * -56);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
-    width: 180px;
+    gap: calc(var(--u) * 9);
+    width: calc(var(--u) * 210);
     padding: 0;
     border: none;
     background: none;
@@ -232,15 +245,15 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 118px;
-    height: 118px;
+    width: calc(var(--u) * 112);
+    height: calc(var(--u) * 112);
     border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
     background:
       radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--c) 30%, white) 0%, transparent 55%),
       var(--c);
     box-shadow:
-      0 10px 0 color-mix(in srgb, var(--c) 62%, #1e2245),
-      0 18px 30px rgb(var(--shadow-color) / 0.25);
+      0 calc(var(--u) * 9) 0 color-mix(in srgb, var(--c) 62%, #1e2245),
+      0 calc(var(--u) * 16) calc(var(--u) * 28) rgb(var(--shadow-color) / 0.25);
     transition: transform var(--dur) var(--ease-spring);
   }
   .island:hover .blob,
@@ -248,38 +261,38 @@
     transform: translateY(-6px) scale(1.04);
   }
   .icon {
-    font-size: 52px;
+    font-size: calc(var(--u) * 50);
     filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.2));
   }
   .num {
     position: absolute;
-    top: -6px;
-    left: -6px;
+    top: calc(var(--u) * -6);
+    left: calc(var(--u) * -6);
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: calc(var(--u) * 36);
+    height: calc(var(--u) * 36);
     border-radius: 50%;
     background: var(--surface);
     color: var(--ink);
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 19px;
+    font-size: calc(var(--u) * 18);
     box-shadow: var(--shadow-sm);
   }
   .tag {
     position: absolute;
-    bottom: -8px;
-    right: -8px;
+    bottom: calc(var(--u) * -8);
+    right: calc(var(--u) * -8);
     display: grid;
     place-items: center;
-    min-width: 36px;
-    height: 36px;
-    padding: 0 10px;
+    min-width: calc(var(--u) * 34);
+    height: calc(var(--u) * 34);
+    padding: 0 calc(var(--u) * 9);
     border-radius: 999px;
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 15px;
+    font-size: calc(var(--u) * 14);
     box-shadow: var(--shadow-sm);
   }
   .lock {
@@ -294,21 +307,42 @@
     background: var(--mint);
     color: var(--mint-ink);
   }
+  /* Long names wrap into two even lines; each line gets its own snug background. */
   .title {
+    max-width: calc(var(--u) * 176);
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 19px;
-    line-height: 1.15;
+    font-size: max(15px, calc(var(--u) * 18.5));
+    line-height: 1.5;
     text-align: center;
-    padding: 4px 12px;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--surface) 82%, transparent);
-    backdrop-filter: blur(2px);
+    text-wrap: balance;
   }
+  .title span {
+    padding: calc(var(--u) * 2.5) calc(var(--u) * 11);
+    border-radius: calc(var(--u) * 11);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* Locked Worlds are muted but solid, so the trail passes neatly behind them. */
   .status-locked .blob,
   .status-soon .blob {
-    filter: grayscale(0.85) opacity(0.55);
-    box-shadow: 0 8px 0 rgb(var(--shadow-color) / 0.15);
+    background:
+      radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.45) 0%, transparent 55%),
+      color-mix(in srgb, var(--c) 22%, var(--surface-2));
+    filter: grayscale(0.55);
+    box-shadow: 0 calc(var(--u) * 8) 0 rgb(var(--shadow-color) / 0.14);
+  }
+  :global([data-theme='dark']) .status-locked .blob,
+  :global([data-theme='dark']) .status-soon .blob {
+    background:
+      radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.12) 0%, transparent 55%),
+      color-mix(in srgb, var(--c) 26%, var(--surface-2));
+  }
+  .status-locked .icon,
+  .status-soon .icon {
+    opacity: 0.5;
+    filter: grayscale(1);
   }
   .status-locked .title,
   .status-soon .title {
@@ -319,13 +353,13 @@
   }
   .bit-here {
     position: absolute;
-    top: -58px;
-    right: -6px;
+    top: calc(var(--u) * -60);
+    right: calc(var(--u) * 4);
     pointer-events: none;
     animation: pop-in var(--dur-slow) var(--ease-spring) 300ms both;
   }
   .mini-progress {
-    width: 90px;
+    width: calc(var(--u) * 90);
     height: 8px;
     border-radius: 9px;
     background: color-mix(in srgb, var(--surface) 70%, transparent);
@@ -338,7 +372,7 @@
     border-radius: inherit;
   }
   .stars {
-    margin-top: -4px;
+    margin-top: calc(var(--u) * -4);
   }
   .hint {
     position: absolute;
