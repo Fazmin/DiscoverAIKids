@@ -1,0 +1,247 @@
+module: t1-w01
+intro: "Hi! I'm Bit. Let's find out what AI is — and spot it all around us!"
+summary: Meet AI, learn that it is a tool made by people, and spot the difference between machines that follow rules and machines that learn.
+
+grownups:
+  summary: >-
+    This World introduces AI as a tool made by people that learns patterns from
+    examples, and stresses that AI is not alive. Research shows many children
+    think smart speakers can think or feel, so it helps to gently repeat that AI
+    is software that makes guesses.
+  discuss:
+    - Which machines in our home use AI, and which just follow rules?
+    - If a robot says "I'm happy", does it really feel happy? Why or why not?
+  unplugged: Go on an "AI hunt" around the house or a shop. List things that might use AI and things that don't.
+
+job:
+  title: AI Researcher
+  icon: "🔬"
+  text: Researchers invent new ways for computers to learn. They try ideas and test them, like scientists in a lab!
+
+lessons:
+  - id: l1
+    title: Meet Bit
+    minutes: 5
+    steps:
+      - type: story
+        mood: wave
+        lines:
+          - "Hi! I'm Bit."
+          - "I'm a pretend robot made of code and drawings."
+          - "I'll be your guide to AI!"
+      - type: concept
+        title: What is AI?
+        emoji: "💻✨"
+        text: AI is a kind of computer program. It can learn patterns and make good guesses.
+      - type: concept
+        title: What does AI stand for?
+        emoji: "🧑‍🔬"
+        text: AI means Artificial Intelligence. Artificial means made by people.
+      - type: concept
+        title: Is Bit alive?
+        emoji: "🌱❌"
+        text: "No! AI is not alive and has no feelings — it is a tool made by people."
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📅"
+        text: People first used the words "artificial intelligence" about 70 years ago!
+      - type: reflect
+        prompt: Tell a grown-up one thing you would like an AI helper to do.
+      - type: celebrate
+        text: You met Bit and learned what AI means!
+
+  - id: l2
+    title: Rules or Learning?
+    minutes: 6
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Some machines follow rules."
+          - "Other machines learn from examples."
+          - "Let's find out the difference!"
+      - type: concept
+        title: Rule machines
+        emoji: "⚙️🍞"
+        text: A rule machine does the same thing every time. A toaster just follows its rules.
+      - type: concept
+        title: Learning machines
+        emoji: "📚➡️🤖"
+        text: AI learns from lots of examples. Then it can make guesses about new things.
+      - type: activity
+        component: SortGame
+        title: Rules or learning?
+        instructions: Put each machine in the right basket. Does it follow rules, or learn from examples?
+        props:
+          bins:
+            - { text: Follows rules, emoji: "⚙️" }
+            - { text: Learns from examples, emoji: "🧠" }
+          items:
+            - { text: Light switch, emoji: "💡", bin: 0, why: "A light switch just turns on and off. No learning!" }
+            - { text: Photo app that finds faces, emoji: "📸", bin: 1, why: "It learned what faces look like from many pictures." }
+            - { text: Toaster, emoji: "🍞", bin: 0, why: "A toaster heats bread the same way every time." }
+            - { text: Voice helper, emoji: "🗣️", bin: 1, why: "It learned to understand words from many voices." }
+            - { text: Calculator, emoji: "🧮", bin: 0, why: "A calculator follows math rules. It never needs to learn." }
+            - { text: Music app that picks songs for you, emoji: "🎵", bin: 1, why: "It learns what you like from the songs you play." }
+      - type: checkpoint
+        question: c2
+      - type: celebrate
+        text: You can tell rule machines from learning machines!
+
+  - id: l3
+    title: Smart or Not?
+    minutes: 6
+    steps:
+      - type: story
+        mood: cheer
+        lines:
+          - "AI is hiding all around us!"
+          - "Can you help me spot it?"
+      - type: concept
+        title: Where is AI?
+        emoji: "📱🎮🚗"
+        text: AI is in phones, games, cars and even robot vacuums. But not every machine uses AI.
+      - type: activity
+        component: SortGame
+        title: Smart or not?
+        instructions: Which things use AI? Tap a card, then tap a basket.
+        props:
+          bins:
+            - { text: Just a machine, emoji: "🔧" }
+            - { text: Uses AI, emoji: "🤖" }
+          items:
+            - { text: Toaster, emoji: "🍞", bin: 0, why: "It just heats bread. No AI here." }
+            - { text: Robot vacuum that spots socks, emoji: "🧹", bin: 1, why: "It uses AI to see things on the floor." }
+            - { text: Bicycle, emoji: "🚲", bin: 0, why: "You do all the work! No AI." }
+            - { text: Voice helper, emoji: "🗣️", bin: 1, why: "It uses AI to understand what you say." }
+            - { text: Flashlight, emoji: "🔦", bin: 0, why: "Click on, click off. Just a machine." }
+            - { text: App that translates words, emoji: "🌍", bin: 1, why: "It learned languages from lots of examples." }
+            - { text: Clock, emoji: "⏰", bin: 0, why: "A clock just counts the time." }
+            - { text: Video app that picks what to watch, emoji: "📺", bin: 1, why: "It uses AI to guess what you might like." }
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🧦"
+        text: Some robot vacuums use AI to spot socks and cables, so they don't get stuck!
+      - type: celebrate
+        text: You're an AI Spotter!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: Who makes AI?
+    options:
+      - { text: People, emoji: "🧑‍🔬" }
+      - { text: Trees, emoji: "🌳" }
+      - { text: Clouds, emoji: "☁️" }
+    answer: 0
+    hint: Artificial means "made by…"?
+    explain: Yes! People design AI and teach it.
+
+  - id: c2
+    kind: truefalse
+    picture: "🧮"
+    prompt: A calculator learns from examples.
+    answer: false
+    hint: Does a calculator ever change how it adds?
+    explain: Right! A calculator follows the same rules every time.
+
+  - id: c3
+    kind: choice
+    prompt: Which one uses AI?
+    options:
+      - { text: Flashlight, emoji: "🔦" }
+      - { text: Voice helper, emoji: "🗣️" }
+      - { text: Bicycle, emoji: "🚲" }
+    answer: 1
+    hint: Which one can understand what you say?
+    explain: Yes! A voice helper uses AI to understand words.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What does AI stand for?
+      options:
+        - { text: Artificial Intelligence, emoji: "🤖" }
+        - { text: Awesome Ice cream, emoji: "🍦" }
+        - { text: Animal Island, emoji: "🏝️" }
+      answer: 0
+      hint: The "A" means made by people.
+      explain: AI means Artificial Intelligence. It is smart computer programs made by people.
+
+    - id: q2
+      kind: truefalse
+      picture: "🤖"
+      prompt: AI is alive and has feelings, just like you.
+      answer: false
+      hint: Remember what Bit said about itself.
+      explain: AI is a tool. It is not alive and has no feelings.
+
+    - id: q3
+      kind: choice
+      prompt: Which one uses AI?
+      options:
+        - { text: Calculator, emoji: "🧮" }
+        - { text: Photo app that finds faces, emoji: "📸" }
+        - { text: Toaster, emoji: "🍞" }
+      answer: 1
+      hint: Which one had to learn what faces look like?
+      explain: The photo app learned what faces look like from many pictures.
+
+    - id: q4
+      kind: choice
+      prompt: How does AI learn?
+      options:
+        - { text: From lots of examples, emoji: "📚" }
+        - { text: By eating snacks, emoji: "🍕" }
+        - { text: By sleeping, emoji: "😴" }
+      answer: 0
+      hint: Think about how Bit learns.
+      explain: AI learns patterns from lots of examples.
+
+    - id: q5
+      kind: sort
+      prompt: Put each one in the right basket.
+      bins:
+        - { text: Just a machine, emoji: "🔧" }
+        - { text: Uses AI, emoji: "🤖" }
+      items:
+        - { text: Bicycle, emoji: "🚲", bin: 0 }
+        - { text: Voice helper, emoji: "🗣️", bin: 1 }
+        - { text: Flashlight, emoji: "🔦", bin: 0 }
+        - { text: Translation app, emoji: "🌍", bin: 1 }
+      hint: Which ones need to understand words?
+      explain: The voice helper and translation app use AI. The bicycle and flashlight don't.
+
+    - id: q6
+      kind: truefalse
+      picture: "🍞"
+      prompt: A toaster follows the same rules every time.
+      answer: true
+      hint: Does a toaster ever learn new tricks?
+      explain: Yes! A toaster is a rule machine.
+
+    - id: q7
+      kind: choice
+      prompt: Who makes AI?
+      options:
+        - { text: People, emoji: "🧑‍💻" }
+        - { text: Robots from space, emoji: "👽" }
+        - { text: Nobody, emoji: "🤷" }
+      answer: 0
+      hint: Artificial means "made by…"?
+      explain: People design AI and teach it with examples.
+
+    - id: q8
+      kind: choice
+      prompt: AI makes good ___ about new things.
+      options:
+        - { text: guesses, emoji: "🤔" }
+        - { text: sandwiches, emoji: "🥪" }
+        - { text: noises, emoji: "📢" }
+      answer: 0
+      hint: AI is not always sure.
+      explain: AI uses patterns to make guesses. Guesses can be right or wrong.

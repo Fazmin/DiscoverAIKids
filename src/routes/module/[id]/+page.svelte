@@ -1,0 +1,402 @@
+<!-- A World (Tier 1) or Lab (Tier 2): its lessons, quiz, badge, a job card and grown-up notes. -->
+<script lang="ts">
+  import { page } from '$app/state';
+  import { api } from '$lib/api';
+  import type { LessonCard, ModuleDetail } from '$lib/api/types';
+  import AppHeader from '$lib/components/AppHeader.svelte';
+  import BadgeIcon from '$lib/components/BadgeIcon.svelte';
+  import Bit from '$lib/components/Bit.svelte';
+  import Button from '$lib/components/Button.svelte';
+  import Icon from '$lib/components/Icon.svelte';
+  import SpeechBubble from '$lib/components/SpeechBubble.svelte';
+  import Stars from '$lib/components/Stars.svelte';
+  import { setAccent } from '$lib/state/appearance';
+  import { requireProfile } from '$lib/state/guard.svelte';
+  import { session } from '$lib/state/session.svelte';
+
+  requireProfile();
+
+  let detail = $state<ModuleDetail | null>(null);
+  let error = $state('');
+
+  const profileId = $derived(session.profile?.id);
+
+  $effect(() => {
+    const id = page.params.id;
+    const pid = profileId;
+    if (!id || !pid) return;
+    api
+      .getModule(pid, id)
+      .then((d) => {
+        detail = d;
+        setAccent(d.module.color);
+      })
+      .catch((e) => (error = String(e)));
+  });
+
+  const m = $derived(detail?.module);
+  const tier = $derived(m?.tier ?? 1);
+  const code = $derived(m ? (tier === 1 ? `World ${m.number}` : m.kind === 'capstone' ? 'Capstone' : `Lab ${String(m.number).padStart(2, '0')}`) : '');
+  const nextLesson = $derived(detail?.lessons.find((l) => l.status === 'started' || l.status === 'available') ?? null);
+  const allDone = $derived(detail?.lessons.every((l) => l.status === 'completed') ?? false);
+  const ideas: Record<string, string> = { P: 'Perception', R: 'Representation & Reasoning', L: 'Learning', N: 'Natural Interaction', S: 'Societal Impact' };
+
+  function stoneLabel(l: LessonCard) {
+    return { completed: 'Done', started: 'Keep going', available: 'Start', locked: 'Locked' }[l.status];
+  }
+</script>
+
+{#if error}
+  <div class="page"><p>Couldn't open this module: {error}</p><Button href="/home">Back home</Button></div>
+{:else if detail && m}
+  <div class="page" style="--c: {m.color}">
+    <AppHeader />
+
+    {#if detail.status === 'soon'}
+      <section class="soon card">
+        <span class="emoji big">{m.icon}</span>
+        <h1>{m.title}</h1>
+        <p>This {tier === 1 ? 'World' : 'Lab'} is still being built. Check back soon!</p>
+        <Button href="/home"><Icon name="back" /> Back</Button>
+      </section>
+    {:else}
+      <section class="hero fade-up">
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-blob"><span class="emoji">{m.icon}</span></span>
+        </div>
+        <div class="hero-text">
+          <span class="eyebrow">{code}{#if tier === 2} · {m.kind === 'elective' ? 'Elective' : 'Core'} · {m.bigIdeas.map((b) => ideas[b] ?? b).join(', ')}{/if}</span>
+          <h1>{m.title}</h1>
+          <p class="subtitle">{m.subtitle}</p>
+          {#if tier === 2 && m.summary}<p class="summary">{m.summary}</p>{/if}
+          {#if nextLesson}
+            <Button size="lg" href="/lesson/{nextLesson.id}"><Icon name="play" size={20} /> {nextLesson.status === 'started' ? 'Continue' : nextLesson.number === 1 ? 'Start' : 'Next lesson'}: {nextLesson.title}</Button>
+          {:else if allDone && detail.quiz && !detail.quiz.passed}
+            <Button size="lg" variant="sun" href="/quiz/{detail.quiz.id}"><Icon name="star" size={20} /> Take the quiz</Button>
+          {/if}
+        </div>
+        {#if tier === 1 && m.intro}
+          <div class="intro">
+            <SpeechBubble tail="bottom">{m.intro}</SpeechBubble>
+            {#if session.profile}<Bit size={120} mood="talk" color={session.profile.avatar.color} />{/if}
+          </div>
+        {/if}
+      </section>
+
+      <section class="journey" aria-label="Lessons">
+        {#if tier === 1}
+          <ol class="stones">
+            {#each detail.lessons as l, i (l.id)}
+              <li class="stone status-{l.status}" style="animation-delay: {i * 80}ms">
+                {#if l.status === 'locked'}
+                  <span class="disc"><Icon name="lock" size={28} /></span>
+                {:else}
+                  <a class="disc" href="/lesson/{l.id}" aria-label="Lesson {l.number}: {l.title} ({stoneLabel(l)})">
+                    {#if l.status === 'completed'}<Icon name="check" size={34} />{:else}{l.number}{/if}
+                  </a>
+                {/if}
+                <span class="s-title">{l.title}</span>
+                <span class="s-meta"><Icon name="clock" size={15} /> {l.minutes} min</span>
+              </li>
+            {/each}
+            {#if detail.quiz}
+              <li class={['stone quiz', { open: detail.quiz.unlocked }]}>
+                {#if detail.quiz.unlocked}
+                  <a class="disc" href="/quiz/{detail.quiz.id}" aria-label="Quiz"><Icon name="star" size={34} /></a>
+                {:else}
+                  <span class="disc"><Icon name="star" size={34} /></span>
+                {/if}
+                <span class="s-title">Quiz</span>
+                <span class="s-meta"><Stars value={detail.quiz.bestStars} size={16} /></span>
+              </li>
+            {/if}
+          </ol>
+        {:else}
+          <ol class="rows card">
+            {#each detail.lessons as l (l.id)}
+              <li class="lrow status-{l.status}">
+                <span class="lnum mono">{String(l.number).padStart(2, '0')}</span>
+                <span class="ltitle">{l.title}</span>
+                <span class="lmeta"><Icon name="clock" size={15} /> {l.minutes} min</span>
+                {#if l.status === 'locked'}
+                  <span class="lstate"><Icon name="lock" size={16} /> Locked</span>
+                {:else}
+                  <Button size="sm" variant={l.status === 'completed' ? 'secondary' : 'primary'} href="/lesson/{l.id}">
+                    {l.status === 'completed' ? 'Review' : l.status === 'started' ? 'Resume' : 'Start'}
+                  </Button>
+                {/if}
+              </li>
+            {/each}
+            {#if detail.quiz}
+              <li class="lrow quiz-row">
+                <span class="lnum mono">QZ</span>
+                <span class="ltitle">Lab quiz · {detail.quiz.questionCount} questions · pass at 80% first-try</span>
+                <span class="lmeta"><Stars value={detail.quiz.bestStars} size={15} /></span>
+                {#if detail.quiz.unlocked}
+                  <Button size="sm" variant="sun" href="/quiz/{detail.quiz.id}">{detail.quiz.attempts ? 'Retake' : 'Take quiz'}</Button>
+                {:else}
+                  <span class="lstate"><Icon name="lock" size={16} /> After the lessons</span>
+                {/if}
+              </li>
+            {/if}
+          </ol>
+        {/if}
+      </section>
+
+      <section class="extras">
+        <div class="badge-card card">
+          <BadgeIcon icon={detail.badge.icon} color={detail.badge.color} size={86} earned={!!detail.badge.earnedAt} />
+          <div>
+            <span class="eyebrow">{detail.badge.earnedAt ? (tier === 1 ? 'Sticker earned!' : 'Badge earned') : tier === 1 ? 'Sticker to win' : 'Badge'}</span>
+            <h3>{detail.badge.name}</h3>
+            <p>{detail.badge.description}</p>
+          </div>
+        </div>
+        {#if m.job}
+          <div class="job card">
+            <span class="emoji job-icon">{m.job.icon}</span>
+            <div>
+              <span class="eyebrow">Meet an AI job</span>
+              <h3>{m.job.title}</h3>
+              <p>{m.job.text}</p>
+            </div>
+          </div>
+        {/if}
+      </section>
+
+      {#if m.grownups}
+        <details class="grownups card">
+          <summary><Icon name="info" size={20} /> For grown-ups</summary>
+          <p>{m.grownups.summary}</p>
+          <p class="eyebrow">Talk about it</p>
+          <ul>{#each m.grownups.discuss as q}<li>{q}</li>{/each}</ul>
+          {#if m.grownups.unplugged}
+            <p class="eyebrow">Try it unplugged</p>
+            <p>{m.grownups.unplugged}</p>
+          {/if}
+        </details>
+      {/if}
+    {/if}
+  </div>
+{/if}
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 32px;
+    margin: 8px 0 34px;
+  }
+  .art-blob {
+    display: grid;
+    place-items: center;
+    width: 170px;
+    height: 170px;
+    border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+    background:
+      radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--c) 30%, white) 0%, transparent 55%),
+      var(--c);
+    box-shadow: 0 14px 0 color-mix(in srgb, var(--c) 62%, #1e2245), var(--shadow);
+    font-size: 84px;
+  }
+  :global([data-tier='2']) .art-blob {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-lg);
+    font-size: 60px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-text h1 {
+    margin: 4px 0 6px;
+  }
+  .subtitle {
+    color: var(--ink-soft);
+    font-size: calc(var(--fs-body) * 1.05);
+  }
+  .summary {
+    max-width: 60ch;
+  }
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 300px;
+  }
+  .intro :global(.bubble) {
+    font-size: var(--fs-small);
+  }
+
+  .stones {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 0;
+    margin: 0 0 36px;
+    position: relative;
+  }
+  .stones::before {
+    content: '';
+    position: absolute;
+    top: 52px;
+    left: 12%;
+    right: 12%;
+    border-top: 6px dotted color-mix(in srgb, var(--c) 45%, var(--line));
+    z-index: -1;
+  }
+  .stone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 190px;
+    text-align: center;
+    animation: pop-in var(--dur-slow) var(--ease-spring) both;
+  }
+  .disc {
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: var(--c);
+    color: white;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 40px;
+    text-decoration: none;
+    box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 62%, #1e2245);
+    transition: transform var(--dur) var(--ease-spring);
+  }
+  a.disc:hover {
+    transform: translateY(-5px) scale(1.04);
+  }
+  .status-completed .disc {
+    background: var(--mint);
+    color: var(--mint-ink);
+    box-shadow: 0 8px 0 color-mix(in srgb, var(--mint) 60%, black);
+  }
+  .status-available .disc,
+  .status-started .disc {
+    animation: here 2.2s ease-in-out infinite;
+  }
+  .status-locked .disc,
+  .quiz:not(.open) .disc {
+    background: var(--surface-2);
+    color: var(--ink-faint);
+    box-shadow: inset 0 0 0 3px var(--line);
+  }
+  .quiz.open .disc {
+    background: var(--sun);
+    color: #5a3e00;
+    box-shadow: 0 8px 0 var(--sun-deep);
+  }
+  .s-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: var(--fs-small);
+    line-height: 1.2;
+  }
+  .s-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-soft);
+    font-size: var(--fs-tiny);
+  }
+  @keyframes here {
+    0%, 100% { box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 62%, #1e2245), 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); }
+    50% { box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 62%, #1e2245), 0 0 0 14px transparent; }
+  }
+
+  .rows {
+    list-style: none;
+    padding: 6px 0;
+    margin: 0 0 28px;
+  }
+  .lrow {
+    display: grid;
+    grid-template-columns: 52px 1fr auto 130px;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .lrow:last-child {
+    border-bottom: none;
+  }
+  .lnum {
+    color: var(--ink-faint);
+  }
+  .status-completed .lnum {
+    color: var(--mint);
+  }
+  .ltitle {
+    font-weight: 700;
+  }
+  .lmeta,
+  .lstate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-soft);
+    font-size: var(--fs-tiny);
+  }
+  .lrow :global(.btn) {
+    justify-self: end;
+  }
+
+  .extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .badge-card,
+  .job {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 26px;
+  }
+  .badge-card h3,
+  .job h3 {
+    margin: 2px 0 4px;
+  }
+  .badge-card p,
+  .job p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: var(--fs-small);
+  }
+  .job-icon {
+    font-size: 54px;
+  }
+  .grownups {
+    padding: 18px 26px;
+    font-size: var(--fs-small);
+  }
+  .grownups summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .grownups[open] summary {
+    margin-bottom: 12px;
+  }
+  .soon {
+    text-align: center;
+    padding: 60px;
+    margin-top: 40px;
+  }
+  .big {
+    font-size: 80px;
+  }
+</style>
