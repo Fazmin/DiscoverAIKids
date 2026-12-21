@@ -6,6 +6,7 @@ pub mod graduation;
 pub mod grownups;
 pub mod learn;
 pub mod profiles;
+pub mod project;
 pub mod quiz;
 pub mod review;
 pub mod words;

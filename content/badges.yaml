@@ -91,6 +91,15 @@ badges:
     category: skill
     rule: { type: modulesPassed, atLeast: 12 }
 
+  - id: innovator-graduate
+    tier: 2
+    name: Innovator Certificate
+    description: Built your own AI in the capstone and earned the Innovator Certificate.
+    icon: "🏅"
+    color: "#5B5BD6"
+    category: skill
+    rule: { type: modulePassed, module: t2-cap }
+
   - id: kind-teacher
     tier: 1
     name: Kind Teacher

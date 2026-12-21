@@ -90,7 +90,7 @@
   <section class="side">
     <div class="bit-row">
       <Bit size={tier === 1 ? 90 : 70} mood={bit.mood} color={avatarColor} upgraded={tier === 2} />
-      {#key bit.text}<p class="say-text" aria-live="polite">{bit.text}</p>{/key}
+      <div class="say-live" aria-live="polite">{#key bit.text}<p class="say-text">{bit.text}</p>{/key}</div>
     </div>
 
     <label class="slider">
@@ -148,6 +148,10 @@
     align-items: center;
     gap: 14px;
     min-height: 110px;
+  }
+  .say-live {
+    flex: 1;
+    min-width: 0;
   }
   .say-text {
     margin: 0;

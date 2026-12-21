@@ -16,6 +16,7 @@
   import { requireProfile } from '$lib/state/guard.svelte';
   import { pointsName, session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';
+  import { LINES, voice } from '$lib/voice';
 
   requireProfile();
 
@@ -40,6 +41,7 @@
       .startQuiz(pid, id)
       .then((q) => {
         setAccent(q.moduleColor);
+        if (q.tier === 1) voice(LINES.quizStart);
         quiz = q;
       })
       .catch((e) => (error = errorText(e)));
@@ -61,6 +63,7 @@
     try {
       result = await api.finishQuiz(quiz.attemptId);
       sfx.fanfare();
+      if (tier === 1) voice(LINES.quizStars[Math.max(0, result.stars - 1)]);
       celebrate(result.rewards, tier);
     } catch (e) {
       error = errorText(e);

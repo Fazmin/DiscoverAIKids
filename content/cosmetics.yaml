@@ -1,7 +1,8 @@
 # Things a child can unlock to dress up Bit and decorate the map. They are purely
 # for fun: they never change lessons, and nothing can be bought or lost.
 #
-# slot:   color (Bit's colour, needs value: "#rrggbb") · hat · antenna · map (Tier 1 map theme)
+# slot:   color (Bit's colour, needs value: "#rrggbb") · hat · antenna · map (Explorer map theme,
+#         or Innovator mission-control backdrop)
 # unlock: the same rule types as badges (see badges.yaml), plus
 #         xpAtLeast { atLeast } and badgeEarned { badge }
 # hint:   shown on a locked item: what to do to get it (short, kid words)
@@ -150,3 +151,28 @@ items:
     icon: "🍬"
     hint: Finish 30 lessons
     unlock: { type: lessonsCompleted, atLeast: 30 }
+
+  # ---------------------------------------------------------------- lab backdrops (Innovators' mission control; same slot as Explorer map themes)
+  - id: backdrop-blueprint
+    slot: map
+    tier: 2
+    name: Blueprint
+    icon: "📐"
+    hint: Pass 2 Lab quizzes
+    unlock: { type: modulesPassed, atLeast: 2 }
+
+  - id: backdrop-circuit
+    slot: map
+    tier: 2
+    name: Circuit board
+    icon: "🔌"
+    hint: Pass 5 Lab quizzes
+    unlock: { type: modulesPassed, atLeast: 5 }
+
+  - id: backdrop-night
+    slot: map
+    tier: 2
+    name: Night lab
+    icon: "🌌"
+    hint: Pass 9 Lab quizzes
+    unlock: { type: modulesPassed, atLeast: 9 }

@@ -151,6 +151,13 @@ lessons:
       - type: didYouKnow
         emoji: "🏁"
         text: Many AI competitions keep their test data secret, so teams can't accidentally tune their models to it.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "A single accuracy score can hide unfairness. A model that is 95% accurate overall may be much worse for a group that was rare in its training data. Responsible teams test results for each group, not just the average, and keep testing after release."
+      - type: checkpoint
+        question: c5
       - type: celebrate
         text: You can spot overfitting, a skill real ML engineers use every day.
 
@@ -158,7 +165,7 @@ lessons:
     title: Learning by Going Downhill
     minutes: 14
     words:
-      - { term: Loss, text: "A number that measures how wrong a models predictions are. Training tries to make it small." }
+      - { term: Loss, text: "A number that measures how wrong a model's predictions are. Training tries to make it small." }
       - { term: Gradient descent, text: "Improving a model step by step by nudging its settings in the direction that lowers the loss most." }
       - { term: Learning rate, text: "How big each gradient descent step is. Too small is slow; too big overshoots the minimum." }
     steps:
@@ -238,6 +245,13 @@ checkpoints:
     answer: 0
     hint: The steps are overshooting.
     explain: A smaller learning rate takes smaller steps, so the ball stops jumping over the bottom.
+
+  - id: c5
+    kind: truefalse
+    prompt: If a model scores 95% on the whole test set, it must work equally well for every group of people.
+    answer: false
+    hint: An average can hide big differences.
+    explain: False. A model can be excellent for most people and poor for a smaller group. Check results group by group.
 
 quiz:
   show: 7
@@ -349,3 +363,43 @@ quiz:
         - { text: Evaluate on the test set }
       hint: You can't test before you train.
       explain: Collect → split → train → evaluate on data the model never saw.
+
+    - id: q11
+      kind: choice
+      prompt: A face-recognition model is 98% accurate overall but much less accurate for people with darker skin. What is the most likely cause?
+      options:
+        - Too few examples of those faces in the training data
+        - The learning rate was too small
+        - The test set was too large
+      answer: 0
+      hint: Models learn what they are shown.
+      explain: Right. Under-represented groups get fewer examples, so the model learns them less well. Real audits have found exactly this gap.
+
+    - id: q12
+      kind: choice
+      prompt: What does the learning rate control in gradient descent?
+      options:
+        - How big each step downhill is
+        - How many examples are in the test set
+        - How many neighbours k-NN uses
+      answer: 0
+      hint: Think about the ball rolling in the error valley.
+      explain: Right. Too small and training crawls; too big and it overshoots the minimum.
+
+    - id: q13
+      kind: truefalse
+      prompt: Unsupervised learning needs every example to come with a correct label.
+      answer: false
+      hint: What does "unsupervised" mean?
+      explain: False. Unsupervised learning finds structure, like groups, in data that has no labels.
+
+    - id: q14
+      kind: choice
+      prompt: Your k-NN model scores 62% on new data with k = 1 and 88% with k = 7. What does that suggest?
+      options:
+        - k = 1 was overfitting to noisy training points
+        - k = 7 is memorising the training data
+        - The test set must be broken
+      answer: 0
+      hint: With k = 1, a single odd point decides the answer.
+      explain: Right. A larger k averages over neighbours, so one noisy example can't flip the prediction.

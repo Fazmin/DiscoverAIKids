@@ -1,5 +1,6 @@
 <!-- Explorer Graduation: progress toward it, then Bit's upgrade and a printable certificate. -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { Graduation } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
@@ -27,7 +28,8 @@
     api.getGraduation(pid).then((g) => {
       grad = g;
       // Bit upgrades a moment after the page opens, so the child sees it happen.
-      if (g.graduatedAt) setTimeout(() => ((upgraded = true), sfx.fanfare()), 900);
+      if (g.graduatedAt) setTimeout(() => ((upgraded = true), sfx.levelUp(), g.tier === 1 && voice(LINES.graduated)), 900);
+      else if (g.tier === 1) voice(g.passed === 0 ? LINES.graduationStart : lineFor.graduationProgress(g.passed, g.total));
     });
   });
 
@@ -35,13 +37,91 @@
     grad?.graduatedAt ? new Date(grad.graduatedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : '',
   );
   const left = $derived(grad ? grad.total - grad.passed : 0);
+  // Innovators: core Labs, chosen electives and the capstone.
+  const core = $derived(grad?.worlds.filter((w) => w.kind === 'core') ?? []);
+  const electives = $derived(grad?.worlds.filter((w) => w.kind === 'elective') ?? []);
+  const capstone = $derived(grad?.worlds.find((w) => w.kind === 'capstone') ?? null);
+  const corePassed = $derived(core.filter((w) => w.passed).length);
+  const electivesPassed = $derived(electives.filter((w) => w.passed));
+  const t2groups = $derived([
+    { name: 'Core Labs', list: core },
+    { name: 'Electives', list: electives },
+    { name: 'Capstone', list: capstone ? [capstone] : [] },
+  ]);
+  const labCode = (n: number) => (n === 17 ? 'Capstone' : `Lab ${String(n).padStart(2, '0')}`);
 </script>
 
 {#if grad && session.profile}
   <div class="page">
     <div class="no-print"><AppHeader /></div>
 
-    {#if !grad.graduatedAt}
+    {#if grad.tier === 2 && !grad.graduatedAt}
+      <section class="road card fade-up">
+        <div class="guide">
+          <Bit size={130} mood="talk" color={session.profile.avatar.color} upgraded />
+          <SpeechBubble>
+            Pass the core Labs, at least three electives and the capstone to earn your Innovator Certificate.
+            So far: {corePassed} of {core.length} core Labs, {electivesPassed.length} of 3 electives, capstone {capstone?.passed ? 'done' : 'not yet'}.
+          </SpeechBubble>
+        </div>
+        <h1><Icon name="flag" size={30} /> Innovator Certificate</h1>
+        {#each t2groups as g (g.name)}
+          <h3 class="grp">{g.name}</h3>
+          <ul class="worlds labs">
+            {#each g.list as w (w.number)}
+              <li class={{ passed: w.passed }}>
+                <BadgeIcon icon={w.icon} color={w.color} size={60} earned={w.passed} label="{labCode(w.number)}: {w.title}" />
+                <span class="w-num">{labCode(w.number)}</span>
+              </li>
+            {/each}
+          </ul>
+        {/each}
+        <Button href="/home"><Icon name="grid" size={20} /> Back to Labs</Button>
+      </section>
+    {:else if grad.tier === 2}
+      <section class="celebrate no-print fade-up">
+        <Confetti />
+        <div class="upgrade">
+          <Bit size={150} mood="cheer" color={session.profile.avatar.color} upgraded />
+          <SpeechBubble>You built your own AI, tested it for fairness and explained it honestly. You're an AI Innovator!</SpeechBubble>
+        </div>
+        <div class="actions">
+          <Button variant="secondary" href="/project"><Icon name="book" size={20} /> My project poster</Button>
+          <Button size="lg" onclick={() => window.print()}><Icon name="print" size={20} /> Print my certificate</Button>
+        </div>
+      </section>
+
+      <article class="certificate innovator" aria-label="Innovator Certificate">
+        <div class="frame">
+          <p class="org">Discover AI Kids</p>
+          <h1 class="cert-title">Innovator Certificate</h1>
+          <p class="this">This certificate is proudly given to</p>
+          <p class="name">{grad.nickname}</p>
+          <p class="for">
+            for completing {corePassed === 1 ? 'a core Lab' : `${corePassed} core Labs`} on how AI works and how it affects society{electivesPassed.length
+              ? `, the elective${electivesPassed.length === 1 ? '' : 's'} ${electivesPassed.map((w) => w.title).join(', ')},`
+              : ','}
+            and the capstone project{grad.projectTitle ? ` "${grad.projectTitle}"` : ''}: an AI model they designed, trained, tested for fairness and documented honestly.
+          </p>
+          <ul class="seals">
+            {#each grad.worlds.filter((w) => w.passed) as w (w.number)}
+              <li title={w.badgeName}><BadgeIcon icon={w.icon} color={w.color} size={40} label={w.badgeName} /></li>
+            {/each}
+          </ul>
+          <div class="sign">
+            <div class="sig-block">
+              <span class="sig-date">{date}</span>
+              <span class="sig-line">Date</span>
+            </div>
+            <div class="sig-bit"><Bit size={64} mood="cheer" color={session.profile.avatar.color} upgraded hat={null} antenna={null} /></div>
+            <div class="sig-block">
+              <span class="sig-name">Bit 2.0</span>
+              <span class="sig-line">Your AI guide</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    {:else if !grad.graduatedAt}
       <section class="road card fade-up">
         <div class="guide">
           <Bit size={150} mood="wave" color={session.profile.avatar.color} />
@@ -145,6 +225,22 @@
     flex-direction: column;
     align-items: center;
     gap: 6px;
+  }
+  .grp {
+    margin: 6px 0 0;
+    align-self: flex-start;
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+  }
+  .worlds.labs {
+    grid-template-columns: repeat(9, 1fr);
+    align-self: stretch;
+  }
+  .certificate.innovator .frame {
+    border-color: #5b5bd6;
+  }
+  .certificate.innovator .name {
+    border-bottom-color: #5b5bd6;
   }
   .w-num {
     font-size: var(--fs-tiny);

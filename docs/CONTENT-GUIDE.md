@@ -10,7 +10,7 @@ The curriculum itself (what each module teaches) is in [PLAN.md §4](PLAN.md#4-c
 4. [Questions](#4-questions)
 5. [Words](#5-words)
 6. [Module badges](#6-module-badges)
-7. [Writing for Explorers (ages 7–10)](#7-writing-for-explorers-ages-710)
+7. [Writing for Explorers (ages 7–10)](#7-writing-for-explorers-ages-710) · [Writing for Innovators (ages 11–14)](#writing-for-innovators-ages-1114)
 8. [Building an activity](#8-building-an-activity)
 9. [Concept visuals](#9-concept-visuals)
 10. [UI solvers](#10-ui-solvers)
@@ -159,6 +159,32 @@ Voice and honesty:
 - **Words we use:** "Check my answer" (not "submit"), "Nickname" (not "username"), "Try again" (not "incorrect"), "Grown-ups" (the parent area), "Sparks" (Tier 1 points), "XP" (Tier 2).
 - Bit's lines inside activities follow the same rules, even though the build cannot check them.
 
+### Writing for Innovators (ages 11–14)
+
+A Lab is the Tier 2 version of a World: 3–4 lessons of 10–14 minutes, 5–9 steps each, at least one activity per lesson, 3–5 checkpoints, a quiz bank of **about 14 questions** (`show: 7`, pass mark 80% on first tries), `grownups`, `job`, and 2–3 glossary `words` per lesson.
+
+The build **fails** above these limits, and warns above roughly grade 10:
+
+| Text | Limit |
+|---|---|
+| Story line | 30 words |
+| Concept text | 80 words and 4 sentences |
+| Activity instructions | 35 words |
+| Question prompt | 40 words |
+| Glossary definition | 30 words and 2 sentences |
+
+Voice:
+- **Real and precise.** Use real-world cases, correct terms (with a glossary entry the first time) and numbers. Say what is known, what is uncertain and where experts disagree; present disagreements fairly, without telling students what to conclude.
+- **Show the mechanism.** Every Lab lets students change something and see the model respond: a slider, a dataset, a rule, a reward.
+- **Names.** Historical figures (Alan Turing) and landmark systems before 2020 (Deep Blue, ImageNet, AlphaGo) are fine. Never name current AI products, models or companies, or living people.
+- **Hopeful and agency-focused** on jobs, risks and the future; nothing designed to alarm.
+- **Questions:** every answer shows an explanation, right or wrong, and there is one hint per question. Good kinds: "what will the model predict?", scenario judgement, multi-select, ordering a pipeline, true/false with the reason in the explanation.
+- `reflect` steps are private free-text notes. Never ask for personal information; ask for opinions and ideas.
+
+### Every module: "Fair and safe?"
+
+Every World and Lab has one "Fair and safe?" moment that fits its topic: a `concept` step with `title: Fair and safe?` and `visual: FairSafe`, followed by a checkpoint. In Labs it can be a real dilemma (who is harmed if this model is wrong? who should decide?).
+
 ## 8. Building an activity
 
 An activity is a Svelte 5 component (runes) in `src/lib/activities/`. The lesson player gives it:
@@ -182,7 +208,8 @@ type ActivityProps = {
 - Randomness must be **seeded** (`seeded`, `shuffled` from `./types`, or `$lib/sims/random`) so the activity looks the same every time and tests are stable.
 - Use design tokens only, so light and dark both work: `--bg --bg-2 --surface --surface-2 --ink --ink-soft --ink-faint --line --primary --primary-soft --primary-ink --accent` (the module colour) `--coral --mint --mint-soft --mint-ink --sun --sun-soft --amber-ink --rose --rose-soft --sky --radius --radius-sm --radius-lg --radius-pill --shadow-sm --shadow --shadow-lg --font-heading --font-body --font-mono --fs-body --fs-small --fs-tiny --fs-h1..3 --dur --dur-fast --dur-slow --ease-out --ease-spring`. Animations available: `pop-in`, `fade-up`, `wiggle`.
 - Use class objects/arrays (`class={['card', { on }]}`), not `class:`; use `{const x = ...}` tags if needed, not `{@const}`.
-- Explorers: click targets at least 64 px, big emoji, very few words. Innovators: 44 px, denser is fine.
+- Explorers: click targets at least 64 px, big emoji, very few words. Innovators: 44 px, denser is fine; show numbers with `--font-mono`, label axes and units, and prefer real measurements (accuracy, loss, counts) to decoration.
+- Name shared pieces after their activity (`parts/NeuronLab-Chart.svelte`, or a folder `parts/NeuronLab/`), so parallel work never collides.
 - Keyboard: every control is a real `<button>` or `<input>`; dragging always has a tap/click alternative.
 - `[data-motion='reduced']` turns animations off globally; animations driven by JavaScript (requestAnimationFrame) should check `matchMedia('(prefers-reduced-motion: reduce)')` or `document.documentElement.dataset.motion === 'reduced'` and jump to the end state.
 - The app has **no network**. Never fetch anything. Build pictures from SVG, emoji or canvas drawing. Anything "pre-rendered" is generated in code.

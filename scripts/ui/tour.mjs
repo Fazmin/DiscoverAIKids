@@ -5,12 +5,19 @@
 //   node scripts/ui/tour.mjs            whole tour
 //   node scripts/ui/tour.mjs innovator  one section
 
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { speechKey } from '../../src/lib/narration-key.js';
 import { connect, go as navigate, quiet, setTheme, shot } from './cdp.mjs';
 import { answerQuestion, bundle, dismissMoments, lessons, next, playLesson, playQuiz } from './solver.mjs';
 
 const only = process.argv[2];
 const { browser, page, errors } = await connect();
-const go = (path) => navigate(page, path);
+// Navigates in the app, closing any reward pop-up left open by an earlier step.
+const go = async (path) => {
+  await navigate(page, path);
+  await dismissMoments(page);
+};
 
 async function createProfile(nickname, band, tierChoice) {
   await go('/');
@@ -48,6 +55,23 @@ const lesson = async (id, hooks) => {
   await playLesson(page, id, hooks);
   await dismissMoments(page);
 };
+
+/**
+ * Saves every Explorer line the app read aloud without a recording into
+ * src/lib/voice/harvested.json, so `npm run narration` records it next time.
+ * Lines with the tour's nicknames are left out: names are never recorded.
+ */
+async function harvestNarration() {
+  const misses = await page.evaluate(() => window.__narrationMisses ?? []);
+  const file = join(process.cwd(), 'src', 'lib', 'voice', 'harvested.json');
+  const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+  // The page may have loaded before the last recording run: check against the manifest on disk.
+  const recorded = new Set(JSON.parse(readFileSync(join(process.cwd(), 'src', 'lib', 'narration-manifest.json'), 'utf8')).keys);
+  const fresh = misses.filter((t) => !/\b(Maya|Sam)\b/.test(t) && !recorded.has(speechKey(t)));
+  const all = [...new Set([...old, ...fresh])].sort();
+  if (all.length !== old.length) writeFileSync(file, JSON.stringify(all, null, 2) + '\n');
+  console.log(`narration: ${misses.length} unrecorded lines heard, ${all.length - old.length} new saved to harvested.json`);
+}
 
 async function section(name, fn) {
   if (only && only !== name) return;
@@ -230,38 +254,102 @@ try {
   });
 
   await section('innovator', async () => {
-    await createProfile('Sam', '11-12', 'Innovator');
+    await go('/');
+    const resuming = (await page.locator('.profile', { hasText: 'Sam' }).count()) > 0;
+    if (resuming) await signIn('Sam');
+    else await createProfile('Sam', '11-12', 'Innovator');
+    const invoke = (cmd, args) => page.evaluate(([c, a]) => window.__TAURI_INTERNALS__.invoke(c, a), [cmd, args]);
+    const profileId = await page.evaluate(() => Number(sessionStorage.getItem('profile-id')));
+    const statusOf = async (id) => (await invoke('get_tier_map', { profileId })).modules.find((m) => m.id === id)?.status;
+    const lessonDone = async (moduleId, lessonId) =>
+      (await invoke('get_module', { profileId, moduleId })).lessons.find((l) => l.id === lessonId)?.status === 'completed';
+    // Reduced motion: simulations jump to their results, so the long Labs play quickly.
+    const prof = await invoke('get_profile', { profileId });
+    await invoke('update_profile', { profileId, patch: { settings: { ...prof.settings, motion: 'reduced' } } });
+    await signIn('Sam'); // so the page picks up the new setting
     await setTheme(page, 'light');
-    await shot(page, '20-innovator-home-light', { wait: 1300 });
-    await go('/module/t2-l01');
-    await shot(page, '40-lab1-module', { wait: 1100 });
-    await lesson('t2-l01-l1', {
-      1: { after: () => shot(page, '41-lab-concept', { wait: 700 }) },
-      3: { after: () => shot(page, '42-lab-sort', { wait: 600 }) },
-    });
-    await lesson('t2-l01-l2', { 1: { after: () => shot(page, '43-timeline', { wait: 700 }) } });
-    await lesson('t2-l01-l3');
-    await go('/quiz/t2-l01-quiz');
-    await playQuiz(page, {
-      shotAt: async (i, when) => {
-        if (i === 2 && when === 'answered') await shot(page, '44-lab-quiz-feedback', { wait: 600 });
-      },
-    });
-    await shot(page, '45-lab-quiz-result', { wait: 1800 });
-    await dismissMoments(page);
-    await shot(page, '45b-lab-quiz-stars', { wait: 700 });
+    if (!resuming) await shot(page, '20-innovator-home-light', { wait: 1300 });
 
-    await lesson('t2-l04-l1');
-    await lesson('t2-l04-l2', { 2: { after: () => shot(page, '46-knn-explore', { wait: 700 }) } });
-    await lesson('t2-l04-l3', { 3: { after: () => shot(page, '47-knn-testing', { wait: 700 }) } });
-    await lesson('t2-l04-l4', { 3: { rate: 'Too big', after: () => shot(page, '48-gradient-overshoot', { wait: 600 }) } });
+    if ((await statusOf('t2-l01')) !== 'mastered') {
+      await go('/module/t2-l01');
+      await shot(page, '40-lab1-module', { wait: 1100 });
+      await lesson('t2-l01-l1', {
+        1: { after: () => shot(page, '41-lab-concept', { wait: 700 }) },
+        3: { after: () => shot(page, '42-lab-sort', { wait: 600 }) },
+      });
+      await lesson('t2-l01-l2', { 1: { after: () => shot(page, '43-timeline', { wait: 700 }) } });
+      await lesson('t2-l01-l3');
+      await go('/quiz/t2-l01-quiz');
+      await playQuiz(page, {
+        shotAt: async (i, when) => {
+          if (i === 2 && when === 'answered') await shot(page, '44-lab-quiz-feedback', { wait: 600 });
+        },
+      });
+      await dismissMoments(page);
+      await shot(page, '45b-lab-quiz-stars', { wait: 700 });
+    }
 
+    // Every other Lab in unlock order: core 2–5, all seven electives, core 13–16, then the capstone.
+    const special = { 't2-l04-l4': { rate: 'Too big' } };
+    const order = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+    const labs = order.map((n) => bundle.modules.find((m) => m.tier === 2 && m.number === n)).filter((m) => m?.hasContent);
+    for (const m of labs) {
+      const tag = m.kind === 'capstone' ? 'cap' : `l${String(m.number).padStart(2, '0')}`;
+      if ((await statusOf(m.id)) === 'mastered') continue;
+      await go(`/module/${m.id}`);
+      await shot(page, `${tag}-00-module`, { wait: 1100 });
+      for (const lessonId of m.lessonIds) {
+        if (await lessonDone(m.id, lessonId)) continue;
+        const hooks = {};
+        lessons.get(lessonId).steps.forEach((st, i) => {
+          if (st.type !== 'activity') return;
+          hooks[i] = {
+            ...(special[lessonId] ?? {}),
+            after: async () => {
+              await page.waitForTimeout(500);
+              await dismissMoments(page);
+              await shot(page, `${tag}-${lessonId.split('-').at(-1)}-${st.component}`, { wait: 500 });
+            },
+          };
+        });
+        await lesson(lessonId, hooks);
+      }
+      await go(`/quiz/${m.quizId}`);
+      await playQuiz(page, {
+        shotAt: async (i, when) => {
+          if (i === 1 && when === 'answered') await shot(page, `${tag}-90-quiz-feedback`, { wait: 500 });
+        },
+      });
+      await dismissMoments(page);
+      await shot(page, `${tag}-99-quiz-result`, { wait: 900 });
+      await dismissMoments(page);
+    }
+  });
+
+  await section('innovator-extras', async () => {
+    if (only === 'innovator-extras') await signIn('Sam');
+    await setTheme(page, 'light');
     await go('/home');
     await shot(page, '21-innovator-home-progress', { wait: 1300 });
+    await go('/badges');
+    await shot(page, '50-trophy-case-skill-tree', { wait: 1300 });
+    await go('/project');
+    await shot(page, '51-project-poster', { wait: 1200 });
+    await go('/graduation');
+    await shot(page, '52-innovator-certificate', { wait: 1500 });
+    await page.mouse.wheel(0, 700);
+    await shot(page, '53-innovator-certificate-full', { wait: 800 });
+    await go('/words');
+    await shot(page, '54-glossary', { wait: 1000 });
+    await go('/bit');
+    await page.getByRole('tab', { name: /Backdrop/ }).click();
+    await page.locator('.item', { hasText: 'Circuit board' }).click();
+    await shot(page, '55-innovator-workshop', { wait: 800 });
+    await go('/home');
     await setTheme(page, 'dark');
     await shot(page, '49-innovator-home-dark', { wait: 1100 });
     await go('/badges');
-    await shot(page, '50-trophy-case-dark', { wait: 1100 });
+    await shot(page, '56-trophy-case-dark', { wait: 1100 });
     await setTheme(page, 'light');
   });
 
@@ -283,6 +371,7 @@ try {
     await shot(page, '30-diagnostics');
   });
 } finally {
+  await harvestNarration().catch((e) => console.log('narration harvest skipped:', e.message));
   if (errors.length) console.log('PAGE ERRORS:\n' + errors.join('\n'));
   await browser.close().catch(() => {});
 }

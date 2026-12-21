@@ -8,6 +8,7 @@ import type { AppSettings } from './bindings/AppSettings';
 import type { BadgeAlbum } from './bindings/BadgeAlbum';
 import type { CheckResult } from './bindings/CheckResult';
 import type { Graduation } from './bindings/Graduation';
+import type { Project } from './bindings/Project';
 import type { ReviewResult } from './bindings/ReviewResult';
 import type { ReviewStart } from './bindings/ReviewStart';
 import type { ReviewStatus } from './bindings/ReviewStatus';
@@ -73,6 +74,11 @@ export const api = {
   setAvatarPart: (profileId: number, slot: Slot, itemId: string | null) =>
     invoke<Profile>('set_avatar_part', { profileId, slot, itemId }),
   getGraduation: (profileId: number) => invoke<Graduation>('get_graduation', { profileId }),
+
+  // capstone project
+  getProject: (profileId: number) => invoke<Project | null>('get_project', { profileId }),
+  saveProject: (profileId: number, title: string, data: Record<string, unknown>) =>
+    invoke<Project>('save_project', { profileId, title, data }),
 
   // grown-ups
   hasPin: () => invoke<boolean>('has_pin'),
