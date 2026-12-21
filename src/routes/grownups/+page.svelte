@@ -5,7 +5,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { api, errorText } from '$lib/api';
-  import type { AppInfo, AppSettings, ChildReport } from '$lib/api/types';
+  import type { AppInfo, AppSettings, BackupSummary, ChildReport } from '$lib/api/types';
   import Bit from '$lib/components/Bit.svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
@@ -14,7 +14,7 @@
   import Stars from '$lib/components/Stars.svelte';
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
   import { applyAppearance, setAccent } from '$lib/state/appearance';
-  import { refreshSettings, session } from '$lib/state/session.svelte';
+  import { leaveProfile, refreshSettings, session } from '$lib/state/session.svelte';
 
   type Phase = 'loading' | 'create' | 'confirm' | 'enter' | 'open';
   let phase = $state<Phase>('loading');
@@ -25,6 +25,51 @@
   let info = $state<AppInfo | null>(null);
   let toArchive = $state<ChildReport | null>(null);
   let changingPin = $state(false);
+  let toRestore = $state<BackupSummary | null>(null);
+  let busy = $state(false);
+  let backupError = $state('');
+
+  async function saveBackup() {
+    backupError = '';
+    busy = true;
+    try {
+      const name = await api.saveBackup();
+      if (name) notice = `Backup saved as “${name}”.`;
+    } catch (e) {
+      backupError = errorText(e);
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function chooseBackup() {
+    backupError = '';
+    try {
+      toRestore = await api.chooseBackup();
+    } catch (e) {
+      backupError = errorText(e);
+    }
+  }
+
+  async function restore() {
+    busy = true;
+    try {
+      const restored = await api.restoreBackup();
+      toRestore = null;
+      // Whoever was signed in may not exist in the restored data.
+      leaveProfile();
+      document.documentElement.dataset.tier = '2';
+      await open();
+      notice = `Backup restored: ${restored.children.length === 1 ? '1 child' : `${restored.children.length} children`}.`;
+    } catch (e) {
+      toRestore = null;
+      backupError = errorText(e);
+    } finally {
+      busy = false;
+    }
+  }
+
+  const when = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : 'no play yet');
   let notice = $state('');
 
   onMount(() => {
@@ -171,7 +216,10 @@
                 <button role="radio" aria-checked={r.profile.tier === 1} class={{ on: r.profile.tier === 1 }} onclick={() => setTier(r, 1)}>Explorer 7–10</button>
                 <button role="radio" aria-checked={r.profile.tier === 2} class={{ on: r.profile.tier === 2 }} onclick={() => setTier(r, 2)}>Innovator 11–14</button>
               </div>
-              <Button variant="ghost" size="sm" onclick={() => (toArchive = r)}>Remove</Button>
+              <span class="end">
+                <Button variant="secondary" size="sm" href="/grownups/report/{r.profile.id}">Full report</Button>
+                <Button variant="ghost" size="sm" onclick={() => (toArchive = r)}>Remove</Button>
+              </span>
             </footer>
           </article>
         {/each}
@@ -206,6 +254,25 @@
       </section>
     {/if}
 
+    <section class="card settings">
+      <h2>Backup and restore</h2>
+      <div class="row">
+        <div>
+          <b>Save a backup</b>
+          <p class="muted small">Every child's progress, stickers, projects and these settings, in one file. Keep it on a USB stick or another computer.</p>
+        </div>
+        <Button variant="secondary" size="sm" disabled={busy} onclick={saveBackup}>Save a backup…</Button>
+      </div>
+      <div class="row">
+        <div>
+          <b>Restore a backup</b>
+          <p class="muted small">Replaces everything on this computer with the backup, including the grown-up PIN. A copy of what's here now is kept first.</p>
+        </div>
+        <Button variant="secondary" size="sm" disabled={busy} onclick={chooseBackup}>Restore…</Button>
+      </div>
+      {#if backupError}<p class="error" role="alert">{backupError}</p>{/if}
+    </section>
+
     <section class="card about">
       <h2>Privacy and about</h2>
       <p>Everything stays on this computer: no accounts, no internet connection, no tracking. Profiles hold only a nickname, an age band and progress.</p>
@@ -213,6 +280,21 @@
     </section>
   {/if}
 </main>
+
+<Modal open={!!toRestore} label="Restore backup" onclose={() => (toRestore = null)}>
+  <h2>Restore this backup?</h2>
+  {#if toRestore}
+    <p><b>{toRestore.fileName}</b></p>
+    <p class="muted">
+      {toRestore.children.length ? toRestore.children.join(', ') : 'No children'} · {toRestore.lessonsCompleted} lessons finished · last played {when(toRestore.lastActivity)}
+    </p>
+  {/if}
+  <p>Everything on this computer now will be replaced by the backup. A copy of the current progress is kept in the app's data folder.</p>
+  <div class="modal-actions">
+    <Button variant="secondary" onclick={() => (toRestore = null)}>Cancel</Button>
+    <Button disabled={busy} onclick={restore}>Restore</Button>
+  </div>
+</Modal>
 
 <Modal open={!!toArchive} label="Remove profile" onclose={() => (toArchive = null)}>
   <h2>Remove {toArchive?.profile.nickname}?</h2>
@@ -253,6 +335,10 @@
   }
   .small {
     font-size: var(--fs-tiny);
+  }
+  .error {
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
+    margin: 8px 0 0;
   }
   .notice {
     padding: 10px 16px;

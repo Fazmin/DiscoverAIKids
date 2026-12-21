@@ -38,7 +38,7 @@
 </script>
 
 <figure class={['tree', { compact }]}>
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label="Skill tree: {mastered} of {modules.length} Labs mastered, {electives} electives">
+  <svg viewBox="0 0 {W} {H}" role="group" aria-label="Skill tree: {mastered} of {modules.length} Labs mastered, {electives} electives">
     {#each edges as [a, b, kind] (`${a}-${b}`)}
       {#if pos[a] && pos[b] && byNum.has(a) && byNum.has(b)}
         <line x1={pos[a].x} y1={pos[a].y} x2={pos[b].x} y2={pos[b].y} class={['edge', kind, { on: lit(a) && (lit(b) || byNum.get(b)?.status !== 'locked') }]} />

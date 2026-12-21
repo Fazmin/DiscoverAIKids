@@ -59,7 +59,7 @@
       {clear ? "It's" : 'Is it'}
       <b>{stage.guess}</b>{clear ? '!' : '?'}{#if stage.guessEmoji}&nbsp;<span class="emoji">{stage.guessEmoji}</span>{/if}
     </p>
-    <div class="meter" aria-label="Bit is {stage.confidence}% sure">
+    <div class="meter" role="img" aria-label="Bit is {stage.confidence}% sure">
       <span style="width: {stage.confidence}%"></span>
     </div>
     <p class="sure"><b>{stage.confidence}%</b> sure · {words(stage.confidence)}</p>

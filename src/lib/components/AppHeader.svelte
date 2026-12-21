@@ -34,7 +34,7 @@
 
 {#if profile}
   <header class="app-header">
-    <a class="who" href="/home" aria-label="Home">
+    <a class="who" href="/home" title="Home">
       <span class="avatar"><Bit size={44} color={profile.avatar.color} upgraded={tier === 2} /></span>
       <span class="who-text">
         <span class="name">{profile.nickname}</span>

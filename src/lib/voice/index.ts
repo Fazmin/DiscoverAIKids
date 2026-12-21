@@ -17,7 +17,8 @@ export { LINES, lineFor };
 export function voice(lines: string | string[], { after = false, id = 'voice' }: { after?: boolean; id?: string } = {}) {
   const p = session.profile;
   if (p && !p.settings.narration) return;
-  say(lines, { tier: p?.tier ?? 1, after, id });
+  // Guidance isn't written on screen, so it gets a caption (for children who can't hear it).
+  say(lines, { tier: p?.tier ?? 1, after, id, caption: true });
 }
 
 /** A gentle variety: picks a line by a seed, so the same moment doesn't always sound the same. */

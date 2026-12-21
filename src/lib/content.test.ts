@@ -1,7 +1,7 @@
 // Every activity and illustration a lesson names must exist in the app.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { activities } from '$lib/activities';
+import { activityNames } from '$lib/activities';
 import type { Step } from '$lib/api/types';
 import { visuals } from '$lib/visuals';
 
@@ -17,7 +17,7 @@ describe('content ↔ app', () => {
 
   it('every activity component is registered', () => {
     const missing = steps
-      .filter(({ step }) => step.type === 'activity' && !(step.component in activities))
+      .filter(({ step }) => step.type === 'activity' && !activityNames.has(step.component))
       .map(({ lesson, step }) => `${lesson}: ${(step as { component: string }).component}`);
     expect(missing).toEqual([]);
   });

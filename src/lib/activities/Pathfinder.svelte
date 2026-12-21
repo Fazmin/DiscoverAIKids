@@ -563,7 +563,7 @@
     color: var(--mint-ink);
   }
   :global([data-theme='dark']) .stats dd.status.done {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .compare {
     border-collapse: collapse;

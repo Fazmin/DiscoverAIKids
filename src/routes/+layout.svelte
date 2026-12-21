@@ -16,6 +16,7 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import BreakReminder from '$lib/components/BreakReminder.svelte';
+  import Captions from '$lib/components/Captions.svelte';
   import Celebration from '$lib/components/Celebration.svelte';
   import { initSession, session } from '$lib/state/session.svelte';
 
@@ -34,3 +35,4 @@
 
 <Celebration />
 <BreakReminder />
+<Captions />

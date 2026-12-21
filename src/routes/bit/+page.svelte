@@ -142,8 +142,9 @@
                   <span class="i-name">{item.name}</span>
                 </button>
               {:else}
-                <button class="item locked" onclick={() => tapLocked(item)} aria-label="{item.name} is locked. {item.hint}">
-                  <span class="i-icon emoji">{item.icon}</span>
+                <button class="item locked" onclick={() => tapLocked(item)}>
+                  <span class="visually-hidden">Locked:</span>
+                  <span class="i-icon emoji" aria-hidden="true">{item.icon}</span>
                   <span class="i-name">{item.name}</span>
                   <span class="i-hint"><Icon name="lock" size={14} /> {item.hint}</span>
                 </button>

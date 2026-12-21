@@ -27,7 +27,6 @@
   style="--c: {m.color}"
   disabled={!open}
   onclick={() => goto(`/module/${m.id}`)}
-  aria-label="{code}: {m.title}. {label}"
 >
   <span class="row">
     <span class="code mono">{code}</span>
@@ -36,7 +35,7 @@
       {#if ratio > 0}<circle cx="18" cy="18" r="15" class="fill" style="stroke-dasharray: {ratio * 94.2} 94.2" />{/if}
     </svg>
   </span>
-  <span class="icon emoji">{m.icon}</span>
+  <span class="icon emoji" aria-hidden="true">{m.icon}</span>
   <span class="title">{m.title}</span>
   <span class="sub">{m.subtitle}</span>
   <span class="status">

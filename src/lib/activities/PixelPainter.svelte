@@ -140,7 +140,7 @@
     {#if target}
       <div class="target card">
         <p class="eyebrow">Copy this</p>
-        <div class="mini" aria-label="The picture to copy">
+        <div class="mini" role="img" aria-label="The picture to copy">
           {#each target as row}
             {#each row as v}
               <span style="background: {PAINT[v].color}"></span>

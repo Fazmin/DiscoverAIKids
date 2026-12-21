@@ -266,11 +266,12 @@
       {:else}
         <div class="bars" role="group" aria-label="Choose the next token yourself">
           {#each shownOpts as o (o.word)}
-            <button class="bar" data-word={o.word} disabled={running} onclick={() => append(o.word, true)} aria-label="{o.word === END ? 'full stop' : o.word}: {pct(o.p)}, seen {o.count} times">
+            <button class="bar" data-word={o.word} disabled={running} onclick={() => append(o.word, true)}>
               <span class="bw">{o.word === END ? '. (end)' : show(o.word)}</span>
               <span class="track"><span class="fill" style="width: {o.p * 100}%"></span></span>
               <span class="mono bp">{pct(o.p)}</span>
-              <span class="mono bc">×{o.count}</span>
+              <span class="mono bc" aria-hidden="true">×{o.count}</span>
+              <span class="visually-hidden">, seen {o.count} {o.count === 1 ? 'time' : 'times'}</span>
             </button>
           {/each}
           {#if options.length > 6}

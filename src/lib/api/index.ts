@@ -15,6 +15,8 @@ import type { ReviewStatus } from './bindings/ReviewStatus';
 import type { Slot } from './bindings/Slot';
 import type { Wardrobe } from './bindings/Wardrobe';
 import type { WordBank } from './bindings/WordBank';
+import type { BackupSummary } from './bindings/BackupSummary';
+import type { ChildDetail } from './bindings/ChildDetail';
 import type { ChildReport } from './bindings/ChildReport';
 import type { LessonView } from './bindings/LessonView';
 import type { ModuleDetail } from './bindings/ModuleDetail';
@@ -92,6 +94,12 @@ export const api = {
   archiveProfile: (profileId: number) => invoke<void>('archive_profile', { profileId }),
   getReport: () => invoke<ChildReport[]>('get_report'),
   getAppInfo: () => invoke<AppInfo>('get_app_info'),
+  getChildReport: (profileId: number) => invoke<ChildDetail>('get_child_report', { profileId }),
+  /** Opens the system's save dialog; resolves to the file's name, or null if cancelled. */
+  saveBackup: () => invoke<string | null>('save_backup'),
+  /** Opens the system's open dialog and says what's in the backup; nothing changes yet. */
+  chooseBackup: () => invoke<BackupSummary | null>('choose_backup'),
+  restoreBackup: () => invoke<BackupSummary>('restore_backup'),
 };
 
 /** Error messages from Rust arrive as plain strings. */

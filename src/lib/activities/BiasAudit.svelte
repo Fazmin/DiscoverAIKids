@@ -581,7 +581,7 @@
     color: var(--amber-ink);
   }
   .check.ok .mark {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .detail {
     font-size: var(--fs-tiny);

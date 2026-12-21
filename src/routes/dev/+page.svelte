@@ -114,10 +114,10 @@
     color: var(--ink-faint);
   }
   .ok {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .bad {
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
   }
   .detail {
     color: var(--ink-soft);

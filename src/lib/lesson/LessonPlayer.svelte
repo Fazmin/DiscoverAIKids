@@ -282,7 +282,7 @@
   }
   .hint.nudge {
     animation: wiggle 0.45s ease;
-    color: var(--coral);
+    color: color-mix(in srgb, var(--coral) var(--text-keep), var(--text-mix));
   }
   .tier-2 .icon-btn {
     border-radius: var(--radius-sm);

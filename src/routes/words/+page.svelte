@@ -143,11 +143,7 @@
     font-size: 24px;
   }
   .g-label {
-    color: var(--c);
-    filter: brightness(0.85);
-  }
-  :global([data-theme='dark']) .g-label {
-    filter: brightness(1.2);
+    color: color-mix(in srgb, var(--c) var(--text-keep), var(--text-mix));
   }
   .words {
     list-style: none;

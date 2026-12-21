@@ -279,7 +279,7 @@
     border-radius: var(--radius-pill);
   }
   :global([data-theme='dark']) .caught {
-    color: var(--mint);
+    color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
   .controls {
     display: flex;

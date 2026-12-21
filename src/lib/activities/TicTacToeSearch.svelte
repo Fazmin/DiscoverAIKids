@@ -277,7 +277,7 @@
     color: var(--primary);
   }
   .cell.o .mark {
-    color: var(--accent);
+    color: color-mix(in srgb, var(--accent) var(--text-keep), var(--text-mix));
   }
   .cell.chosen {
     border-color: var(--accent);

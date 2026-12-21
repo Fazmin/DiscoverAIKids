@@ -203,9 +203,12 @@ type ActivityProps = {
 - The goal must always be reachable: no fail states that lock a child out, no time pressure. Wrong moves get a kind hint from Bit and another try.
 - Start with a header comment: what the child does, the `props` shape and the `metrics` it reports (see `SortGame.svelte`).
 - Read `props` once at the start (the component is re-created for every step); add `// svelte-ignore state_referenced_locally` above such lines.
-- Show Bit's feedback with `<Bit size={tier === 1 ? 70 : 54} mood=... color={avatarColor} upgraded={tier === 2} />` and a short line in an `aria-live="polite"` element.
+- Show Bit's feedback with `<Bit size={tier === 1 ? 70 : 54} mood=... color={avatarColor} upgraded={tier === 2} />` and a short line in an `aria-live="polite"` element. Keep the live element itself in place and change only its text (wrap a `{#key}` block inside it, never around it), or screen readers and narration miss the change.
+- **Explorers hear Bit's replies.** Whatever an Explorer activity shows in its `aria-live` region is read aloud from a recording: its first words after the step's instructions, then every change. So every reply must be recordable ahead of time: no nicknames, no free text the child typed, no counts without an upper limit. List every form a templated reply can take in `src/lib/voice/variants.js` (one function per activity); `variants.test.ts` fails until the wording there matches the component. Then run `npm run narration`.
+- Accessible names start with what a control shows (WCAG 2.5.3): prefer the button's own text, with `visually-hidden` extras, to an `aria-label` that rewords it. Mark decorative emoji `aria-hidden="true"`. An `aria-label` on a `div` or `span` needs a role (`img`, `group`).
 - Sounds: `import { sfx } from '$lib/sound'` → `sfx.pop()` on taps, `sfx.chime()` on success, `sfx.soft()` on a miss, `sfx.fanfare()` at the end.
 - Randomness must be **seeded** (`seeded`, `shuffled` from `./types`, or `$lib/sims/random`) so the activity looks the same every time and tests are stable.
+- A bright colour used **as text** (`--mint`, `--coral`, `--rose`, `--sky`, `--accent`, a module colour) fails contrast on light backgrounds. Write `color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));`, which darkens it in light and lightens it in dark.
 - Use design tokens only, so light and dark both work: `--bg --bg-2 --surface --surface-2 --ink --ink-soft --ink-faint --line --primary --primary-soft --primary-ink --accent` (the module colour) `--coral --mint --mint-soft --mint-ink --sun --sun-soft --amber-ink --rose --rose-soft --sky --radius --radius-sm --radius-lg --radius-pill --shadow-sm --shadow --shadow-lg --font-heading --font-body --font-mono --fs-body --fs-small --fs-tiny --fs-h1..3 --dur --dur-fast --dur-slow --ease-out --ease-spring`. Animations available: `pop-in`, `fade-up`, `wiggle`.
 - Use class objects/arrays (`class={['card', { on }]}`), not `class:`; use `{const x = ...}` tags if needed, not `{@const}`.
 - Explorers: click targets at least 64 px, big emoji, very few words. Innovators: 44 px, denser is fine; show numbers with `--font-mono`, label axes and units, and prefer real measurements (accuracy, loss, counts) to decoration.
@@ -247,4 +250,5 @@ npm run check     # svelte-check: must report 0 errors and 0 warnings
 npm test          # Vitest: sims, and every activity/visual named in content exists
 npm run test:rust # cargo test: includes "every authored question accepts its own answer"
 npm run narration # records narration for new or changed Explorer lines (see NARRATION.md)
+node scripts/ui/a11y.mjs  # with the app running: WCAG 2.2 A/AA and keyboard focus on every screen and activity
 ```

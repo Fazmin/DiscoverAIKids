@@ -379,6 +379,11 @@
     outline: 3px solid var(--primary);
     outline-offset: 2px;
   }
+  .node:focus-visible {
+    outline: 4px solid color-mix(in srgb, var(--primary) 75%, transparent);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 9px var(--primary-soft);
+  }
   .label {
     font-weight: 700;
     white-space: nowrap;

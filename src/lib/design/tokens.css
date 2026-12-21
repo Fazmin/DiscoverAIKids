@@ -40,7 +40,7 @@
   --line: #ebe4f5;
   --ink: #1e2245;
   --ink-soft: #565b7e;
-  --ink-faint: #8a8eab;
+  --ink-faint: #676b8b;
   --primary: #5b5bd6;
   --primary-ink: #ffffff;
   --primary-deep: #4040ad;
@@ -62,10 +62,16 @@
   --shadow: 0 12px 32px rgb(var(--shadow-color) / 0.1);
   --shadow-lg: 0 24px 64px rgb(var(--shadow-color) / 0.16);
   --accent: var(--primary);
+  /* Bright colours used as text are mixed toward black (light) or white (dark) so they
+     stay readable (WCAG AA): color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix)) */
+  --text-keep: 58%;
+  --text-mix: black;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
+  --text-keep: 62%;
+  --text-mix: white;
   --bg: #0f1226;
   --bg-2: #141935;
   --surface: #1a1f3d;
@@ -73,7 +79,7 @@
   --line: #2d3563;
   --ink: #f3f1ff;
   --ink-soft: #bcbadb;
-  --ink-faint: #8886ae;
+  --ink-faint: #9a98c0;
   --primary: #8f8cff;
   --primary-ink: #0f1226;
   --primary-deep: #5f5bd9;

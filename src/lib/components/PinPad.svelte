@@ -25,9 +25,10 @@
 
 <svelte:window onkeydown={key} />
 
-<div class="pad" aria-label={label}>
-  <div class={['dots', { err: !!error }]} aria-live="polite" aria-label="{pin.length} digits entered">
+<div class="pad" role="group" aria-label={label}>
+  <div class={['dots', { err: !!error }]} aria-live="polite">
     {#each Array(6) as _, i}<span class={{ on: i < pin.length, opt: i >= 4 }}></span>{/each}
+    <span class="visually-hidden">{pin.length} digits entered</span>
   </div>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
   <div class="keys">
@@ -71,7 +72,7 @@
   }
   .error {
     margin: 0;
-    color: var(--rose);
+    color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
     font-weight: 700;
   }
   .keys {

@@ -25,7 +25,9 @@
       .getLesson(pid, id)
       .then((v) => {
         setAccent(v.moduleColor);
-        view = v;
+        // Development builds: ?step=N opens the lesson at that step (used by the accessibility audit).
+        const step = import.meta.env.DEV ? Number(page.url.searchParams.get('step')) : NaN;
+        view = Number.isInteger(step) && step >= 0 ? { ...v, resumeStep: step } : v;
       })
       .catch((e) => (error = errorText(e)));
   });

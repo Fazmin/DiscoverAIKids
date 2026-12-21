@@ -109,7 +109,7 @@
         <p>{examples.length} examples taught</p>
       </div>
     {/if}
-    <div class="taught" aria-label="Examples taught">
+    <div class="taught" role="group" aria-label="Examples taught">
       {#each examples as e (e.fruit.id)}<span class="mini"><FruitSvg fruit={e.fruit} size={40} /></span>{/each}
     </div>
     <p class="count">Examples: <b>{examples.length}</b> / {queue.length}</p>
