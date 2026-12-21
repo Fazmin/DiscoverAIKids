@@ -4,6 +4,7 @@
   import { celebration, dismissMoment } from '$lib/state/celebrate.svelte';
   import { session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';
+  import { LINES, voice } from '$lib/voice';
   import BadgeIcon from './BadgeIcon.svelte';
   import Bit from './Bit.svelte';
   import Button from './Button.svelte';
@@ -14,8 +15,19 @@
   const moment = $derived(celebration.queue[0] ?? null);
   const tier = $derived(session.profile?.tier ?? 1);
 
+  // Each kind of moment has its own sound, and Explorers hear what happened.
   $effect(() => {
-    if (moment) sfx.fanfare();
+    if (!moment) return;
+    if (moment.kind === 'badge') {
+      sfx.sticker();
+      if (tier === 1) voice(LINES.sticker, { after: true });
+    } else if (moment.kind === 'rank') {
+      sfx.levelUp();
+      if (tier === 1) voice(LINES.rankUp, { after: true });
+    } else {
+      sfx.unlock();
+      if (tier === 1) voice(LINES.unlock, { after: true });
+    }
   });
 
   // Show the first new hat or antenna on Bit, so the child sees it straight away.

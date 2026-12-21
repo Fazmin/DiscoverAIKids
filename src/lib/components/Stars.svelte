@@ -1,6 +1,15 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { sfx } from '$lib/sound';
   import Icon from './Icon.svelte';
   let { value, size = 22, animate = false }: { value: number; size?: number; animate?: boolean } = $props();
+
+  // Animated stars chime one by one, rising in pitch, in time with their pop-in.
+  onMount(() => {
+    if (!animate) return;
+    const timers = Array.from({ length: value }, (_, i) => setTimeout(() => sfx.star(i), (i + 1) * 220 + 120));
+    return () => timers.forEach(clearTimeout);
+  });
 </script>
 
 <span class="stars" role="img" aria-label="{value} of 3 stars">

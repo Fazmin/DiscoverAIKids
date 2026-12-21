@@ -4,6 +4,7 @@
   import { goto } from '$app/navigation';
   import type { ModuleCard, TierMap } from '$lib/api/types';
   import { sfx } from '$lib/sound';
+  import { LINES, voice } from '$lib/voice';
   import Bit from './Bit.svelte';
   import Icon from './Icon.svelte';
   import Stars from './Stars.svelte';
@@ -71,6 +72,7 @@
       sfx.soft();
       clearTimeout(hintTimer);
       hint = { id: m.id, text: needs(m) };
+      voice(m.status === 'soon' ? LINES.mapSoon : LINES.mapLocked);
       hintTimer = setTimeout(() => (hint = null), 2600);
       return;
     }

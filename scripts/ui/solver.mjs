@@ -215,8 +215,11 @@ export async function playQuiz(page, { wrongOn = -1, shotAt } = {}) {
     if (shotAt) await shotAt(i, 'question');
     await answerQuestion(page, { wrongFirst: i === wrongOn });
     if (shotAt) await shotAt(i, 'answered');
+    // A reward pop-up can open a moment after the answer: wait for the feedback, then clear it.
+    const cont = page.locator('.feedback button:not(.narrate)');
+    await cont.waitFor({ timeout: 5000 }).catch(() => {});
     await dismissMoments(page);
-    await page.locator('.feedback button:not(.narrate)').click();
+    await cont.click();
     await page.waitForTimeout(500);
   }
 }

@@ -55,9 +55,9 @@
 
   <div class="bit card">
     <Bit size={tier === 1 ? 150 : 110} mood={clear ? 'cheer' : look < 30 ? 'think' : 'talk'} color={avatarColor} upgraded={tier === 2} />
-    <p class="guess">
+    <p class="guess" aria-live="polite">
       {clear ? "It's" : 'Is it'}
-      <b>{stage.guess}</b>{#if stage.guessEmoji}&nbsp;<span class="emoji">{stage.guessEmoji}</span>{/if}{clear ? '!' : '?'}
+      <b>{stage.guess}</b>{clear ? '!' : '?'}{#if stage.guessEmoji}&nbsp;<span class="emoji">{stage.guessEmoji}</span>{/if}
     </p>
     <div class="meter" aria-label="Bit is {stage.confidence}% sure">
       <span style="width: {stage.confidence}%"></span>

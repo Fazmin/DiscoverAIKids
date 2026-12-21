@@ -4,6 +4,7 @@
   grown-up's chosen number of minutes. It never locks anyone out.
 -->
 <script lang="ts">
+  import { LINES, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import { session } from '$lib/state/session.svelte';
   import Bit from './Bit.svelte';
@@ -40,6 +41,10 @@
   $effect(() => {
     void session.profile?.id; // a new explorer starts fresh
     sinceBreak = 0;
+  });
+
+  $effect(() => {
+    if (show && (session.profile?.tier ?? 1) === 1) voice(LINES.breakTime);
   });
 
   function done() {

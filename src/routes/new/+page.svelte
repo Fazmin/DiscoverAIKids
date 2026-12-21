@@ -1,5 +1,6 @@
 <!-- Creating an explorer: nickname → age band → (tier choice at 9–12) → Bit's colour. -->
 <script lang="ts">
+  import { LINES, voice } from '$lib/voice';
   import { goto } from '$app/navigation';
   import { api, errorText } from '$lib/api';
   import Bit from '$lib/components/Bit.svelte';
@@ -38,6 +39,11 @@
       color: 'Last thing: pick my colour!',
     }[current ?? 'name'],
   );
+
+  $effect(() => {
+    const spoken: Record<string, string> = { name: LINES.newName, age: LINES.newAge, tier: LINES.newTier, color: LINES.newColor };
+    voice(spoken[current ?? 'name'] ?? LINES.newName);
+  });
 
   function next() {
     error = '';

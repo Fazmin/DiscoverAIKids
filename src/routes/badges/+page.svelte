@@ -1,5 +1,6 @@
 <!-- The sticker album (Explorers) or trophy case (Innovators). Unearned badges show how to earn them. -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { BadgeAlbum, BadgeCategory, TierMap } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
@@ -19,7 +20,10 @@
     const pid = profileId;
     if (!pid) return;
     setAccent(null);
-    api.listBadges(pid).then((a) => (album = a));
+    api.listBadges(pid).then((a) => {
+      album = a;
+      if (a.tier === 1) voice(LINES.stickers);
+    });
     if (session.profile?.tier === 2) api.getTierMap(pid).then((m) => (map = m));
   });
 

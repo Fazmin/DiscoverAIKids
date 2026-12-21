@@ -1,5 +1,6 @@
 <!-- The Word Bank (Explorers) or glossary (Innovators): every new word, collected by finishing lessons. -->
 <script lang="ts">
+  import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { WordBank } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
@@ -19,7 +20,10 @@
     const pid = profileId;
     if (!pid) return;
     setAccent(null);
-    api.getWordBank(pid).then((b) => (bank = b));
+    api.getWordBank(pid).then((b) => {
+      bank = b;
+      if (session.profile?.tier === 1) voice(LINES.wordBank);
+    });
   });
 
   const label = (n: number) => (tier === 1 ? `World ${n}` : `Lab ${String(n).padStart(2, '0')}`);

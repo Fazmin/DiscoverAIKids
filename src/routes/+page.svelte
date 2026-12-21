@@ -1,5 +1,6 @@
 <!-- Who's exploring today? Big friendly profile cards; no passwords for kids. -->
 <script lang="ts">
+  import { LINES, voice } from '$lib/voice';
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import { api } from '$lib/api';
@@ -18,7 +19,10 @@
   onMount(() => {
     leaveProfile();
     setAccent(null);
-    api.listProfiles().then((p) => (profiles = p));
+    api.listProfiles().then((p) => {
+      profiles = p;
+      voice(p.length ? LINES.pickProfile : LINES.welcome);
+    });
   });
 
   async function pick(id: number) {
