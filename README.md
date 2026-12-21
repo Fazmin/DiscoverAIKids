@@ -29,6 +29,8 @@ npm run tauri dev       # run the app
 ```sh
 npm run test:rust       # Rust unit tests (database, grading, rewards, unlock rules)
 npm test                # builds content, then Vitest (content ↔ app, simulations)
+                        # use this (or `node scripts/vitest.mjs`) rather than bare `npx vitest`:
+                        # on Windows a lowercase drive letter in the working folder breaks Vitest
 npm run check           # svelte-check (types + accessibility)
 npm run content         # validate and build content only
 npm run bindings        # regenerate TypeScript types from Rust

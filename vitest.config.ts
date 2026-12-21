@@ -4,7 +4,9 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [svelte()],
-  // Separate from the dev server's cache: `tauri dev` re-optimises deps while tests run.
+  // Separate from the dev server's cache (`tauri dev` re-optimises deps while tests run)
+  // and from Vitest's own module cache in node_modules/.vitest-cache.
+  // Run tests with `npm test` / scripts/vitest.mjs: see the note there about drive letters.
   cacheDir: 'node_modules/.vite-vitest',
   resolve: {
     alias: { $lib: fileURLToPath(new URL('./src/lib', import.meta.url)) },
@@ -12,10 +14,6 @@ export default defineConfig({
   },
   test: {
     include: ['src/**/*.test.ts'],
-    // Vitest 5's on-disk module cache sometimes loads a second copy of the runner after
-    // source files are added ("Cannot read properties of undefined (reading 'config')").
-    // The suite is small, so caching isn't worth it.
-    fsModuleCache: false,
     environment: 'node',
   },
 });
