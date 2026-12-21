@@ -32,12 +32,16 @@
   const greeting = $derived.by(() => {
     if (!map || !profile) return '';
     const c = map.continueLesson;
+    if (!c && quizReady) return `Hi ${profile.nickname}! You finished every lesson in ${quizReady.title}. Ready for the quiz?`;
     if (!c) return `Hi ${profile.nickname}! You've explored everything that's ready so far. Amazing!`;
     const title = /[.!?]$/.test(c.moduleTitle) ? c.moduleTitle : `${c.moduleTitle}.`;
     if (c.lessonNumber === 1 && current?.status === 'available')
       return `Hi ${profile.nickname}! World ${c.moduleNumber} is waiting for you: ${title}`;
     return `Welcome back, ${profile.nickname}! Let's keep going in World ${c.moduleNumber}: ${title}`;
   });
+  // A module whose lessons are all done but whose quiz isn't passed yet.
+  const quizReady = $derived(map?.modules.find((m) => m.status === 'completed') ?? null);
+  const quizLabel = $derived(quizReady ? (quizReady.number <= 12 && map?.tier === 1 ? `World ${quizReady.number}` : `Lab ${String(quizReady.number).padStart(2, '0')}`) : '');
   const core = $derived(map?.modules.filter((m) => m.kind === 'core' || m.kind === 'capstone') ?? []);
   const electives = $derived(map?.modules.filter((m) => m.kind === 'elective') ?? []);
   const electivesDone = $derived(electives.filter((m) => m.status === 'completed' || m.status === 'mastered').length);
@@ -53,14 +57,19 @@
           <Bit size={150} mood="wave" color={profile.avatar.color} />
           <div class="say">
             <SpeechBubble>{greeting}</SpeechBubble>
-            {#if map.continueLesson}
-              <div class="go">
+            <div class="go">
+              {#if map.continueLesson}
                 <Button size="lg" href="/lesson/{map.continueLesson.lessonId}">
                   <Icon name="play" size={20} />
                   {map.continueLesson.lessonNumber === 1 && current?.status === 'available' ? 'Start' : 'Continue'}: {map.continueLesson.lessonTitle}
                 </Button>
-              </div>
-            {/if}
+              {/if}
+              {#if quizReady}
+                <Button size={map.continueLesson ? 'md' : 'lg'} variant="sun" href="/quiz/{quizReady.id}-quiz">
+                  <Icon name="star" size={20} /> {quizLabel} quiz
+                </Button>
+              {/if}
+            </div>
           </div>
         </div>
         <a class="stickers card" href="/badges">
@@ -86,6 +95,11 @@
             <h2>{c.moduleTitle}</h2>
             <p class="muted">Lesson {c.lessonNumber} of {c.lessonCount}: {c.lessonTitle}</p>
             <Button href="/lesson/{c.lessonId}"><Icon name="play" size={18} /> {c.lessonNumber === 1 && current?.status === 'available' ? 'Start lab' : 'Resume'}</Button>
+          {:else if quizReady}
+            <span class="eyebrow">Quiz ready · {quizLabel}</span>
+            <h2>{quizReady.title}</h2>
+            <p class="muted">Lessons done. Score 80% on first tries to earn the {quizReady.badge.name} badge.</p>
+            <Button variant="sun" href="/quiz/{quizReady.id}-quiz"><Icon name="star" size={18} /> Take the quiz</Button>
           {:else if map.modules.some((m) => m.status === 'completed' || m.status === 'mastered')}
             <span class="eyebrow">All caught up</span>
             <h2>You've finished every Lab that's ready.</h2>
@@ -155,6 +169,10 @@
   }
   .go {
     padding-left: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
   }
   .stickers {
     display: flex;

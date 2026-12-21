@@ -38,6 +38,23 @@
     return d;
   });
 
+  // Bring "you are here" into view when it sits below the fold.
+  let mapEl: HTMLDivElement | undefined = $state();
+  $effect(() => {
+    void map.currentModuleId;
+    const t = setTimeout(() => {
+      const here = mapEl?.querySelector('.island.here');
+      if (!here) return;
+      const r = here.getBoundingClientRect();
+      if (r.bottom + 40 > window.innerHeight) {
+        const reduced = document.documentElement.dataset.motion === 'reduced';
+        here.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+        window.scrollBy({ top: 60, behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }, 700);
+    return () => clearTimeout(t);
+  });
+
   let hint = $state<{ id: string; text: string } | null>(null);
   let hintTimer: ReturnType<typeof setTimeout>;
 
@@ -61,7 +78,7 @@
   }
 </script>
 
-<div class="map" style="aspect-ratio: {W} / {H}">
+<div class="map" style="aspect-ratio: {W} / {H}" bind:this={mapEl}>
   <svg viewBox="0 0 {W} {H}" class="scenery" aria-hidden="true">
     <defs>
       <pattern id="waves" width="140" height="70" patternUnits="userSpaceOnUse">

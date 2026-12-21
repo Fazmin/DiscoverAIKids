@@ -9,6 +9,8 @@ An offline desktop app that teaches children aged 7–14 how AI works, through s
 
 The research behind it is in [docs/RESEARCH.md](docs/RESEARCH.md); the product and build plan is in [docs/PLAN.md](docs/PLAN.md).
 
+**Status:** roadmap Phases 0 (foundations) and 1 (vertical slice) are done. Playable now: Worlds 1, 5 and 6 for Explorers and Labs 1 and 4 for Innovators, with quizzes, badges, ranks, the sticker album / trophy case, settings and the grown-ups area. The other Worlds and Labs appear on the map as "coming soon".
+
 ## Stack
 
 Tauri 2 · Rust · SQLite (`rusqlite`) · Svelte 5 + SvelteKit (static) · TypeScript. Rust owns the content, the rules (grading, XP, badges, unlocks) and the database; the Svelte UI presents and interacts. Rust types are exported to TypeScript with `ts-rs`, so both sides share one definition.
