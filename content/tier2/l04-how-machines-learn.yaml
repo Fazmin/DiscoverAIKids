@@ -26,6 +26,10 @@ lessons:
   - id: l1
     title: Three Ways to Learn
     minutes: 12
+    words:
+      - { term: Supervised learning, text: "Learning from examples that come with the right answers (labels), like photos tagged cat or dog." }
+      - { term: Unsupervised learning, text: "Finding structure, such as groups, in data that has no labels." }
+      - { term: Reinforcement learning, text: "Learning by trial and error: an agent tries actions and gets rewards or penalties." }
     steps:
       - type: story
         mood: think
@@ -77,6 +81,9 @@ lessons:
   - id: l2
     title: Nearest Neighbours
     minutes: 14
+    words:
+      - { term: k-nearest neighbours (k-NN), text: "Classifying a new point by a vote of the k closest training examples." }
+      - { term: Feature, text: "A measurable property of an example that a model uses, such as weight, colour or word count." }
     steps:
       - type: story
         mood: talk
@@ -110,6 +117,9 @@ lessons:
   - id: l3
     title: Training vs Testing
     minutes: 12
+    words:
+      - { term: Overfitting, text: "When a model memorises its training data, quirks and all, and does worse on new data." }
+      - { term: Test set, text: "Examples held back from training, used to check how well a model works on data it has never seen." }
     steps:
       - type: story
         mood: think
@@ -147,6 +157,10 @@ lessons:
   - id: l4
     title: Learning by Going Downhill
     minutes: 14
+    words:
+      - { term: Loss, text: "A number that measures how wrong a models predictions are. Training tries to make it small." }
+      - { term: Gradient descent, text: "Improving a model step by step by nudging its settings in the direction that lowers the loss most." }
+      - { term: Learning rate, text: "How big each gradient descent step is. Too small is slow; too big overshoots the minimum." }
     steps:
       - type: story
         mood: think

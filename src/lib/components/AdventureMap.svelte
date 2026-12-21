@@ -1,4 +1,5 @@
-<!-- Tier 1 home: twelve island Worlds along a winding trail. -->
+<!-- Tier 1 home: twelve island Worlds along a winding trail. `theme` is an
+     unlocked map theme (map-sunset · map-night · map-candy), or null for the sunny sea. -->
 <script lang="ts">
   import { goto } from '$app/navigation';
   import type { ModuleCard, TierMap } from '$lib/api/types';
@@ -7,7 +8,7 @@
   import Icon from './Icon.svelte';
   import Stars from './Stars.svelte';
 
-  let { map, avatarColor }: { map: TierMap; avatarColor: string } = $props();
+  let { map, avatarColor, theme = null }: { map: TierMap; avatarColor: string; theme?: string | null } = $props();
 
   const W = 1000;
   const H = 660;
@@ -78,7 +79,7 @@
   }
 </script>
 
-<div class="map" style="aspect-ratio: {W} / {H}" bind:this={mapEl}>
+<div class="map {theme ?? 'map-sunny'}" style="aspect-ratio: {W} / {H}" bind:this={mapEl}>
   <svg viewBox="0 0 {W} {H}" class="scenery" aria-hidden="true">
     <defs>
       <pattern id="waves" width="140" height="70" patternUnits="userSpaceOnUse">
@@ -87,6 +88,11 @@
       </pattern>
     </defs>
     <rect x="0" y="0" width={W} height={H} fill="url(#waves)" class="waves" />
+    {#if theme === 'map-night'}
+      {#each Array.from({ length: 34 }, (_, k) => k) as k}
+        <circle class="star" cx={(k * 293) % W} cy={(k * 157) % H} r={k % 3 === 0 ? 2.6 : 1.6} style="animation-delay: {(k % 7) * 0.4}s" />
+      {/each}
+    {/if}
     <path d={trail} class="trail-shadow" />
     <path d={trail} class="trail" />
   </svg>
@@ -123,21 +129,54 @@
 
 <style>
   .map {
+    /* map theme: sea colour, two soft glows, waves */
+    --sea: var(--sky);
+    --glow-a: var(--sky);
+    --glow-b: var(--mint);
     position: relative;
     width: 100%;
     border-radius: var(--radius-lg);
     background:
-      radial-gradient(60% 70% at 30% 20%, color-mix(in srgb, var(--sky) 20%, transparent), transparent 70%),
-      radial-gradient(60% 60% at 80% 90%, color-mix(in srgb, var(--mint) 16%, transparent), transparent 70%),
-      color-mix(in srgb, var(--sky) 10%, var(--surface));
-    box-shadow: var(--shadow), inset 0 0 0 1px color-mix(in srgb, var(--sky) 20%, transparent);
+      radial-gradient(60% 70% at 30% 20%, color-mix(in srgb, var(--glow-a) 20%, transparent), transparent 70%),
+      radial-gradient(60% 60% at 80% 90%, color-mix(in srgb, var(--glow-b) 16%, transparent), transparent 70%),
+      color-mix(in srgb, var(--sea) 10%, var(--surface));
+    box-shadow: var(--shadow), inset 0 0 0 1px color-mix(in srgb, var(--sea) 20%, transparent);
     overflow: visible;
+  }
+  .map.map-sunset {
+    --sea: var(--coral);
+    --glow-a: var(--sun);
+    --glow-b: var(--coral);
+  }
+  .map.map-candy {
+    --sea: #f06bc8;
+    --glow-a: #b18cff;
+    --glow-b: #ff9fd6;
+  }
+  .map.map-night {
+    --sea: #5b5bd6;
+    --glow-a: #8f8cff;
+    --glow-b: #3fb8e8;
+    background:
+      radial-gradient(60% 70% at 30% 20%, rgb(143 140 255 / 0.28), transparent 70%),
+      radial-gradient(60% 60% at 80% 90%, rgb(63 184 232 / 0.18), transparent 70%),
+      #1b2150;
   }
   :global([data-theme='dark']) .map {
     background:
-      radial-gradient(60% 70% at 30% 20%, rgb(99 201 242 / 0.12), transparent 70%),
-      radial-gradient(60% 60% at 80% 90%, rgb(78 211 154 / 0.1), transparent 70%),
-      #141a3a;
+      radial-gradient(60% 70% at 30% 20%, color-mix(in srgb, var(--glow-a) 12%, transparent), transparent 70%),
+      radial-gradient(60% 60% at 80% 90%, color-mix(in srgb, var(--glow-b) 10%, transparent), transparent 70%),
+      color-mix(in srgb, var(--sea) 8%, #141a3a);
+  }
+  .star {
+    fill: #fff6c8;
+    opacity: 0.8;
+    animation: twinkle 3.2s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    50% {
+      opacity: 0.25;
+    }
   }
   .scenery {
     position: absolute;
@@ -148,12 +187,12 @@
   }
   .wave {
     fill: none;
-    stroke: color-mix(in srgb, var(--sky) 38%, transparent);
+    stroke: color-mix(in srgb, var(--sea) 38%, transparent);
     stroke-width: 3;
     stroke-linecap: round;
   }
   :global([data-theme='dark']) .wave {
-    stroke: rgb(99 201 242 / 0.16);
+    stroke: color-mix(in srgb, var(--sea) 16%, transparent);
   }
   .trail,
   .trail-shadow {

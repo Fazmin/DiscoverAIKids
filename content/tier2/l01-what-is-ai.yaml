@@ -23,6 +23,10 @@ lessons:
   - id: l1
     title: Defining AI
     minutes: 12
+    words:
+      - { term: Artificial intelligence, text: "Computer systems that do tasks we would call intelligent in people, such as recognising, predicting, planning or using language." }
+      - { term: Narrow AI, text: "AI built for one kind of task, such as playing chess or recognising faces. Every AI system today is narrow in some way." }
+      - { term: General AI (AGI), text: "A hoped-for AI that could learn and do almost any task a person can. Experts disagree on whether, or when, it will arrive." }
     steps:
       - type: story
         mood: think
@@ -72,6 +76,9 @@ lessons:
   - id: l2
     title: 75 Years of AI
     minutes: 12
+    words:
+      - { term: Turing test, text: "A test proposed by Alan Turing in 1950: can a machine hold a conversation that a person cant tell apart from a human?" }
+      - { term: AI winter, text: "A period when hopes for AI fell short, so funding and interest dried up. There were big ones in the 1970s and late 1980s." }
     steps:
       - type: story
         mood: talk
@@ -117,6 +124,9 @@ lessons:
   - id: l3
     title: Rules vs Learning
     minutes: 12
+    words:
+      - { term: Algorithm, text: "A precise, step-by-step recipe a computer follows to solve a problem." }
+      - { term: Machine learning, text: "Building AI by letting a program find patterns in data, instead of writing every rule by hand." }
     steps:
       - type: story
         mood: think

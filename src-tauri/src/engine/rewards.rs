@@ -4,8 +4,9 @@ use rusqlite::Connection;
 use serde::Serialize;
 use ts_rs::TS;
 
-use crate::content::Content;
+use crate::content::{Content, Word};
 use crate::engine::badges::{self, BadgeView};
+use crate::engine::cosmetics::{self, CosmeticView};
 use crate::engine::ranks::{self, RankView};
 use crate::engine::xp;
 use crate::error::AppResult;
@@ -18,6 +19,10 @@ pub struct Rewards {
     pub total_xp: i64,
     pub new_badges: Vec<BadgeView>,
     pub rank_up: Option<RankView>,
+    /// Bit parts and map themes unlocked by this action.
+    pub new_unlocks: Vec<CosmeticView>,
+    /// Words added to the Word Bank / glossary by this action.
+    pub new_words: Vec<Word>,
 }
 
 /// Usage: `Tally::start`, any number of `award`s, then `finish` — all inside one transaction.
@@ -41,9 +46,11 @@ impl Tally {
     pub fn finish(self, conn: &Connection, content: &Content) -> AppResult<Rewards> {
         let total = xp::total(conn, self.profile_id)?;
         let new_badges = badges::evaluate(conn, content, self.profile_id, self.tier)?;
+        // After badges, so an item can depend on a badge earned by the same action.
+        let new_unlocks = cosmetics::evaluate(conn, content, self.profile_id, self.tier)?;
         let before = ranks::summary(content, self.tier, self.xp_before).rank;
         let after = ranks::summary(content, self.tier, total).rank;
         let rank_up = (after.min_xp > before.min_xp).then_some(after);
-        Ok(Rewards { xp_gained: self.gained, total_xp: total, new_badges, rank_up })
+        Ok(Rewards { xp_gained: self.gained, total_xp: total, new_badges, rank_up, new_unlocks, new_words: Vec::new() })
     }
 }

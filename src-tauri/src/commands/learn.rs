@@ -326,6 +326,11 @@ pub fn complete_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: S
     let mut conn = state.db();
     let tx = conn.transaction()?;
     let profile = profiles::get(&tx, profile_id)?;
+    let first_time: bool = tx.query_row(
+        "SELECT NOT EXISTS (SELECT 1 FROM lesson_progress WHERE profile_id = ?1 AND lesson_id = ?2 AND status = 'completed')",
+        params![profile_id, lesson.id],
+        |r| r.get(0),
+    )?;
     let now = db::now();
     tx.execute(
         "INSERT INTO lesson_progress (profile_id, lesson_id, status, step_index, started_at, completed_at)
@@ -337,7 +342,10 @@ pub fn complete_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: S
     )?;
     let mut tally = Tally::start(&tx, profile_id, profile.tier)?;
     tally.award(&tx, "lesson", &format!("lesson:{}", lesson.id), xp::table(profile.tier).lesson)?;
-    let rewards = tally.finish(&tx, content)?;
+    let mut rewards = tally.finish(&tx, content)?;
+    if first_time {
+        rewards.new_words = lesson.words.clone();
+    }
     tx.commit()?;
     Ok(rewards)
 }

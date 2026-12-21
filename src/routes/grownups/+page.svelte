@@ -117,7 +117,7 @@
     <p class="muted">Loading…</p>
   {:else if phase !== 'open'}
     <section class="gate card">
-      <Bit size={110} mood="idle" upgraded />
+      <Bit size={110} mood="idle" upgraded hat={null} antenna={null} />
       <h1>For grown-ups</h1>
       <p class="muted">
         {#if phase === 'create'}Create a 4–6 digit PIN so only grown-ups can change settings.
@@ -139,7 +139,7 @@
         {#each reports as r (r.profile.id)}
           <article class="kid card">
             <header>
-              <span class="avatar"><Bit size={54} color={r.profile.avatar.color} upgraded={r.profile.tier === 2} /></span>
+              <span class="avatar"><Bit size={54} color={r.profile.avatar.color} hat={r.profile.avatar.hat ?? null} antenna={r.profile.avatar.antenna ?? null} upgraded={r.profile.tier === 2} /></span>
               <div>
                 <h3>{r.profile.nickname}</h3>
                 <span class="muted small">Age {r.profile.ageBand.replace('-', '–')} · {r.rankName} · {r.totalXp} {r.profile.tier === 1 ? 'Sparks' : 'XP'}</span>

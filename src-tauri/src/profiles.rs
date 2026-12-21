@@ -38,11 +38,26 @@ pub enum MotionPref {
     Full,
 }
 
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+/// Bit as this child has dressed it up. Parts are cosmetic item ids (see
+/// `content/cosmetics.yaml`); `None` is Bit's plain look.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
-#[ts(export)]
+#[ts(export, optional_fields)]
 pub struct Avatar {
     pub color: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hat: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub antenna: Option<String>,
+    /// Tier 1 adventure-map theme.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub map: Option<String>,
+}
+
+impl Avatar {
+    pub fn plain(color: &str) -> Self {
+        Self { color: color.into(), ..Self::default() }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -108,7 +123,7 @@ fn from_row(row: &Row) -> rusqlite::Result<Profile> {
         nickname: row.get(1)?,
         age_band: row.get(2)?,
         tier: row.get(3)?,
-        avatar: serde_json::from_str(&avatar).unwrap_or(Avatar { color: "#5B5BD6".into() }),
+        avatar: serde_json::from_str(&avatar).unwrap_or_else(|_| Avatar::plain("#5B5BD6")),
         theme: serde_json::from_value(serde_json::Value::String(theme)).unwrap_or_default(),
         settings: serde_json::from_str(&settings).unwrap_or_default(),
         created_at: row.get(7)?,
@@ -169,7 +184,7 @@ pub fn create(conn: &Connection, new: &NewProfile) -> AppResult<Profile> {
             nickname,
             new.age_band,
             new.tier,
-            serde_json::to_string(&new.avatar)?,
+            serde_json::to_string(&Avatar::plain(&new.avatar.color))?,
             serde_json::to_string(&settings)?,
             db::now()
         ],
@@ -182,9 +197,10 @@ pub fn update(conn: &Connection, id: i64, patch: &ProfilePatch) -> AppResult<Pro
     if let Some(n) = &patch.nickname {
         profile.nickname = clean_nickname(n)?;
     }
+    // Only the colour comes from a patch: parts are earned, and set with `set_avatar_part`.
     if let Some(a) = &patch.avatar {
         check_color(&a.color)?;
-        profile.avatar = a.clone();
+        profile.avatar.color = a.color.clone();
     }
     if let Some(t) = patch.theme {
         profile.theme = t;
@@ -202,6 +218,13 @@ pub fn update(conn: &Connection, id: i64, patch: &ProfilePatch) -> AppResult<Pro
             serde_json::to_string(&profile.settings)?
         ],
     )?;
+    get(conn, id)
+}
+
+/// Saves a dressed-up Bit. Callers check that the parts are unlocked.
+pub fn set_avatar(conn: &Connection, id: i64, avatar: &Avatar) -> AppResult<Profile> {
+    check_color(&avatar.color)?;
+    conn.execute("UPDATE profile SET avatar = ?2 WHERE id = ?1", params![id, serde_json::to_string(avatar)?])?;
     get(conn, id)
 }
 
@@ -226,7 +249,7 @@ pub(crate) fn test_profile(conn: &Connection, tier: u8) -> Profile {
             nickname: "Tester".into(),
             age_band: if tier == 1 { "7-8".into() } else { "11-12".into() },
             tier,
-            avatar: Avatar { color: "#5B5BD6".into() },
+            avatar: Avatar::plain("#5B5BD6"),
         },
     )
     .unwrap()
@@ -235,6 +258,23 @@ pub(crate) fn test_profile(conn: &Connection, tier: u8) -> Profile {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn colour_changes_keep_earned_parts() {
+        let conn = db::open_in_memory().unwrap();
+        let p = test_profile(&conn, 1);
+        let dressed = Avatar { hat: Some("hat-party".into()), antenna: Some("antenna-star".into()), ..p.avatar.clone() };
+        set_avatar(&conn, p.id, &dressed).unwrap();
+        // The Me page sends only a colour; a patch can never add or remove parts.
+        let patch = ProfilePatch { avatar: Some(Avatar { hat: Some("hat-crown".into()), ..Avatar::plain("#FF7A59") }), ..Default::default() };
+        let p = update(&conn, p.id, &patch).unwrap();
+        assert_eq!(p.avatar.color, "#FF7A59");
+        assert_eq!(p.avatar.hat.as_deref(), Some("hat-party"));
+        assert_eq!(p.avatar.antenna.as_deref(), Some("antenna-star"));
+        // Old profiles saved before parts existed still load.
+        conn.execute("UPDATE profile SET avatar = '{\"color\":\"#2BB673\"}' WHERE id = ?1", params![p.id]).unwrap();
+        assert_eq!(get(&conn, p.id).unwrap().avatar, Avatar::plain("#2BB673"));
+    }
 
     #[test]
     fn create_update_and_archive() {
@@ -257,7 +297,7 @@ mod tests {
     #[test]
     fn rejects_bad_input() {
         let conn = db::open_in_memory().unwrap();
-        let mut new = NewProfile { nickname: " ".into(), age_band: "7-8".into(), tier: 1, avatar: Avatar { color: "#5B5BD6".into() } };
+        let mut new = NewProfile { nickname: " ".into(), age_band: "7-8".into(), tier: 1, avatar: Avatar::plain("#5B5BD6") };
         assert!(create(&conn, &new).is_err());
         new.nickname = "Ok".into();
         new.tier = 3;

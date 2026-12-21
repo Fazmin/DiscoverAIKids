@@ -23,6 +23,8 @@ pub struct Bundle {
     pub quizzes: Vec<Quiz>,
     pub badges: Vec<Badge>,
     pub ranks: Vec<Rank>,
+    #[serde(default)]
+    pub cosmetics: Vec<Cosmetic>,
 }
 
 // ---------------------------------------------------------------- modules
@@ -79,6 +81,9 @@ pub struct Module {
     pub summary: Option<String>,
     pub grownups: Option<Grownups>,
     pub job: Option<Job>,
+    /// When fast-changing content (the "AI Today" pack) was last checked, e.g. `2026-12`.
+    #[serde(default)]
+    pub updated: Option<String>,
 }
 
 // ---------------------------------------------------------------- lessons
@@ -93,6 +98,19 @@ pub struct Lesson {
     pub title: String,
     pub minutes: u32,
     pub steps: Vec<Step>,
+    /// Word Bank (Tier 1) / glossary (Tier 2) entries collected by finishing the lesson.
+    #[serde(default)]
+    pub words: Vec<Word>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct Word {
+    pub id: String,
+    pub term: String,
+    pub emoji: Option<String>,
+    pub text: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
@@ -221,6 +239,43 @@ pub enum BadgeRule {
     /// Learned on this many different days (not necessarily in a row).
     DistinctDays { at_least: i64 },
     CuriosityCards { at_least: i64 },
+    /// Words collected in the Word Bank / glossary (from finished lessons).
+    WordsCollected { at_least: i64 },
+    /// Module quizzes passed in the profile's tier.
+    ModulesPassed { at_least: i64 },
+    /// Total Sparks / XP earned.
+    XpAtLeast { at_least: i64 },
+    BadgeEarned { badge: String },
+    /// Memory Boost questions answered right on the first try.
+    ReviewsRemembered { at_least: i64 },
+}
+
+// ---------------------------------------------------------------- cosmetics
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum Slot {
+    Color,
+    Hat,
+    Antenna,
+    Map,
+}
+
+/// Something to dress up Bit or decorate the map with. Purely cosmetic.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Cosmetic {
+    pub id: String,
+    pub slot: Slot,
+    pub tier: Option<u8>,
+    pub name: String,
+    pub icon: String,
+    /// A colour's hex value.
+    pub value: Option<String>,
+    /// What to do to unlock it, in kid words.
+    pub hint: String,
+    pub unlock: BadgeRule,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -361,6 +416,15 @@ impl Content {
         let mut modules: Vec<&Module> = self.bundle.modules.iter().filter(|m| m.tier == tier).collect();
         modules.sort_by_key(|m| m.number);
         modules
+    }
+
+    /// Cosmetic items a tier can unlock, in catalogue order.
+    pub fn cosmetics_for(&self, tier: u8) -> Vec<&Cosmetic> {
+        self.bundle.cosmetics.iter().filter(|c| c.tier.is_none_or(|t| t == tier)).collect()
+    }
+
+    pub fn cosmetic(&self, id: &str) -> Option<&Cosmetic> {
+        self.bundle.cosmetics.iter().find(|c| c.id == id)
     }
 
     /// Ranks of one tier, lowest first.

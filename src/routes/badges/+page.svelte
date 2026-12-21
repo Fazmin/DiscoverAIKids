@@ -46,8 +46,8 @@
         <section class="group">
           <h2>{tier === 1 ? g.t1 : g.t2}</h2>
           <ul class={['grid', `tier-${tier}`]}>
-            {#each list as b (b.id)}
-              <li class={['badge-card', { earned: !!b.earnedAt }]}>
+            {#each list as b, i (b.id)}
+              <li class={['badge-card', { earned: !!b.earnedAt }]} style="--tilt: {[-3, 2, -1.5, 3, -2.5, 1][i % 6]}deg">
                 <BadgeIcon icon={b.icon} color={b.color} size={tier === 1 ? 96 : 72} earned={!!b.earnedAt} label={b.name} />
                 <span class="name">{b.name}</span>
                 <span class="desc">{b.description}</span>
@@ -137,5 +137,13 @@
   }
   .tier-2 .badge-card {
     border-radius: var(--radius);
+  }
+  /* Explorers: earned stickers sit a little crooked, as if stuck in by hand. */
+  .tier-1 .badge-card.earned :global(.badge) {
+    transform: rotate(var(--tilt));
+    transition: transform var(--dur) var(--ease-spring);
+  }
+  .tier-1 .badge-card.earned:hover :global(.badge) {
+    transform: rotate(0deg) scale(1.06);
   }
 </style>

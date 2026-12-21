@@ -86,7 +86,7 @@ fn count(conn: &Connection, sql: &str, params: impl rusqlite::Params) -> AppResu
     Ok(conn.query_row(sql, params, |r| r.get(0))?)
 }
 
-fn rule_met(conn: &Connection, content: &Content, profile_id: i64, rule: &BadgeRule) -> AppResult<bool> {
+pub fn rule_met(conn: &Connection, content: &Content, profile_id: i64, rule: &BadgeRule) -> AppResult<bool> {
     Ok(match rule {
         BadgeRule::ModulePassed { module } => {
             let Some(quiz_id) = content.module(module)?.quiz_id.as_ref() else { return Ok(false) };
@@ -131,7 +131,47 @@ fn rule_met(conn: &Connection, content: &Content, profile_id: i64, rule: &BadgeR
                 params![profile_id],
             )? >= *at_least
         }
+        BadgeRule::WordsCollected { at_least } => {
+            let done = completed_lessons(conn, profile_id)?;
+            let words: usize = done.iter().filter_map(|id| content.lesson(id).ok()).map(|l| l.words.len()).sum();
+            words as i64 >= *at_least
+        }
+        BadgeRule::ModulesPassed { at_least } => {
+            let tier = count(conn, "SELECT tier FROM profile WHERE id = ?1", params![profile_id])? as u8;
+            let mut passed = 0;
+            for m in content.modules_for(tier) {
+                let Some(quiz_id) = m.quiz_id.as_ref() else { continue };
+                passed += count(
+                    conn,
+                    "SELECT COUNT(*) > 0 FROM quiz_attempt WHERE profile_id = ?1 AND quiz_id = ?2 AND passed = 1",
+                    params![profile_id, quiz_id],
+                )?;
+            }
+            passed >= *at_least
+        }
+        BadgeRule::ReviewsRemembered { at_least } => {
+            count(
+                conn,
+                "SELECT COALESCE(SUM(correct), 0) FROM review_item WHERE profile_id = ?1",
+                params![profile_id],
+            )? >= *at_least
+        }
+        BadgeRule::XpAtLeast { at_least } => crate::engine::xp::total(conn, profile_id)? >= *at_least,
+        BadgeRule::BadgeEarned { badge } => {
+            count(
+                conn,
+                "SELECT COUNT(*) FROM badge_earned WHERE profile_id = ?1 AND badge_id = ?2",
+                params![profile_id, badge],
+            )? > 0
+        }
     })
+}
+
+/// Ids of the lessons a profile has finished.
+pub fn completed_lessons(conn: &Connection, profile_id: i64) -> AppResult<Vec<String>> {
+    let mut stmt = conn.prepare("SELECT lesson_id FROM lesson_progress WHERE profile_id = ?1 AND status = 'completed'")?;
+    let rows = stmt.query_map(params![profile_id], |r| r.get(0))?;
+    Ok(rows.collect::<Result<_, _>>()?)
 }
 
 fn metric_value(conn: &Connection, agg: &str, profile_id: i64, activity: &str, metric: &str) -> AppResult<f64> {

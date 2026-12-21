@@ -11,7 +11,7 @@ mod state;
 
 use tauri::Manager;
 
-use crate::commands::{badges, grownups, learn, profiles as profile_cmds, quiz};
+use crate::commands::{badges, cosmetics, graduation, grownups, learn, profiles as profile_cmds, quiz, review, words};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -57,6 +57,14 @@ pub fn run() {
             quiz::check_answer,
             quiz::finish_quiz,
             badges::list_badges,
+            words::get_word_bank,
+            review::review_status,
+            review::start_review,
+            review::finish_review,
+            review::dev_skip_days,
+            cosmetics::get_wardrobe,
+            cosmetics::set_avatar_part,
+            graduation::get_graduation,
             grownups::has_pin,
             grownups::set_pin,
             grownups::verify_pin,

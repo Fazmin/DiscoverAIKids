@@ -6,6 +6,9 @@ use crate::content::{Question, Quiz};
 use crate::engine::grading::{self, Answer, CheckResult, Outcome};
 use crate::error::{AppResult, invalid};
 
+/// The `quiz_id` of a Memory Boost session.
+pub const REVIEW_ID: &str = "memory-boost";
+
 pub struct QuizSession {
     pub profile_id: i64,
     pub quiz_id: String,
@@ -56,6 +59,30 @@ impl QuizSession {
             resolved: HashSet::new(),
             log: Vec::new(),
         }
+    }
+
+    /// A Memory Boost: the given questions, in order, with nothing to pass.
+    pub fn review(profile_id: i64, tier: u8, question_ids: Vec<String>) -> Self {
+        Self {
+            profile_id,
+            quiz_id: REVIEW_ID.into(),
+            tier,
+            pass_percent: 0,
+            question_ids,
+            attempts: HashMap::new(),
+            first_try: HashMap::new(),
+            resolved: HashSet::new(),
+            log: Vec::new(),
+        }
+    }
+
+    pub fn is_review(&self) -> bool {
+        self.quiz_id == REVIEW_ID
+    }
+
+    /// Whether each question was answered right on the first try, in quiz order.
+    pub fn first_try_results(&self) -> Vec<(String, bool)> {
+        self.question_ids.iter().map(|id| (id.clone(), self.first_try.get(id).copied().unwrap_or(false))).collect()
     }
 
     pub fn check(&mut self, question: &Question, answer: &Answer) -> AppResult<CheckResult> {

@@ -1,8 +1,9 @@
 // Plays lessons and quizzes in the real app the way a child would, using the
 // content bundle to know the right answers. Used by the UI tour as an end-to-end test.
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const bundle = JSON.parse(readFileSync(join(process.cwd(), 'content-dist', 'content.json'), 'utf8'));
 const lessons = new Map(bundle.lessons.map((l) => [l.id, l]));
@@ -63,7 +64,9 @@ export async function answerQuestion(page, { wrongFirst = false } = {}) {
 async function sortGame(page, props) {
   for (const item of props.items) {
     // Exact match on the card's whole content (emoji then text): 🐈 also appears inside 🐈‍⬛.
-    const esc = (v) => (v ?? '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Quotes would end Playwright's selector string, so they become character codes.
+    const esc = (v) =>
+      (v ?? '').replace(/[.*+?^${}()|[\]\\/]/g, '\\$&').replace(/'/g, '\\x27').replace(/"/g, '\\x22').replace(/’/g, '\\u2019');
     const exact = new RegExp(`^\\s*${esc(item.emoji)}\\s*${esc(item.text)}\\s*$`, 'u');
     const cardEl = page.locator('.card-item').filter({ hasText: exact }).first();
     if (!(await cardEl.count())) continue; // already sorted
@@ -118,6 +121,20 @@ async function downhill(page, { rate = 'Just right' } = {}) {
   await page.waitForTimeout(4800);
 }
 
+const BUILT_IN = new Set(['SortGame', 'FruitSorter', 'ConfidenceZoom', 'Timeline', 'KnnPlayground', 'DownhillBall']);
+const solversDir = join(dirname(fileURLToPath(import.meta.url)), 'solvers');
+
+/**
+ * Every other activity has its own solver in `solvers/<Component>.mjs`, whose default
+ * export plays it to completion: `export default async function (page, props, hook) {}`.
+ * The activity is on screen when it is called; afterwards the step's "Next" must work.
+ */
+async function solverFor(component) {
+  const file = join(solversDir, `${component}.mjs`);
+  if (!existsSync(file)) throw new Error(`no UI solver for activity ${component} (expected scripts/ui/solvers/${component}.mjs)`);
+  return (await import(pathToFileURL(file).href)).default;
+}
+
 /**
  * Plays one lesson from its first step. `hooks[stepIndex]` may take screenshots
  * or change behaviour (e.g. stop an activity half-way for a picture).
@@ -146,6 +163,7 @@ export async function playLesson(page, lessonId, hooks = {}) {
       if (step.component === 'Timeline') await timeline(page, p);
       if (step.component === 'KnnPlayground') await knn(page, p);
       if (step.component === 'DownhillBall') await downhill(page, hook);
+      if (!BUILT_IN.has(step.component)) await (await solverFor(step.component))(page, p, hook);
     }
     if (step.type === 'checkpoint') await answerQuestion(page, hook);
     if (step.type === 'didYouKnow') await page.getByRole('button', { name: /Did you know/ }).click();
@@ -174,7 +192,7 @@ export async function playQuiz(page, { wrongOn = -1, shotAt } = {}) {
     await answerQuestion(page, { wrongFirst: i === wrongOn });
     if (shotAt) await shotAt(i, 'answered');
     await dismissMoments(page);
-    await page.locator('.feedback button').click();
+    await page.locator('.feedback button:not(.narrate)').click();
     await page.waitForTimeout(500);
   }
 }

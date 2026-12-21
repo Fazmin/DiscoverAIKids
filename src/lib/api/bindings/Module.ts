@@ -7,4 +7,8 @@ export type Module = { id: string, tier: number, number: number, kind: ModuleKin
 /**
  * A line Bit says on the module page.
  */
-intro: string | null, icon: string, color: string, bigIdeas: Array<string>, prereqs: Array<string>, minElectives: number, hasContent: boolean, lessonIds: Array<string>, quizId: string | null, badgeId: string, summary: string | null, grownups: Grownups | null, job: Job | null, };
+intro: string | null, icon: string, color: string, bigIdeas: Array<string>, prereqs: Array<string>, minElectives: number, hasContent: boolean, lessonIds: Array<string>, quizId: string | null, badgeId: string, summary: string | null, grownups: Grownups | null, job: Job | null, 
+/**
+ * When fast-changing content (the "AI Today" pack) was last checked, e.g. `2026-12`.
+ */
+updated: string | null, };

@@ -6,7 +6,7 @@
 //   node scripts/ui/tour.mjs innovator  one section
 
 import { connect, go as navigate, quiet, setTheme, shot } from './cdp.mjs';
-import { dismissMoments, next, playLesson, playQuiz } from './solver.mjs';
+import { answerQuestion, bundle, dismissMoments, lessons, next, playLesson, playQuiz } from './solver.mjs';
 
 const only = process.argv[2];
 const { browser, page, errors } = await connect();
@@ -39,6 +39,11 @@ async function signIn(nickname) {
 }
 
 const lesson = async (id, hooks) => {
+  // Always play from the first step (a lesson left half-way would otherwise resume).
+  await page.evaluate(async (lessonId) => {
+    const profileId = Number(sessionStorage.getItem('profile-id'));
+    if (profileId) await window.__TAURI_INTERNALS__.invoke('save_step', { profileId, lessonId, stepIndex: 0 }).catch(() => {});
+  }, id);
   await go(`/lesson/${id}`);
   await playLesson(page, id, hooks);
   await dismissMoments(page);
@@ -58,8 +63,21 @@ try {
   });
 
   await section('explorer', async () => {
-    await createProfile('Maya', '7-8');
+    // Resumable: if Maya already exists (an earlier run stopped part-way), carry on
+    // from where she is instead of starting over.
+    await go('/');
+    const resuming = (await page.locator('.profile', { hasText: 'Maya' }).count()) > 0;
+    if (resuming) await signIn('Maya');
+    else await createProfile('Maya', '7-8');
+    const invoke = (cmd, args) => page.evaluate(([c, a]) => window.__TAURI_INTERNALS__.invoke(c, a), [cmd, args]);
+    const profileId = await page.evaluate(() => Number(sessionStorage.getItem('profile-id')));
+    const statusOf = async (id) => (await invoke('get_tier_map', { profileId })).modules.find((m) => m.id === id)?.status;
+    const lessonDone = async (moduleId, lessonId) =>
+      (await invoke('get_module', { profileId, moduleId })).lessons.find((l) => l.id === lessonId)?.status === 'completed';
     await setTheme(page, 'light');
+    if (resuming && (await statusOf('t1-w01')) === 'mastered') {
+      console.log('  (resuming: World 1 already done)');
+    } else {
     await shot(page, '02-explorer-map-light', { wait: 1400 });
     await page.locator('.island').first().click();
     await page.waitForURL(/\/module\//);
@@ -97,55 +115,118 @@ try {
     await dismissMoments(page);
     await shot(page, '18b-quiz-stars', { wait: 700 });
 
+    }
     await go('/home');
     await shot(page, '19-map-after-world1', { wait: 1500 });
     await setTheme(page, 'dark');
     await shot(page, '03-explorer-map-dark', { wait: 1200 });
     await setTheme(page, 'light');
 
-    // World 5: Teach the Robot.
-    await go('/module/t1-w05');
-    await shot(page, '22-world5-module', { wait: 1200 });
-    await lesson('t1-w05-l1');
-    await lesson('t1-w05-l2', {
-      2: {
+    // Worlds 2–12, in map order (each opens when the one before is done). Every
+    // activity is captured once it is finished; a few get extra pictures mid-way.
+    const special = {
+      't1-w05-l2': {
         stopAfter: 4,
-        mid: () => shot(page, '23-fruit-sorter-teaching', { wait: 500 }),
-        after: () => shot(page, '24-fruit-sorter-tested', { wait: 900 }),
+        mid: () => shot(page, 'w05-fruit-sorter-teaching', { wait: 500 }),
       },
-    });
-    await lesson('t1-w05-l3', {
-      2: {
+      't1-w05-l3': {
         before: async () => {
           await page.locator('.zoom input[type=range]').fill('35');
-          await shot(page, '25-confidence-blurry', { wait: 500 });
+          await shot(page, 'w05-confidence-blurry', { wait: 500 });
         },
       },
-    });
-    await go('/quiz/t1-w05-quiz');
-    await playQuiz(page);
+    };
+    const tier1 = bundle.modules.filter((m) => m.tier === 1 && m.hasContent && m.number > 1).sort((a, b) => a.number - b.number);
+    for (const m of tier1) {
+      const nn = String(m.number).padStart(2, '0');
+      if ((await statusOf(m.id)) === 'mastered') continue;
+      await go(`/module/${m.id}`);
+      await shot(page, `w${nn}-00-module`, { wait: 1100 });
+      for (const lessonId of m.lessonIds) {
+        if (await lessonDone(m.id, lessonId)) continue;
+        const steps = lessons.get(lessonId).steps;
+        const hooks = {};
+        steps.forEach((st, i) => {
+          if (st.type !== 'activity') return;
+          const name = `w${nn}-${lessonId.split('-').at(-1)}-${st.component}`;
+          hooks[i] = {
+            ...(special[lessonId] ?? {}),
+            after: async () => {
+              await page.waitForTimeout(500);
+              await dismissMoments(page);
+              await shot(page, name, { wait: 500 });
+            },
+          };
+        });
+        await lesson(lessonId, hooks);
+      }
+      await go(`/quiz/${m.quizId}`);
+      await playQuiz(page, {
+        shotAt: async (i, when) => {
+          if (i === 1 && when === 'answered') await shot(page, `w${nn}-90-quiz-feedback`, { wait: 500 });
+        },
+      });
+      await dismissMoments(page);
+      await shot(page, `w${nn}-99-quiz-result`, { wait: 900 });
+      await dismissMoments(page);
+    }
+  });
+
+  await section('extras', async () => {
+    if (only === 'extras') await signIn('Maya');
+    await setTheme(page, 'light');
+    await go('/home');
+    await shot(page, '70-map-all-worlds', { wait: 1500 });
+    await go('/graduation');
+    await shot(page, '71-graduation', { wait: 2200 });
+    await page.mouse.wheel(0, 700);
+    await shot(page, '72-certificate', { wait: 800 });
+    await go('/words');
+    await shot(page, '73-word-bank', { wait: 1000 });
+    await go('/bit');
+    await shot(page, '74-bit-workshop', { wait: 1000 });
+    for (const [tab, item] of [['Hats', 'Wizard hat'], ['Antennas', 'Star antenna'], ['Map', 'Starry night']]) {
+      await page.getByRole('tab', { name: new RegExp(tab) }).click();
+      await page.locator('.item', { hasText: item }).click();
+      await page.waitForTimeout(400);
+    }
+    await shot(page, '75-bit-dressed-up', { wait: 700 });
+    await page.getByRole('tab', { name: /Map/ }).click();
+    await page.locator('.item', { hasText: 'Sunset sea' }).click();
+    await go('/home');
+    await shot(page, '76-map-sunset-theme', { wait: 1400 });
+
+    // Memory Boost: pretend two days have passed so reviews are due.
+    const pid = await page.evaluate(() => JSON.parse(sessionStorage.getItem('profile-id')));
+    await page.evaluate((profileId) => window.__TAURI_INTERNALS__.invoke('dev_skip_days', { profileId, days: 2 }), pid);
+    await go('/words'); // leave and come back, so the home page loads afresh
+    await go('/home');
+    await shot(page, '77-memory-boost-card', { wait: 1200 });
+    await go('/review');
+    await page.locator('.qcard').waitFor();
+    await shot(page, '78-memory-boost-question', { wait: 700 });
+    for (let i = 0; i < 3; i++) {
+      if (!(await page.locator('.qcard').count())) break;
+      await answerQuestion(page);
+      await dismissMoments(page);
+      await page.locator('.feedback button:not(.narrate)').click();
+      await page.waitForTimeout(500);
+    }
+    await dismissMoments(page);
+    await shot(page, '79-memory-boost-done', { wait: 1000 });
     await dismissMoments(page);
 
-    // World 6: the green apple problem, then the fix.
-    await lesson('t1-w06-l1', { 2: { after: () => shot(page, '26-green-apple-mistake', { wait: 900 }) } });
-    await lesson('t1-w06-l2', {
-      2: {
-        after: async () => {
-          await page.waitForTimeout(800);
-          await dismissMoments(page);
-          await page.locator('.brain').scrollIntoViewIfNeeded();
-          await shot(page, '27-fixed-with-better-data', { wait: 700 });
-        },
-      },
-    });
     await setTheme(page, 'dark');
-    await lesson('t1-w06-l3', { 3: { after: () => shot(page, '28-silly-or-serious-dark', { wait: 600 }) } });
-    await setTheme(page, 'light');
-
+    await go('/words');
+    await shot(page, '80-word-bank-dark', { wait: 900 });
     await go('/badges');
     await shot(page, '29-sticker-album', { wait: 1200 });
+    await setTheme(page, 'light');
     await go('/me');
     await shot(page, '31-me-settings', { wait: 900 });
+    const misses = await page.evaluate(() => [...new Set(window.__narrationMisses ?? [])]);
+    console.log(`narration lines without a recording: ${misses.length}`);
+    for (const m of misses.slice(0, 20)) console.log('  -', m);
   });
 
   await section('innovator', async () => {

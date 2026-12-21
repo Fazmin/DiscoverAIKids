@@ -1,0 +1,377 @@
+module: t1-w12
+intro: "AI is helping people all over the world. And you can help shape what comes next!"
+summary: AI helps doctors, farmers, scientists and wild animals, with people checking its work. AI now even helps build better AI, people stay in charge, and you can help shape the future.
+updated: 2026-12
+
+grownups:
+  summary: >-
+    This "AI Today" World shows real ways AI helps people now: spotting problems in
+    X-rays, watering only the plants that need it, helping scientists predict the
+    shapes of proteins, counting animals in wildlife camera photos and improving
+    weather forecasts, always with people checking the results. It then introduces,
+    as a clearly labelled pretend game, the idea that AI now helps people build better
+    AI, and that human checks keep people in charge. It ends hopefully: jobs will
+    change, new ones will appear, and children can help decide what AI is used for.
+    It is written to be accurate as of December 2026 and names no products or companies.
+  discuss:
+    - If you could build an AI helper for our family, school or town, what would it do?
+    - Why is it important for people to check AI's work, even when AI is very good?
+  unplugged: >-
+    Make a "Dream Helper" poster: draw who your AI helper helps, the examples it
+    learns from, what it does, and one safety rule. Then talk about which jobs it
+    would help with, and what people would still do.
+
+job:
+  title: AI Safety Researcher
+  icon: "🦺"
+  text: They test AI to make sure it is safe and helpful. They look for problems and help fix them before people use it.
+
+badges:
+  - id: careful-checker
+    name: Careful Checker
+    description: Caught four sneaky mistakes with human checks in the Upgrade Loop.
+    icon: "🧐"
+    color: "#EAB308"
+    category: surprise
+    hidden: true
+    rule: { type: activityTotal, activity: UpgradeLoop, metric: caught, atLeast: 4 }
+
+lessons:
+  - id: l1
+    title: AI Helpers Everywhere
+    minutes: 7
+    words:
+      - { term: Forecast, emoji: "🌦️", text: A guess about what the weather will be. AI helps people make forecasts. }
+      - { term: Protein, emoji: "🧬", text: A tiny building block inside living things. Proteins help your body grow and work. }
+    steps:
+      - type: story
+        mood: wave
+        lines:
+          - "Welcome to Helper Town!"
+          - "AI helps people here every day."
+          - "Let's go and see how!"
+      - type: concept
+        title: AI is a helper
+        emoji: "🧰"
+        text: AI is a tool that helps people do their jobs. People still make the big choices.
+      - type: activity
+        component: HelperTown
+        title: Explore Helper Town
+        instructions: Tap a place to see how AI helps there. Visit at least four places!
+        props:
+          completeAt: 4
+          places:
+            - name: Hospital
+              emoji: "🏥"
+              x: 17
+              y: 22
+              helps: AI looks at X-ray pictures. It helps doctors spot problems, like a tiny broken bone.
+              check: A doctor always checks and decides.
+            - name: School
+              emoji: "🏫"
+              x: 50
+              y: 17
+              helps: AI can help you practise reading and maths. It can read words out loud too.
+              check: Your teacher decides what helps you learn.
+            - name: Science lab
+              emoji: "🔬"
+              x: 83
+              y: 22
+              helps: AI helps scientists guess the shapes of proteins. It also helps them find planets in space pictures.
+              check: Scientists test the guesses to see if they are right.
+            - name: Weather station
+              emoji: "🌦️"
+              x: 50
+              y: 56
+              helps: AI looks at lots of weather numbers. It helps guess if tomorrow will be sunny or rainy.
+              check: Weather experts check before they tell us.
+            - name: Farm
+              emoji: "🚜"
+              x: 17
+              y: 73
+              helps: Cameras and sensors find the dry plants. Then the farm waters just those plants and saves water.
+              check: The farmer checks the plants too.
+            - name: Wildlife park
+              emoji: "🦌"
+              x: 83
+              y: 73
+              helps: Hidden cameras take lots of animal photos. AI helps count the animals and spot which ones are there.
+              check: Animal experts check the counts.
+      - type: concept
+        title: People check its work
+        emoji: "👀✅"
+        text: AI can make mistakes. So doctors, farmers and scientists check what it finds.
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🧬"
+        text: AI helped scientists guess the shapes of millions of proteins. That work won a big science prize in 2024!
+      - type: celebrate
+        text: You found AI helpers all over town!
+
+  - id: l2
+    title: The Upgrade Loop
+    minutes: 7
+    words:
+      - { term: Upgrade, emoji: "⬆️", text: When a thing gets new parts that make it better. }
+      - { term: Human check, emoji: "🧑‍🔬", text: When a person looks over AI's work to catch mistakes. }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Here's something new."
+          - "AI is now helping people build better AI!"
+          - "Let's see how that works."
+      - type: concept
+        title: AI helps build AI
+        emoji: "🤖➡️🤖"
+        text: AI can help write the code for the next AI. Each new one can be a little better.
+      - type: concept
+        title: People stay in charge
+        emoji: "🧑‍🔬"
+        text: People set the goals and check the work. A check can catch a mistake before it gets copied.
+      - type: activity
+        component: UpgradeLoop
+        title: The Upgrade Loop
+        instructions: Build each new robot. Add human checks to catch sneaky mistakes. This is a pretend game, not a real prediction.
+        props:
+          robots: 6
+          mistakesPerRun: 2
+          seed: 12
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🧪"
+        text: Many teams that build AI test each new version for safety before people can use it.
+      - type: celebrate
+        text: You kept people in charge of the loop!
+
+  - id: l3
+    title: You Shape the Future
+    minutes: 7
+    words:
+      - { term: Inventor, emoji: "💡", text: Someone who makes something new to solve a problem. You can be one! }
+    steps:
+      - type: story
+        mood: cheer
+        lines:
+          - "AI will keep changing the world."
+          - "And you can help decide how!"
+      - type: concept
+        title: Jobs will change
+        emoji: "🧑‍🔧🧑‍🎨"
+        text: AI will change some jobs, and new kinds of jobs will appear. People will keep learning new skills.
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: Skills that help
+        emoji: "🌱"
+        text: Being curious, kind and good at asking questions are great skills. You are practising them right now!
+      - type: activity
+        component: DreamHelper
+        title: Dream Helper
+        instructions: Design your own AI helper! Pick who it helps, what it learns from, what it does, and a safety rule.
+        props:
+          steps:
+            - key: who
+              title: Who will your helper help?
+              label: Helps
+              say: Great! Now, what will it learn from?
+              options:
+                - { text: Animals, emoji: "🐢" }
+                - { text: Farmers, emoji: "🧑‍🌾" }
+                - { text: Doctors, emoji: "🧑‍⚕️" }
+                - { text: Kids learning to read, emoji: "📖" }
+                - { text: Older people, emoji: "👵" }
+                - { text: The ocean, emoji: "🌊" }
+            - key: learns
+              title: What examples will it learn from?
+              label: Learns from
+              say: Yes! AI learns from lots of examples.
+              options:
+                - { text: Animal photos, emoji: "📷" }
+                - { text: Plant pictures, emoji: "🌱" }
+                - { text: Sounds and voices, emoji: "🎙️" }
+                - { text: Lots of books, emoji: "📚" }
+                - { text: Weather numbers, emoji: "🌡️" }
+                - { text: Maps, emoji: "🗺️" }
+            - key: does
+              title: What will it do?
+              label: Its job
+              say: A great job for a helper!
+              options:
+                - { text: Spot problems early, emoji: "🔍" }
+                - { text: Answer questions, emoji: "💬" }
+                - { text: Read stories out loud, emoji: "🗣️" }
+                - { text: Count and sort things, emoji: "🧮" }
+                - { text: Help find the way, emoji: "🧭" }
+                - { text: Save water, emoji: "💧" }
+            - key: rule
+              title: Pick a safety rule.
+              label: Safety rule
+              say: Good rule! People stay in charge.
+              options:
+                - { text: A grown-up checks its work, emoji: "🧑‍🔬" }
+                - { text: It says when it's not sure, emoji: "🤔" }
+                - { text: It keeps secrets safe, emoji: "🔒" }
+                - { text: It is fair to everyone, emoji: "⚖️" }
+            - key: name
+              title: Pick a name for your helper!
+              label: Name
+              options:
+                - { text: Sprout, emoji: "🌱" }
+                - { text: Nova, emoji: "✨" }
+                - { text: Pip, emoji: "🔵" }
+                - { text: Echo, emoji: "🎵" }
+                - { text: Zippy, emoji: "⚡" }
+                - { text: Buddy, emoji: "🤝" }
+      - type: checkpoint
+        question: c4
+      - type: reflect
+        prompt: Tell a grown-up about the AI helper you designed. Who would it help?
+      - type: celebrate
+        text: You're a Future Builder! You can help shape what AI does next.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    picture: "🩻"
+    prompt: An AI spots something in an X-ray picture. Who checks it?
+    options:
+      - { text: A doctor, emoji: "🧑‍⚕️" }
+      - { text: Nobody, emoji: "🙈" }
+    answer: 0
+    hint: Who looks after people at the hospital?
+    explain: Yes! A doctor checks what the AI found, and decides.
+
+  - id: c2
+    kind: truefalse
+    picture: "🐛"
+    prompt: In the game, a person checked each new robot. That caught the mistakes before they got copied.
+    answer: true
+    hint: What happened when a person checked a new robot?
+    explain: Right! People checked the work and caught the mistakes.
+
+  - id: c3
+    kind: truefalse
+    picture: "🧑‍🔧"
+    prompt: When AI changes jobs, people can learn new skills and do new kinds of jobs.
+    answer: true
+    hint: Can people keep learning new things?
+    explain: Yes! People can always learn new skills.
+
+  - id: c4
+    kind: choice
+    picture: "🤖"
+    prompt: Your dream helper needs to learn its job. What should you give it?
+    options:
+      - { text: Lots of examples, emoji: "📚" }
+      - { text: A magic spell, emoji: "🪄" }
+      - { text: A long nap, emoji: "😴" }
+    answer: 0
+    hint: How does AI learn?
+    explain: Yes! AI learns from lots of examples.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: How can AI help on a farm?
+      options:
+        - { text: It finds the dry plants to water, emoji: "💧" }
+        - { text: It eats the carrots, emoji: "🥕" }
+        - { text: It paints the barn, emoji: "🖌️" }
+      answer: 0
+      hint: Think about the farm in Helper Town.
+      explain: Yes! AI helps farms water just the plants that need it.
+
+    - id: q2
+      kind: choice
+      prompt: How can AI help wild animals?
+      options:
+        - { text: It counts animals in camera photos, emoji: "📷" }
+        - { text: It teaches lions to read, emoji: "🦁" }
+        - { text: It paints zebra stripes, emoji: "🦓" }
+      answer: 0
+      hint: Remember the hidden cameras in the wildlife park.
+      explain: Yes! AI helps experts count animals in lots of photos.
+
+    - id: q3
+      kind: truefalse
+      picture: "🧑‍⚕️"
+      prompt: When AI helps a doctor, the doctor still checks and decides.
+      answer: true
+      hint: Who is in charge at the hospital?
+      explain: Right! The doctor checks the AI's work and decides.
+
+    - id: q4
+      kind: choice
+      prompt: What is AI helping people build now?
+      options:
+        - { text: Better AI, emoji: "🤖" }
+        - { text: Bigger sandwiches, emoji: "🥪" }
+        - { text: Taller trees, emoji: "🌳" }
+      answer: 0
+      hint: Think about the Upgrade Loop.
+      explain: Yes! AI helps people build better AI, and people check the work.
+
+    - id: q5
+      kind: truefalse
+      picture: "🔁"
+      prompt: When AI helps build new AI, people stay in charge and check the work.
+      answer: true
+      hint: What did the human checks do in the Upgrade Loop?
+      explain: Yes! People set the goals and check the work.
+
+    - id: q6
+      kind: order
+      prompt: Put the Upgrade Loop in order.
+      items:
+        - { text: A robot helps build a new robot, emoji: "🔧" }
+        - { text: A person checks the new robot, emoji: "🧑‍🔬" }
+        - { text: The new robot gets to work, emoji: "🚀" }
+      hint: When should a person check?
+      explain: Right! A person checks the new robot before it starts work.
+
+    - id: q7
+      kind: sort
+      prompt: Where does each AI helper work?
+      bins:
+        - { text: Hospital, emoji: "🏥" }
+        - { text: Farm, emoji: "🚜" }
+      items:
+        - { text: Looks at X-ray pictures, emoji: "🩻", bin: 0 }
+        - { text: Finds dry plants, emoji: "🌱", bin: 1 }
+        - { text: Helps spot broken bones, emoji: "🦴", bin: 0 }
+        - { text: Helps save water, emoji: "💧", bin: 1 }
+      hint: Which helpers look after people, and which look after plants?
+      explain: X-rays and broken bones are at the hospital. Dry plants and water are on the farm.
+
+    - id: q8
+      kind: choice
+      prompt: Which rule helps keep an AI helper safe?
+      options:
+        - { text: A grown-up checks its work, emoji: "🧑‍🔬" }
+        - { text: Nobody ever checks it, emoji: "🙈" }
+      answer: 0
+      hint: Who keeps AI safe?
+      explain: Yes! People checking AI's work keeps everyone safe.
+
+    - id: q9
+      kind: truefalse
+      picture: "🌦️"
+      prompt: AI can help people guess the weather.
+      answer: true
+      hint: Remember the weather station in Helper Town.
+      explain: Yes! AI looks at lots of weather numbers to help guess tomorrow's weather.
+
+    - id: q10
+      kind: choice
+      prompt: AI will change some jobs. What is a great thing to keep doing?
+      options:
+        - { text: Keep learning and asking questions, emoji: "🌱" }
+        - { text: Stop trying new things, emoji: "🛑" }
+      answer: 0
+      hint: What helps you with anything new?
+      explain: Yes! Curious learners can help shape the future.

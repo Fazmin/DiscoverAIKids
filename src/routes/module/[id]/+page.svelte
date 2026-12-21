@@ -8,6 +8,7 @@
   import Bit from '$lib/components/Bit.svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
+  import NarrateButton from '$lib/components/NarrateButton.svelte';
   import SpeechBubble from '$lib/components/SpeechBubble.svelte';
   import Stars from '$lib/components/Stars.svelte';
   import { setAccent } from '$lib/state/appearance';
@@ -68,6 +69,12 @@
           <span class="eyebrow">{code}{#if tier === 2}{` · ${m.kind === 'elective' ? 'Elective' : 'Core'} · ${m.bigIdeas.map((b) => ideas[b] ?? b).join(', ')}`}{/if}</span>
           <h1>{m.title}</h1>
           <p class="subtitle">{m.subtitle}</p>
+          {#if m.updated}
+            {const d = $derived(new Date(`${m.updated.length === 7 ? `${m.updated}-01` : m.updated}T12:00:00`))}
+            <p class="updated chip" title="This World is about AI right now, so it is checked and updated often.">
+              <Icon name="clock" size={16} /> Last checked {d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
+            </p>
+          {/if}
           {#if tier === 2 && m.summary}<p class="summary">{m.summary}</p>{/if}
           {#if nextLesson}
             <Button size="lg" href="/lesson/{nextLesson.id}"><Icon name="play" size={20} /> {nextLesson.status === 'started' ? 'Continue' : nextLesson.number === 1 ? 'Start' : 'Next lesson'}: {nextLesson.title}</Button>
@@ -78,7 +85,10 @@
         {#if tier === 1 && m.intro}
           <div class="intro">
             <SpeechBubble tail="bottom">{m.intro}</SpeechBubble>
-            {#if session.profile}<Bit size={120} mood="talk" color={session.profile.avatar.color} />{/if}
+            <div class="intro-bit">
+              {#if session.profile}<Bit size={120} mood="talk" color={session.profile.avatar.color} />{/if}
+              <NarrateButton text={m.intro} id="intro-{m.id}" label={false} />
+            </div>
           </div>
         {/if}
       </section>
@@ -226,6 +236,19 @@
   }
   .intro :global(.bubble) {
     font-size: var(--fs-small);
+  }
+  .intro-bit {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: -4px 0 12px;
+    background: var(--sun-soft);
+    color: var(--amber-ink);
   }
 
   .stones {

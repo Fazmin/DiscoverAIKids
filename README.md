@@ -9,7 +9,7 @@ An offline desktop app that teaches children aged 7–14 how AI works, through s
 
 The research behind it is in [docs/RESEARCH.md](docs/RESEARCH.md); the product and build plan is in [docs/PLAN.md](docs/PLAN.md).
 
-**Status:** roadmap Phases 0 (foundations) and 1 (vertical slice) are done. Playable now: Worlds 1, 5 and 6 for Explorers and Labs 1 and 4 for Innovators, with quizzes, badges, ranks, the sticker album / trophy case, settings and the grown-ups area. The other Worlds and Labs appear on the map as "coming soon".
+**Status:** roadmap Phases 0–2 are done. **Explorers** have all 12 Worlds, recorded narration, the sticker album, the Word Bank, Memory Boost reviews, Bit's workshop (hats, antennas, colours and map themes) and Explorer Graduation with a printable certificate. **Innovators** have Labs 1 and 4 so far (Phase 3 adds the rest), with the glossary, Memory Boost and trophy case. The remaining Labs appear as "coming soon".
 
 ## Stack
 
@@ -32,11 +32,12 @@ npm test                # builds content, then Vitest (content ↔ app, simulati
 npm run check           # svelte-check (types + accessibility)
 npm run content         # validate and build content only
 npm run bindings        # regenerate TypeScript types from Rust
+npm run narration       # record narration for new or changed Explorer lines (needs Piper; see docs/NARRATION.md)
 ```
 
 ## Writing lessons
 
-Lessons are YAML in [content/](content/): one file per World or Lab, plus `_modules.yaml` per tier for the map. `npm run content` (also run automatically by every build) validates everything — references, quiz banks, badge reachability, and reading-length limits for Explorers — and compiles `content-dist/content.json`, which Rust embeds.
+Lessons are YAML in [content/](content/): one file per World or Lab, plus `_modules.yaml` per tier for the map, `badges.yaml` and `cosmetics.yaml` (Bit's unlockable parts). `npm run content` (also run automatically by every build) validates everything — references, quiz banks, badge reachability, and reading-length limits for Explorers — and compiles `content-dist/content.json`, which Rust embeds. [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) explains how to write a module and build its activities.
 
 ## UI tour (screenshots)
 
@@ -49,6 +50,7 @@ src-tauri/src/   Rust core: commands/, engine/ (rules), content/, db/ (SQLite + 
 src/lib/         Svelte: design/ (tokens, themes), components/, lesson/, quiz/, activities/
 src/routes/      Pages: profile picker, map, module, lesson, quiz, badges, me, grown-ups
 content/         Lessons, quizzes, badges and ranks (YAML)
-scripts/         Content compiler, type barrel, UI tour
-docs/            Research and plan
+scripts/         Content compiler, narration recorder, type barrel, UI tour
+static/narration/ Recorded narration clips (generated; see docs/NARRATION.md)
+docs/            Research, plan, content guide, narration
 ```
