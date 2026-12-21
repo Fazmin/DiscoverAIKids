@@ -177,7 +177,7 @@ lessons:
         text: >-
           A job is a bundle of tasks. New technology usually changes tasks first: some shrink,
           some grow and new ones appear. Over time, whole new kinds of work emerge. One study
-          found that about 6 in 10 US workers in 2018 had kinds of jobs that did not exist in 1940.
+          found that about 6 in 10 US workers in 2018 had job titles that did not exist in 1940.
       - type: activity
         component: SortGame
         title: Shrank, changed or new?
@@ -190,7 +190,6 @@ lessons:
           items:
             - { text: Telephone switchboard operator, emoji: "☎️", bin: 0, why: "Automatic exchanges took over connecting calls, so this job almost disappeared." }
             - { text: Office typist, emoji: "⌨️", bin: 0, why: "Once people typed their own documents on computers, far fewer typists were needed." }
-            - { text: Street lamplighter, emoji: "🏮", bin: 0, why: "Electric street lights switch on by themselves." }
             - { text: Bank teller after cash machines, emoji: "🏦", bin: 1, why: "For decades, teller numbers kept growing. The job moved from handing out cash to helping customers." }
             - { text: Accountant after spreadsheets, emoji: "🧮", bin: 1, why: "Spreadsheets took over hand calculations, so accountants spent more time on analysis and advice." }
             - { text: Doctor who reads scans with AI's help, emoji: "🩻", bin: 1, why: "AI can flag spots worth checking. The doctor still decides and talks with the patient." }

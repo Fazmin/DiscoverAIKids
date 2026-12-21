@@ -1,0 +1,443 @@
+module: t2-l11
+intro: "How robots sense, plan and act, how a self-driving car knows where it is, and how anyone decides it's safe enough."
+summary: >-
+  Sense → plan → act; cameras, radar and lidar; stopping distances and driving rules in a
+  2-D simulator; localisation on a map with noisy sensors; testing in simulation, safety
+  cases, humanoid robots and who is responsible.
+
+grownups:
+  summary: >-
+    Students tune a simulated self-driving car (speed, sensor range, braking and steering
+    rules, and which of camera, lidar and radar are switched on) through fog, night and a
+    ball rolling out from between parked cars. They then help a warehouse robot work out
+    where it is from noisy sensor readings, and finish with how engineers argue that a robot
+    is safe enough, and who is responsible when it isn't. The physics is real (braking
+    distance grows with the square of speed); the simulator itself is a simplified teaching
+    model, and says so.
+  discuss:
+    - Should a self-driving car have to be as safe as an average human driver, or much safer, before it is allowed on public roads?
+    - When a car is driving itself, who should be responsible if it crashes, and why?
+  unplugged: >-
+    Draw a simple floor plan on squared paper. One person secretly picks a square; the other
+    may only ask "wall up, right, down or left?" and say "move". How many questions does it
+    take to find the square? Next round, the answerer may give one wrong answer per round.
+    How does that change the strategy?
+
+job:
+  title: Simulation Test Engineer
+  icon: "🧪"
+  text: Simulation test engineers build virtual worlds full of tricky moments, like fog, glare or a ball in the road, and run robots through millions of them to find failures before the real world does.
+
+badges:
+  - id: t2-l11-safe-to-fail
+    name: Safe to Fail
+    description: Crashed in the driving simulator, changed the rules, and passed. That is exactly what simulators are for.
+    icon: "🧯"
+    color: "#84CC16"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: DriveSchool, metric: fixedCrash, atLeast: 1 }
+
+lessons:
+  - id: l1
+    title: Sense, Plan, Act
+    minutes: 12
+    words:
+      - { term: Lidar, text: "Light detection and ranging: a sensor that fires laser pulses and times their echoes to measure distances, building a 3-D map of points." }
+      - { term: Radar, text: "A sensor that bounces radio waves off objects to find how far away they are and how fast they move. It works in fog and darkness." }
+      - { term: Sensor fusion, text: "Combining readings from several kinds of sensor, so the strengths of one cover the weaknesses of another." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "A delivery robot trundles along a pavement. A self-driving taxi waits for a cyclist. A robot vacuum steers round a sock."
+          - "Very different machines, but they all run the same loop, many times every second."
+      - type: concept
+        title: Sense → plan → act
+        emoji: "👁️🧠⚙️"
+        text: >-
+          Robots run a loop. They sense the world with sensors, plan what to do next (slow
+          down, turn, stop) in software, and act with motors. A self-driving car repeats this
+          loop many times a second, so a mistake in any one step can matter.
+      - type: concept
+        title: Three ways to see
+        visual: L11Sensors
+        text: >-
+          Cameras see colour and detail, such as traffic lights and road signs, but need
+          light. Radar bounces radio waves off things: it sees through fog and measures speed
+          directly, but in less detail. Lidar sweeps laser pulses and times their echoes to
+          map distances in 3-D, day or night, though fog and heavy rain scatter it.
+      - type: activity
+        component: SortGame
+        title: Which sensor?
+        instructions: Each job suits one sensor best. Sort them into camera, radar or lidar.
+        props:
+          bins:
+            - { text: Camera, emoji: "📷" }
+            - { text: Radar, emoji: "📡" }
+            - { text: Lidar, emoji: "🔦" }
+          items:
+            - { text: Reading the number on a speed-limit sign, emoji: "🪧", bin: 0, why: "Only a camera sees the numbers and colours printed on a sign." }
+            - { text: Telling a red traffic light from a green one, emoji: "🚦", bin: 0, why: "Colour is a camera job: radar and lidar measure distance, not colour." }
+            - { text: "Measuring the speed of the car ahead, in thick fog", emoji: "🌫️", bin: 1, why: "Radio waves pass through fog, and radar measures speed directly from the echo (the Doppler effect)." }
+            - { text: Spotting a lorry 150 m ahead in heavy rain, emoji: "🌧️", bin: 1, why: "Radar reaches far and copes with rain better than sensors that use light." }
+            - { text: "Mapping the exact shape of the kerb, at night", emoji: "🌙", bin: 2, why: "Lidar brings its own laser light and measures distance to within centimetres." }
+            - { text: Measuring the precise outline of a pedestrian in the dark, emoji: "🚶", bin: 2, why: "Lidar's 3-D points give an accurate shape and distance without daylight." }
+      - type: concept
+        title: Sensor fusion
+        emoji: "📷📡🔦"
+        text: >-
+          No sensor is perfect, so most self-driving cars combine several: that's sensor
+          fusion. If low sun dazzles the camera, radar and lidar still see the car ahead. Some
+          developers rely mainly on cameras to keep costs down, while others add lidar and
+          radar as backup, and experts still debate which approach is safer.
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🏜️"
+        text: In 2004 a US competition challenged robot cars to cross about 240 km of desert. None finished; the best managed under 12 km. A year later, five vehicles finished the course.
+      - type: celebrate
+        text: You know how robots sense the world, and why one sensor is never enough.
+
+  - id: l2
+    title: Drive School
+    minutes: 14
+    words:
+      - { term: Stopping distance, text: "How far a vehicle travels from the moment a hazard appears until it stops: reaction distance plus braking distance." }
+      - { term: Ray casting, text: "Sending out imaginary straight lines and finding the first thing each one hits. Simulators use it to model sensors like lidar." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Every driver, human or computer, faces the same physics."
+          - "A car needs distance to stop. Can your car see far enough ahead to stop in time?"
+      - type: concept
+        title: Stopping distance
+        emoji: "🛑📏"
+        text: >-
+          Stopping distance is reaction distance plus braking distance. Braking distance grows
+          with the square of speed, so doubling your speed means about four times as far to
+          brake. On a dry road, a car braking from 50 km/h needs about 15 m; from 100 km/h,
+          about 60 m.
+      - type: concept
+        title: Rays from the bumper
+        emoji: "🚗〰️"
+        text: >-
+          In the simulator, each sensor casts rays from the car's front bumper: lines that stop
+          at the first thing they hit. Real lidar works in a similar way, with hundreds of
+          thousands of laser pulses a second. Your car's rules use those rays: brake if
+          anything in its path is closer than the brake distance, and change lanes if
+          something is closer than the steer-away distance and the other lane looks clear.
+      - type: activity
+        component: DriveSchool
+        title: Drive School
+        instructions: Run each scenario. After a crash, read Bit's report, change the speed, sensors or rules, and try again. Finish all four scenarios without a collision.
+        props:
+          mode: school
+      - type: checkpoint
+        question: c2
+      - type: reflect
+        prompt: Human drivers are told to slow down in fog. Which other road rules do you think follow the idea "only drive as fast as you can stop within what you can see"?
+      - type: didYouKnow
+        emoji: "⏱️"
+        text: Road-safety guides assume a human driver needs about 0.7 to 1.5 seconds just to react. At 50 km/h, that's 10 to 20 metres travelled before the brakes even start.
+      - type: celebrate
+        text: You tuned a self-driving car through fog, darkness and a surprise.
+
+  - id: l3
+    title: Where Am I?
+    minutes: 12
+    words:
+      - { term: Localisation, text: "Working out where a robot is on its map, using its sensors and its own movements." }
+      - { term: HD map, text: "A very detailed map made for self-driving cars. It records lanes, kerbs, signs and landmarks to within centimetres." }
+      - { term: Sensor noise, text: "Random errors in sensor readings. A noisy sensor is usually right but sometimes wrong, so robots treat each reading as evidence, not certainty." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Your phone's map shows a blue dot, but on a busy street it can be several metres off."
+          - "That's fine for walking. A car that's two metres off could be in the wrong lane."
+      - type: concept
+        title: Localisation
+        emoji: "📍🗺️"
+        text: >-
+          Before a robot can plan a route, it has to know where it is on its map: that's
+          localisation. Satellite positioning (GPS) is often accurate only to a few metres and
+          fails in tunnels. So self-driving cars also match what their lidar and cameras see
+          against an HD map, which can pin their position down to about 10 centimetres.
+      - type: concept
+        title: Thinking in chances
+        emoji: "🎲📍"
+        text: >-
+          A robot doesn't commit to one guess. It keeps a probability for every place it
+          might be, called its belief. Each reading makes matching places more likely and the
+          rest less likely, and each move shifts the whole belief along. Because sensors are
+          noisy, no place is ever ruled out completely.
+      - type: activity
+        component: LostRobot
+        title: Find the lost robot
+        instructions: Take a reading, move, and read again until the robot is at least 90% sure of its square, and right. Stuck? Ask for a suggested move.
+        props: {}
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🧹"
+        text: Robot vacuums and warehouse robots often build their map while working out where they are on it. Engineers call this SLAM, simultaneous localisation and mapping.
+      - type: celebrate
+        text: You helped a robot work out where it is, the way real robots do.
+
+  - id: l4
+    title: Safe Enough?
+    minutes: 14
+    words:
+      - { term: Safety case, text: "A careful written argument, with evidence, that a system is safe enough for one job in set conditions." }
+      - { term: Operational design domain (ODD), text: "The conditions a self-driving system is designed to work in, such as which roads, speeds, weather and times of day." }
+      - { term: Sim-to-real gap, text: "The difference between how a robot does in a simulator and how it does in the real world, where sensors, weather and people are messier." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In more and more cities, robot taxis carry passengers with nobody in the driver's seat."
+          - "How would anyone know they're safe enough? And who gets to decide?"
+      - type: concept
+        title: Testing in simulation
+        emoji: "🖥️🚗"
+        text: >-
+          The dangerous moments engineers most need to test are rare on real roads. So some
+          developers say they drive billions of miles in simulators, replaying tricky moments
+          with endless changes. But a simulator is only a model, and real sensors, weather and
+          people can act in ways it misses. That gap between sim and real is why tests on real
+          roads still matter.
+      - type: activity
+        component: DriveSchool
+        title: Test drives
+        instructions: One set of settings must pass every test drive, with different weather, places and surprises. Run them all, watch any that fail, and adjust. Two smarter rules can help.
+        props:
+          mode: suite
+          tests: 12
+      - type: concept
+        title: A safety case
+        emoji: "📋✅"
+        text: >-
+          Passing tests is evidence, not proof. Engineers write a safety case: a structured
+          argument, backed by evidence, that a system is safe enough for a particular use. It
+          names the operational design domain (the roads, weather, speeds and times of day the
+          car was designed for) and what the car does when it leaves that domain, such as
+          pulling over safely.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        text: >-
+          Self-driving cars might one day prevent many crashes caused by human error, but they
+          also make new kinds of mistakes. How much safer than human drivers should they be
+          before they're allowed? When a car is driving itself, who is responsible for a crash:
+          the person inside, the company, or whoever approved it? Countries are still deciding,
+          and experts disagree.
+      - type: checkpoint
+        question: c4
+      - type: concept
+        title: Beyond cars, humanoid robots
+        emoji: "🤖🏭"
+        text: >-
+          Robots shaped like people are being tested in factories and warehouses, because
+          places built for human bodies suit human-shaped robots. Walking and balance have
+          improved quickly, partly by training in simulation first. Hands that grip as well as
+          ours are still one of the hardest problems, and most of these robots are still in
+          trials.
+      - type: didYouKnow
+        emoji: "⚖️"
+        text: A UK law passed in 2024 says that while a car is legally driving itself, the person in the driver's seat isn't responsible for how it drives. The company behind the self-driving system is.
+      - type: celebrate
+        text: You tested a car like an engineer, and can argue about what "safe enough" should mean.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: It's a foggy night. Which sensor will most reliably measure the speed of the car ahead?
+    options:
+      - { text: Camera }
+      - { text: Radar }
+      - { text: Lidar }
+    answer: 1
+    hint: Which one uses radio waves instead of light?
+    explain: Right! Radio waves pass through fog and don't need daylight, and radar measures speed directly. Lidar works in the dark, but fog scatters its laser light.
+
+  - id: c2
+    kind: choice
+    prompt: In fog your car's camera sees only 15 m, but at 60 km/h it needs about 22 m to stop. What is the safest fix?
+    options:
+      - { text: "Drive slower, so the car can stop within 15 m" }
+      - { text: Set the brake distance to 60 m }
+      - { text: Turn the sensor range up to 100 m }
+    answer: 0
+    hint: Can a setting make the fog any thinner?
+    explain: Yes! A car must be able to stop within what its sensors can see. Range and brake settings can't see through fog, but slowing down shrinks the stopping distance.
+
+  - id: c3
+    kind: choice
+    prompt: The lost robot reads "walls up and down, open left and right", and seven squares on the map look exactly like that. What should it do next?
+    options:
+      - { text: "Move, then take another reading" }
+      - { text: Take the same reading again many times }
+      - { text: Pick one of the seven at random }
+    answer: 0
+    hint: Would reading the same square again tell those seven apart?
+    explain: Right! Places that look identical can only be told apart by moving to where they differ. Repeating a reading only helps against noise.
+
+  - id: c4
+    kind: multi
+    prompt: Which of these would be good evidence in a self-driving car's safety case? Pick all that apply.
+    options:
+      - { text: "Millions of simulated test drives, including rare dangers" }
+      - { text: Crash rates from real driving compared with human drivers on the same kinds of roads }
+      - { text: A check by independent experts who didn't build the car }
+      - { text: The company saying it feels confident }
+    answers: [0, 1, 2]
+    hint: Evidence is something others can check.
+    explain: Yes! Tests, fair comparisons with human drivers and independent checks are all evidence. Confidence on its own isn't evidence at all.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: order
+      prompt: Put one turn of a self-driving car's loop in order.
+      items:
+        - { text: Lidar and cameras measure what's around the car }
+        - { text: Software spots a cyclist and decides to slow down }
+        - { text: The brakes are applied }
+      hint: Sense, plan, act.
+      explain: Sense (measure the world), plan (decide), act (move the brakes), and then the loop starts again.
+
+    - id: q2
+      kind: truefalse
+      prompt: Doubling a car's speed doubles the distance it needs to brake.
+      answer: false
+      hint: Braking distance depends on speed squared.
+      explain: Not quite double. Braking distance grows with the square of speed, so twice as fast needs about four times as far to brake.
+
+    - id: q3
+      kind: choice
+      prompt: Which sensor brings its own laser light, so it works just as well in the dark?
+      options:
+        - { text: Lidar }
+        - { text: Camera }
+        - { text: Microphone }
+      answer: 0
+      hint: Its name starts with "light".
+      explain: Lidar (light detection and ranging) fires its own laser pulses, so darkness doesn't stop it. Fog and heavy rain can, though.
+
+    - id: q4
+      kind: choice
+      prompt: A car's sensors see 20 m ahead in fog, and at 60 km/h it needs about 22 m to stop. Something is stopped in its lane. What will happen?
+      options:
+        - { text: "It can't stop in time unless it slows down" }
+        - { text: It stops with 2 m to spare }
+        - { text: Fog makes cars stop faster }
+      answer: 0
+      hint: Compare what it can see with what it needs.
+      explain: It needs 22 m but only notices the obstacle at 20 m. Slowing down is the only fix that works whatever the weather.
+
+    - id: q5
+      kind: multi
+      prompt: Which are good reasons for a self-driving car to use sensor fusion? Pick all that apply.
+      options:
+        - { text: Each type of sensor struggles in different conditions }
+        - { text: "If one sensor is dazzled or blocked, others can still see" }
+        - { text: It means the car never needs testing }
+        - { text: Cameras can't see colour }
+      answers: [0, 1]
+      hint: Think about fog, darkness and low sun.
+      explain: Combining sensors covers each one's weak spots. It never removes the need for testing, and cameras are the sensor that does see colour.
+
+    - id: q6
+      kind: choice
+      prompt: Why do self-driving cars match their lidar scans against an HD map instead of trusting satellite positioning alone?
+      options:
+        - { text: "Satellite positioning can be metres off, which could put the car in the wrong lane" }
+        - { text: Satellite positioning only works at night }
+        - { text: HD maps are needed to play music }
+      answer: 0
+      hint: How wide is a lane?
+      explain: Lanes are only about 3.5 m wide. Matching what the sensors see against an HD map can locate the car to about 10 cm.
+
+    - id: q7
+      kind: choice
+      prompt: A robot's sensor is usually right but sometimes wrong. After one reading, its best guess is only 40% likely. What should it do?
+      options:
+        - { text: "Keep moving and reading, since one reading could be wrong" }
+        - { text: "Stop, because 40% is certain enough" }
+        - { text: Ignore the sensor and guess }
+      answer: 0
+      hint: Would you bet on 40%?
+      explain: Right! More readings from different places add evidence, and the belief sharpens even if a few readings are wrong.
+
+    - id: q8
+      kind: truefalse
+      prompt: If a self-driving car passes every test in its simulator, that proves it is safe on real roads.
+      answer: false
+      hint: Is a simulator exactly like the real world?
+      explain: Passing simulated tests is strong evidence, but the sim-to-real gap means real-world testing and a full safety case are still needed.
+
+    - id: q9
+      kind: choice
+      prompt: What is the operational design domain of a self-driving car?
+      options:
+        - { text: "The conditions it was designed to drive in, such as roads, speeds, weather and time of day" }
+        - { text: The website of the company that built it }
+        - { text: The part of the car where the sensors sit }
+      answer: 0
+      hint: Domain means the area where something applies.
+      explain: The ODD sets out where and when the system is meant to work. Outside it, the car should pull over safely or hand back control.
+
+    - id: q10
+      kind: choice
+      prompt: A robot taxi was designed only for dry city streets in daylight. A snowstorm starts. What should its safety case say it does?
+      options:
+        - { text: "Pull over safely, because it is outside its design domain" }
+        - { text: Carry on exactly as normal }
+        - { text: Speed up to get home before the roads get worse }
+      answer: 0
+      hint: Snow wasn't in its design domain.
+      explain: Yes! A good system knows its limits and has a safe plan for when conditions leave its operational design domain.
+
+    - id: q11
+      kind: choice
+      prompt: Why do engineers test self-driving software in simulation as well as on real roads?
+      options:
+        - { text: Simulators can replay rare dangers thousands of times without risking anyone }
+        - { text: Real roads are no longer needed at all }
+        - { text: Simulators are perfectly realistic }
+      answer: 0
+      hint: How often does a ball roll into a road while a test car happens to be there?
+      explain: Rare, dangerous moments can be repeated safely and endlessly in simulation, though real-world testing is still needed.
+
+    - id: q12
+      kind: choice
+      prompt: Beside a row of parked cars, a ball rolls into the road. What would a careful driver, human or robot, do?
+      options:
+        - { text: Slow down and expect that someone may follow the ball }
+        - { text: Swerve into the other lane at full speed }
+        - { text: "Keep going, since the ball has already crossed" }
+      answer: 0
+      hint: Who usually chases a ball?
+      explain: A ball in the road often means a child is about to follow. Nobody can see behind parked cars, so slowing down is the safe plan.
+
+    - id: q13
+      kind: truefalse
+      prompt: Radar is the best sensor for spotting small plastic objects such as traffic cones.
+      answer: false
+      hint: Radar is best at metal objects.
+      explain: Small plastic objects often give weak radar echoes. Cameras and lidar are better at cones, which is one reason cars combine sensors.
+
+    - id: q14
+      kind: choice
+      prompt: A UK law passed in 2024 covers cars that are legally driving themselves. While the car drives itself, who is responsible for the way it drives?
+      options:
+        - { text: The company behind the self-driving system }
+        - { text: The person sitting in the driver's seat }
+        - { text: Nobody at all }
+      answer: 0
+      hint: Who is actually doing the driving?
+      explain: Under the UK's Automated Vehicles Act, the company that stands behind the self-driving system is responsible for how the car drives while it is in control.

@@ -1,0 +1,435 @@
+module: t2-l06
+intro: "How computers find edges, shapes and faces in pictures, and the hard questions face recognition raises."
+summary: >-
+  Convolution filters, how neural networks build features from edges up to whole objects,
+  training and testing an image classifier, object and face detection, and the fairness
+  and privacy questions around face recognition.
+
+grownups:
+  summary: >-
+    Covers convolution (the sliding 3 × 3 filters behind photo blur and edge detection),
+    convolutional neural networks, training and testing a simple image classifier, object
+    and face detection, and the ethics of face recognition: accuracy gaps between groups,
+    consent and surveillance. Every picture is drawn in code; the camera is never used.
+  discuss:
+    - Where have you seen a computer find faces or objects in pictures? Did it ever get it wrong?
+    - Should schools, shops or police be allowed to use face recognition? Who should decide?
+  unplugged: >-
+    Draw a 6 × 6 grid of numbers (0 for white, 9 for black) with a dark half and a light
+    half. Slide a 3 × 3 card with −1 0 1 in each row across it, multiply and add at each
+    spot, and write down the results. The big numbers line up along the edge.
+
+job:
+  title: Computer Vision Engineer
+  icon: "📷"
+  text: >-
+    Computer vision engineers build systems that find and recognise things in images and
+    video, from tumours in scans to weeds in fields. A big part of the job is testing that
+    the system works equally well for everyone.
+
+badges:
+  - id: false-alarm-finder
+    name: False Alarm Finder
+    description: Lowered the face filter's threshold until it saw faces in things that aren't faces.
+    icon: "🔌"
+    color: "#0EA5E9"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: FilterStudio, metric: falseAlarmsSeen, atLeast: 2 }
+
+lessons:
+  - id: l1
+    title: Sliding Squares of Numbers
+    minutes: 12
+    words:
+      - { term: Convolution, text: "Sliding a small grid of numbers over a picture, multiplying and adding at each spot to make a new picture." }
+      - { term: Kernel, text: "The small grid of numbers used in a convolution, often 3 × 3. Different kernels blur, sharpen or find edges." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Every photo on your phone is a grid of numbers: millions of pixels, each with a brightness from 0 to 255 for red, green and blue."
+          - "So how does an app blur the background of a photo, or a car spot the edge of a road? It does maths on neighbouring pixels."
+      - type: concept
+        title: Pictures are numbers
+        emoji: "🔢🖼️"
+        text: >-
+          A greyscale picture is a grid of brightness values: 0 is black and 255 is white.
+          Colour pictures have three grids, one each for red, green and blue. Anything a
+          computer does to a picture is arithmetic on these numbers.
+      - type: concept
+        title: Convolution
+        visual: L06Kernel
+        emoji: "🔍➕"
+        text: >-
+          A kernel is a small grid of numbers, often 3 × 3. Place it over a pixel and its 8
+          neighbours, multiply each pair of numbers, and add up the 9 products. That sum is
+          the new pixel. Slide the kernel along one step and repeat, all over the picture.
+      - type: activity
+        component: FilterStudio
+        title: Filter Studio
+        instructions: Try at least four kernels on different pictures. Then pick a pixel (click a picture or use the arrows) and follow how its output number is worked out.
+        props:
+          mode: explore
+          need: 4
+      - type: concept
+        title: Why edges matter
+        emoji: "📐"
+        text: >-
+          An edge kernel's numbers add up to 0, so flat areas give 0 and only changes in
+          brightness light up. Edge x finds up-and-down edges and edge y finds side-to-side
+          ones. Edges outline objects, which makes them a useful first step towards
+          recognising things.
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📸"
+        text: Photo apps use the same maths. Blurring a portrait background, sharpening a photo and many filters are convolutions with different kernels.
+      - type: celebrate
+        text: You can explain how a filter changes a picture, number by number.
+
+  - id: l2
+    title: From Edges to Objects
+    minutes: 13
+    words:
+      - { term: Convolutional neural network (CNN), text: "A neural network whose layers are made of kernels it learns from examples. Early layers find edges; deeper layers combine them into parts and objects." }
+      - { term: Feature map, text: "The grid of results from one kernel: bright where its pattern appears in the picture and dark where it doesn't." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In Filter Studio, you chose the kernel's numbers. But nobody knows the perfect numbers for spotting a cat's ear or a stop sign."
+          - "What if the computer could learn its own kernels from examples?"
+      - type: activity
+        component: FilterStudio
+        title: Build your own edge finder
+        instructions: Type numbers into the custom kernel to light up the up-and-down stripes, then the side-to-side ones. The meters show how strongly your kernel fires on each half.
+        props:
+          mode: custom
+          challenges: [vertical, horizontal]
+      - type: concept
+        title: Learned kernels
+        emoji: "🧠🔍"
+        text: >-
+          A convolutional neural network (CNN) is built from layers of kernels, but it learns
+          their numbers itself, using gradient descent on labelled pictures. Nobody types them
+          in. After training, its first layer usually holds edge and colour detectors much
+          like the ones you built.
+      - type: concept
+        title: Edges, parts, objects
+        emoji: "🧱🐱"
+        text: >-
+          Each layer works on the feature maps made by the layer before. Early layers find
+          edges, middle layers combine edges into textures and parts such as eyes or wheels,
+          and deep layers respond to whole objects. Real CNNs have tens to hundreds of layers.
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🏆"
+        text: In 2012, a CNN trained on graphics chips cut the error rate in the ImageNet challenge (1,000 kinds of object) from about 26% to about 15%. Computer vision changed almost overnight.
+      - type: reflect
+        prompt: A CNN learns from the photos it is given. What could go wrong if all its training photos of roads were taken on sunny days?
+      - type: celebrate
+        text: You built kernels by hand, like the ones a CNN learns for itself.
+
+  - id: l3
+    title: Teach a Classifier
+    minutes: 14
+    words:
+      - { term: Image classifier, text: "A model that takes a picture and outputs a label, such as cat or dog, usually with a confidence score." }
+      - { term: Confidence score, text: "A number showing how strongly a model leans towards its answer. A confident model can still be wrong." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Some apps can name a flower or a bird from a photo. Someone had to teach them, with thousands of labelled examples."
+          - "Your turn: teach a model to tell suns, houses and fish apart, using doodles."
+      - type: concept
+        title: Pixels as features
+        emoji: "🔢✏️"
+        text: >-
+          Our model first moves each doodle to the middle and resizes it, then shrinks the
+          32 × 32 drawing to 8 × 8: 64 numbers, each saying how much ink is in one block. To
+          classify a new doodle, it finds the 3 training doodles with the closest numbers and
+          lets them vote. That's k-nearest neighbours, from Lab 4.
+      - type: activity
+        component: TeachableTrainer
+        title: Teachable Trainer
+        instructions: Test the model, then study its mistakes. Add the training doodles you think it needs and test again. Aim for at least 11 of the 12 new doodles right.
+        props:
+          target: 11
+          start: 1
+      - type: concept
+        title: Variety beats volume
+        emoji: "🌈📚"
+        text: >-
+          Ten nearly identical suns teach less than three different ones. A model only handles
+          the kinds of examples it has seen. So good training data covers the variety of the
+          real world: different sizes, styles, angles, lighting and people.
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "✍️"
+        text: A famous set of 70,000 handwritten digits, collected in the 1990s, is still used to teach machine learning. Its digits were centred and resized too, just like your doodles.
+      - type: celebrate
+        text: You trained, tested and improved an image classifier.
+
+  - id: l4
+    title: Detection and Faces
+    minutes: 14
+    words:
+      - { term: Object detection, text: "Finding where things are in a picture, not just what is in it, usually by drawing a labelled box with a score around each one." }
+      - { term: Face recognition, text: "Matching a face to a particular person. It is different from face detection, which only finds where faces are." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Cameras draw a box around every face before taking a photo. A self-driving car boxes every pedestrian and cyclist it sees."
+          - "That's detection. How does it decide what counts as a face?"
+      - type: concept
+        title: Detection is where and what
+        emoji: "📦🏷️"
+        text: >-
+          A classifier says what is in a picture; a detector also says where each thing is.
+          Early detectors slid a small pattern over every position and size, scoring each
+          window. Modern detectors use CNNs that find every object in one pass, fast enough
+          for live video.
+      - type: activity
+        component: FilterStudio
+        title: Face filter
+        instructions: Slide the threshold. Low thresholds box more things, including false alarms; high ones miss unusual faces. Find a threshold that boxes every face and nothing else.
+        props:
+          mode: detect
+      - type: checkpoint
+        question: c4
+      - type: concept
+        title: Detect, verify, identify
+        emoji: "🙂🔐🔎"
+        text: >-
+          Face detection only finds faces. Face verification checks one face against one
+          stored face, like unlocking your own phone. Face identification searches a whole
+          database to find out who someone is, and that is what makes tracking people in
+          crowds possible.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          In a 2019 US government test of 189 face recognition algorithms, many falsely matched
+          some groups of people 10 to 100 times more often than others, though the most accurate
+          had much smaller gaps. Wrong matches have led to wrongful arrests. Identification can
+          also track people who never agreed to it. The EU's AI Act now bans most live use by
+          police in public places.
+      - type: checkpoint
+        question: c5
+      - type: reflect
+        prompt: Should shops be allowed to use face identification to spot people who stole before? Who gains, and who could be harmed?
+      - type: celebrate
+        text: You know how machines find faces, and the questions to ask before they do.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: A kernel's nine numbers are all 1, and the sum is divided by 9. What does it do to a picture?
+    options:
+      - { text: Blurs it }
+      - { text: Finds its edges }
+      - { text: Flips it upside down }
+    answer: 0
+    hint: Adding nine neighbouring pixels and dividing by 9 gives their…
+    explain: Right! Each new pixel is the average of a 3 × 3 neighbourhood, so sharp details and noise get smoothed out. That's a blur.
+
+  - id: c2
+    kind: choice
+    prompt: In a trained CNN, what do the first layers usually detect?
+    options:
+      - { text: Simple edges and colours }
+      - { text: Whole faces and cars }
+      - { text: The names of objects }
+    answer: 0
+    hint: Later layers build on what the early layers find.
+    explain: Yes! Early layers find simple patterns like edges and colour blobs. Deeper layers combine them into parts and then whole objects.
+
+  - id: c3
+    kind: choice
+    prompt: A doodle model trained only on fish facing right meets a fish facing left and gets it wrong. What is the best fix?
+    options:
+      - { text: Add fish facing left to the training data }
+      - { text: Make the model more confident }
+      - { text: Test it on more right-facing fish }
+    answer: 0
+    hint: A model only knows the kinds of examples it has seen.
+    explain: Right! Adding varied examples, like left-facing fish, teaches the model what it was missing.
+
+  - id: c4
+    kind: choice
+    prompt: Your face detector boxes a wall socket as a face. Which change makes that less likely, but risks missing some real faces?
+    options:
+      - { text: Raise the threshold }
+      - { text: Lower the threshold }
+      - { text: Add more sockets to the picture }
+    answer: 0
+    hint: A stricter detector needs a higher score before it draws a box.
+    explain: Yes! A higher threshold cuts false alarms, but unusual faces may now score too low and be missed. It's a trade-off.
+
+  - id: c5
+    kind: multi
+    prompt: A school wants cameras that identify every student at the gate to take attendance. Which questions matter most before deciding?
+    options:
+      - { text: Does it work equally well for every student? }
+      - { text: Did students and families agree to it? }
+      - { text: "Who can see the data, and for how long?" }
+      - { text: Is the camera a nice colour? }
+    answers: [0, 1, 2]
+    hint: Think about accuracy, consent and privacy.
+    explain: Yes! Fairness across groups, consent, and who controls the data are the big questions. Many people also ask whether a simpler method, like a register, would do.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: A 3 × 3 kernel sits over a pixel. How many multiplications does it take to work out that one output pixel?
+      options:
+        - { text: "9" }
+        - { text: "3" }
+        - { text: "1" }
+        - { text: "255" }
+      answer: 0
+      hint: One for each number in the kernel.
+      explain: Right! Each of the 9 kernel numbers multiplies the pixel under it, then the 9 products are added up.
+
+    - id: q2
+      kind: truefalse
+      prompt: An edge kernel whose numbers add up to 0 turns a flat area of one single colour black.
+      answer: true
+      hint: On a flat area every pixel is the same. What do the positive and negative numbers do?
+      explain: True. The positives and negatives cancel out to 0, which shows as black. Only changes in brightness light up.
+
+    - id: q3
+      kind: choice
+      prompt: Which kernel finds up-and-down (vertical) edges?
+      options:
+        - { text: "−1 0 1 in every row" }
+        - { text: "1 1 1 in every row" }
+        - { text: "All zeros with a 1 in the middle" }
+      answer: 0
+      hint: A vertical edge is a change from left to right.
+      explain: Yes! Subtracting the left column from the right column responds to left-to-right changes, which is what a vertical edge is.
+
+    - id: q4
+      kind: choice
+      prompt: In a convolutional neural network, who chooses the numbers in the kernels?
+      options:
+        - { text: The network learns them from labelled examples }
+        - { text: A programmer types every one in }
+        - { text: They are random and never change }
+      answer: 0
+      hint: Think back to gradient descent in Lab 4.
+      explain: Right! Training adjusts the kernel numbers to reduce the loss, just like any other weights in a network.
+
+    - id: q5
+      kind: order
+      prompt: Put what a CNN's layers respond to in order, from the input picture to the answer.
+      items:
+        - { text: Pixels }
+        - { text: Edges and colours }
+        - { text: "Textures and parts, like eyes or wheels" }
+        - { text: Whole objects }
+        - { text: A label such as cat }
+      hint: Simple patterns come first.
+      explain: Each layer builds on the one before, from pixels to edges, parts, objects and finally a label.
+
+    - id: q6
+      kind: choice
+      prompt: A doodle classifier gets 100% right on its training doodles but only 60% on new ones. What is most likely?
+      options:
+        - { text: "It has overfitted, or its training set lacks variety" }
+        - { text: It is a perfect model }
+        - { text: The new doodles must be mislabelled }
+      answer: 0
+      hint: Remember training versus testing in Lab 4.
+      explain: Right! A big gap between training and test scores means the model hasn't learned what generalises. More varied examples usually help.
+
+    - id: q7
+      kind: truefalse
+      prompt: An image classifier that says it is 99% confident is always right.
+      answer: false
+      hint: Where does the confidence number come from?
+      explain: False. Confidence measures how strongly the model leans one way, not whether it is right. Models can be confidently wrong, especially on unusual pictures.
+
+    - id: q8
+      kind: multi
+      prompt: Which would make a doodle classifier's training data better?
+      options:
+        - { text: Drawings of different sizes }
+        - { text: Drawings by many different people }
+        - { text: Drawings facing different directions }
+        - { text: Fifty copies of the same drawing }
+      answers: [0, 1, 2]
+      hint: Variety helps more than repetition.
+      explain: Yes! Variety in size, style and direction teaches the model far more than copies of one drawing.
+
+    - id: q9
+      kind: choice
+      prompt: What does an object detector give you that an image classifier doesn't?
+      options:
+        - { text: A box showing where each object is }
+        - { text: A label }
+        - { text: A confidence score }
+      answer: 0
+      hint: Detection answers where, as well as what.
+      explain: Right! Both give labels and scores, but a detector also gives a location (a bounding box) for each object it finds.
+
+    - id: q10
+      kind: choice
+      prompt: Unlocking your own phone with your face is an example of…
+      options:
+        - { text: "Face verification: one face checked against one stored face" }
+        - { text: "Face identification: searching a database of many people" }
+        - { text: Object detection }
+      answer: 0
+      hint: How many stored faces does your phone compare you with?
+      explain: Yes! Verification is one-to-one. Identification is one-to-many, which is what makes tracking people in crowds possible.
+
+    - id: q11
+      kind: choice
+      prompt: A face detector's threshold is lowered from 0.8 to 0.4. What will most likely happen?
+      options:
+        - { text: "More faces found, but more false alarms" }
+        - { text: Fewer false alarms and fewer faces found }
+        - { text: Nothing changes }
+      answer: 0
+      hint: A lower bar lets more windows through.
+      explain: Right! A lower threshold boxes more windows, so it misses fewer faces but also boxes more things that aren't faces.
+
+    - id: q12
+      kind: truefalse
+      prompt: In large tests, many face recognition algorithms have made more mistakes for some groups of people than for others.
+      answer: true
+      hint: Think about the 2019 test of 189 algorithms.
+      explain: True. A 2019 US government test found big differences between groups in many algorithms, though the most accurate ones had much smaller gaps. That's why testing by group matters.
+
+    - id: q13
+      kind: multi
+      prompt: Which are good reasons to be careful about cameras that identify faces in public places?
+      options:
+        - { text: It can track people who never agreed to it }
+        - { text: "Wrong matches can cause serious harm, like wrongful arrests" }
+        - { text: Accuracy can differ between groups of people }
+        - { text: It only works on cartoons }
+      answers: [0, 1, 2]
+      hint: Think about consent, mistakes and fairness.
+      explain: Yes! Consent, the harm caused by errors, and uneven accuracy are why many places limit or ban it.
+
+    - id: q14
+      kind: choice
+      prompt: Why did the doodle model centre and resize each drawing before turning it into numbers?
+      options:
+        - { text: "So the same shape gives similar numbers wherever, and however big, it was drawn" }
+        - { text: To make the pictures prettier }
+        - { text: Because computers can't store big pictures }
+      answer: 0
+      hint: Compare a tiny sun in a corner with a big sun in the middle.
+      explain: Right! Comparing pixels directly would make a shifted or tiny drawing look different. Centring and resizing first removes that difference.

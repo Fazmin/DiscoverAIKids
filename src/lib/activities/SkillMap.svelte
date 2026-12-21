@@ -269,6 +269,9 @@
     background: var(--mint-soft);
     color: var(--mint-ink);
   }
+  :global([data-theme='dark']) .st.past .st-n {
+    color: var(--mint);
+  }
   .tiles {
     display: grid;
     gap: 10px;

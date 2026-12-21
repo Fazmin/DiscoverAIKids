@@ -26,7 +26,8 @@
   let heat = $state<HTMLCanvasElement | null>(null);
   let tcanvas = $state<HTMLCanvasElement | null>(null);
   let done = false;
-  let falseAlarmsSeen = 0;
+  // The starting threshold already shows one false alarm.
+  let falseAlarmsSeen = grade(detect(scores, 0.5)).falseAlarms;
   let missesSeen = 0;
 
   const boxes = $derived(detect(scores, threshold));
@@ -70,14 +71,16 @@
   function changed(e: Event) {
     threshold = Number((e.currentTarget as HTMLInputElement).value);
     tried = new Set([...tried, Math.round(threshold * 100)]);
+    const more = g.falseAlarms > falseAlarmsSeen || g.missed > missesSeen;
     falseAlarmsSeen = Math.max(falseAlarmsSeen, g.falseAlarms);
     missesSeen = Math.max(missesSeen, g.missed);
-    if (g.found === g.faces && g.falseAlarms === 0) {
-      if (!done) {
-        done = true;
-        sfx.fanfare();
-        oncomplete({ perfect: 1, thresholdsTried: tried.size, falseAlarmsSeen, missesSeen });
-      }
+    if (g.found === g.faces && g.falseAlarms === 0 && !done) {
+      done = true;
+      sfx.fanfare();
+      oncomplete({ perfect: 1, thresholdsTried: tried.size, falseAlarmsSeen, missesSeen });
+    } else if (done && more) {
+      // Exploring after finishing still counts (for badges).
+      oncomplete({ perfect: 1, thresholdsTried: tried.size, falseAlarmsSeen, missesSeen });
     }
   }
 </script>

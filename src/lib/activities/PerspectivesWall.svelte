@@ -154,10 +154,6 @@
         </article>
       {/each}
     </div>
-    <div class="foot">
-      <span class="count mono">{readCount} of {people.length} views read</span>
-      <Button class="to-mine" onclick={toMine}>Share your view →</Button>
-    </div>
   {:else if stage === 'mine'}
     <div class="stances" role="radiogroup" aria-label="Where do you stand?">
       <span class="label">Where do you stand?</span>
@@ -230,6 +226,10 @@
   <div class="say" aria-live="polite">
     <Bit size={54} mood={message.mood} color={avatarColor} upgraded={tier === 2} />
     <p>{message.text}</p>
+    {#if stage === 'wall'}
+      <span class="count mono">{readCount} of {people.length} read</span>
+      <Button class="to-mine" onclick={toMine}>Share your view →</Button>
+    {/if}
   </div>
 </div>
 
@@ -308,7 +308,7 @@
   .quote {
     margin: 0;
     font-style: italic;
-    line-height: 1.4;
+    line-height: 1.35;
   }
   .reasons {
     margin: 0;
@@ -331,12 +331,8 @@
   .reveal:hover {
     background: var(--tone-soft);
   }
-  .foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
   .count {
+    flex: none;
     color: var(--ink-soft);
     font-size: var(--fs-small);
   }
@@ -541,6 +537,7 @@
     border: 1px solid var(--line);
   }
   .say p {
+    flex: 1;
     margin: 0;
     font-size: var(--fs-small);
   }

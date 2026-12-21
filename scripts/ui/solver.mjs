@@ -148,22 +148,7 @@ export async function playLesson(page, lessonId, hooks = {}) {
     await page.waitForTimeout(250);
     if (hook.before) await hook.before(step);
     if (step.type === 'activity') {
-      const p = step.props;
-      if (step.component === 'SortGame') await sortGame(page, p);
-      if (step.component === 'FruitSorter') {
-        await fruitSorter(page, p, hook);
-        if (hook.stopAfter !== undefined) {
-          if (hook.mid) await hook.mid(step);
-          await fruitSorter(page, { ...p, count: p.count - hook.stopAfter });
-        }
-        await page.getByRole('button', { name: 'Test Bit!' }).click();
-        await page.waitForTimeout(500);
-      }
-      if (step.component === 'ConfidenceZoom') await confidenceZoom(page, p);
-      if (step.component === 'Timeline') await timeline(page, p);
-      if (step.component === 'KnnPlayground') await knn(page, p);
-      if (step.component === 'DownhillBall') await downhill(page, hook);
-      if (!BUILT_IN.has(step.component)) await (await solverFor(step.component))(page, p, hook);
+      await withAutoDismiss(page, () => playActivity(page, step, hook));
     }
     if (step.type === 'checkpoint') await answerQuestion(page, hook);
     if (step.type === 'didYouKnow') await page.getByRole('button', { name: /Did you know/ }).click();
@@ -171,6 +156,45 @@ export async function playLesson(page, lessonId, hooks = {}) {
     await dismissMoments(page);
     if (step.type !== 'celebrate') await next(page);
   }
+}
+
+/**
+ * Badges can be earned part-way through an activity (e.g. a surprise found mid-way), and
+ * their pop-up would block the solver's clicks, so pop-ups are closed in the background.
+ */
+async function withAutoDismiss(page, fn) {
+  let stop = false;
+  const loop = (async () => {
+    while (!stop) {
+      await dismissMoments(page).catch(() => {});
+      await page.waitForTimeout(250);
+    }
+  })();
+  try {
+    await fn();
+  } finally {
+    stop = true;
+    await loop;
+  }
+}
+
+async function playActivity(page, step, hook) {
+  const p = step.props;
+  if (step.component === 'SortGame') await sortGame(page, p);
+  if (step.component === 'FruitSorter') {
+    await fruitSorter(page, p, hook);
+    if (hook.stopAfter !== undefined) {
+      if (hook.mid) await hook.mid(step);
+      await fruitSorter(page, { ...p, count: p.count - hook.stopAfter });
+    }
+    await page.getByRole('button', { name: 'Test Bit!' }).click();
+    await page.waitForTimeout(500);
+  }
+  if (step.component === 'ConfidenceZoom') await confidenceZoom(page, p);
+  if (step.component === 'Timeline') await timeline(page, p);
+  if (step.component === 'KnnPlayground') await knn(page, p);
+  if (step.component === 'DownhillBall') await downhill(page, hook);
+  if (!BUILT_IN.has(step.component)) await (await solverFor(step.component))(page, p, hook);
 }
 
 /** Closes any badge / rank-up celebration that popped up. */

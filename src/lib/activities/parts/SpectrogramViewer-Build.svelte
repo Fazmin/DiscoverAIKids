@@ -44,7 +44,7 @@
   const env = $derived(
     Array.from({ length: 81 }, (_, i) => {
       const f = (i / 80) * 4000;
-      return `${i ? 'L' : 'M'}${((f / 4000) * 330).toFixed(1)} ${(88 - Math.min(1.1, formantGain(f, f1, f2)) * 72).toFixed(1)}`;
+      return `${i ? 'L' : 'M'}${((f / 4000) * 330).toFixed(1)} ${(78 - Math.min(1.1, formantGain(f, f1, f2)) * 64).toFixed(1)}`;
     }).join(' '),
   );
 
@@ -94,6 +94,8 @@
     <p class="eyebrow">Vowel chart · click to set both formants</p>
     <div class="chart-wrap">
       <span class="yl">F1 (Hz) ↓</span>
+      <!-- The F1 and F2 sliders are the keyboard way to set the same two numbers. -->
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
       <svg viewBox="-4 -4 {CW + 8} {CH + 8}" class="chart" role="img" aria-label="Vowel chart with F2 across and F1 down" onclick={chart}>
         <rect x="0" y="0" width={CW} height={CH} rx="6" class="bg" />
         {#each [1000, 1500, 2000, 2500] as t (t)}
@@ -117,15 +119,15 @@
   <section class="side">
     <div class="card spec">
       <p class="eyebrow">Spectrum of your voice · harmonics every {Math.round(f0)} Hz</p>
-      <svg viewBox="0 0 330 100" role="img" aria-label="Harmonics of the voice, shaped by formants at {Math.round(f1)} and {Math.round(f2)} hertz">
+      <svg viewBox="0 0 330 88" role="img" aria-label="Harmonics of the voice, shaped by formants at {Math.round(f1)} and {Math.round(f2)} hertz">
         {#each bars as b (b.f)}
-          <line x1={(b.f / 4000) * 330} x2={(b.f / 4000) * 330} y1="88" y2={88 - Math.min(1.1, b.a) * 72} class="bar" />
+          <line x1={(b.f / 4000) * 330} x2={(b.f / 4000) * 330} y1="78" y2={78 - Math.min(1.1, b.a) * 64} class="bar" />
         {/each}
         <path d={env} class="env" />
-        <line x1={(f1 / 4000) * 330} x2={(f1 / 4000) * 330} y1="4" y2="88" class="fline" />
-        <line x1={(f2 / 4000) * 330} x2={(f2 / 4000) * 330} y1="4" y2="88" class="fline" />
+        <line x1={(f1 / 4000) * 330} x2={(f1 / 4000) * 330} y1="4" y2="78" class="fline" />
+        <line x1={(f2 / 4000) * 330} x2={(f2 / 4000) * 330} y1="4" y2="78" class="fline" />
         {#each [0, 1000, 2000, 3000, 4000] as t (t)}
-          <text x={(t / 4000) * 330} y="98" class={['tl', { start: t === 0, end: t === 4000 }]}>{t}{t === 4000 ? ' Hz' : ''}</text>
+          <text x={(t / 4000) * 330} y="87" class={['tl', { start: t === 0, end: t === 4000 }]}>{t}{t === 4000 ? ' Hz' : ''}</text>
         {/each}
       </svg>
     </div>
@@ -135,10 +137,10 @@
       <label class="sl"><span>F2 <b class="mono">{Math.round(f2)} Hz</b></span><input type="range" min={F2.lo} max={F2.hi} step="10" value={f2} aria-label="Second formant F2 in hertz" oninput={(e) => ((f2 = Number(e.currentTarget.value)), moved())} /></label>
       <label class="sl"><span>Pitch <b class="mono">{Math.round(f0)} Hz</b></span><input type="range" min="80" max="300" step="5" value={f0} aria-label="Pitch in hertz" oninput={(e) => (f0 = Number(e.currentTarget.value))} /></label>
       <div class="row">
-        <Button size="sm" variant="secondary" class="play" disabled={!sound} onclick={play}>{sound ? '🔊 Play' : '🔇 Sounds are off'}</Button>
+        <Button variant="secondary" class="play" disabled={!sound} onclick={play}>{sound ? '🔊 Play' : '🔇 Sounds are off'}</Button>
         <span class="goal">Target {step + 1} of {targets.length}: <b>{VOWELS[target].name}</b>{built.includes(target) ? ' ✓' : ''}</span>
         {#if built.includes(target) && step < targets.length - 1}
-          <Button size="sm" class="next-vowel" onclick={next}>Next ➜</Button>
+          <Button class="next-vowel" onclick={next}>Next ➜</Button>
         {/if}
       </div>
     </div>

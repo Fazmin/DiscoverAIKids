@@ -60,6 +60,7 @@ describe('tiny text model (Lab 8)', () => {
     expect(opts).toContain('earth');
     expect(isCopied(tm, ['the', 'moon', 'goes', 'around', 'the', 'sun', END])).toBe(false);
     expect(isCopied(tm, ['the', 'earth', 'goes', 'around', 'the', 'sun', END])).toBe(true);
+    expect(isCopied(tm, ['a', 'star', END])).toBe(false);
   });
 
   it('tokenises text into known ids and unknown words', () => {

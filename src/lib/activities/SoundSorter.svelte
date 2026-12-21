@@ -149,6 +149,7 @@
           width={(W - PAD.l - PAD.r) / COLS + 0.5}
           height={(H - PAD.t - PAD.b) / ROWS + 0.5}
           class="cell {c.c}"
+          shape-rendering="crispEdges"
         />
       {/each}
       {#each ticks('x') as t (t)}
@@ -204,7 +205,7 @@
       {/each}
     </div>
     <div class="trow">
-      <Button size="sm" class="run-test" onclick={runTest}>Test on 9 new sounds ▶</Button>
+      <Button class="run-test" onclick={runTest}>Test on 9 new sounds ▶</Button>
       <span class="tiny">Pairs tested <span class="mono">{Object.keys(results).length}/{needPairs}</span></span>
     </div>
 
@@ -248,13 +249,13 @@
     display: block;
   }
   .cell.clap {
-    fill: color-mix(in srgb, var(--coral) 16%, transparent);
+    fill: color-mix(in srgb, var(--coral) 16%, var(--surface));
   }
   .cell.snap {
-    fill: color-mix(in srgb, var(--sky) 18%, transparent);
+    fill: color-mix(in srgb, var(--sky) 18%, var(--surface));
   }
   .cell.whistle {
-    fill: color-mix(in srgb, var(--sun) 22%, transparent);
+    fill: color-mix(in srgb, var(--sun) 22%, var(--surface));
   }
   .tick {
     font-size: 11px;

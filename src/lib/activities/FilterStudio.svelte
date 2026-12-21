@@ -265,7 +265,7 @@
             <span class="mono mval">{Math.round(meter.right)}</span>
           </div>
           {#if met.has(current) && chIndex < challenges.length - 1}
-            <Button size="sm" class="next-challenge" onclick={nextChallenge}>Next challenge ➜</Button>
+            <Button class="next-challenge" onclick={nextChallenge}>Next challenge ➜</Button>
           {/if}
         </div>
       {/if}
@@ -344,7 +344,6 @@
     image-rendering: pixelated;
     border-radius: var(--radius-sm);
     cursor: crosshair;
-    background: #000;
   }
   .pic svg {
     pointer-events: none;

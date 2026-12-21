@@ -100,7 +100,7 @@
   const sight = $derived(sightRange(settings, shown.weather));
 
   // ---------------------------------------------------------------- the picture
-  type View = { car: CarState; obstacles: Obstacle[]; hits: Hit[]; braking: boolean; changing: boolean; time: number; status: Status; finish: number; weather: Weather };
+  type View = { car: CarState; obstacles: Obstacle[]; hits: Hit[]; braking: boolean; changing: boolean; time: number; status: Status; finish: number; weather: Weather; gap: number };
   const snap = (r: Run): View => ({
     car: { ...r.car },
     obstacles: r.obstacles.map((o) => ({ ...o })),
@@ -111,6 +111,7 @@
     status: r.status,
     finish: r.scenario.finish,
     weather: r.scenario.weather,
+    gap: r.report.minGap,
   });
 
   let view = $state.raw<View>(untrack(() => snap(startRun(shown, settings))));
@@ -173,9 +174,18 @@
     running = true;
     view = snap(r);
     sfx.pop();
-    const per = reducedMotion() ? 400 : 2;
-    const frame = () => {
+    // Plays at 3.5× real time while something is happening (braking, changing lane,
+    // anything within 25 m), 10× while cruising. Reduced motion jumps to the end.
+    const quick = reducedMotion();
+    let last = performance.now();
+    let owed = 0;
+    const busy = () => r.braking || r.changing || r.hits.some((h) => h.id !== null && h.kind !== 'parked' && h.kind !== 'kerb' && h.d < 25);
+    const frame = (now: number) => {
       if (run !== r) return;
+      owed += Math.min(0.1, (now - last) / 1000) * (busy() ? 70 : 200);
+      last = now;
+      const per = quick ? 400 : Math.floor(owed);
+      owed -= per;
       const ended = r.advance(per);
       view = snap(r);
       if (ended) {
@@ -317,7 +327,7 @@
   const visible = $derived(view.obstacles.filter((o) => o.x + o.len > camX - 2 && o.x < camX + W / K + 2 && o.kind !== 'kerb'));
   const ticks = $derived([10, 20, 30, 40, 50, 60, 70].filter((d) => sx(front + d) < W - 20));
   const roadBottom = sy(Y_LO);
-  const dash = $derived(-((camX * K) % 36));
+  const dash = $derived(((camX * K) % 36 + 36) % 36);
   const speedNow = $derived(Math.round(view.car.v * 3.6));
 
   const resultOf = (r: Report | null | undefined) => (!r ? 'none' : r.status === 'finished' ? 'pass' : 'fail');
@@ -418,15 +428,6 @@
       </g>
     </svg>
 
-    <div class="hud" aria-hidden="true">
-      <span class="chip mono">{speedNow} km/h</span>
-      <span class="chip mono">{view.time.toFixed(1)} s</span>
-      {#if view.status === 'crash'}<span class="chip bad">✗ Collision</span>
-      {:else if view.status === 'finished'}<span class="chip good">✓ Finished</span>
-      {:else if view.status === 'stuck'}<span class="chip warn">⏸ Stuck</span>
-      {:else if view.braking}<span class="chip warn">Braking</span>
-      {:else if view.changing}<span class="chip">Changing lane</span>{/if}
-    </div>
     <div class="legend" aria-hidden="true">
       {#each SENSORS as s}
         <span class={['key', s, { off: !sensors[s] }]}><i></i>{SENSOR_INFO[s].name}</span>
@@ -463,7 +464,7 @@
           {#if running}■ Stop{:else}<Icon name="play" size={18} /> Run {SCENARIO_INFO[current].name.toLowerCase()}{/if}
         </Button>
       {:else}
-        <p class="eyebrow">Test drives · {suiteDone && !stale ? `${suitePassed}/${tests.length} passed` : `${tests.length} to pass`}</p>
+        <p class="eyebrow">Test drives · {suiteDone && !stale ? `${suitePassed}/${tests.length} ✓` : `${tests.length} to pass`}</p>
         <div class="dots">
           {#each tests as t, i}
             {const res = $derived(stale ? 'none' : resultOf(suiteResults[i]))}
@@ -510,17 +511,17 @@
           <input class="range" type="range" min="20" max="100" step="5" bind:value={range} disabled={running || testing} />
         </label>
         <label class="slider">
-          <span>Brake if closer than <b class="mono">{brake} m</b></span>
+          <span>Brake within <b class="mono">{brake} m</b></span>
           <input class="brake" type="range" min="5" max="60" step="1" bind:value={brake} disabled={running || testing} />
         </label>
         <label class="slider">
-          <span>Steer away if closer than <b class="mono">{steer} m</b></span>
+          <span>Steer away within <b class="mono">{steer} m</b></span>
           <input class="steer" type="range" min="5" max="60" step="1" bind:value={steer} disabled={running || testing} />
         </label>
       </div>
       <p class="readout">
         Stopping from {speedKmh} km/h: <b class="mono">{stopping.toFixed(0)} m</b> · sensors see: <b class="mono">{sight} m</b>
-        {#if sight < stopping}<span class="warn-text">⚠ can't stop within sight</span>{:else if brake < stopping}<span class="warn-text">⚠ brakes too late</span>{/if}
+        {#if sight < stopping && !(suite && adapt)}<span class="warn-text">⚠ can't stop within sight</span>{:else if brake < stopping}<span class="warn-text">⚠ brakes too late</span>{/if}
       </p>
       {#if suite}
         <div class="rules">
@@ -536,8 +537,21 @@
 
     <!-- C: what happened -->
     <div class="card panel report">
-      <p class="eyebrow">Run report · {suite ? `test ${picked + 1}` : SCENARIO_INFO[current].name}</p>
-      {#if suite && suiteDone && !stale}
+      <p class="eyebrow report-head">
+        <span>{running ? 'Live' : 'Run report'} · {suite ? `test ${picked + 1}` : SCENARIO_INFO[current].name}</span>
+        {#if view.status === 'crash'}<span class="chip bad">✗ Collision</span>
+        {:else if view.status === 'finished'}<span class="chip good">✓ Finished</span>
+        {:else if view.status === 'stuck'}<span class="chip warn">⏸ Stuck</span>
+        {:else if running && view.braking}<span class="chip warn">Braking</span>
+        {:else if running && view.changing}<span class="chip">Changing lane</span>{/if}
+      </p>
+      {#if running}
+        <div class="stats live">
+          <div><b class="mono">{speedNow} km/h</b><span>speed</span></div>
+          <div><b class="mono">{view.time.toFixed(1)} s</b><span>time</span></div>
+          <div><b class="mono">{Number.isFinite(view.gap) ? `${view.gap.toFixed(1)} m` : '–'}</b><span>closest gap</span></div>
+        </div>
+      {:else if suite && suiteDone && !stale}
         <div class="stats">
           <div><b class="mono">{suitePassed}/{tests.length}</b><span>passed</span></div>
           <div><b class="mono">{suiteAvg.toFixed(1)} s</b><span>avg time</span></div>
@@ -579,22 +593,31 @@
     fill: color-mix(in srgb, var(--mint) 20%, var(--surface));
   }
   .asphalt {
-    fill: color-mix(in srgb, var(--ink) 16%, var(--surface-2));
+    fill: color-mix(in srgb, var(--ink) 42%, var(--surface-2));
   }
   .parking {
-    fill: color-mix(in srgb, var(--ink) 9%, var(--surface-2));
+    fill: color-mix(in srgb, var(--ink) 30%, var(--surface-2));
+  }
+  :global([data-theme='dark']) .asphalt {
+    fill: color-mix(in srgb, var(--ink) 22%, var(--surface-2));
+  }
+  :global([data-theme='dark']) .parking {
+    fill: color-mix(in srgb, var(--ink) 14%, var(--surface-2));
   }
   .kerb {
     fill: var(--ink-faint);
   }
-  .edge-line {
+  .edge-line,
+  .lane-line {
     stroke: var(--surface);
     stroke-width: 2;
   }
   .lane-line {
-    stroke: var(--surface);
-    stroke-width: 2;
     stroke-dasharray: 20 16;
+  }
+  :global([data-theme='dark']) .edge-line,
+  :global([data-theme='dark']) .lane-line {
+    stroke: var(--ink-soft);
   }
   .finish-label {
     font-family: var(--font-mono);
@@ -652,7 +675,10 @@
     stop-color: var(--bg);
   }
   .fog-stop {
-    stop-color: color-mix(in srgb, var(--ink-faint) 45%, var(--surface));
+    stop-color: color-mix(in srgb, var(--ink-faint) 25%, var(--surface));
+  }
+  :global([data-theme='dark']) .fog-stop {
+    stop-color: color-mix(in srgb, var(--ink-faint) 70%, var(--surface));
   }
   .ray {
     stroke-width: 1.3;
@@ -706,19 +732,6 @@
     font-size: 11px;
     fill: var(--ink-soft);
   }
-  .hud {
-    position: absolute;
-    top: 12px;
-    left: 14px;
-    display: flex;
-    gap: 6px;
-  }
-  .hud .chip {
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    color: var(--ink);
-    font-size: var(--fs-tiny);
-    padding: 2px 10px;
-  }
   .chip.good {
     background: var(--mint-soft);
     color: var(--mint-ink);
@@ -763,6 +776,9 @@
     grid-template-columns: 250px minmax(0, 1fr) 330px;
     gap: 12px;
     align-items: stretch;
+  }
+  .suite .panels {
+    grid-template-columns: 290px minmax(0, 1fr) 320px;
   }
   .panel {
     padding: 12px 14px;
@@ -831,7 +847,7 @@
   }
   .dots {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
   }
   .test-dot {
@@ -907,14 +923,15 @@
     font-size: var(--fs-small);
   }
   input[type='range'] {
+    /* A 44 px tall hit area that only takes 32 px of layout. */
     width: 100%;
-    height: 32px;
+    height: 44px;
+    margin: -6px 0;
     accent-color: var(--primary);
-    margin: 0;
   }
   .readout {
     margin: 0;
-    font-size: var(--fs-small);
+    font-size: var(--fs-tiny);
     color: var(--ink-soft);
   }
   .warn-text {
@@ -935,6 +952,20 @@
     font-size: var(--fs-tiny);
     line-height: 1.2;
     padding: 4px 10px;
+  }
+  .report-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 26px;
+  }
+  .report-head .chip {
+    font-family: var(--font-body);
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 1px 10px;
+    font-size: var(--fs-tiny);
   }
   .stats {
     display: grid;

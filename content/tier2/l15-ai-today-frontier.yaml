@@ -142,14 +142,14 @@ lessons:
             - { text: Needs data, emoji: "🗃️" }
             - { text: No lived experience, emoji: "👣" }
           items:
-            - { text: A chatbot cites a research paper that doesn't exist, emoji: "📄", bin: 0, why: "Language models produce likely-sounding text. A convincing fake reference is a classic made-up answer, often called a hallucination." }
-            - { text: "A homework helper gives a wrong date, very confidently", emoji: "📅", bin: 0, why: "Fluent and confident is not the same as correct. Check facts that matter." }
-            - { text: A sign-reading model misreads a stop sign with a few stickers on it, emoji: "🛑", bin: 1, why: "Researchers showed that small, odd changes can fool vision models that work well on normal signs." }
-            - { text: A plant-disease app trained on tidy lab photos fails on blurry photos taken in a field, emoji: "🌿", bin: 1, why: "Field photos differ from the training photos. That's distribution shift." }
-            - { text: A model can't learn to spot a rare disease because only a few dozen cases were ever recorded, emoji: "🩺", bin: 2, why: "Learning needs examples. With very few, a model can't find reliable patterns." }
-            - { text: A translation app struggles with a language that has little text online, emoji: "🗣️", bin: 2, why: "Fewer examples to learn from means weaker results for that language." }
-            - { text: "An AI writes tips for starting a new school, without ever being the new kid", emoji: "🎒", bin: 3, why: "It learned from what people wrote about it, not from living it. The tips may sound right without coming from experience." }
-            - { text: An AI describes the taste of a mango without ever tasting anything, emoji: "🥭", bin: 3, why: "It learned how people describe tastes. It has no senses, body or memories of its own." }
+            - { text: A chatbot cites a paper that doesn't exist, emoji: "📄", bin: 0, why: "Language models produce likely-sounding text. A convincing fake reference is a classic made-up answer, often called a hallucination." }
+            - { text: "A homework helper confidently gives a wrong date", emoji: "📅", bin: 0, why: "Fluent and confident is not the same as correct. Check facts that matter." }
+            - { text: A sign reader misreads a stop sign with stickers on it, emoji: "🛑", bin: 1, why: "Researchers showed that small, odd changes can fool vision models that work well on normal signs." }
+            - { text: A plant app trained on lab photos fails on blurry field photos, emoji: "🌿", bin: 1, why: "Field photos differ from the training photos. That's distribution shift." }
+            - { text: "A rare-disease detector can't be trained: only a few dozen cases exist", emoji: "🩺", bin: 2, why: "Learning needs examples. With very few, a model can't find reliable patterns." }
+            - { text: A translation app is weak at a language with little text online, emoji: "🗣️", bin: 2, why: "Fewer examples to learn from means weaker results for that language." }
+            - { text: An AI gives new-school tips without ever being the new kid, emoji: "🎒", bin: 3, why: "It learned from what people wrote about it, not from living it. The tips may sound right without coming from experience." }
+            - { text: An AI describes a mango’s taste without ever tasting one, emoji: "🥭", bin: 3, why: "It learned how people describe tastes. It has no senses, body or memories of its own." }
       - type: checkpoint
         question: c3
       - type: concept
@@ -285,7 +285,7 @@ lessons:
         prompt: Which view on the Perspectives Wall did you find most convincing? What evidence would change your mind?
       - type: didYouKnow
         emoji: "🌍"
-        text: In 2025, about 100 AI experts nominated by 30 countries published the first International AI Safety Report, a shared summary of what is known about advanced AI's risks.
+        text: In 2025, about 100 AI experts from many countries published the first International AI Safety Report, a shared summary of what is known about advanced AI's risks.
       - type: celebrate
         text: You've weighed the big debate and seen who steers AI. One day, that could include you.
 

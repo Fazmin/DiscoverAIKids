@@ -10,7 +10,11 @@ import { answerQuestion, bundle, dismissMoments, lessons, next, playLesson, play
 
 const only = process.argv[2];
 const { browser, page, errors } = await connect();
-const go = (path) => navigate(page, path);
+// Navigates in the app, closing any reward pop-up left open by an earlier step.
+const go = async (path) => {
+  await navigate(page, path);
+  await dismissMoments(page);
+};
 
 async function createProfile(nickname, band, tierChoice) {
   await go('/');
@@ -239,6 +243,10 @@ try {
     const statusOf = async (id) => (await invoke('get_tier_map', { profileId })).modules.find((m) => m.id === id)?.status;
     const lessonDone = async (moduleId, lessonId) =>
       (await invoke('get_module', { profileId, moduleId })).lessons.find((l) => l.id === lessonId)?.status === 'completed';
+    // Reduced motion: simulations jump to their results, so the long Labs play quickly.
+    const prof = await invoke('get_profile', { profileId });
+    await invoke('update_profile', { profileId, patch: { settings: { ...prof.settings, motion: 'reduced' } } });
+    await signIn('Sam'); // so the page picks up the new setting
     await setTheme(page, 'light');
     if (!resuming) await shot(page, '20-innovator-home-light', { wait: 1300 });
 

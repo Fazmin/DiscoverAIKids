@@ -63,7 +63,7 @@ export const BASE_TEXT: string[] = [
 export type PackKey = 'pirate' | 'weather' | 'chef';
 export const PACKS: Record<PackKey, { name: string; emoji: string; text: string[] }> = {
   pirate: {
-    name: 'Pirate log',
+    name: 'Pirates',
     emoji: '🏴‍☠️',
     text: [
       'The captain sails the ship across the sea.',
@@ -77,7 +77,7 @@ export const PACKS: Record<PackKey, { name: string; emoji: string; text: string[
     ],
   },
   weather: {
-    name: 'Weather report',
+    name: 'Weather',
     emoji: '⛅',
     text: [
       'Today will be sunny and warm.',
@@ -91,7 +91,7 @@ export const PACKS: Record<PackKey, { name: string; emoji: string; text: string[
     ],
   },
   chef: {
-    name: 'Recipe book',
+    name: 'Recipes',
     emoji: '🍳',
     text: [
       'Mix the flour and the sugar.',
@@ -197,10 +197,10 @@ export function joinTokens(tokens: string[]): string {
     .replace(/ \./g, '.');
 }
 
-/** Whether a generated sentence appears word for word in the training text. */
+/** Whether a generated sentence is exactly one of the training sentences. */
 export function isCopied(tm: TextModel, tokens: string[]): boolean {
   const s = tokens.join(' ');
-  return tm.model.sentences.some((t) => t.join(' ').includes(s));
+  return tm.model.sentences.some((t) => t.join(' ') === s);
 }
 
 // ---------------------------------------------------------------- attention

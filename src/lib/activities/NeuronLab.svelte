@@ -48,7 +48,7 @@
   const line = $derived(boundary(n, -0.5, 1.5));
   const mustDo = challenges.filter((g) => g !== 'xor');
 
-  const f1 = (v: number) => (Math.abs(v) < 0.05 ? '0.0' : v.toFixed(1));
+  const f1 = (v: number) => (Math.abs(v) < 0.05 ? '0.0' : v.toFixed(1).replace('-', '−'));
   const signed = (v: number) => (v < 0 ? `(${f1(v)})` : f1(v));
   const outText = (v: number) => (act === 'step' ? String(v) : v.toFixed(2));
 
@@ -188,7 +188,7 @@
         <line x1="500" y1={NY} x2="520" y2={NY} class="wire plain" />
         <circle cx={NX} cy={NY} r={NR} class={['cell', { firing: out >= 0.5 }]} />
         <text x={NX} y={NY - 14} text-anchor="middle" class="sigma">Σ + bias</text>
-        <text x={NX} y={NY + 14} text-anchor="middle" class="zval">{z.toFixed(2)}</text>
+        <text x={NX} y={NY + 14} text-anchor="middle" class="zval">{z.toFixed(2).replace('-', '−')}</text>
         <g transform="translate(394 {NY - AG.h / 2})">
           <rect width={AG.w} height={AG.h} rx="8" class="agbox" />
           <line x1={ax(0)} y1="4" x2={ax(0)} y2={AG.h - 4} class="agaxis" />
@@ -227,9 +227,9 @@
 
   <div class="side">
     <div class="card panel">
-      <div class="gates" role="tablist" aria-label="Challenges">
+      <div class="gates" role="radiogroup" aria-label="Challenges">
         {#each challenges as g (g)}
-          <button class={['gate', { on: gate === g, done: solved.has(g) || (g === 'xor' && explained) }]} data-gate={g} role="tab" aria-selected={gate === g} onclick={() => pickGate(g)}>
+          <button class={['gate', { on: gate === g, done: solved.has(g) || (g === 'xor' && explained) }]} data-gate={g} role="radio" aria-checked={gate === g} onclick={() => pickGate(g)}>
             {GATES[g].name}{#if solved.has(g) || (g === 'xor' && explained)}<span aria-label="done">&nbsp;✓</span>{/if}
           </button>
         {/each}

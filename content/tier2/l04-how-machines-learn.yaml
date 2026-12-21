@@ -165,7 +165,7 @@ lessons:
     title: Learning by Going Downhill
     minutes: 14
     words:
-      - { term: Loss, text: "A number that measures how wrong a models predictions are. Training tries to make it small." }
+      - { term: Loss, text: "A number that measures how wrong a model's predictions are. Training tries to make it small." }
       - { term: Gradient descent, text: "Improving a model step by step by nudging its settings in the direction that lowers the loss most." }
       - { term: Learning rate, text: "How big each gradient descent step is. Too small is slow; too big overshoots the minimum." }
     steps:

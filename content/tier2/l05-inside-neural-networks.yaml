@@ -1,0 +1,440 @@
+module: t2-l05
+intro: "Neural networks power most of today's AI. Let's open one up: neurons, weights, layers, and how training tunes them."
+summary: >-
+  Artificial neurons as weighted votes; weights, bias and activation functions; why one
+  neuron can never learn XOR; hidden layers and backpropagation; deep learning, and why GPUs
+  made it practical.
+
+grownups:
+  summary: >-
+    Students set one neuron's weights by hand to make AND and OR, discover that XOR is
+    impossible for a single neuron, then watch a small network train itself with gradient
+    descent and bend its decision boundary around XOR and circle-shaped data. Brain
+    comparisons are kept loose: artificial neurons were inspired by brain cells but are simple
+    arithmetic. The fairness focus is explainability: what checks people need when nobody can
+    fully explain a network's decision.
+  discuss:
+    - If nobody can fully explain why a neural network made a decision, should it be allowed to make important ones? What checks would you want?
+    - A human brain runs on about 20 watts, while training large AI models uses huge amounts of electricity. Does that matter, and to whom?
+  unplugged: >-
+    Be a neuron. Three friends each hold up 0 or 1 finger (the inputs). Give them weight cards
+    of +2, +1 and −1, and set a threshold of 2. Add up weight × input: if the total beats the
+    threshold, the neuron fires and stands up. Which weights make it fire only when everyone
+    votes yes?
+
+job:
+  title: Interpretability Researcher
+  icon: "🔎"
+  text: >-
+    Interpretability researchers study what happens inside neural networks: which neurons
+    respond to what, and why a model gave an answer. Their work helps people trust, debug and
+    improve the safety of AI systems.
+
+badges:
+  - id: boundary-bender
+    name: Boundary Bender
+    description: Trained the mini network to 95% accuracy on all three datasets.
+    icon: "🌀"
+    color: "#9B6BFF"
+    category: skill
+    hidden: false
+    rule: { type: activityMax, activity: MiniNetwork, metric: solved, atLeast: 3 }
+
+lessons:
+  - id: l1
+    title: A Neuron Is a Weighted Vote
+    minutes: 12
+    words:
+      - { term: Artificial neuron, text: "A small sum inside a network. It multiplies each input by a weight, adds them up with a bias, and turns the total into an output." }
+      - { term: Weight, text: "A number that sets how much one input counts in a neuron's total. Negative weights count against firing." }
+      - { term: Bias (in a neuron), text: "A number added to a neuron's total that makes it easier or harder to fire, whatever the inputs are." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Should you go to the park? It's sunny: that counts a lot. Friends are going: that counts too. Homework is due: that counts against."
+          - "You just weighed up your inputs, which is exactly what an artificial neuron does."
+      - type: concept
+        title: A weighted vote
+        emoji: "🗳️⚖️"
+        text: >-
+          An artificial neuron takes some inputs, multiplies each by a weight and adds them up.
+          It adds one more number, the bias, then decides: if the total is above 0, it fires and
+          outputs 1. Big weights count a lot, and negative weights count against.
+      - type: concept
+        title: Inspired by the brain, but much simpler
+        emoji: "🧠➕"
+        text: >-
+          Real brain cells receive signals from thousands of others and fire when those signals
+          are strong enough. The perceptron, built in 1958, borrowed that idea. But an
+          artificial neuron is just arithmetic: it doesn't think, feel or grow like a brain cell.
+      - type: activity
+        component: NeuronLab
+        title: Neuron Lab
+        instructions: Move the weight and bias sliders. Make the neuron act like AND (fires only when both inputs are 1), then like OR (fires when at least one input is 1).
+        props:
+          challenges: [and, or]
+          activation: step
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🔌"
+        text: The 1958 perceptron was a large machine with a grid of 400 light sensors. Electric motors turned dials to adjust its weights as it learned.
+      - type: celebrate
+        text: You programmed a neuron by hand, the building block of every neural network.
+
+  - id: l2
+    title: The XOR Problem
+    minutes: 12
+    words:
+      - { term: Activation function, text: "The rule a neuron applies to its total, such as a step (0 or 1) or a smooth S-shaped sigmoid." }
+      - { term: Linearly separable, text: "Data that a single straight line can split into its classes. AND and OR are linearly separable; XOR is not." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "XOR means one or the other, but not both. A staircase light with a switch at the top and the bottom works this way."
+          - "Surely one neuron can learn something that simple?"
+      - type: concept
+        title: Activation functions
+        emoji: "📶〰️"
+        text: >-
+          The step function jumps straight from 0 to 1. The sigmoid is a smooth S-curve: big
+          negative totals give nearly 0, big positive totals give nearly 1, and a total of 0
+          gives exactly a half. Smooth activations matter for training, because a small change
+          to a weight then makes a small change to the output.
+      - type: activity
+        component: NeuronLab
+        title: One neuron versus XOR
+        instructions: First make NAND, the opposite of AND. Then try XOR, which outputs 1 when exactly one input is 1. Try both activations. When you have a theory, press “Is it impossible?”
+        props:
+          challenges: [nand, xor]
+          activation: choose
+      - type: concept
+        title: One line isn't enough
+        emoji: "📏❌"
+        text: >-
+          A single neuron fires on one side of a straight line through its inputs. XOR needs
+          the two corners with one input on one side and the other two corners on the other
+          side, and no straight line can do that. A famous 1969 book showed this limit, which
+          contributed to a long slump in neural-network research.
+      - type: checkpoint
+        question: c2
+      - type: celebrate
+        text: You found the limit of a single neuron, the same one that stalled AI research for years.
+
+  - id: l3
+    title: Layers That Learn
+    minutes: 14
+    words:
+      - { term: Hidden layer, text: "Neurons between the inputs and the output. Each one learns its own simple pattern, and the next layer combines them." }
+      - { term: Backpropagation, text: "The method for training networks: work out how much each weight added to the error, then nudge every weight to reduce it." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "One neuron draws one line. What if several neurons each drew a line, and another neuron combined their answers?"
+      - type: concept
+        title: Layers
+        visual: L05NetworkLayers
+        emoji: "🧱🕸️"
+        text: >-
+          In a neural network, neurons are arranged in layers. The inputs feed a hidden layer,
+          and each hidden neuron draws its own soft line across the data. The output neuron
+          combines their answers, so together they can carve out bends, corners and closed
+          shapes.
+      - type: concept
+        title: Training adjusts the weights
+        emoji: "🎛️⬇️"
+        text: >-
+          Nobody sets the weights by hand. Training starts with small random weights, measures
+          the loss, and uses backpropagation to work out which way to nudge every weight to
+          lower it. That's gradient descent from Lab 4, applied to every weight at once, over
+          and over.
+      - type: activity
+        component: MiniNetwork
+        title: Mini Network
+        instructions: Pick a dataset and press Play. Watch the decision map bend, the loss fall and the accuracy rise. Train the network to 95% accuracy on at least two datasets.
+        props:
+          datasets: [blobs, xor, circle]
+          start: { dataset: xor }
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: >-
+          A trained network's knowledge is spread across thousands, or in large models
+          billions, of weights. Even its builders can't simply read off why it gave an answer.
+          If a network helps decide something important, like a loan or a medical scan, people
+          need ways to check and challenge it. Researchers are working on explaining networks,
+          and they disagree about how far that can go.
+      - type: checkpoint
+        question: c4
+      - type: celebrate
+        text: You trained a real neural network and watched it learn shapes one neuron never could.
+
+  - id: l4
+    title: Going Deep
+    minutes: 12
+    words:
+      - { term: Deep learning, text: "Machine learning with neural networks that have many layers. Early layers find simple patterns; later layers combine them into complex ones." }
+      - { term: GPU, text: "A graphics processing unit: a chip with thousands of small cores that do many calculations at once. GPUs were first made for video games." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Our mini network had 6 hidden neurons and 25 weights and biases. Large modern networks have billions."
+          - "What do all those extra neurons and layers buy you?"
+      - type: concept
+        title: More neurons, more shapes
+        emoji: "🔵➕"
+        text: >-
+          Each hidden neuron adds one soft line. With one or two, a network can only split the
+          data with a line or a band. With three or more, it can wrap a closed shape around a
+          circle. Bigger networks can learn more complicated patterns, but they need more data
+          and computing power, and they can overfit.
+      - type: activity
+        component: MiniNetwork
+        title: How many neurons?
+        instructions: Start with 1 hidden neuron and press Play. Then try 2, 3 and 6. What is the smallest network that can wrap around the circle? Reach 95% to finish.
+        props:
+          datasets: [circle]
+          hidden: [1, 2, 3, 6]
+          start: { hidden: 1 }
+          solve: 1
+          sizes: 2
+      - type: concept
+        title: Deep learning
+        emoji: "🏗️🖼️"
+        text: >-
+          Deep networks stack many hidden layers. In image models, early layers often respond to
+          edges, middle layers to textures and parts, and later layers to whole objects. Nobody
+          programs these features; they emerge during training. In 2012, a deep network trained
+          on two gaming graphics cards won the ImageNet challenge by a wide margin.
+      - type: concept
+        title: Why GPUs matter
+        emoji: "🎮⚡"
+        text: >-
+          Training is mostly multiplying and adding, billions of times over. A CPU has a handful
+          of powerful cores built for all kinds of tasks. A GPU has thousands of simpler cores
+          that do many multiplications at once, exactly what neural networks need. Training the
+          largest models uses thousands of these chips for weeks, and a lot of electricity.
+      - type: checkpoint
+        question: c5
+      - type: didYouKnow
+        emoji: "💡"
+        text: A human brain runs on about 20 watts, roughly a dim light bulb. Training a large AI model can use as much electricity as hundreds of homes use in a year.
+      - type: reflect
+        prompt: Neural networks learn their own features, and nobody fully understands what they learn. Does that make you more excited, more worried, or both? Why?
+      - type: celebrate
+        text: You know what makes deep learning deep, and why it needed new hardware.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: A neuron has weights 1 and 1 and a bias of −1.5. It fires when its total is above 0. What does it output when both inputs are 1?
+    options:
+      - { text: "1, because 1 + 1 − 1.5 = 0.5, which is above 0" }
+      - { text: "0, because the bias is negative" }
+      - { text: "2, because both inputs are 1" }
+    answer: 0
+    hint: Multiply, add, add the bias, then compare with 0.
+    explain: Yes! 1 × 1 + 1 × 1 − 1.5 = 0.5, which is above 0, so it fires. With only one input on, the total is −0.5 and it doesn't fire. That's AND.
+
+  - id: c2
+    kind: choice
+    prompt: Which of these can a single neuron never get fully right?
+    options:
+      - { text: AND }
+      - { text: OR }
+      - { text: XOR }
+      - { text: NAND }
+    answer: 2
+    hint: Which one needs opposite corners of the square to match?
+    explain: Right. XOR's 1s sit on opposite corners, and one straight line can't separate them from the 0s. AND, OR and NAND each need just one line.
+
+  - id: c3
+    kind: choice
+    prompt: During training, the loss falls from 0.69 to 0.05 and accuracy rises from 50% to 99%. What changed inside the network?
+    options:
+      - { text: "Its weights were nudged, step by step, to reduce the loss" }
+      - { text: It added more neurons by itself }
+      - { text: The data changed to make the task easier }
+    answer: 0
+    hint: What does gradient descent adjust?
+    explain: Yes. The data and the number of neurons stayed the same. Only the weights and biases changed, a little at every epoch, in whichever direction lowered the loss.
+
+  - id: c4
+    kind: multi
+    prompt: A hospital uses a neural network to flag scans that might show disease, and nobody can fully explain each flag. Which safeguards make sense? Pick all that apply.
+    options:
+      - { text: Doctors review flagged scans and spot-check unflagged ones }
+      - { text: Test it on patients of different ages and backgrounds }
+      - { text: Patients can ask for a human second opinion }
+      - { text: "Trust it completely, because computers don't make mistakes" }
+    answers: [0, 1, 2]
+    hint: Networks can be wrong, and differently wrong for different groups.
+    explain: Right. Human review, testing across groups and a route to a second opinion all catch errors. Networks do make mistakes, sometimes confidently.
+
+  - id: c5
+    kind: choice
+    prompt: Why are GPUs so useful for training neural networks?
+    options:
+      - { text: They do thousands of multiplications at the same time }
+      - { text: They store all the training data forever }
+      - { text: They make networks think like brains }
+    answer: 0
+    hint: What does training mostly consist of?
+    explain: Yes. Training is mostly multiplying and adding, and a GPU's thousands of cores can do huge numbers of those at once.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What does an artificial neuron do with its inputs?
+      options:
+        - { text: "Multiplies each by a weight, adds them up with a bias, then applies an activation" }
+        - { text: Stores them in memory forever }
+        - { text: Asks a person what to do with them }
+      answer: 0
+      hint: Think of the weighted vote.
+      explain: Yes. Weighted sum, plus bias, through an activation function. That's the whole neuron.
+
+    - id: q2
+      kind: choice
+      prompt: A neuron has weights 2 and −1 and a bias of 0. It fires when its total is above 0. What does it output when the inputs are 0 and 1?
+      options:
+        - { text: "0, because the total is −1" }
+        - { text: "1, because one input is on" }
+        - { text: "2, the first weight" }
+      answer: 0
+      hint: Work out 2 × 0 + (−1) × 1 + 0.
+      explain: Right. The total is −1, which is not above 0, so the neuron doesn't fire.
+
+    - id: q3
+      kind: truefalse
+      prompt: With the right weights, a single neuron can compute XOR.
+      answer: false
+      hint: How many straight lines can one neuron draw?
+      explain: False. One neuron splits its inputs with one straight line, and XOR needs more than one. A hidden layer solves it.
+
+    - id: q4
+      kind: choice
+      prompt: Why can't one neuron learn XOR?
+      options:
+        - { text: It can only split its inputs with one straight line }
+        - { text: XOR needs more than two inputs }
+        - { text: Neurons can only ever output 1 }
+      answer: 0
+      hint: Look at where XOR's 1s sit on the square.
+      explain: Yes. XOR's 1s are on opposite corners, so no single straight line separates them from the 0s.
+
+    - id: q5
+      kind: choice
+      prompt: What is a hidden layer?
+      options:
+        - { text: Neurons between the inputs and the output }
+        - { text: A layer of secret data }
+        - { text: Part of the network that nobody is allowed to change }
+      answer: 0
+      hint: In Mini Network, it was the column of squares.
+      explain: Right. Hidden neurons each learn a simple pattern, and the output combines them.
+
+    - id: q6
+      kind: choice
+      prompt: How does a neural network get the values of its weights?
+      options:
+        - { text: Training nudges them step by step to reduce the loss }
+        - { text: A programmer types each one in }
+        - { text: They are copied from a human brain }
+      answer: 0
+      hint: Think of gradient descent.
+      explain: Yes. Training starts from small random weights and improves them using backpropagation and gradient descent.
+
+    - id: q7
+      kind: choice
+      prompt: What is backpropagation used for?
+      options:
+        - { text: Working out how to change each weight to reduce the error }
+        - { text: Sending answers back to the user }
+        - { text: Deleting wrong training examples }
+      answer: 0
+      hint: It works backwards from the error.
+      explain: Right. Backpropagation traces the error back through the layers to find each weight's share of it, so every weight can be nudged the right way.
+
+    - id: q8
+      kind: choice
+      prompt: A network with only one hidden neuron is trained on points inside and outside a circle. What will most likely happen?
+      options:
+        - { text: "It gets stuck well below 100%, because one line can't surround a circle" }
+        - { text: It quickly reaches 100% }
+        - { text: It refuses to train }
+      answer: 0
+      hint: What shape can one hidden neuron make?
+      explain: Yes. One hidden neuron gives one soft line, so it can only split the plane in two. Surrounding the circle needs at least three.
+
+    - id: q9
+      kind: truefalse
+      prompt: Artificial neurons work just like the brain cells that inspired them.
+      answer: false
+      hint: What does an artificial neuron actually compute?
+      explain: False. They were inspired by brain cells, but they are simple arithmetic. Real neurons are far more complex, and brains learn in different ways.
+
+    - id: q10
+      kind: choice
+      prompt: In a deep network that recognises images, what do the early layers usually respond to?
+      options:
+        - { text: Simple patterns like edges }
+        - { text: Whole objects like cats }
+        - { text: The photo's file name }
+      answer: 0
+      hint: Simple first, complex later.
+      explain: Right. Early layers pick up edges and simple textures; later layers combine them into parts and whole objects.
+
+    - id: q11
+      kind: choice
+      prompt: What does a sigmoid activation do to a neuron's total?
+      options:
+        - { text: Squashes it into a smooth value between 0 and 1 }
+        - { text: Rounds it to the nearest whole number }
+        - { text: Doubles it }
+      answer: 0
+      hint: Think of the S-shaped curve.
+      explain: Yes. Big negative totals come out near 0, big positive totals near 1, and 0 comes out as exactly 0.5.
+
+    - id: q12
+      kind: choice
+      prompt: A bank's neural network turns down a loan, and nobody can say exactly why. What should the applicant be able to do?
+      options:
+        - { text: Ask for an explanation and a review by a person }
+        - { text: "Nothing, because the computer decided" }
+        - { text: Apply again under a different name }
+      answer: 0
+      hint: Who is responsible for decisions that affect people?
+      explain: Yes. People affected by automated decisions should be able to get reasons and a human review. In some places, such as the EU, the law gives them rights like these.
+
+    - id: q13
+      kind: order
+      prompt: Put one training step of a neural network in order.
+      items:
+        - { text: Feed the examples through the network }
+        - { text: Measure the loss against the right answers }
+        - { text: Work out each weight's share of the error }
+        - { text: Nudge every weight to lower the loss }
+      hint: You can't measure the error before you have outputs.
+      explain: Forward pass, loss, backpropagation, update. Training repeats this thousands of times.
+
+    - id: q14
+      kind: choice
+      prompt: How many weights and biases does a network with 2 inputs, 6 hidden neurons and 1 output have?
+      options:
+        - { text: "9" }
+        - { text: "25" }
+        - { text: "600" }
+      answer: 1
+      hint: Count the input-to-hidden weights, the hidden biases, the hidden-to-output weights and the output bias.
+      explain: "Yes: 2 × 6 = 12 weights into the hidden layer, 6 hidden biases, 6 weights into the output and 1 output bias make 25."

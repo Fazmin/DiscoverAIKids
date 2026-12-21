@@ -77,7 +77,7 @@ lessons:
     title: 75 Years of AI
     minutes: 12
     words:
-      - { term: Turing test, text: "A test proposed by Alan Turing in 1950: can a machine hold a conversation that a person cant tell apart from a human?" }
+      - { term: Turing test, text: "A test proposed by Alan Turing in 1950: can a machine hold a conversation that a person can't tell apart from a human?" }
       - { term: AI winter, text: "A period when hopes for AI fell short, so funding and interest dried up. There were big ones in the 1970s and late 1980s." }
     steps:
       - type: story
