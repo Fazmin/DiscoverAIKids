@@ -82,7 +82,7 @@ lessons:
     title: Word Patterns
     minutes: 7
     words:
-      - { term: Word pattern, emoji: "🔁", text: Words that often go together, like “brush your teeth”. }
+      - { term: "Word pattern", emoji: "🔁", text: "Words that often go together, like “brush your teeth”." }
     steps:
       - type: story
         mood: think
@@ -118,7 +118,7 @@ lessons:
     title: Spot the Fib
     minutes: 7
     words:
-      - { term: Made-up fact, emoji: "🦄", text: Something that sounds like a fact, but is not true. }
+      - { term: "Made-up fact", emoji: "🦄", text: "Something that sounds like a fact, but is not true." }
     steps:
       - type: story
         mood: oops
@@ -168,6 +168,13 @@ lessons:
         question: c3
       - type: checkpoint
         question: c4
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "A chatbot is not a person or a friend. Keep private things private, and tell a grown-up if a chat feels strange."
+      - type: checkpoint
+        question: c5
       - type: celebrate
         text: You are a great fib finder!
 
@@ -210,6 +217,17 @@ checkpoints:
     answer: 0
     hint: Chatbots can make things up.
     explain: Yes! Checking facts is a smart thing to do.
+
+  - id: c5
+    kind: choice
+    prompt: A chatbot asks where you live. What should you do?
+    options:
+      - { text: "Don't tell, and ask a grown-up", emoji: "🙋" }
+      - { text: Type my address, emoji: "🏠" }
+      - { text: Keep chatting about it, emoji: "💬" }
+    answer: 0
+    hint: Where you live is private.
+    explain: Yes! Keep it private and tell a grown-up you trust.
 
 quiz:
   show: 5
@@ -313,3 +331,11 @@ quiz:
       answer: true
       hint: Where did Bit's sentences come from?
       explain: Right! People wrote the words that chatbots learn from.
+
+    - id: q11
+      kind: truefalse
+      picture: "💬"
+      prompt: A chatbot is made of code. It is not a real friend.
+      answer: true
+      hint: Remember how a chatbot picks its words.
+      explain: Right! It guesses words from patterns. It can be useful, but it is not a person.

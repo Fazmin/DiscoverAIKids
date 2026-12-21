@@ -39,7 +39,7 @@ lessons:
     title: Sense, Think, Act
     minutes: 6
     words:
-      - { term: Sensor, emoji: "📡", text: A part that helps a machine notice the world, like a camera or a touch sensor. }
+      - { term: "Sensor", emoji: "📡", text: "A part that helps a machine notice the world, like a camera or a touch sensor." }
       - { term: Motor, emoji: "⚙️", text: A part that makes a robot's wheels or arms move. }
     steps:
       - type: story
@@ -88,8 +88,8 @@ lessons:
     title: Rover Rescue
     minutes: 7
     words:
-      - { term: Rover, emoji: "🚙", text: A robot car that explores places that are hard to reach, like Mars. }
-      - { term: If-then rule, emoji: "🔀", text: A rule that says what to do. If this happens, then do that. }
+      - { term: "Rover", emoji: "🚙", text: "A robot car that explores places that are hard to reach, like Mars." }
+      - { term: "If-then rule", emoji: "🔀", text: "A rule that says what to do. If this happens, then do that." }
     steps:
       - type: story
         mood: think

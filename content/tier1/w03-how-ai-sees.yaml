@@ -121,7 +121,7 @@ lessons:
     minutes: 7
     words:
       - { term: Edge, emoji: "✏️", text: A line where one colour stops and a new one starts. }
-      - { term: Computer vision, emoji: "👁️", text: AI that finds things in pictures, like faces, cars or cats. }
+      - { term: "Computer vision", emoji: "👁️", text: "AI that finds things in pictures, like faces, cars or cats." }
     steps:
       - type: story
         mood: think

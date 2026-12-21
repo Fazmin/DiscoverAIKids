@@ -160,7 +160,7 @@ lessons:
             - { text: Ask a friend what they liked, emoji: "🧑‍🤝‍🧑", bin: 0, why: "Friends have great ideas too!" }
             - { text: Try something brand new, emoji: "🌈", bin: 0, why: "New things can be fun, and it pops the bubble!" }
             - { text: Stop and go play outside, emoji: "🛝", bin: 0, why: "Stopping is a choice too!" }
-            - { text: Watch whatever plays next, again and again, emoji: "⏭️", bin: 1, why: "The app is choosing for you. You can stop and pick!" }
+            - { text: "Watch whatever plays next, again and again", emoji: "⏭️", bin: 1, why: "The app is choosing for you. You can stop and pick!" }
             - { text: Only watch what the app shows, emoji: "📲", bin: 1, why: "That lets the app pick it all." }
             - { text: Keep tapping more of the same, emoji: "🔁", bin: 1, why: "That makes a bubble!" }
       - type: checkpoint
@@ -200,7 +200,7 @@ checkpoints:
     prompt: A show ends, and the next one starts by itself. What can you do?
     options:
       - { text: Stop and choose for myself, emoji: "🙋" }
-      - { text: Nothing, the app is the boss, emoji: "📱" }
+      - { text: "Nothing, the app is the boss", emoji: "📱" }
     answer: 0
     hint: Who gets to choose what you watch?
     explain: Yes! You can always stop and choose for yourself.

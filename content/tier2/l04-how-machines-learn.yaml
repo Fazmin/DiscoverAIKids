@@ -65,7 +65,7 @@ lessons:
             - { text: Reinforcement, emoji: "🎮" }
           items:
             - { text: Spotting spam from emails marked spam or not, emoji: "📧", bin: 0, why: "Every training email came with a label." }
-            - { text: Grouping songs that sound alike, with no labels, emoji: "🎵", bin: 1, why: "It finds groups on its own." }
+            - { text: "Grouping songs that sound alike, with no labels", emoji: "🎵", bin: 1, why: "It finds groups on its own." }
             - { text: A robot dog gets points for staying upright, emoji: "🐕", bin: 2, why: "Trial and error, guided by rewards." }
             - { text: Predicting house prices from past sales, emoji: "🏠", bin: 0, why: "Each past sale is an example with a known answer (the price)." }
             - { text: Finding unusual patterns in bank payments, emoji: "💳", bin: 1, why: "It learns what normal looks like and flags the odd ones, often without labels." }
@@ -287,7 +287,7 @@ quiz:
       kind: choice
       prompt: Why do we keep a test set the model never trains on?
       options:
-        - { text: To check how well it handles new, unseen examples }
+        - { text: "To check how well it handles new, unseen examples" }
         - { text: To make training faster }
         - { text: Because there is too much data }
       answer: 0
@@ -320,7 +320,7 @@ quiz:
       kind: multi
       prompt: Which are signs of overfitting?
       options:
-        - { text: Great training score, poor test score }
+        - { text: "Great training score, poor test score" }
         - { text: The model memorised noise in the data }
         - { text: Similar training and test scores }
         - { text: The model is too simple to fit anything }

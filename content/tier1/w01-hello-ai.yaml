@@ -24,7 +24,7 @@ lessons:
     minutes: 5
     words:
       - { term: AI, emoji: "🤖", text: Short for Artificial Intelligence. Computer programs that learn patterns and make guesses. }
-      - { term: Artificial, emoji: "🧑‍🔬", text: Made by people, not by nature. }
+      - { term: "Artificial", emoji: "🧑‍🔬", text: "Made by people, not by nature." }
     steps:
       - type: story
         mood: wave
@@ -59,7 +59,7 @@ lessons:
     minutes: 6
     words:
       - { term: Rule, emoji: "📏", text: An exact step a machine follows the same way every time. }
-      - { term: Example, emoji: "📚", text: One thing we show a computer so it can learn, like one picture of a cat. }
+      - { term: "Example", emoji: "📚", text: "One thing we show a computer so it can learn, like one picture of a cat." }
     steps:
       - type: story
         mood: think
@@ -99,7 +99,7 @@ lessons:
     title: Smart or Not?
     minutes: 6
     words:
-      - { term: Machine, emoji: "⚙️", text: A thing people build to do a job, like a toaster or a computer. }
+      - { term: "Machine", emoji: "⚙️", text: "A thing people build to do a job, like a toaster or a computer." }
     steps:
       - type: story
         mood: cheer
@@ -132,6 +132,13 @@ lessons:
       - type: didYouKnow
         emoji: "🧦"
         text: Some robot vacuums use AI to spot socks and cables, so they don't get stuck!
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "AI is a tool made by people. So people decide how to use it, and they must use it kindly and safely."
+      - type: checkpoint
+        question: c4
       - type: celebrate
         text: You're an AI Spotter!
 
@@ -165,6 +172,17 @@ checkpoints:
     answer: 1
     hint: Which one can understand what you say?
     explain: Yes! A voice helper uses AI to understand words.
+
+  - id: c4
+    kind: choice
+    prompt: Who decides how an AI tool is used?
+    options:
+      - { text: People, emoji: "🧑‍🤝‍🧑" }
+      - { text: The AI by itself, emoji: "🤖" }
+      - { text: The weather, emoji: "☁️" }
+    answer: 0
+    hint: AI is a tool. Who uses tools?
+    explain: Yes! People are in charge of AI tools, so people must use them well.
 
 quiz:
   show: 5
@@ -253,3 +271,11 @@ quiz:
       answer: 0
       hint: AI is not always sure.
       explain: AI uses patterns to make guesses. Guesses can be right or wrong.
+
+    - id: q9
+      kind: truefalse
+      picture: "🧰"
+      prompt: AI is a tool, so people choose how it is used.
+      answer: true
+      hint: Who makes AI and uses it?
+      explain: Yes! People are in charge of AI. They should use it kindly and safely.
