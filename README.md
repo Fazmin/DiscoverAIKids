@@ -1,61 +1,127 @@
+<div align="center">
+
+<img src="src-tauri/icons/128x128@2x.png" width="104" alt="Discover AI Kids app icon: Bit the robot">
+
 # Discover AI Kids
 
-An offline desktop app that teaches children aged 7–14 how AI works, through short narrated lessons, hands-on "train it yourself" activities, quizzes and badges.
+**Children learn how AI works by doing it: teaching a robot, training a model, catching a chatbot making things up.**
 
-- **Explorers (7–10):** 12 Worlds on an adventure map, guided by Bit the robot.
-- **Innovators (11–14):** 16 Labs and a capstone in a "mission control" skill tree.
-- Light and dark themes, read-aloud narration, text-size and easy-read settings.
-- No accounts, no internet, no telemetry: everything stays on the computer.
+An offline learning app for ages 7–14 · Windows · Mac · iPad
 
-The research behind it is in [docs/RESEARCH.md](docs/RESEARCH.md); the product and build plan is in [docs/PLAN.md](docs/PLAN.md).
+</div>
 
-**Status:** roadmap Phases 0–3 are done: every module is playable. **Explorers** have all 12 Worlds with recorded narration, the sticker album, Word Bank, Memory Boost, Bit's workshop and Explorer Graduation. **Innovators** have all 16 Labs (9 core, 7 electives, choose at least 3) and the capstone, where students build, test for fairness and document their own text classifier and print a project poster; plus the skill tree, glossary, trophy case and the Innovator Certificate. Every World and Lab has a "Fair and safe?" moment. Explorers hear Bit (an ElevenLabs voice) read every screen and talk them through each activity, so the app works for children who can't read yet. Phase 4 (polish and release) is under way: the accessibility audit passes on every screen and activity, grown-ups get a printable report per child and backup and restore, and the Windows installers build; see [docs/RELEASE.md](docs/RELEASE.md).
+![The Explorers' adventure map, with Bit the robot](docs/screenshots/explorer-map.jpg)
 
-## Stack
+## What is it?
 
-Tauri 2 · Rust · SQLite (`rusqlite`) · Svelte 5 + SvelteKit (static) · TypeScript. Rust owns the content, the rules (grading, XP, badges, unlocks) and the database; the Svelte UI presents and interacts. Rust types are exported to TypeScript with `ts-rs`, so both sides share one definition.
+Discover AI Kids takes children from "What is AI?" to understanding today's AI well enough to use it wisely, question it, and imagine building it.
 
-## Getting started
+Every lesson is short, and every lesson has something to **do**. Children sort, build, train and test, guided by **Bit**, a friendly robot that is honest about being made of code and drawings. Quizzes check what stuck, and stickers and trophies celebrate it.
 
-Requirements: Rust (MSVC toolchain on Windows), Node 22+, WebView2 (built into Windows 11).
+It works completely offline. There are no accounts, no ads and no tracking.
+
+## Two journeys in one app
+
+| | **Explorers** · ages 7–10 | **Innovators** · ages 11–14 |
+|---|---|---|
+| Path | 12 Worlds on an adventure map | 16 Labs and a capstone project in "mission control" |
+| Lessons | 5–8 minutes, picture first, Bit reads every screen aloud | 10–15 minutes, with diagrams, data and real experiments |
+| Topics | What AI is, instructions, seeing, hearing, learning from examples, mistakes, chatbots, AI art, robots, recommendations, staying safe, AI today | All of that in more depth, plus neural networks, reinforcement learning, self-driving cars, agents, AI and society, the frontier, and careers |
+| Rewards | Sparks, ranks and a sticker album | XP, ranks, a trophy case and a skill tree |
+| Finish line | Explorer Graduation certificate | Innovator Certificate and a project poster |
+
+Children in the 9–10 and 11–12 age bands can choose either path, and grown-ups can switch a child's path at any time.
+
+## Learn by doing
+
+| | |
+|---|---|
+| ![Rover Rescue: picking sense, think and act rules for a Mars rover](docs/screenshots/rover-rescue.jpg) | ![Mix a Monster: making a new creature from learned parts](docs/screenshots/mix-a-monster.jpg) |
+| **Rover Rescue:** give a rover rules to sense, think and act, then watch it cross a crater field. | **Mix a Monster:** see how AI makes something new by mixing patterns it learned. |
+| ![The k-nearest-neighbours playground](docs/screenshots/knn-playground.jpg) | ![A grid-world robot learning by trial and error](docs/screenshots/grid-world-robot.jpg) |
+| **k-NN playground:** move the points, choose *k*, and watch the decision map change. | **Q-learning robot:** watch a robot learn a route by trial and error, then change the rewards. |
+
+There are 58 different activities in all, from painting pixels and sorting fruit to building decision trees, training a tiny text model and auditing a model for bias. Every World and Lab also asks one "Is this fair? Is this safe?" question.
+
+## Short lessons, gentle quizzes
+
+| | |
+|---|---|
+| ![A lesson: Bit introduces itself](docs/screenshots/lesson-meet-bit.jpg) | ![Quiz feedback that explains the answer](docs/screenshots/quiz-feedback.jpg) |
+| One idea per screen, read aloud for younger children. | Every answer is explained. A wrong answer gets a hint and another try, never a penalty. |
+| ![Innovators' mission control](docs/screenshots/mission-control.jpg) | ![The sticker album in dark mode](docs/screenshots/sticker-album-dark.jpg) |
+| Innovators choose their electives in mission control. | Rewards recognise learning: no streaks to lose, no leaderboards, no loot boxes. Light and dark themes. |
+
+## On iPad, upright or sideways
+
+<p align="center">
+  <img src="docs/screenshots/ipad-explorer-map.jpg" width="31%" alt="The adventure map on an iPad held upright">
+  <img src="docs/screenshots/ipad-rover-rescue.jpg" width="31%" alt="Rover Rescue on an iPad held upright">
+  <img src="docs/screenshots/ipad-mission-control.jpg" width="31%" alt="Mission control on an iPad held upright">
+</p>
+
+Every screen and activity rearranges to fit an iPad held upright, and uses the full desktop layout when it's turned sideways. Dragging works with a finger.
+
+## For grown-ups
+
+A grown-up area behind a PIN shows each child's progress at a glance:
+
+- Lessons finished, badges, time spent this week, and quiz stars for every World or Lab.
+- A printable report per child, with what each module taught and things to talk about at home.
+- Backup and restore of every profile in a single file.
+- Settings: a gentle break reminder, camera and microphone activities (off until you allow them), and opening every module for previewing or teaching.
+
+Every World and Lab page also has a **For grown-ups** section: what it teaches, questions to talk about, and an unplugged activity to try together.
+
+<p align="center">
+  <img src="docs/screenshots/ipad-grownups.jpg" width="40%" alt="The grown-ups area: each child's lessons, badges, time and quiz stars">
+</p>
+
+## Private and safe by design
+
+- **Offline.** No internet connection is needed, and the app never sends anything anywhere.
+- **No accounts.** A child picks a nickname and an age band. No real names, birthdays or email addresses.
+- **No ads, no purchases, no tracking.**
+- **Camera and microphone stay off** until a grown-up turns them on. Every activity also works without them.
+- **Honest about AI.** Bit says plainly that it isn't alive, and activities show AI making mistakes so children learn to check its work.
+
+## Made for every child
+
+- Bit reads every Explorer screen aloud in a recorded voice, so children who can't read yet can still play.
+- Everything Bit says is also on screen, as highlighted text or a caption. There are text size settings, an easy-read font, and a reduced-motion option.
+- Works with a keyboard, a mouse or a finger. Checked against WCAG 2.2 AA on every screen and activity, in light and dark.
+
+## What's inside
+
+**29** modules (12 Worlds, 16 Labs and a capstone) · **103** lessons · **58** hands-on activities · **483** quiz questions · **66** badges · **1,673** narrated lines
+
+The curriculum follows the [AI4K12 Five Big Ideas](https://ai4k12.org/) and is shaped by research on how children learn, which is summarised in [docs/RESEARCH.md](docs/RESEARCH.md).
+
+## Platforms
+
+| Windows | Mac | iPad |
+|---|---|---|
+| Windows 10 and 11 | macOS 14 Sonoma or later, Apple silicon and Intel | iPadOS 26 or later |
+
+**Status:** all 12 Worlds, 16 Labs and the capstone are playable. The app is in final polish before its first release.
+
+## For developers
+
+Built with [Tauri 2](https://tauri.app), Rust, SQLite, Svelte 5 and TypeScript.
 
 ```sh
 npm install
-npm run tauri dev       # run the app
+npm run tauri dev      # run the app on Windows or Mac
 ```
 
-## Checks
+| Guide | What it covers |
+|---|---|
+| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Stack, setup, checks, project layout |
+| [CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Writing lessons, quizzes and activities |
+| [APPLE.md](docs/APPLE.md) | Mac and iPad: building, testing, platform notes |
+| [RELEASE.md](docs/RELEASE.md) | Building, signing and checking a release |
+| [PLAN.md](docs/PLAN.md) · [RESEARCH.md](docs/RESEARCH.md) | The product plan and the research behind it |
 
-```sh
-npm run test:rust       # Rust unit tests (database, grading, rewards, unlock rules)
-npm test                # builds content, then Vitest (content ↔ app, simulations)
-                        # use this (or `node scripts/vitest.mjs`) rather than bare `npx vitest`:
-                        # on Windows a lowercase drive letter in the working folder breaks Vitest
-npm run check           # svelte-check (types + accessibility)
-npm run content         # validate and build content only
-npm run bindings        # regenerate TypeScript types from Rust
-npm run narration       # record narration for new or changed Explorer lines (see docs/NARRATION.md)
-npm run tauri build     # Windows installers (see docs/RELEASE.md)
-```
+## Licence
 
-With the app running (see UI tour below), `node scripts/ui/a11y.mjs` checks WCAG 2.2 A/AA rules and keyboard focus on every screen and activity, in light and dark.
-
-## Writing lessons
-
-Lessons are YAML in [content/](content/): one file per World or Lab, plus `_modules.yaml` per tier for the map, `badges.yaml` and `cosmetics.yaml` (Bit's unlockable parts). `npm run content` (also run automatically by every build) validates everything — references, quiz banks, badge reachability, and reading-length limits for Explorers — and compiles `content-dist/content.json`, which Rust embeds. [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) explains how to write a module and build its activities.
-
-## UI tour (screenshots)
-
-`scripts/ui/` drives the real app over WebView2's debugging port and captures screenshots into `.verify/shots/`. See the header of [scripts/ui/cdp.mjs](scripts/ui/cdp.mjs). Use a scratch data folder (`DISCOVER_AI_DATA_DIR`, debug builds only) so tours never touch real profiles.
-
-## Layout
-
-```
-src-tauri/src/   Rust core: commands/, engine/ (rules), content/, db/ (SQLite + migrations)
-src/lib/         Svelte: design/ (tokens, themes), components/, lesson/, quiz/, activities/, sims/ (tested models), capstone/
-src/routes/      Pages: profile picker, map, module, lesson, quiz, review, badges, words, bit, graduation, project, me, grown-ups
-content/         Lessons, quizzes, badges and ranks (YAML)
-scripts/         Content compiler, narration recorder, type barrel, UI tour
-static/narration/ Recorded narration clips (generated; see docs/NARRATION.md)
-docs/            Research, plan, content guide, narration
-```
+This project doesn't have an open-source licence yet, so all rights are reserved.
