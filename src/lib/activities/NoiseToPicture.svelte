@@ -136,7 +136,7 @@
     left: 24px;
     background: var(--surface);
     color: var(--ink);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .side {
     display: flex;

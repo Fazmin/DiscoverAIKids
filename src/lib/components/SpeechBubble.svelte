@@ -1,10 +1,14 @@
+<!-- A comic speech bubble: hand lettering, an ink outline and a tail that points at the speaker. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  let { tail = 'left', delay = 0, children }: { tail?: 'left' | 'bottom' | 'none'; delay?: number; children: Snippet } = $props();
+  let { tail = 'left', delay = 0, children }: { tail?: 'left' | 'bottom' | 'top' | 'none'; delay?: number; children: Snippet } = $props();
 </script>
 
 <div class="bubble tail-{tail}" style="animation-delay: {delay}ms">
   {@render children()}
+  {#if tail !== 'none'}
+    <svg class="tail" viewBox="0 0 40 34" aria-hidden="true"><path d="M40 4 Q20 12 3 30 Q24 28 40 24" /></svg>
+  {/if}
 </div>
 
 <style>
@@ -12,39 +16,46 @@
     position: relative;
     background: var(--surface);
     color: var(--ink);
-    border-radius: var(--radius);
-    padding: 18px 24px;
+    border: var(--w-bold) solid var(--edge);
+    border-radius: 30px;
+    padding: 18px 26px;
     box-shadow: var(--shadow);
-    font-family: var(--font-heading);
-    font-size: calc(var(--fs-body) * 1.05);
-    font-weight: 500;
-    line-height: 1.35;
+    font-family: var(--font-speech);
+    font-size: calc(var(--fs-body) * 1.12);
+    font-weight: 700;
+    line-height: 1.32;
     animation: pop-in var(--dur-slow) var(--ease-spring) both;
   }
   :global([data-tier='2']) .bubble {
-    font-family: var(--font-body);
-    font-weight: 400;
-    font-size: var(--fs-body);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow-sm);
+    border-radius: 16px;
+    padding: 15px 22px;
+    font-size: calc(var(--fs-body) * 1.06);
   }
-  .tail-left::before {
-    content: '';
+  .tail {
     position: absolute;
-    left: -12px;
-    top: 26px;
-    border: 12px solid transparent;
-    border-left: 0;
-    border-right-color: var(--surface);
-    filter: drop-shadow(-2px 2px 2px rgb(var(--shadow-color) / 0.05));
+    width: 40px;
+    height: 34px;
+    overflow: visible;
   }
-  .tail-bottom::before {
-    content: '';
-    position: absolute;
-    left: calc(50% - 12px);
-    bottom: -12px;
-    border: 12px solid transparent;
-    border-bottom: 0;
-    border-top-color: var(--surface);
+  .tail path {
+    fill: var(--surface);
+    stroke: var(--edge);
+    stroke-width: var(--w-bold);
+    stroke-linejoin: round;
+    stroke-linecap: butt;
+  }
+  .tail-left .tail {
+    right: calc(100% - 3px);
+    top: 20px;
+  }
+  .tail-bottom .tail {
+    left: calc(50% - 26px);
+    top: calc(100% + 1px);
+    transform: rotate(-90deg) scaleY(-1);
+  }
+  .tail-top .tail {
+    left: calc(50% - 14px);
+    bottom: calc(100% + 1px);
+    transform: rotate(90deg);
   }
 </style>

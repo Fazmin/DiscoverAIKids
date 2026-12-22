@@ -190,7 +190,7 @@
   .view {
     border-radius: var(--radius-sm);
     overflow: hidden;
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: inset 0 0 0 var(--w-thin) var(--edge-quiet);
   }
   .view svg {
     display: block;
@@ -221,7 +221,7 @@
     flex: none;
     width: 64px;
     height: 64px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: 50%;
     background: var(--surface-2);
     color: var(--ink);
@@ -294,7 +294,7 @@
     width: 30px;
     height: 30px;
     border-radius: 8px;
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: inset 0 0 0 var(--w-thin) var(--edge-quiet);
     flex: none;
   }
   .legend b {
@@ -310,7 +310,7 @@
     place-items: center;
     width: 76px;
     height: 76px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-sm);
     background: var(--surface);
     cursor: pointer;

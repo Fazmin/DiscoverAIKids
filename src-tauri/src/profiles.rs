@@ -38,6 +38,19 @@ pub enum MotionPref {
     Full,
 }
 
+/// The voice Bit reads aloud in. Explorer narration is recorded in both; the computer's
+/// own voice (Innovators, and any line without a recording) picks the matching accent.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "lowercase")]
+#[ts(export)]
+pub enum BitVoice {
+    /// Alice, British English.
+    #[default]
+    British,
+    /// Jessica, American English.
+    American,
+}
+
 /// Bit as this child has dressed it up. Parts are cosmetic item ids (see
 /// `content/cosmetics.yaml`); `None` is Bit's plain look.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, TS)]
@@ -69,11 +82,13 @@ pub struct ProfileSettings {
     pub text_size: TextSize,
     pub motion: MotionPref,
     pub easy_read: bool,
+    /// Missing in profiles saved before it existed, which then read in the British voice.
+    pub voice: BitVoice,
 }
 
 impl Default for ProfileSettings {
     fn default() -> Self {
-        Self { narration: true, sound: true, text_size: TextSize::M, motion: MotionPref::System, easy_read: false }
+        Self { narration: true, sound: true, text_size: TextSize::M, motion: MotionPref::System, easy_read: false, voice: BitVoice::British }
     }
 }
 
@@ -305,5 +320,14 @@ mod tests {
         new.tier = 1;
         new.age_band = "1990-01-01".into();
         assert!(create(&conn, &new).is_err());
+    }
+
+    #[test]
+    fn settings_saved_before_the_voice_choice_read_in_the_british_voice() {
+        let old: ProfileSettings = serde_json::from_str(r#"{"narration":true,"sound":false,"textSize":"l","motion":"reduced","easyRead":true}"#).unwrap();
+        assert_eq!(old.voice, BitVoice::British);
+        assert!(!old.sound);
+        let american: ProfileSettings = serde_json::from_str(r#"{"voice":"american"}"#).unwrap();
+        assert_eq!(american.voice, BitVoice::American);
     }
 }

@@ -1,7 +1,7 @@
 <!-- "Me": the child's own settings. Every change saves at once. -->
 <script lang="ts">
   import { errorText } from '$lib/api';
-  import type { MotionPref, ProfileSettings, TextSize, ThemePref } from '$lib/api/types';
+  import type { BitVoice, MotionPref, ProfileSettings, TextSize, ThemePref } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
   import Bit from '$lib/components/Bit.svelte';
   import Button from '$lib/components/Button.svelte';
@@ -9,6 +9,7 @@
   import { requireProfile } from '$lib/state/guard.svelte';
   import { patchProfile, session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';
+  import { LINES, voice } from '$lib/voice';
 
   requireProfile();
   $effect(() => setAccent(null));
@@ -41,6 +42,13 @@
   const themes: [ThemePref, string][] = [['system', 'Same as computer'], ['light', 'Light'], ['dark', 'Dark']];
   const sizes: [TextSize, string][] = [['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['xl', 'Extra large']];
   const motions: [MotionPref, string][] = [['system', 'Same as computer'], ['reduced', 'Less motion'], ['full', 'All the fun']];
+  const voices: [BitVoice, string][] = [['british', 'British'], ['american', 'American']];
+
+  /** Switches Bit's voice, then lets the child hear it. */
+  async function chooseVoice(v: BitVoice) {
+    await set({ voice: v });
+    voice(LINES.voiceSample);
+  }
 </script>
 
 {#if p}
@@ -65,7 +73,7 @@
             <button class={['swatch', { sel: p.avatar.color.toLowerCase() === c.toLowerCase() }]} style="--c: {c}" aria-label="Colour {c}" aria-pressed={p.avatar.color.toLowerCase() === c.toLowerCase()} onclick={() => { sfx.pop(); void patchProfile({ avatar: { color: c } }); }}></button>
           {/each}
         </div>
-        <Button variant="secondary" size="sm" href="/bit">🎩 More for Bit: hats, antennas and colours</Button>
+        <Button variant="secondary" size="sm" href="/bit">🎩 Hats and more</Button>
       </section>
 
       <section class="card prefs">
@@ -78,6 +86,12 @@
         <div class="pref">
           <span class="label">Read aloud to me</span>
           <button class={['switch', { on: p.settings.narration }]} role="switch" aria-checked={p.settings.narration} aria-label="Read aloud" onclick={() => set({ narration: !p.settings.narration })}><span></span></button>
+        </div>
+        <div class="pref">
+          <span class="label">Bit's voice</span>
+          <div class="seg" role="radiogroup" aria-label="Bit's voice">
+            {#each voices as [v, l]}<button role="radio" aria-checked={p.settings.voice === v} class={{ on: p.settings.voice === v }} onclick={() => chooseVoice(v)}>{l}</button>{/each}
+          </div>
         </div>
         <div class="pref">
           <span class="label">Sounds</span>
@@ -135,7 +149,7 @@
     min-width: 0;
     padding: 10px 14px;
     border-radius: var(--radius-sm);
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface-2);
     font-family: var(--font-heading);
     font-size: var(--fs-body);
@@ -171,7 +185,7 @@
     justify-content: space-between;
     gap: 20px;
     padding: 16px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
   }
   .pref:last-child {
     border-bottom: none;
@@ -226,7 +240,7 @@
     height: 32px;
     border-radius: 50%;
     background: white;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     transition: transform var(--dur) var(--ease-spring);
   }
   .switch.on {

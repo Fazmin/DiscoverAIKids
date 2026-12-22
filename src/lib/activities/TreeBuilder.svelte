@@ -332,7 +332,7 @@
     transform: translateX(-50%);
     min-height: 44px;
     border-radius: var(--radius-sm);
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -416,7 +416,7 @@
     list-style: none;
     margin: 0;
     padding: 8px 0 0;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--edge-soft);
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 6px;
@@ -427,7 +427,7 @@
     gap: 1px;
     padding: 4px 8px;
     border-radius: var(--radius-sm);
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     font-size: var(--fs-tiny);
   }
   .tname {
@@ -478,7 +478,7 @@
     padding: 2px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface-2);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .chip-sm.odd {
     border-style: dashed;
@@ -493,7 +493,7 @@
     min-height: 44px;
     padding: 4px 10px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -536,7 +536,7 @@
     gap: 24px;
     align-items: baseline;
     padding: 0 6px 6px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
   }
   .score {
     display: inline-flex;
@@ -569,7 +569,7 @@
     min-height: 44px;
     padding: 0 16px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -598,7 +598,7 @@
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .say-text {
     margin: 0;

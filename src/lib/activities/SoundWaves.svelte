@@ -192,7 +192,7 @@
     gap: 8px;
     min-height: 250px;
     padding: 16px 12px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -242,7 +242,7 @@
   }
   .question {
     margin: 0;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
   }
   .question .emoji {
@@ -261,7 +261,7 @@
     gap: 6px;
     min-height: 190px;
     padding: 30px 12px 10px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -308,7 +308,7 @@
     padding: 8px 18px 8px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     align-self: center;
     max-width: 1000px;
   }

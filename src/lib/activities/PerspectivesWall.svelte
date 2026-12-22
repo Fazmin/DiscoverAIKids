@@ -349,7 +349,7 @@
   .stance-btn {
     min-height: 44px;
     padding: 0 16px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-pill);
     background: var(--surface);
     font-size: var(--fs-small);
@@ -390,7 +390,7 @@
     position: relative;
     min-height: 44px;
     padding: 8px 10px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     background: var(--surface);
     text-align: left;
@@ -467,7 +467,7 @@
   .tool {
     width: 44px;
     height: 44px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     background: var(--surface);
     font-size: 17px;
@@ -534,7 +534,7 @@
     padding: 6px 16px 6px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .say p {
     flex: 1;

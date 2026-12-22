@@ -175,7 +175,7 @@
     padding: 16px 12px;
     border-radius: var(--radius-lg);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .bot {
     position: relative;
@@ -191,7 +191,7 @@
   }
   .bot.ghost {
     background: transparent;
-    border: 3px dashed var(--line);
+    border: 3px dashed var(--ink-faint);
   }
   .bot.fresh {
     animation: pop-in var(--dur-slow) var(--ease-spring) both;
@@ -227,7 +227,7 @@
     border-radius: var(--radius-pill);
     background: var(--rose-soft);
     font-size: 18px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     animation: wiggle 0.45s ease;
   }
   .link {
@@ -301,7 +301,7 @@
     padding: 8px 18px 8px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     align-self: center;
     max-width: 820px;
   }

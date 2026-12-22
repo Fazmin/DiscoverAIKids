@@ -31,7 +31,7 @@
     font-weight: 500;
     line-height: 1.35;
     text-align: center;
-    box-shadow: var(--shadow);
+    box-shadow: var(--pop);
     pointer-events: none;
     animation: rise var(--dur) var(--ease-out) both;
   }

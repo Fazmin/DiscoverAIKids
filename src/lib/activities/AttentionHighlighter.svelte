@@ -271,7 +271,7 @@
     min-width: 44px;
     padding: 6px 8px;
     border-radius: var(--radius-sm);
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     background: color-mix(in srgb, var(--accent) calc(var(--w) * 85%), var(--surface));
     color: var(--ink);
     cursor: pointer;
@@ -338,7 +338,7 @@
     padding: 10px 14px;
     border-radius: var(--radius);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     font-size: var(--fs-small);
     line-height: 1.4;
   }

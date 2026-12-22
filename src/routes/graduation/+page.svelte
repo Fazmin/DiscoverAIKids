@@ -279,7 +279,7 @@
     border-radius: 18px;
     background: #fffdf6;
     color: #1e2245;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--pop-lg);
   }
   .frame {
     display: flex;

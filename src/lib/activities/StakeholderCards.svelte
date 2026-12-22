@@ -357,7 +357,7 @@
     min-height: 46px;
     padding: 0 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -434,7 +434,7 @@
     min-width: 92px;
     padding: 0 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -460,7 +460,7 @@
     min-height: 44px;
     padding: 0 16px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -517,7 +517,7 @@
     min-height: 44px;
     padding: 4px 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -555,7 +555,7 @@
     min-height: 44px;
     padding: 0 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface-2);
     color: var(--ink);
     font: inherit;
@@ -593,7 +593,7 @@
     gap: 6px;
     min-height: 34px;
     font-size: var(--fs-small);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
   }
   .react .mark {
     font-weight: 800;

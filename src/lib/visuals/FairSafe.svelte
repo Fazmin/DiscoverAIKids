@@ -11,72 +11,92 @@
 <svg class={['fair-safe', `tier-${tier}`]} viewBox="0 0 400 260" role="img" aria-label="A balance scale and a safety shield" style="--c: {color}">
   <!-- scale -->
   <g class="scale">
-    <rect x="112" y="70" width="12" height="138" rx="6" class="post" />
-    <rect x="72" y="204" width="92" height="16" rx="8" class="post" />
+    <path d="M70 226Q70 204 92 204H144Q166 204 166 226Z" class="gold" />
+    <rect x="110" y="70" width="16" height="136" rx="6" class="post" />
     <g class="beam">
-      <rect x="40" y="62" width="156" height="12" rx="6" class="post" />
-      <circle cx="118" cy="68" r="11" class="pin" />
-      <path d="M52 74 L34 128 M52 74 L70 128" class="string" />
-      <path d="M184 74 L166 128 M184 74 L202 128" class="string" />
-      <path d="M26 128 h52 a26 14 0 0 1 -52 0z" class="pan" />
-      <path d="M158 128 h52 a26 14 0 0 1 -52 0z" class="pan" />
-      <text x="52" y="122" class="pan-emoji">🍎</text>
-      <text x="184" y="122" class="pan-emoji">🍌</text>
+      <path d="M48 76L26 130M48 76L74 130M188 76L166 130M188 76L212 130" class="string" />
+      <text x="50" y="132" class="pan-emoji">🍎</text>
+      <text x="189" y="132" class="pan-emoji">🍌</text>
+      <path d="M18 130H82Q78 158 50 158T18 130Z" class="gold" />
+      <path d="M157 130H221Q217 158 189 158T157 130Z" class="gold" />
+      <rect x="34" y="60" width="168" height="16" rx="8" class="post" />
+      <circle cx="118" cy="66" r="14" class="gold" />
     </g>
   </g>
   <!-- shield -->
   <g class="shield">
-    <path d="M300 52 l62 22 v52 c0 42 -28 70 -62 84 c-34 -14 -62 -42 -62 -84 v-52z" class="shield-body" />
-    <path d="M300 70 l46 16 v40 c0 31 -20 52 -46 63 c-26 -11 -46 -32 -46 -63 v-40z" class="shield-face" />
-    <path d="M276 128 l17 18 l34 -38" class="tick" />
+    <path d="M308 48L374 70V126Q374 180 308 214Q242 180 242 126V70Z" class="cast" />
+    <path d="M304 42L370 64V120Q370 174 304 208Q238 174 238 120V64Z" class="shield-body" />
+    <path d="M304 62L352 78V120Q352 160 304 187Z" class="shield-shade" />
+    <path d="M304 62L352 78V120Q352 160 304 187Q256 160 256 120V78Z" class="shield-line" />
+    <path d="M280 122L298 141L332 100" class="tick-ink" />
+    <path d="M280 122L298 141L332 100" class="tick" />
   </g>
 </svg>
 
 <style>
   .fair-safe {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     height: auto;
     overflow: visible;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    font-palette: normal;
+  }
+  .post,
+  .gold,
+  .shield-body {
+    stroke: #1b1838;
+    stroke-width: 5;
   }
   .post {
-    fill: color-mix(in srgb, var(--c) 70%, #1e2245);
+    fill: #c3c0dd;
   }
-  .pin {
-    fill: var(--sun);
+  .gold {
+    fill: #ffb52e;
   }
   .string {
-    stroke: color-mix(in srgb, var(--c) 55%, var(--ink-soft));
-    stroke-width: 3;
+    stroke: #1b1838;
+    stroke-width: 3.5;
     fill: none;
   }
-  .pan {
-    fill: color-mix(in srgb, var(--c) 35%, var(--surface));
-    stroke: color-mix(in srgb, var(--c) 70%, #1e2245);
-    stroke-width: 3;
-  }
   .pan-emoji {
-    font-size: 26px;
+    font-size: 44px;
     text-anchor: middle;
-    font-family: var(--font-emoji, sans-serif);
+    font-family: var(--font-emoji);
   }
   .beam {
     transform-box: view-box;
     transform-origin: 118px 68px;
     animation: sway 4s ease-in-out infinite;
   }
-  .shield-body {
-    fill: var(--mint);
+  .cast {
+    fill: rgb(27 24 56 / 0.28);
+    stroke: rgb(27 24 56 / 0.28);
+    stroke-width: 5;
+    transform: translate(3px, 4px);
   }
-  .shield-face {
-    fill: color-mix(in srgb, var(--mint) 25%, var(--surface));
+  .shield-body {
+    fill: #2ecc7a;
+  }
+  .shield-shade {
+    fill: rgb(27 24 56 / 0.16);
+  }
+  .shield-line {
+    fill: none;
+    stroke: #1b1838;
+    stroke-width: 3;
+  }
+  .tick,
+  .tick-ink {
+    fill: none;
+    stroke: #1b1838;
+    stroke-width: 24;
   }
   .tick {
-    fill: none;
-    stroke: var(--mint);
-    stroke-width: 12;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke: #fff;
+    stroke-width: 13;
   }
   .shield {
     transform-box: fill-box;

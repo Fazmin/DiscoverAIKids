@@ -234,7 +234,7 @@
     gap: 10px;
     padding: 6px 8px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     animation: fade-up var(--dur) var(--ease-out) both;
   }
@@ -259,7 +259,7 @@
   .verdict {
     min-height: 44px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface-2);
     color: var(--ink);
     cursor: pointer;

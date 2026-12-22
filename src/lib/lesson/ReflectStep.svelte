@@ -6,11 +6,12 @@
   import Bit from '$lib/components/Bit.svelte';
   import Button from '$lib/components/Button.svelte';
   import NarrateButton from '$lib/components/NarrateButton.svelte';
+  import Scene, { type SceneName } from '$lib/components/Scene.svelte';
   import SpeechBubble from '$lib/components/SpeechBubble.svelte';
   import { session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';
 
-  let { step, tier, lessonId, avatarColor, stepId }: { step: Extract<Step, { type: 'reflect' }>; tier: number; lessonId: string; avatarColor: string; stepId: string } = $props();
+  let { step, tier, lessonId, avatarColor, stepId, scene }: { step: Extract<Step, { type: 'reflect' }>; tier: number; lessonId: string; avatarColor: string; stepId: string; scene: SceneName } = $props();
 
   let promised = $state(false);
   let note = $state('');
@@ -29,14 +30,15 @@
 </script>
 
 {#if tier === 1}
-  <div class="reflect-1">
-    <Bit size={200} mood={promised ? 'cheer' : 'talk'} color={avatarColor} />
+  <div class="reflect-1 panel-art">
+    <Scene name={scene} />
+    <Bit size={230} mood={promised ? 'cheer' : 'talk'} color={avatarColor} />
     <div class="col">
       <SpeechBubble>{step.prompt}</SpeechBubble>
       <div class="row">
         <NarrateButton text={step.prompt} id={stepId} />
         <Button variant={promised ? 'success' : 'primary'} onclick={() => { promised = true; sfx.chime(); }}>
-          {promised ? '👍 Great!' : '👍 I will!'}
+          <span class="emoji">👍</span> {promised ? 'Great!' : 'I will!'}
         </Button>
       </div>
     </div>
@@ -56,15 +58,25 @@
 <style>
   .reflect-1 {
     display: flex;
-    align-items: center;
+    align-items: end;
     justify-content: center;
-    gap: 36px;
+    gap: 44px;
+    max-width: 1000px;
+    min-height: 440px;
+    margin: 0 auto;
+    padding: 34px 44px 28px;
+    border: var(--w-bold) solid var(--edge);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    --ray-x: 24%;
   }
   .col {
     display: flex;
     flex-direction: column;
     gap: 18px;
     max-width: 540px;
+    align-self: center;
+    color: var(--ink);
   }
   .row {
     display: flex;
@@ -89,7 +101,7 @@
     width: 100%;
     padding: 14px 16px;
     border-radius: var(--radius-sm);
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface-2);
     resize: vertical;
     line-height: 1.5;

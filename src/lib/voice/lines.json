@@ -39,5 +39,6 @@
   "graduated": "Ta-da! I got an upgrade: Bit 2.0! You explored every World. You are an AI Explorer!",
   "breakTime": "Time for a little break! Stretch, have a drink of water, then come back.",
   "allWorlds": "You passed every World. You're an Explorer Graduate!",
-  "allExplored": "You've explored everything that's ready so far. Amazing!"
+  "allExplored": "You've explored everything that's ready so far. Amazing!",
+  "voiceSample": "Hi! I'm Bit. This is how I sound."
 }

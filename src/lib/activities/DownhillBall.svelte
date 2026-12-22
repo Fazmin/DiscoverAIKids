@@ -203,7 +203,7 @@
   .error {
     margin: 0;
     font-size: var(--fs-h3);
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
   }
   .rates {
     display: flex;
@@ -213,7 +213,7 @@
     flex: 1;
     min-height: 42px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     cursor: pointer;
   }
@@ -228,6 +228,6 @@
     padding: 12px 16px;
     border-radius: var(--radius);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
 </style>

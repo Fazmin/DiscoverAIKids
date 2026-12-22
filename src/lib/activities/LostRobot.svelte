@@ -252,7 +252,7 @@
     grid-auto-rows: var(--cell);
     border-radius: var(--radius-sm);
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .cell {
     position: relative;
@@ -305,7 +305,7 @@
     width: 14px;
     height: 14px;
     border-radius: 3px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .sw.lo {
     background: color-mix(in srgb, var(--c) 10%, var(--surface));
@@ -346,7 +346,7 @@
   }
   .move {
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     font-size: 22px;
     font-weight: 700;

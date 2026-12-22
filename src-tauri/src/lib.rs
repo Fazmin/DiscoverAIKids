@@ -42,6 +42,10 @@ pub fn run() {
             let conn = db::open(&dir.join("discover-ai-kids.db"))?;
             let content = content::Content::load()?;
             app.manage(state::AppState::new(conn, content, dir));
+            #[cfg(target_os = "ios")]
+            if let Some(window) = app.get_webview_window("main") {
+                appearance::match_launch_screen(&window)?;
+            }
             // Debug builds only, and only when asked for: see automation.rs.
             #[cfg(debug_assertions)]
             automation::start(app.handle());

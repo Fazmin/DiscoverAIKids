@@ -43,7 +43,7 @@
     padding: 6px;
     border-radius: 12px;
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .sq {
     position: relative;
@@ -92,7 +92,7 @@
     width: 28px;
     height: 28px;
     border-radius: 6px;
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: inset 0 0 0 var(--w-thin) var(--edge-quiet);
   }
   /* Reduced motion: show the numbers all the time. */
   :global([data-motion='reduced']) .num {

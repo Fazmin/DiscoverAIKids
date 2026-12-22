@@ -205,7 +205,7 @@
   }
   .figs div {
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     padding: 14px 16px;
     display: flex;

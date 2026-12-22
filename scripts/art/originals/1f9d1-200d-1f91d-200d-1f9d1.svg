@@ -1,0 +1,17 @@
+<!-- A grown-up and a child side by side: used for "ask a grown-up you trust". -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path d="M1.5 30V22.5Q1.5 17 7 17H14Q19.5 17 19.5 22.5V30Z" fill="#12b5a6"/>
+  <path d="M8.3 17h4.4v1q-2.2 2.4-4.4 0Z" fill="#a8603f" data-line="no"/>
+  <path d="M4 10.5Q3 1.8 10.5 1.8T17 10.5Q17 14 15.5 15H5.5Q4 14 4 10.5Z" fill="#4a2624"/>
+  <ellipse cx="10.5" cy="10.3" rx="5" ry="5.6" fill="#c47a52" data-line="no"/>
+  <path d="M5.2 9Q9 8.6 11.6 5.4Q13 8.2 15.8 8.8Q16 3.6 10.5 3.6T5.2 9Z" fill="#4a2624"/>
+  <circle cx="8.7" cy="10.5" r=".85" fill="#1b1838"/>
+  <circle cx="12.4" cy="10.5" r=".85" fill="#1b1838"/>
+  <path d="M8.8 12.9q1.7 1.5 3.4 0" fill="none" stroke="#1b1838" stroke-width=".8" stroke-linecap="round"/>
+  <path d="M17 30V26.5Q17 22.6 21 22.6H26.5Q30.5 22.6 30.5 26.5V30Z" fill="#ffd93b" data-line="yes"/>
+  <circle cx="23.8" cy="17.6" r="5.3" fill="#f7c98e" data-line="yes"/>
+  <path d="M18.2 17.4Q17.8 11.3 23.8 11.3T29.4 17.4Q27.8 15.4 26.5 14.4Q22.5 16.8 18.2 17.4Z" fill="#e2561f"/>
+  <circle cx="22" cy="18.4" r=".8" fill="#1b1838"/>
+  <circle cx="25.7" cy="18.4" r=".8" fill="#1b1838"/>
+  <path d="M22.2 20.5q1.6 1.4 3.2 0" fill="none" stroke="#1b1838" stroke-width=".8" stroke-linecap="round"/>
+</svg>

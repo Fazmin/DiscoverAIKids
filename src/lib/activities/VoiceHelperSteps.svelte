@@ -184,10 +184,10 @@
     padding: 14px 24px;
     border-radius: var(--radius-lg);
     background: var(--surface);
-    box-shadow: var(--shadow);
-    font-family: var(--font-heading);
+    box-shadow: var(--pop);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 600;
+    font-weight: var(--display-weight);
   }
   .count {
     margin-left: auto;
@@ -208,7 +208,7 @@
     gap: 6px;
     min-height: 220px;
     padding: 16px 10px 12px;
-    border: 3px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -291,7 +291,7 @@
     padding: 8px 12px 8px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .say-text {
     flex: 1;

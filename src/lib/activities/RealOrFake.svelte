@@ -166,7 +166,7 @@
     padding: 10px;
     border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: var(--shadow);
+    box-shadow: var(--pop);
   }
   .photo.wobble {
     animation: wiggle 0.45s ease;
@@ -242,7 +242,7 @@
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: 20px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .found .mark {
     background: var(--rose);
@@ -317,7 +317,7 @@
     gap: 4px;
     min-height: 92px;
     padding: 8px;
-    border: 3px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -345,8 +345,8 @@
   }
   .all-done {
     margin: 0;
-    font-family: var(--font-heading);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: var(--fs-h3);
   }
   .say {
@@ -356,7 +356,7 @@
     padding: 8px 16px 8px 8px;
     border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .say-text {
     margin: 0;

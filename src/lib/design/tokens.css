@@ -1,15 +1,23 @@
 /*
- * Design tokens. One system, two skins:
- *   data-tier="1"  Explorers (7–10): "Storybook Adventure" — rounded, bright, big targets
- *   data-tier="2"  Innovators (11–14): "Mission Control" — cleaner, flatter, denser
- * and two themes: data-theme="light" | "dark". All text pairs aim for WCAG AA.
+ * Design tokens. One comic-book system, two editions:
+ *   data-tier="1"  Explorers (7–10): a Sunday comic — fat ink lines, bouncy lettering, big targets
+ *   data-tier="2"  Innovators (11–14): a graphic novel — tighter lines, sharper corners, denser
+ * and two printings: data-theme="light" (white paper) | "dark" (night edition: pale ink on
+ * ocean navy). Both editions share the same paper. All text pairs aim for WCAG AA. The look is described in docs/ART.md.
  */
 
 :root {
-  --font-heading: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Andika', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  --font-emoji: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  /* Pictures come from our own comic font (comic-emoji.css), so every text stack lists it
+     right after its own letters; the computer's emoji are only a last resort. */
+  --font-display: 'Lilita One', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: 'Fredoka', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --font-speech: 'Comic Neue', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --font-sfx: 'Bangers', 'Lilita One', 'Bit Comic Emoji', system-ui, sans-serif;
+  --font-body: 'Andika', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'Bit Comic Emoji', monospace;
+  --font-emoji: 'Bit Comic Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  --display-weight: 400;
+  --display-spacing: 0.005em;
 
   --text-scale: 1;
   --fs-body: calc(23px * var(--text-scale));
@@ -20,11 +28,21 @@
   --fs-h3: calc(27px * var(--text-scale));
   --measure: 34ch;
 
+  /* The height that can be seen; state/viewport.ts keeps it exact on an iPad. Use it, never 100vh. */
+  --screen-h: 100dvh;
+
   --target: 64px;
-  --radius-sm: 16px;
-  --radius: 24px;
-  --radius-lg: 34px;
+  --radius-sm: 14px;
+  --radius: 20px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
+
+  /* Ink lines. Most things get the thin, quiet line (--w-thin with --edge-quiet) or none.
+     --w-line in full ink is for things you press; --w-bold for the one main panel or
+     speech bubble on a screen. */
+  --w-thin: 1.5px;
+  --w-line: 2px;
+  --w-bold: 2.5px;
 
   --dur-fast: 160ms;
   --dur: 280ms;
@@ -33,34 +51,40 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Light theme */
-  --bg: #fff8ee;
-  --bg-2: #fff0dc;
+  --bg: #f8f9fd;
+  --bg-2: #e9edf8;
   --surface: #ffffff;
-  --surface-2: #f6f2ff;
-  --line: #ebe4f5;
-  --ink: #1e2245;
-  --ink-soft: #565b7e;
-  --ink-faint: #676b8b;
+  --surface-2: #eef1fa;
+  --line: #d5daea;
+  --ink: #1b1838;
+  --ink-soft: #524d75;
+  --ink-faint: #625d85;
   --primary: #5b5bd6;
   --primary-ink: #ffffff;
-  --primary-deep: #4040ad;
+  --primary-deep: #38389f;
   --primary-soft: #e8e8fb;
   --coral: #ff7a59;
-  --mint: #2bb673;
+  --mint: #2ecc7a;
   --mint-ink: #0b2a1c;
   --mint-soft: #ddf5e9;
-  --sun: #ffc23d;
+  --sun: #ffd02e;
   --sun-deep: #c98a00;
   --sun-soft: #fff1cc;
-  --sky: #3fb8e8;
+  --sky: #35b9f2;
   --rose: #ff6b8b;
   --rose-soft: #ffe3ea;
   --amber-soft: #fff1d6;
   --amber-ink: #7a4b00;
-  --shadow-color: 30 34 69;
-  --shadow-sm: 0 2px 8px rgb(var(--shadow-color) / 0.07);
-  --shadow: 0 12px 32px rgb(var(--shadow-color) / 0.1);
-  --shadow-lg: 0 24px 64px rgb(var(--shadow-color) / 0.16);
+  --shadow-color: 27 24 56;
+  /* Ink outlines (--edge, or the lighter --edge-quiet), and hard-edged tints (--drop)
+     instead of blurred shadows.
+     --shadow* is the shadow alone, for things that already have a border;
+     --pop* also draws the outline, for things that don't. */
+  --edge: #1b1838;
+  --edge-quiet: #9088b8;
+  --edge-soft: rgb(27 24 56 / 0.28);
+  --drop: rgb(27 24 56 / 0.16);
+  --dot: rgb(27 24 56 / 0.16);
   --accent: var(--primary);
   /* Bright colours used as text are mixed toward black (light) or white (dark) so they
      stay readable (WCAG AA): color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix)) */
@@ -69,21 +93,36 @@
   color-scheme: light;
 }
 
+:root {
+  --shadow-sm: 2px 3px 0 var(--drop);
+  --shadow: 3px 5px 0 var(--drop);
+  --shadow-lg: 6px 8px 0 var(--drop);
+  --ring: 0 0 0 var(--w-line) var(--edge);
+  --pop-sm: 0 0 0 var(--w-thin) var(--edge-quiet), 2px 3px 0 var(--w-thin) var(--drop);
+  --pop: 0 0 0 var(--w-thin) var(--edge), 3px 5px 0 var(--w-thin) var(--drop);
+  --pop-lg: 0 0 0 var(--w-line) var(--edge), 6px 8px 0 var(--w-line) var(--drop);
+
+  /* Halftone dots, as a background layer. Give it a colour with --dot. */
+  --halftone:
+    radial-gradient(circle, var(--dot) 27%, transparent 31%) 0 0 / 11px 11px,
+    radial-gradient(circle, var(--dot) 27%, transparent 31%) 5.5px 5.5px / 11px 11px;
+}
+
 [data-theme='dark'] {
   --text-keep: 62%;
   --text-mix: white;
-  --bg: #0f1226;
-  --bg-2: #141935;
-  --surface: #1a1f3d;
-  --surface-2: #232a52;
-  --line: #2d3563;
+  --bg: #0a1c38;
+  --bg-2: #102747;
+  --surface: #14305a;
+  --surface-2: #1f4075;
+  --line: #2f558f;
   --ink: #f3f1ff;
-  --ink-soft: #bcbadb;
-  --ink-faint: #9a98c0;
-  --primary: #8f8cff;
-  --primary-ink: #0f1226;
+  --ink-soft: #c6c0e8;
+  --ink-faint: #afa9d5;
+  --primary: #a7a4ff;
+  --primary-ink: #0a1c38;
   --primary-deep: #5f5bd9;
-  --primary-soft: #2a2d5e;
+  --primary-soft: #37317a;
   --coral: #ff8f73;
   --mint: #4ed39a;
   --mint-ink: #08251a;
@@ -97,47 +136,47 @@
   --amber-soft: #3a2e17;
   --amber-ink: #ffd88f;
   --shadow-color: 0 0 0;
-  --shadow-sm: 0 2px 8px rgb(0 0 0 / 0.3);
-  --shadow: 0 12px 32px rgb(0 0 0 / 0.35);
-  --shadow-lg: 0 24px 64px rgb(0 0 0 / 0.5);
+  --edge: #cfc7f7;
+  --edge-quiet: #5d8bd0;
+  --edge-soft: rgb(207 199 247 / 0.28);
+  --drop: rgb(4 2 14 / 0.55);
+  --dot: rgb(207 199 247 / 0.1);
   color-scheme: dark;
 }
 
-/* Innovators: same colour family, calmer shapes, denser type. */
+/* Innovators: same inks, tighter lines and sharper corners, denser type. */
 [data-tier='2'] {
-  --font-heading: 'Lexend', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Londrina Solid', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: 'Lexend', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --display-weight: 900;
+  --display-spacing: 0.012em;
+  --w-thin: 1px;
+  --w-line: 1.5px;
+  --w-bold: 2px;
   --fs-body: calc(19px * var(--text-scale));
   --fs-small: calc(16px * var(--text-scale));
   --fs-tiny: calc(13.5px * var(--text-scale));
-  --fs-h1: calc(38px * var(--text-scale));
-  --fs-h2: calc(28px * var(--text-scale));
-  --fs-h3: calc(22px * var(--text-scale));
+  --fs-h1: calc(44px * var(--text-scale));
+  --fs-h2: calc(33px * var(--text-scale));
+  --fs-h3: calc(25px * var(--text-scale));
   --measure: 62ch;
   --target: 46px;
-  --radius-sm: 10px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --bg: #f4f5fb;
-  --bg-2: #eaecf6;
-  --surface: #ffffff;
-  --surface-2: #f2f3fa;
-  --line: #dfe2ef;
-}
-
-[data-tier='2'][data-theme='dark'] {
-  --bg: #0b0f1f;
-  --bg-2: #10162b;
-  --surface: #141b33;
-  --surface-2: #1b2342;
-  --line: #27315a;
+  --radius-sm: 5px;
+  --radius: 7px;
+  --radius-lg: 9px;
 }
 
 [data-text='s'] { --text-scale: 0.9; }
 [data-text='l'] { --text-scale: 1.12; }
 [data-text='xl'] { --text-scale: 1.25; }
 
+/* The easy-read font replaces every kind of lettering, titles and speech included. */
 [data-font='easy'] {
-  --font-heading: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Atkinson Hyperlegible', 'Bit Comic Emoji', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: var(--font-display);
+  --font-speech: var(--font-display);
+  --font-sfx: var(--font-display);
+  --font-body: var(--font-display);
+  --display-weight: 700;
 }

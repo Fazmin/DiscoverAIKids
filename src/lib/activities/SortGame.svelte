@@ -180,7 +180,7 @@
     width: 160px;
     min-height: 118px;
     padding: 12px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -206,7 +206,7 @@
     transition: none;
     z-index: 10;
     cursor: grabbing;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--pop-lg);
   }
   .card-item.shake {
     animation: wiggle 0.45s ease;
@@ -297,7 +297,7 @@
     background: var(--surface);
     font-size: var(--fs-tiny);
     font-weight: 700;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     animation: pop-in var(--dur) var(--ease-spring) both;
   }
   .say {
@@ -307,7 +307,7 @@
     padding: 8px 18px 8px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     align-self: center;
     max-width: 720px;
   }

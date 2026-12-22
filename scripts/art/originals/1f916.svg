@@ -1,0 +1,18 @@
+<!-- 🤖 is Bit, the app's own robot. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect x="14.9" y="4.4" width="2.2" height="4" fill="#8f8bb5"/>
+  <circle cx="16" cy="3.6" r="2.3" fill="#ff7a3d" data-line="yes"/>
+  <rect x="1.4" y="13.4" width="5" height="9.4" rx="2.4" fill="#4a49c4"/>
+  <rect x="25.6" y="13.4" width="5" height="9.4" rx="2.4" fill="#4a49c4"/>
+  <circle cx="3.2" cy="18" r="1" fill="#ffd93b"/>
+  <circle cx="28.8" cy="18" r="1" fill="#ffd93b"/>
+  <rect x="4.2" y="6.8" width="23.6" height="22.2" rx="8.8" fill="#6f6ee6" data-line="yes"/>
+  <rect x="7" y="11" width="18" height="14.2" rx="6" fill="#231d52"/>
+  <ellipse cx="12.2" cy="17" rx="1.9" ry="2.5" fill="#7df3ff"/>
+  <ellipse cx="19.8" cy="17" rx="1.9" ry="2.5" fill="#7df3ff"/>
+  <circle cx="12.9" cy="16" r=".7" fill="#fff"/>
+  <circle cx="20.5" cy="16" r=".7" fill="#fff"/>
+  <path d="M13 21.3q3 2.6 6 0" fill="none" stroke="#7df3ff" stroke-width="1.3" stroke-linecap="round"/>
+  <ellipse cx="9.3" cy="20.7" rx="1.2" ry=".7" fill="#ff6fb5"/>
+  <ellipse cx="22.7" cy="20.7" rx="1.2" ry=".7" fill="#ff6fb5"/>
+</svg>

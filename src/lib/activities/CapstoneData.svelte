@@ -145,7 +145,7 @@
     padding: 10px 12px;
     border-radius: var(--radius);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     max-height: 250px;
   }
   .col header {
@@ -215,7 +215,7 @@
     flex: 1;
     min-height: 44px;
     padding: 6px 12px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     background: var(--surface-2);
     color: var(--ink);
@@ -228,7 +228,7 @@
   .lab {
     min-height: 44px;
     padding: 0 12px;
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-pill);
     background: var(--surface);
     color: var(--ink);

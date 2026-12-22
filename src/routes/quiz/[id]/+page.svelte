@@ -135,7 +135,7 @@
               {question}
               {tier}
               avatarColor={session.profile?.avatar.color}
-              autoRead={tier === 1 && !!session.profile?.settings.narration}
+              autoRead={!!session.profile?.settings.narration}
               check={(a) => api.checkAnswer(quiz!.attemptId, question.id, a)}
               onnext={next}
               nextLabel={isLast ? (finishing ? 'Adding up…' : 'See my stars') : 'Next question'}
@@ -149,7 +149,7 @@
 
 <style>
   .quiz {
-    min-height: 100vh;
+    min-height: var(--screen-h);
     display: flex;
     flex-direction: column;
   }
@@ -197,7 +197,7 @@
     border-radius: 50%;
     background: var(--surface);
     color: var(--ink-soft);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .stage {
     flex: 1;
@@ -251,6 +251,6 @@
   .tier-2 .icon-btn {
     border-radius: var(--radius-sm);
     box-shadow: none;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
 </style>

@@ -134,7 +134,7 @@
     aspect-ratio: 600 / 400;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: var(--pop);
   }
   .land {
     position: absolute;
@@ -143,23 +143,30 @@
     height: 100%;
   }
   .sky {
-    fill: color-mix(in srgb, var(--sky) 22%, var(--surface));
+    fill: color-mix(in srgb, var(--sky) 38%, var(--surface));
+  }
+  .sun,
+  .tree,
+  .grass,
+  .water {
+    stroke: #1b1838;
+    stroke-width: 1.8;
   }
   .sun {
     fill: var(--sun);
   }
   .grass {
-    fill: color-mix(in srgb, var(--mint) 28%, var(--surface));
+    fill: color-mix(in srgb, var(--mint) 48%, var(--surface));
   }
   .water {
-    fill: color-mix(in srgb, var(--sky) 55%, var(--surface));
+    fill: color-mix(in srgb, var(--sky) 72%, var(--surface));
   }
   .field {
     fill: color-mix(in srgb, var(--sun) 45%, var(--surface));
   }
   .road {
     fill: none;
-    stroke: color-mix(in srgb, var(--ink) 14%, var(--surface));
+    stroke: #8d87ad;
     stroke-width: 22;
     stroke-linejoin: round;
   }
@@ -170,7 +177,7 @@
     stroke-dasharray: 10 10;
   }
   .tree {
-    fill: color-mix(in srgb, var(--mint) 65%, var(--surface));
+    fill: color-mix(in srgb, var(--mint) 82%, #1b1838);
   }
   .place {
     position: absolute;
@@ -183,7 +190,7 @@
     width: 128px;
     min-height: 96px;
     padding: 8px 6px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -312,7 +319,7 @@
     padding: 8px 16px 8px 8px;
     border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .say-text {
     margin: 0;

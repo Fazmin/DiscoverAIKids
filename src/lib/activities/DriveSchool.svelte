@@ -633,17 +633,17 @@
   }
   .parked {
     fill: color-mix(in srgb, var(--ink-faint) 55%, var(--surface));
-    stroke: color-mix(in srgb, var(--ink) 25%, transparent);
+    stroke: #1b1838;
+    stroke-width: 1.3;
   }
   .stalled rect {
     fill: var(--coral);
-    stroke: color-mix(in srgb, var(--coral) 60%, var(--ink));
+    stroke: #1b1838;
     stroke-width: 1.5;
   }
   .works {
-    stroke: var(--sun-deep);
-    stroke-width: 1.5;
-    opacity: 0.9;
+    stroke: #1b1838;
+    stroke-width: 1.3;
   }
   .works-a {
     fill: var(--sun);
@@ -711,8 +711,8 @@
   }
   .me .body {
     fill: var(--c);
-    stroke: color-mix(in srgb, var(--c) 55%, var(--ink));
-    stroke-width: 2;
+    stroke: #1b1838;
+    stroke-width: 1.8;
   }
   .me .glass {
     fill: color-mix(in srgb, var(--sky) 55%, var(--ink));
@@ -801,7 +801,7 @@
   .test-dot {
     min-height: 44px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     cursor: pointer;
     display: flex;
@@ -881,7 +881,7 @@
     display: grid;
     place-items: center;
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .sensors {
     display: grid;

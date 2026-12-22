@@ -161,7 +161,7 @@
     gap: 4px;
     padding: 14px 16px;
     min-height: 44px;
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
@@ -218,7 +218,7 @@
   select {
     min-height: 40px;
     padding: 6px 10px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     background: var(--surface-2);
     color: var(--ink);

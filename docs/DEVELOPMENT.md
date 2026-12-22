@@ -29,6 +29,7 @@ npm run check           # svelte-check (types + accessibility)
 npm run content         # validate and build content only
 npm run bindings        # regenerate TypeScript types from Rust
 npm run narration       # record narration for new or changed Explorer lines (see NARRATION.md)
+npm run art             # draw the comic picture for any newly used emoji (see ART.md)
 npm run tauri build     # Windows installers, or the Mac app and disk image (see RELEASE.md)
 ```
 

@@ -187,7 +187,7 @@
     display: grid;
     grid-template-columns: repeat(8, 54px);
     grid-auto-rows: 54px;
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: 10px;
     overflow: hidden;
     touch-action: none;
@@ -240,7 +240,7 @@
     grid-template-columns: repeat(8, 15px);
     grid-auto-rows: 15px;
     width: max-content;
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: 6px;
     overflow: hidden;
   }
@@ -267,7 +267,7 @@
   .swatch {
     width: 64px;
     height: 64px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-weight: 700;

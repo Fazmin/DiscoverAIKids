@@ -257,7 +257,7 @@
   }
   .cell {
     position: relative;
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface-2);
     color: var(--ink);
@@ -356,7 +356,7 @@
     min-height: 44px;
     padding: 0 14px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     cursor: pointer;

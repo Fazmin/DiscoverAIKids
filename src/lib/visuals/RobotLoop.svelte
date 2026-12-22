@@ -63,7 +63,7 @@
     width: 104px;
     height: 88px;
     margin: -44px 0 0 -52px;
-    border: 3px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);

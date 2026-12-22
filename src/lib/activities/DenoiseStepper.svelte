@@ -245,7 +245,7 @@
     left: 8px;
     background: var(--surface);
     color: var(--ink);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     font-size: var(--fs-tiny);
   }
   .progress {
@@ -309,7 +309,7 @@
     min-height: 44px;
     padding: 0 12px;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     cursor: pointer;

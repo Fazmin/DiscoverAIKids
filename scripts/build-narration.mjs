@@ -9,9 +9,16 @@
 // works before this has run. Rendering happens on a build machine; the app itself
 // never goes online.
 //
-//   npm run narration                          render what's missing with the current voice
+// Bit has two voices, and each child picks one in Settings: British (static/narration,
+// src/lib/narration-manifest.json) and American (static/narration-us,
+// src/lib/narration-manifest-us.json).
+//
+//   npm run narration                          render what's missing, in every voice recorded so far
 //   npm run narration -- --check               report what's missing (and the characters it would send)
-//   npm run narration -- --voice <name>        switch voice (re-renders everything)
+//   npm run narration -- --set american        only one voice: british or american
+//   npm run narration -- --set american --voice <name>
+//                                              switch that voice (re-renders all its lines;
+//                                              --voice without --set means british)
 //   npm run narration -- --list-voices         list the ElevenLabs voices on the account
 //   npm run narration -- --lines               every spoken line and its clip key, as JSON
 //   npm run narration -- --model <id>          ElevenLabs model (default eleven_multilingual_v2)
@@ -37,13 +44,19 @@ const checkOnly = args.includes('--check');
 const argValue = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
 const voiceArg = argValue('--voice');
 const modelArg = argValue('--model');
+const setArg = argValue('--set');
 
-const audioDir = join(root, 'static', 'narration');
-const manifestFile = join(root, 'src', 'lib', 'narration-manifest.json');
+/** Bit's two voices: each has its own clips and manifest (see src/lib/narration.svelte.ts). */
+const SETS = {
+  british: { dir: join(root, 'static', 'narration'), manifest: join(root, 'src', 'lib', 'narration-manifest.json') },
+  american: { dir: join(root, 'static', 'narration-us'), manifest: join(root, 'src', 'lib', 'narration-manifest-us.json') },
+};
+if (setArg && !SETS[setArg]) {
+  console.error(`--set must be one of: ${Object.keys(SETS).join(', ')}`);
+  process.exit(1);
+}
+const readManifest = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { voice: null, keys: [] });
 const bundle = JSON.parse(readFileSync(join(root, 'content-dist', 'content.json'), 'utf8'));
-const old = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, 'utf8')) : { voice: null, keys: [] };
-const voice = voiceArg ?? old.voice ?? 'en_US-kristin-medium';
-const model = voice.startsWith('elevenlabs:') ? (modelArg ?? old.model ?? 'eleven_multilingual_v2') : null;
 
 if (args.includes('--list-voices')) {
   await listVoices();
@@ -59,49 +72,71 @@ if (args.includes('--lines')) {
   process.exit(0);
 }
 const clipsIn = (dir) => new Set(existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.ogg')).map((f) => f.slice(0, -4)) : []);
-// A new voice is rendered into a staging folder and only replaces the old clips once
-// every line is done, so an interrupted run never leaves two voices mixed. Running the
-// same command again continues where it stopped.
-const sameVoice = old.voice === voice && (old.model ?? null) === model;
-const staging = join(root, '.tools', 'tmp', `staging-${voice.replace(/[^a-z0-9_-]+/gi, '_')}${model ? `-${model}` : ''}`);
-const outDir = sameVoice ? audioDir : staging;
-const have = clipsIn(outDir);
-const missing = [...wanted].filter(([key]) => !have.has(key));
 
-console.log(`narration: ${wanted.size} lines, voice ${voice}${model ? ` (${model})` : ''}; ${missing.length} to record${sameVoice ? '' : ' (new voice)'}`);
-if (model) {
-  const chars = missing.reduce((n, [, text]) => n + spoken(text).length, 0);
-  console.log(`narration: that sends ${chars.toLocaleString('en')} characters of lesson text to ElevenLabs`);
-}
-if (checkOnly) process.exit(missing.length ? 1 : 0);
+// The voice named with --set (British when only --voice is given), or else every voice
+// recorded so far, so a content change gets its new lines in both.
+const recordedSets = Object.keys(SETS).filter((name) => readManifest(SETS[name].manifest).voice);
+const setNames = setArg ? [setArg] : voiceArg ? ['british'] : recordedSets.length ? recordedSets : ['british'];
+let complete = true;
+for (const name of setNames) if (!(await record(name))) complete = false;
+process.exit(complete ? 0 : 1);
 
-if (missing.length && model) {
-  await renderElevenLabs(missing);
-} else if (missing.length) {
-  const python = join(root, '.tools', 'piper', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
-  const onnx = join(root, '.tools', 'voices', `${voice}.onnx`);
-  if (!existsSync(python) || !existsSync(onnx)) {
-    console.error(`Piper or the voice "${voice}" isn't set up; see the top of scripts/build-narration.mjs.`);
-    process.exit(1);
+/** Records whatever one voice is missing. Returns false if lines are still missing afterwards. */
+async function record(name) {
+  const { dir: audioDir, manifest: manifestFile } = SETS[name];
+  const old = readManifest(manifestFile);
+  const voice = voiceArg ?? old.voice ?? 'en_US-kristin-medium';
+  const model = voice.startsWith('elevenlabs:') ? (modelArg ?? old.model ?? 'eleven_multilingual_v2') : null;
+  // A new voice is rendered into a staging folder and only replaces the old clips once
+  // every line is done, so an interrupted run never leaves two voices mixed. Running the
+  // same command again continues where it stopped.
+  const sameVoice = old.voice === voice && (old.model ?? null) === model;
+  const staging = join(root, '.tools', 'tmp', `staging-${name}-${voice.replace(/[^a-z0-9_-]+/gi, '_')}${model ? `-${model}` : ''}`);
+  const outDir = sameVoice ? audioDir : staging;
+  const have = clipsIn(outDir);
+  const missing = [...wanted].filter(([key]) => !have.has(key));
+
+  console.log(`narration (${name}): ${wanted.size} lines, voice ${voice}${model ? ` (${model})` : ''}; ${missing.length} to record${sameVoice ? '' : ' (new voice)'}`);
+  if (model) {
+    const chars = missing.reduce((n, [, text]) => n + spoken(text).length, 0);
+    console.log(`narration (${name}): that sends ${chars.toLocaleString('en')} characters of lesson text to ElevenLabs`);
   }
-  mkdirSync(join(root, '.tools', 'tmp'), { recursive: true });
-  const jobs = join(root, '.tools', 'tmp', 'narration-jobs.jsonl');
-  writeFileSync(jobs, missing.map(([key, text]) => JSON.stringify({ key, text })).join('\n'));
-  const run = spawnSync(python, [join(root, 'scripts', 'narration', 'synth.py'), onnx, jobs, outDir], { stdio: 'inherit' });
-  if (run.status !== 0) process.exit(run.status ?? 1);
-}
-if (!sameVoice) {
-  // Every line is recorded in the new voice: swap it in.
-  for (const key of clipsIn(audioDir)) rmSync(join(audioDir, `${key}.ogg`));
-  mkdirSync(audioDir, { recursive: true });
-  for (const key of clipsIn(staging)) renameSync(join(staging, `${key}.ogg`), join(audioDir, `${key}.ogg`));
-  rmSync(staging, { recursive: true, force: true });
-}
-for (const key of clipsIn(audioDir)) if (!wanted.has(key)) rmSync(join(audioDir, `${key}.ogg`));
+  if (checkOnly) return missing.length === 0;
 
-const keys = [...wanted.keys()].filter((k) => existsSync(join(audioDir, `${k}.ogg`))).sort();
-writeFileSync(manifestFile, JSON.stringify(model ? { voice, model, keys } : { voice, keys }, null, 0) + '\n');
-console.log(`narration: ${keys.length} clips ready`);
+  const ctx = { name, voice, model, outDir, sameVoice, audioDir, manifestFile };
+  if (missing.length && model) {
+    if (!(await renderElevenLabs(missing, ctx))) return false;
+  } else if (missing.length) {
+    const python = join(root, '.tools', 'piper', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+    const onnx = join(root, '.tools', 'voices', `${voice}.onnx`);
+    if (!existsSync(python) || !existsSync(onnx)) {
+      console.error(`Piper or the voice "${voice}" isn't set up; see the top of scripts/build-narration.mjs.`);
+      return false;
+    }
+    mkdirSync(join(root, '.tools', 'tmp'), { recursive: true });
+    const jobs = join(root, '.tools', 'tmp', 'narration-jobs.jsonl');
+    writeFileSync(jobs, missing.map(([key, text]) => JSON.stringify({ key, text })).join('\n'));
+    const run = spawnSync(python, [join(root, 'scripts', 'narration', 'synth.py'), onnx, jobs, outDir], { stdio: 'inherit' });
+    if (run.status !== 0) return false;
+  }
+  if (!sameVoice) {
+    // Every line is recorded in the new voice: swap it in.
+    for (const key of clipsIn(audioDir)) rmSync(join(audioDir, `${key}.ogg`));
+    mkdirSync(audioDir, { recursive: true });
+    for (const key of clipsIn(staging)) renameSync(join(staging, `${key}.ogg`), join(audioDir, `${key}.ogg`));
+    rmSync(staging, { recursive: true, force: true });
+  }
+  for (const key of clipsIn(audioDir)) if (!wanted.has(key)) rmSync(join(audioDir, `${key}.ogg`));
+
+  writeManifest(ctx);
+  console.log(`narration (${name}): ${readManifest(manifestFile).keys.length} clips ready`);
+  return true;
+}
+
+function writeManifest({ voice, model, audioDir, manifestFile }) {
+  const keys = [...wanted.keys()].filter((k) => existsSync(join(audioDir, `${k}.ogg`))).sort();
+  writeFileSync(manifestFile, JSON.stringify(model ? { voice, model, keys } : { voice, keys }, null, 0) + '\n');
+}
 
 // ---------------------------------------------------------------- extra lines
 
@@ -176,9 +211,11 @@ async function listVoices() {
   }
 }
 
-async function renderElevenLabs(jobs) {
+/** Renders lines with ElevenLabs into ctx.outDir. Returns false if it had to stop. */
+async function renderElevenLabs(jobs, ctx) {
+  const { model, outDir } = ctx;
   const key = apiKey();
-  const voiceId = voice.slice('elevenlabs:'.length);
+  const voiceId = ctx.voice.slice('elevenlabs:'.length);
   const tmp = join(root, '.tools', 'tmp', 'eleven');
   mkdirSync(tmp, { recursive: true });
   mkdirSync(outDir, { recursive: true });
@@ -200,7 +237,11 @@ async function renderElevenLabs(jobs) {
       if (res.ok) {
         const mp3 = join(tmp, `${k}.mp3`);
         writeFileSync(mp3, Buffer.from(await res.arrayBuffer()));
-        const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp3, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,apad=pad_dur=0.15', '-ac', '1', '-c:a', 'libopus', '-b:a', '24k', join(outDir, `${k}.ogg`)], { stdio: 'inherit' });
+        // Trim the silence ElevenLabs leaves, then start every clip with the same 0.12 s of
+        // quiet, so speakers that are just waking up (Bluetooth ones especially) don't
+        // swallow the first sound.
+        const af = 'silenceremove=start_periods=1:start_threshold=-50dB,adelay=120:all=1,apad=pad_dur=0.15';
+        const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp3, '-af', af, '-ac', '1', '-c:a', 'libopus', '-b:a', '24k', join(outDir, `${k}.ogg`)], { stdio: 'inherit' });
         rmSync(mp3);
         if (enc.status !== 0) throw new Error('ffmpeg failed');
         done += 1;
@@ -223,14 +264,12 @@ async function renderElevenLabs(jobs) {
   });
   try {
     await Promise.all(workers);
+    return true;
   } catch (e) {
     // Keep what was rendered; running the same command again continues from there.
     console.error(String(e.message ?? e));
-    if (sameVoice) {
-      const keys = [...wanted.keys()].filter((k) => existsSync(join(audioDir, `${k}.ogg`))).sort();
-      writeFileSync(manifestFile, JSON.stringify({ voice, model, keys }, null, 0) + '\n');
-    }
-    console.error(`stopped after ${done} of ${jobs.length}; the app keeps its current voice until every line is done`);
-    process.exit(1);
+    if (ctx.sameVoice) writeManifest(ctx);
+    console.error(`stopped after ${done} of ${jobs.length}; the app keeps its current ${ctx.name} voice until every line is done`);
+    return false;
   }
 }

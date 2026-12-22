@@ -171,9 +171,9 @@
   }
   .m-name {
     margin: 0;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 600;
+    font-weight: var(--display-weight);
   }
   .gallery {
     display: flex;
@@ -201,7 +201,7 @@
     justify-content: center;
     gap: 6px;
     min-height: 64px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
@@ -246,7 +246,7 @@
     gap: 12px;
     min-height: 88px;
     padding: 10px 16px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -300,7 +300,7 @@
     padding: 6px 10px 6px 6px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .say-text {
     flex: 1;

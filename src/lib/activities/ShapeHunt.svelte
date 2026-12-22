@@ -175,7 +175,7 @@
     border-radius: var(--radius-sm);
     overflow: hidden;
     cursor: pointer;
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: inset 0 0 0 var(--w-thin) var(--edge-quiet);
   }
   .scene svg {
     display: block;
@@ -238,7 +238,7 @@
   }
   .count p {
     margin: 0;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
   }
   .big {
@@ -250,7 +250,7 @@
     gap: 12px;
     min-height: 72px;
     padding: 8px 18px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-pill);
     background: var(--surface);
     color: var(--ink);

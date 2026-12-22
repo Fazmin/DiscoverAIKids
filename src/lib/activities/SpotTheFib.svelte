@@ -128,7 +128,7 @@
     align-items: center;
     gap: 8px;
     padding-bottom: 10px;
-    border-bottom: 2px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
     font-family: var(--font-heading);
     font-weight: 600;
     color: var(--ink-soft);
@@ -175,7 +175,7 @@
     gap: 12px;
     min-height: 68px;
     padding: 10px 18px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     border-top-left-radius: 6px;
     background: var(--surface-2);

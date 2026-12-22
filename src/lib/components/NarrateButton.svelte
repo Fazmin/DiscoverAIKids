@@ -27,19 +27,17 @@
     gap: 8px;
     min-height: 44px;
     padding: 0 16px;
-    border: none;
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: 999px;
-    background: var(--primary-soft);
-    color: color-mix(in srgb, var(--primary) 80%, var(--text-mix));
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: var(--fs-small);
     cursor: pointer;
     transition: background var(--dur-fast), transform var(--dur-fast);
     flex: none;
-  }
-  :global([data-theme='dark']) .narrate {
-    color: var(--ink);
   }
   .narrate:hover {
     transform: translateY(-1px);
@@ -55,7 +53,7 @@
     animation: pulse 1.2s ease-in-out infinite;
   }
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); }
-    50% { box-shadow: 0 0 0 8px transparent; }
+    0%, 100% { box-shadow: var(--shadow-sm), 0 0 0 0 color-mix(in srgb, var(--primary) 45%, transparent); }
+    50% { box-shadow: var(--shadow-sm), 0 0 0 9px transparent; }
   }
 </style>

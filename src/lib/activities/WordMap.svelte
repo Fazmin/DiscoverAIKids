@@ -217,7 +217,7 @@
     height: 24px;
     padding: 0 7px;
     border-radius: var(--radius-pill);
-    border: 1.5px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -301,7 +301,7 @@
   .near td {
     text-align: left;
     padding: 2px 6px 2px 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
   }
   .near thead th {
     font-size: 11px;
@@ -364,7 +364,7 @@
     width: 14px;
     height: 12px;
     border-radius: 6px;
-    border: 1.5px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .note {
     position: absolute;
@@ -386,7 +386,7 @@
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .say-text {
     margin: 0;

@@ -10,6 +10,7 @@
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import NarrateButton from '$lib/components/NarrateButton.svelte';
+  import Scene, { sceneFor } from '$lib/components/Scene.svelte';
   import SpeechBubble from '$lib/components/SpeechBubble.svelte';
   import Stars from '$lib/components/Stars.svelte';
   import { setAccent } from '$lib/state/appearance';
@@ -63,10 +64,9 @@
         <Button href="/home"><Icon name="back" /> Back</Button>
       </section>
     {:else}
-      <section class="hero fade-up">
-        <div class="hero-art" aria-hidden="true">
-          <span class="art-blob"><span class="emoji">{m.icon}</span></span>
-        </div>
+      <section class="hero panel-art fade-up">
+        <Scene name={sceneFor(m.id)} />
+        <div class="hero-art" aria-hidden="true"><span class="emoji sticker">{m.icon}</span></div>
         <div class="hero-text">
           <span class="eyebrow">{code}{#if tier === 2}{` · ${m.kind === 'elective' ? 'Elective' : 'Core'} · ${m.bigIdeas.map((b) => ideas[b] ?? b).join(', ')}`}{/if}</span>
           <h1>{m.title}</h1>
@@ -193,34 +193,43 @@
 {/if}
 
 <style>
+  /* The World's splash page: its scene, its landmark, and a caption box with the title. */
   .hero {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 32px;
-    margin: 8px 0 34px;
-  }
-  .art-blob {
-    display: grid;
-    place-items: center;
-    width: 170px;
-    height: 170px;
-    border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
-    background:
-      radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--c) 30%, white) 0%, transparent 55%),
-      var(--c);
-    box-shadow: 0 14px 0 color-mix(in srgb, var(--c) 62%, #1e2245), var(--shadow);
-    font-size: 84px;
-  }
-  :global([data-tier='2']) .art-blob {
-    width: 120px;
-    height: 120px;
+    gap: 34px;
+    min-height: 330px;
+    margin: 6px 0 40px;
+    padding: 30px 36px;
+    border: var(--w-bold) solid var(--edge);
     border-radius: var(--radius-lg);
-    font-size: 60px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow);
+    --ray-x: 14%;
+  }
+  .hero-art .emoji {
+    display: block;
+    padding: 0.14em 0.06em;
+    margin: -0.14em -0.06em;
+    font-size: 176px;
+    transform: rotate(-5deg);
+  }
+  :global([data-tier='2']) .hero-art .emoji {
+    font-size: 140px;
+  }
+  .hero-text {
+    justify-self: start;
+    padding: 22px 28px 24px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .hero-text > :last-child {
+    margin-bottom: 0;
   }
   .hero-text h1 {
-    margin: 4px 0 6px;
+    margin: 2px 0 6px;
   }
   .subtitle {
     color: var(--ink-soft);
@@ -234,7 +243,8 @@
     flex-direction: column;
     align-items: center;
     gap: 14px;
-    max-width: 300px;
+    max-width: 290px;
+    color: var(--ink);
   }
   .intro :global(.bubble) {
     font-size: var(--fs-small);
@@ -269,7 +279,7 @@
     top: 52px;
     left: 12%;
     right: 12%;
-    border-top: 6px dotted color-mix(in srgb, var(--c) 45%, var(--line));
+    border-top: 4px dashed var(--edge-quiet);
     z-index: -1;
   }
   .stone {
@@ -287,13 +297,14 @@
     width: 104px;
     height: 104px;
     border-radius: 50%;
-    background: var(--c);
-    color: white;
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: 40px;
+    border: var(--w-line) solid var(--edge);
+    background: color-mix(in srgb, var(--c) 78%, white);
+    color: #1b1838;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: 46px;
     text-decoration: none;
-    box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 62%, #1e2245);
+    box-shadow: 0 5px 0 var(--drop);
     transition: transform var(--dur) var(--ease-spring);
   }
   a.disc:hover {
@@ -302,7 +313,6 @@
   .status-completed .disc {
     background: var(--mint);
     color: var(--mint-ink);
-    box-shadow: 0 8px 0 color-mix(in srgb, var(--mint) 60%, black);
   }
   .status-available .disc,
   .status-started .disc {
@@ -312,12 +322,12 @@
   .quiz:not(.open) .disc {
     background: var(--surface-2);
     color: var(--ink-faint);
-    box-shadow: inset 0 0 0 3px var(--line);
+    border: var(--w-line) dashed var(--ink-faint);
+    box-shadow: none;
   }
   .quiz.open .disc {
     background: var(--sun);
-    color: #5a3e00;
-    box-shadow: 0 8px 0 var(--sun-deep);
+    color: #1b1838;
   }
   .s-title {
     font-family: var(--font-heading);
@@ -333,8 +343,8 @@
     font-size: var(--fs-tiny);
   }
   @keyframes here {
-    0%, 100% { box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 62%, #1e2245), 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); }
-    50% { box-shadow: 0 8px 0 color-mix(in srgb, var(--c) 62%, #1e2245), 0 0 0 14px transparent; }
+    0%, 100% { transform: translateY(0); }
+    45% { transform: translateY(-9px); }
   }
 
   .rows {
@@ -348,7 +358,7 @@
     align-items: center;
     gap: 14px;
     padding: 12px 20px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
   }
   .lrow:last-child {
     border-bottom: none;
@@ -398,7 +408,7 @@
     font-size: var(--fs-small);
   }
   .job-icon {
-    font-size: 54px;
+    font-size: 76px;
   }
   .grownups {
     padding: 18px 26px;

@@ -4,6 +4,7 @@
   art: hail · leopard · voice · astro-cat · mayor · flood
 -->
 <script lang="ts">
+  import Inked from '$lib/components/Inked.svelte';
   import { rng } from '$lib/sims/random';
   import type { ArtId } from '$lib/sims/provenance';
 
@@ -32,37 +33,49 @@
       <rect y="150" width="320" height="4" fill="#d9d9d9" opacity="0.6" />
       {#each falling as h}<circle cx={h.x} cy={h.y} r={h.s} fill="#f4f7fb" opacity="0.85" />{/each}
       <g transform="translate(36 96)">
-        <rect x="0" y="22" width="120" height="34" rx="10" fill="#c0392b" />
-        <path d="M18 24 L34 4 H86 L104 24 Z" fill="#a93226" />
-        <path d="M26 23 L38 8 H58 V23 Z M62 23 V8 H82 L95 23 Z" fill="#cfe3f3" />
-        <path d="M70 10 L76 18 L72 22 M76 18 L84 15" stroke="#ffffff" stroke-width="1.5" fill="none" />
-        <circle cx="26" cy="58" r="11" fill="#222" /><circle cx="96" cy="58" r="11" fill="#222" />
+        <Inked line={1.3}>
+          <rect x="0" y="22" width="120" height="34" rx="10" fill="#c0392b" />
+          <path d="M18 24 L34 4 H86 L104 24 Z" fill="#a93226" />
+          <path d="M26 23 L38 8 H58 V23 Z M62 23 V8 H82 L95 23 Z" fill="#cfe3f3" />
+          <path class="fine" d="M70 10 L76 18 L72 22 M76 18 L84 15" stroke="#ffffff" stroke-width="1.5" fill="none" />
+          <circle cx="26" cy="58" r="11" fill="#222" /><circle cx="96" cy="58" r="11" fill="#222" />
+        </Inked>
       </g>
       <g transform="translate(188 102)">
-        <rect x="0" y="18" width="104" height="30" rx="9" fill="#2e86c1" />
-        <path d="M14 20 L28 2 H74 L90 20 Z" fill="#2874a6" />
-        <path d="M22 19 L32 6 H50 V19 Z M54 19 V6 H72 L82 19 Z" fill="#d6eaf8" />
-        <circle cx="22" cy="50" r="10" fill="#222" /><circle cx="84" cy="50" r="10" fill="#222" />
+        <Inked line={1.3}>
+          <rect x="0" y="18" width="104" height="30" rx="9" fill="#2e86c1" />
+          <path d="M14 20 L28 2 H74 L90 20 Z" fill="#2874a6" />
+          <path d="M22 19 L32 6 H50 V19 Z M54 19 V6 H72 L82 19 Z" fill="#d6eaf8" />
+          <circle cx="22" cy="50" r="10" fill="#222" /><circle cx="84" cy="50" r="10" fill="#222" />
+        </Inked>
       </g>
       {#each hail as h}<circle cx={h.x} cy={h.y} r={h.s} fill="#ffffff" stroke="#c9d3df" stroke-width="1" />{/each}
     {:else if art === 'leopard'}
       <rect width="320" height="200" fill="#dfe8ef" />
       <path d="M0 120 Q90 80 170 112 T320 96 V200 H0 Z" fill="#f7fafc" />
-      <ellipse cx="60" cy="150" rx="34" ry="14" fill="#8e9aa6" />
-      <ellipse cx="270" cy="160" rx="40" ry="16" fill="#7d8995" />
+      <Inked line={1.3}>
+        <ellipse cx="60" cy="150" rx="34" ry="14" fill="#8e9aa6" />
+      </Inked>
+      <Inked line={1.3}>
+        <ellipse cx="270" cy="160" rx="40" ry="16" fill="#7d8995" />
+      </Inked>
       <path d="M210 118 C240 112 262 122 276 108" stroke="#b9b2a6" stroke-width="10" stroke-linecap="round" fill="none" filter="url(#{uid}-blur)" />
-      <ellipse cx="170" cy="120" rx="50" ry="22" fill="#cfc8bb" />
-      <circle cx="116" cy="104" r="17" fill="#d6cfc2" />
-      <path d="M104 90 l4 -9 l6 7 Z M122 88 l6 -8 l3 9 Z" fill="#cfc8bb" />
-      <circle cx="110" cy="102" r="2" fill="#3a3a3a" /><circle cx="121" cy="102" r="2" fill="#3a3a3a" />
-      <path d="M140 138 v22 M156 140 v22 M186 140 v22 M204 136 v22" stroke="#cfc8bb" stroke-width="9" stroke-linecap="round" />
+      <Inked line={1.3}>
+        <path d="M140 138 v22 M156 140 v22 M186 140 v22 M204 136 v22" stroke="#cfc8bb" stroke-width="9" style="--w: 9px" stroke-linecap="round" />
+        <ellipse cx="170" cy="120" rx="50" ry="22" fill="#cfc8bb" />
+        <circle cx="116" cy="104" r="17" fill="#d6cfc2" />
+        <path d="M104 90 l4 -9 l6 7 Z M122 88 l6 -8 l3 9 Z" fill="#cfc8bb" />
+        <circle cx="110" cy="102" r="2" fill="#3a3a3a" /><circle cx="121" cy="102" r="2" fill="#3a3a3a" />
+      </Inked>
       {#each spots as s}<circle cx={s.x} cy={s.y} r={s.s} fill="none" stroke="#5f5a52" stroke-width="1.6" />{/each}
       <rect y="178" width="320" height="22" fill="#000000" opacity="0.55" />
       <text x="10" y="193" class="cam">CAM 03 · TRAIL CAMERA</text>
       <text x="310" y="193" text-anchor="end" class="cam">05:42 · −8 °C</text>
     {:else if art === 'voice'}
       <rect width="320" height="200" fill="#e9edf5" />
-      <rect x="70" y="14" width="180" height="172" rx="18" fill="#1f2433" />
+      <Inked line={1.3}>
+        <rect x="70" y="14" width="180" height="172" rx="18" fill="#1f2433" />
+      </Inked>
       <text x="160" y="40" text-anchor="middle" class="ui-title">Unknown number</text>
       <text x="160" y="56" text-anchor="middle" class="ui-sub">Voice message · just now</text>
       <rect x="84" y="72" width="152" height="58" rx="14" fill="#2f3650" />
@@ -75,27 +88,35 @@
     {:else if art === 'astro-cat'}
       <rect width="320" height="200" fill="#0b1030" />
       {#each stars as s}<circle cx={s.x} cy={s.y} r={s.s} fill="#ffffff" opacity="0.85" />{/each}
-      <circle cx="270" cy="40" r="18" fill="#3f7fd9" /><path d="M258 34 q8 -6 14 2 q6 8 12 2" stroke="#5fbf6a" stroke-width="5" fill="none" />
-      <ellipse cx="160" cy="210" rx="220" ry="62" fill="#9a9aa6" />
+      <Inked line={1.3}>
+        <circle cx="270" cy="40" r="18" fill="#3f7fd9" /><path class="fine" d="M258 34 q8 -6 14 2 q6 8 12 2" stroke="#5fbf6a" stroke-width="5" fill="none" />
+      </Inked>
+      <Inked line={1.3}>
+        <ellipse cx="160" cy="210" rx="220" ry="62" fill="#9a9aa6" />
+      </Inked>
       <ellipse cx="70" cy="176" rx="18" ry="5" fill="#80808c" /><ellipse cx="250" cy="186" rx="24" ry="6" fill="#80808c" />
-      <rect x="132" y="104" width="56" height="56" rx="18" fill="#f2f4f8" />
-      <rect x="146" y="118" width="28" height="16" rx="4" fill="#d4dae6" />
-      <circle cx="160" cy="84" r="30" fill="#f0a24a" />
-      <path d="M136 70 l-2 -22 l18 12 Z M184 70 l2 -22 l-18 12 Z" fill="#f0a24a" />
-      <circle cx="149" cy="82" r="4.5" fill="#1d2a3a" /><circle cx="171" cy="82" r="4.5" fill="#1d2a3a" />
-      <path d="M156 93 l4 3 l4 -3" stroke="#1d2a3a" stroke-width="2" fill="none" />
+      <Inked line={1.3}>
+        <rect x="132" y="104" width="56" height="56" rx="18" fill="#f2f4f8" />
+        <rect x="146" y="118" width="28" height="16" rx="4" fill="#d4dae6" />
+        <circle cx="160" cy="84" r="30" fill="#f0a24a" />
+        <path d="M136 70 l-2 -22 l18 12 Z M184 70 l2 -22 l-18 12 Z" fill="#f0a24a" />
+        <circle cx="149" cy="82" r="4.5" fill="#1d2a3a" /><circle cx="171" cy="82" r="4.5" fill="#1d2a3a" />
+        <path class="fine" d="M156 93 l4 3 l4 -3" stroke="#1d2a3a" stroke-width="2" fill="none" />
+      </Inked>
       <circle cx="160" cy="82" r="42" fill="#bfe3ff" opacity="0.22" stroke="#ffffff" stroke-width="3" />
       <path d="M132 62 a34 34 0 0 1 22 -14" stroke="#ffffff" stroke-width="4" fill="none" opacity="0.7" />
     {:else if art === 'mayor'}
       <rect width="320" height="200" fill="url(#{uid}-studio)" />
       <rect x="20" y="24" width="90" height="60" rx="4" fill="#2b5aa8" opacity="0.6" />
       <rect x="214" y="24" width="90" height="60" rx="4" fill="#2b5aa8" opacity="0.6" />
-      <path d="M122 102 q38 -22 76 0 v60 h-76 Z" fill="#2c3e50" />
-      <path d="M152 100 l8 14 l8 -14" fill="#ecf0f1" /><path d="M158 104 h4 v24 h-4 Z" fill="#c0392b" />
-      <circle cx="160" cy="76" r="22" fill="#b07a55" />
-      <path d="M138 70 q22 -24 44 0 q-4 -20 -22 -20 q-18 0 -22 20" fill="#3b2a20" />
-      <path d="M110 128 h100 l-10 52 h-80 Z" fill="#7a5230" />
-      <path d="M160 128 v-16" stroke="#222" stroke-width="3" /><circle cx="160" cy="110" r="4" fill="#222" />
+      <Inked line={1.3}>
+        <path d="M122 102 q38 -22 76 0 v60 h-76 Z" fill="#2c3e50" />
+        <path d="M152 100 l8 14 l8 -14" fill="#ecf0f1" /><path d="M158 104 h4 v24 h-4 Z" fill="#c0392b" />
+        <circle cx="160" cy="76" r="22" fill="#b07a55" />
+        <path d="M138 70 q22 -24 44 0 q-4 -20 -22 -20 q-18 0 -22 20" fill="#3b2a20" />
+        <path d="M110 128 h100 l-10 52 h-80 Z" fill="#7a5230" />
+        <path d="M160 128 v-16" stroke="#222" stroke-width="3" style="--w: 3px" /><circle cx="160" cy="110" r="4" fill="#222" />
+      </Inked>
       <rect x="0" y="146" width="88" height="20" fill="#c0392b" />
       <text x="8" y="160" class="tv-tag">BREAKING</text>
       <rect x="0" y="166" width="320" height="22" fill="#ffffff" opacity="0.94" />
@@ -104,15 +125,21 @@
       <rect x="0" y="193" width="64" height="4" fill="#e74c3c" />
     {:else if art === 'flood'}
       <rect width="320" height="200" fill="#9fb0bf" />
-      <rect x="10" y="30" width="70" height="90" fill="#8a6f5a" /><rect x="90" y="50" width="60" height="70" fill="#a3826b" />
-      <rect x="200" y="20" width="110" height="100" fill="#7f8c8d" />
+      <Inked line={1.3}>
+        <rect x="10" y="30" width="70" height="90" fill="#8a6f5a" /><rect x="90" y="50" width="60" height="70" fill="#a3826b" />
+        <rect x="200" y="20" width="110" height="100" fill="#7f8c8d" />
+      </Inked>
       {#each [0, 1, 2] as k}<rect x={22 + k * 20} y="44" width="10" height="14" fill="#d5dde4" /><rect x={214 + k * 32} y="36" width="16" height="18" fill="#d5dde4" />{/each}
       <rect y="104" width="320" height="96" fill="#5d7f93" />
       {#each [0, 1, 2, 3, 4, 5] as k}<path d="M{k * 60 - 10} {124 + (k % 3) * 22} q15 -6 30 0 t30 0" stroke="#8fb3c7" stroke-width="2" fill="none" />{/each}
-      <rect x="160" y="70" width="5" height="56" fill="#4a4a4a" />
-      <rect x="140" y="62" width="46" height="18" rx="3" fill="#2e7d32" />
+      <Inked line={1.3}>
+        <rect x="160" y="70" width="5" height="56" fill="#4a4a4a" />
+        <rect x="140" y="62" width="46" height="18" rx="3" fill="#2e7d32" />
+      </Inked>
       <text x="163" y="75" text-anchor="middle" class="sign">MILL RD</text>
-      <path d="M220 112 q30 -18 70 0 Z" fill="#c0392b" />
+      <Inked line={1.3}>
+        <path d="M220 112 q30 -18 70 0 Z" fill="#c0392b" />
+      </Inked>
       <rect x="0" y="104" width="320" height="6" fill="#ffffff" opacity="0.2" />
     {/if}
   </g>

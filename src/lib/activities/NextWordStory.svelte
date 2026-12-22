@@ -237,9 +237,9 @@
   .sentence {
     margin: 0;
     text-align: center;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h1);
-    font-weight: 600;
+    font-weight: var(--display-weight);
     animation: fade-up var(--dur) var(--ease-out) both;
   }
   .blank {
@@ -255,9 +255,9 @@
   }
   .story-text {
     margin: 0;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h2);
-    font-weight: 500;
+    font-weight: var(--display-weight);
     line-height: 1.25;
   }
   .more {
@@ -286,7 +286,7 @@
     width: 220px;
     min-height: 140px;
     padding: 14px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -320,9 +320,9 @@
     font-size: 44px;
   }
   .w-word {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 600;
+    font-weight: var(--display-weight);
   }
   .bar {
     width: 100%;
@@ -346,7 +346,7 @@
   .ended {
     margin: 0;
     align-self: center;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
   }
   .peek-panel {
@@ -401,7 +401,7 @@
     padding: 8px 12px 8px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .say-text {
     flex: 1;

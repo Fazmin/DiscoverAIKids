@@ -2,6 +2,7 @@
 // easy-read font and motion. Everything is driven by data-* attributes on <html>.
 
 import type { Profile, ThemePref } from '$lib/api/types';
+import { setNarrationVoice } from '$lib/narration.svelte';
 
 const GUEST_THEME_KEY = 'guest-theme';
 
@@ -45,6 +46,7 @@ export function applyAppearance(profile: Profile | null) {
   const motion = profile?.settings.motion ?? 'system';
   const reduced = motion === 'reduced' || (motion === 'system' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   html.dataset.motion = reduced ? 'reduced' : 'full';
+  setNarrationVoice(profile?.settings.voice ?? 'british');
 
   void syncWindowTheme(pref);
   void syncNativeChrome(dark);
