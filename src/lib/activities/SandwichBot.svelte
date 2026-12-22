@@ -256,7 +256,7 @@
     width: 100%;
     min-height: 64px;
     padding: 6px 12px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--ink);
@@ -327,7 +327,7 @@
     place-items: center;
     min-height: 64px;
     padding: 8px 12px;
-    border: 3px dashed var(--line);
+    border: 3px dashed var(--ink-faint);
     border-radius: var(--radius-sm);
     color: var(--ink-faint);
     font-size: var(--fs-small);
@@ -350,33 +350,39 @@
     border-radius: var(--radius);
     background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
   }
+  .rail,
+  .arm-bar,
+  .table,
+  .plate,
+  .gripper circle {
+    stroke: #1b1838;
+    stroke-width: 2;
+  }
   .rail {
-    fill: var(--line);
+    fill: #c9c4e0;
   }
   .arm {
     transition: transform 420ms var(--ease-out);
   }
   .arm-bar {
-    fill: color-mix(in srgb, var(--accent) 70%, var(--ink));
+    fill: var(--accent);
     transition: height 300ms var(--ease-out);
   }
   .gripper {
     transition: transform 300ms var(--ease-out);
   }
   .gripper circle {
-    fill: color-mix(in srgb, var(--accent) 70%, var(--ink));
+    fill: var(--accent);
   }
   .gripper path {
-    stroke: color-mix(in srgb, var(--accent) 70%, var(--ink));
+    stroke: #1b1838;
     fill: none;
   }
   .table {
-    fill: color-mix(in srgb, var(--sun) 45%, var(--surface));
+    fill: #f0b266;
   }
   .plate {
-    fill: var(--surface);
-    stroke: var(--line);
-    stroke-width: 3;
+    fill: #fff;
   }
   .item {
     animation: pop-in var(--dur) var(--ease-spring) both;

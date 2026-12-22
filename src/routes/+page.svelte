@@ -7,6 +7,8 @@
   import type { ProfileSummary } from '$lib/api/types';
   import Bit from '$lib/components/Bit.svelte';
   import Button from '$lib/components/Button.svelte';
+  import Masthead from '$lib/components/Masthead.svelte';
+  import Scene from '$lib/components/Scene.svelte';
   import SpeechBubble from '$lib/components/SpeechBubble.svelte';
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
   import { setAccent } from '$lib/state/appearance';
@@ -34,18 +36,16 @@
 
 <main class="picker page">
   <header class="top">
-    <div class="brand">
-      <span class="logo"><Bit size={46} hat={null} antenna={null} /></span>
-      <span class="name">Discover <b>AI</b></span>
-    </div>
+    <Masthead width={profiles?.length ? 430 : 330} />
     <ThemeToggle />
   </header>
 
   {#if profiles === null}
     <p class="loading">Loading…</p>
   {:else if profiles.length === 0}
-    <section class="welcome fade-up">
-      <Bit size={260} mood="wave" hat={null} antenna={null} />
+    <section class="welcome panel-art fade-up">
+      <Scene name="future" />
+      <Bit size={330} mood="wave" hat={null} antenna={null} />
       <div class="welcome-text">
         <SpeechBubble>Hi! I'm Bit, a friendly robot made of code and drawings.</SpeechBubble>
         <SpeechBubble delay={500}>Let's set up your explorer profile and start learning about AI!</SpeechBubble>
@@ -65,11 +65,13 @@
             onfocus={() => (hovered = p.profile.id)}
             onblur={() => (hovered = null)}
           >
-            <span class="bit-bg" style="--c: {p.profile.avatar.color}">
-              <Bit size={120} color={p.profile.avatar.color} hat={p.profile.avatar.hat ?? null} antenna={p.profile.avatar.antenna ?? null} mood={hovered === p.profile.id ? 'wave' : 'idle'} upgraded={p.profile.tier === 2} />
+            <span class="bit-bg panel-art" style="--c: {p.profile.avatar.color}">
+              <Bit size={142} color={p.profile.avatar.color} hat={p.profile.avatar.hat ?? null} antenna={p.profile.avatar.antenna ?? null} mood={hovered === p.profile.id ? 'wave' : 'idle'} upgraded={p.profile.tier === 2} />
             </span>
-            <span class="nick">{p.profile.nickname}</span>
-            <span class="chip"><span class="emoji">{p.rankIcon}</span> {p.profile.tier === 1 ? 'Explorer' : 'Innovator'} · {p.rankName}</span>
+            <span class="id">
+              <span class="nick">{p.profile.nickname}</span>
+              <span class="rank"><span class="emoji">{p.rankIcon}</span> {p.profile.tier === 1 ? 'Explorer' : 'Innovator'} · {p.rankName}</span>
+            </span>
           </button>
         </li>
       {/each}
@@ -90,7 +92,7 @@
 
 <style>
   .picker {
-    min-height: 100vh;
+    min-height: var(--screen-h);
     display: flex;
     flex-direction: column;
   }
@@ -100,33 +102,9 @@
     justify-content: space-between;
     padding: 8px 0 12px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .logo {
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    padding-top: 6px;
-    border-radius: 50%;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-  }
-  .name {
-    font-family: var(--font-heading);
-    font-size: var(--fs-h3);
-    font-weight: 500;
-  }
-  .name b {
-    color: var(--primary);
-    font-weight: 600;
-  }
   h1 {
     text-align: center;
-    margin: 6vh 0 36px;
+    margin: 4vh 0 30px;
   }
   .profiles {
     list-style: none;
@@ -140,19 +118,20 @@
   .profiles li {
     animation: pop-in var(--dur-slow) var(--ease-spring) both;
   }
+  /* Each explorer has a comic cover of their own: Bit in a burst of their colour. */
   .profile {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    width: 230px;
-    padding: 24px 18px 22px;
-    border: none;
+    width: 244px;
+    padding: 0;
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow);
     color: inherit;
+    text-align: center;
     text-decoration: none;
+    overflow: hidden;
     cursor: pointer;
     transition:
       transform var(--dur) var(--ease-spring),
@@ -160,54 +139,77 @@
   }
   .profile:hover,
   .profile:focus-visible {
-    transform: translateY(-6px) rotate(-1deg);
+    transform: translate(-3px, -6px) rotate(-1deg);
     box-shadow: var(--shadow-lg);
   }
   .bit-bg {
     display: grid;
-    place-items: center;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--c) 22%, var(--surface)) 0%, color-mix(in srgb, var(--c) 8%, var(--surface)) 70%);
-    padding-top: 10px;
+    place-items: end center;
+    height: 204px;
+    padding-top: 16px;
+    border-radius: 0;
+  }
+  .id {
+    display: grid;
+    gap: 3px;
+    padding: 14px 12px 16px;
   }
   .nick {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 600;
+    font-weight: var(--display-weight);
+    line-height: 1.15;
+  }
+  .rank {
+    color: var(--ink-soft);
+    font-size: var(--fs-small);
+    font-weight: 700;
   }
   .add {
+    align-items: center;
     justify-content: center;
-    border: 3px dashed var(--line);
-    background: transparent;
+    gap: 14px;
+    border-style: dashed;
+    border-color: var(--ink-faint);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
     box-shadow: none;
     min-height: 100%;
   }
   .plus {
     display: grid;
     place-items: center;
-    width: 110px;
-    height: 110px;
+    width: 104px;
+    height: 104px;
+    border: var(--w-line) solid var(--edge);
     border-radius: 50%;
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-family: var(--font-heading);
-    font-size: 70px;
+    background: var(--sun);
+    color: #1b1838;
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-display);
+    font-size: 66px;
     line-height: 1;
   }
+  /* First run: a full comic cover. */
   .welcome {
     display: flex;
-    align-items: center;
+    align-items: end;
     justify-content: center;
-    gap: 40px;
-    margin-top: 8vh;
+    gap: 56px;
+    min-height: min(560px, 68vh);
+    margin-top: 18px;
+    padding: 40px 48px 26px;
+    border: var(--w-bold) solid var(--edge);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    --c: var(--sun);
+    --ray-x: 30%;
   }
   .welcome-text {
     display: flex;
     flex-direction: column;
     gap: 16px;
     max-width: 460px;
+    align-self: center;
   }
   .cta {
     margin-top: 12px;

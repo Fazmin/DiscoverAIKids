@@ -91,7 +91,7 @@
     height: 14px;
     border-radius: 9px;
     background: var(--surface);
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: inset 0 0 0 var(--w-thin) var(--edge-quiet);
     overflow: hidden;
   }
   .meter span {
@@ -126,11 +126,11 @@
     padding: 20px 14px 18px;
     border-radius: var(--radius-lg);
     background: color-mix(in srgb, var(--surface) 55%, transparent);
-    border: 2px dashed var(--line);
+    border: 2px dashed var(--ink-faint);
   }
   .badge-card.earned {
     background: var(--surface);
-    border: 2px solid transparent;
+    border: var(--w-thin) solid var(--edge-quiet);
     box-shadow: var(--shadow-sm);
     animation: pop-in var(--dur-slow) var(--ease-spring) both;
   }

@@ -7,6 +7,7 @@
   import { onMount } from 'svelte';
   import type { Answer, CheckResult, QuestionView } from '$lib/api/types';
   import Bit from '$lib/components/Bit.svelte';
+  import Burst from '$lib/components/Burst.svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import NarrateButton from '$lib/components/NarrateButton.svelte';
@@ -22,9 +23,12 @@
     onnext?: () => void;
     nextLabel?: string;
     avatarColor?: string;
+    /** Reads the question aloud when it appears, and the feedback after each answer. */
     autoRead?: boolean;
+    /** Reads only the feedback (a lesson's checkpoint, where the step already reads the question). */
+    readFeedback?: boolean;
   };
-  let { question, tier, check, onresolved, onnext, nextLabel = 'Next', avatarColor = '#5B5BD6', autoRead = false }: Props = $props();
+  let { question, tier, check, onresolved, onnext, nextLabel = 'Next', avatarColor = '#5B5BD6', autoRead = false, readFeedback = false }: Props = $props();
 
   const body = $derived(question.body);
   const letters = 'ABCDEFGH';
@@ -83,9 +87,10 @@
     try {
       const r = await check(current(), attempt);
       result = r;
-      // Explorers hear how they did and the hint or explanation, so the quiz works without reading.
+      // With read-aloud on, children hear how they did and the hint or explanation, so a
+      // question works without reading.
       const said = r.hint ?? r.explain;
-      if (autoRead) {
+      if (autoRead || readFeedback) {
         const opener = r.outcome === 'correct' ? correctLine : r.outcome === 'tryAgain' ? LINES.feedbackTryAgain : LINES.feedbackRevealed;
         say(tier === 1 ? [opener, said ?? ''] : [said ?? ''], { id: `fb-${question.id}`, tier });
       }
@@ -283,6 +288,7 @@
       {:else}
         <span class="fb-icon"><Icon name={result.outcome === 'correct' ? 'check' : 'info'} size={26} /></span>
       {/if}
+      {#if tier === 1 && result.outcome === 'correct'}<span class="yes"><Burst text="Yes!" size={116} tilt={8} /></span>{/if}
       <div class="fb-text">
         <strong>{feedbackTitle}</strong>
         <p>{result.hint ?? result.explain}</p>
@@ -310,7 +316,7 @@
     gap: 18px;
   }
   .picture {
-    font-size: 64px;
+    font-size: 92px;
     flex: none;
   }
   .prompt {
@@ -344,7 +350,7 @@
     gap: 14px;
     min-height: var(--target);
     padding: 14px 20px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
@@ -364,33 +370,64 @@
     justify-content: center;
     text-align: center;
     padding: 22px 16px;
+    box-shadow: var(--shadow-sm);
   }
+  /* Picture answers are little trading cards: the drawing on a burst of colour, its name below. */
+  .pics .option:has(.o-emoji),
+  .tf .option {
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .option:nth-child(4n + 1) { --c: var(--sun); }
+  .option:nth-child(4n + 2) { --c: var(--sky); }
+  .option:nth-child(4n + 3) { --c: var(--rose); }
+  .option:nth-child(4n + 4) { --c: var(--mint); }
   .option:hover:not(:disabled) {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--primary) 50%, var(--line));
+    transform: translate(-2px, -4px);
   }
   .option:disabled {
     cursor: default;
   }
   .option.sel {
-    border-color: var(--primary);
+    outline: 4px solid var(--primary);
+    outline-offset: 1px;
     background: var(--primary-soft);
   }
   .option.right {
-    border-color: var(--mint);
+    outline: 4px solid var(--mint);
+    outline-offset: 1px;
     background: var(--mint-soft);
   }
   .option.wrong {
-    border-color: var(--rose);
+    outline: 4px solid var(--rose);
+    outline-offset: 1px;
     background: var(--rose-soft);
     opacity: 0.75;
     animation: wiggle 0.45s ease;
   }
   .o-emoji {
-    font-size: 52px;
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    height: 128px;
+    background: repeating-conic-gradient(
+      from 5deg at 50% 60%,
+      color-mix(in srgb, var(--c) 52%, var(--surface)) 0 10deg,
+      color-mix(in srgb, var(--c) 30%, var(--surface)) 10deg 20deg
+    );
+    font-size: 84px;
+  }
+  .o-emoji + .o-text {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 13px 14px 15px;
+    line-height: 1.25;
   }
   .tier-2 .option {
-    border-width: 2px;
+    box-shadow: none;
     font-family: var(--font-body);
     font-weight: 400;
     padding: 12px 16px;
@@ -416,9 +453,10 @@
     right: 10px;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
+    border: var(--w-thin) solid #1b1838;
     background: var(--mint);
     color: var(--mint-ink);
   }
@@ -428,12 +466,11 @@
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     flex: none;
   }
   .sel .box {
     background: var(--primary);
-    border-color: var(--primary);
     color: var(--primary-ink);
   }
   .slots {
@@ -450,7 +487,7 @@
     min-height: 58px;
     padding: 6px 10px;
     border-radius: var(--radius);
-    border: 2px dashed var(--line);
+    border: 2px dashed var(--ink-faint);
   }
   .slot.filled {
     border-style: solid;
@@ -482,7 +519,7 @@
     gap: 8px;
     min-height: 48px;
     padding: 8px 16px;
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--ink);
@@ -504,7 +541,8 @@
     transform: translateY(-2px);
   }
   .chip-btn.sel {
-    border-color: var(--primary);
+    outline: 4px solid var(--primary);
+    outline-offset: 1px;
     background: var(--primary-soft);
     transform: translateY(-4px) scale(1.03);
   }
@@ -525,7 +563,7 @@
     min-height: 150px;
     border-radius: var(--radius);
     background: var(--surface-2);
-    border: 3px dashed var(--line);
+    border: 3px dashed var(--ink-faint);
     transition: border-color var(--dur-fast);
   }
   .bin.armed {
@@ -559,11 +597,14 @@
     margin-top: 4px;
   }
   .feedback {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 18px;
     padding: 16px 22px;
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
     animation: pop-in var(--dur) var(--ease-spring) both;
   }
   .feedback.correct {
@@ -573,12 +614,18 @@
   .feedback.revealed {
     background: var(--amber-soft);
   }
+  .yes {
+    position: absolute;
+    right: -26px;
+    top: -46px;
+  }
   .fb-text {
     flex: 1;
   }
   .fb-text strong {
-    font-family: var(--font-heading);
-    font-size: var(--fs-body);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: calc(var(--fs-body) * 1.1);
   }
   .fb-text p {
     margin: 2px 0 0;

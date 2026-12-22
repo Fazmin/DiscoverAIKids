@@ -184,7 +184,7 @@
     width: 158px;
     min-height: 112px;
     padding: 10px 8px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -259,7 +259,7 @@
     padding: 8px 18px 8px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     align-self: center;
     max-width: 820px;
   }

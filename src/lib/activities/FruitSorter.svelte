@@ -237,7 +237,7 @@
     align-items: center;
     gap: 14px;
     padding: 8px 14px 8px 8px;
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);

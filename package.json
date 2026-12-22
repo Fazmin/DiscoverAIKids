@@ -7,6 +7,7 @@
   "scripts": {
     "content": "node scripts/build-content.mjs",
     "narration": "node scripts/build-narration.mjs",
+    "art": "node scripts/build-art.mjs",
     "dev": "npm run content && vite dev",
     "build": "npm run content && vite build",
     "preview": "vite preview",
@@ -21,11 +22,16 @@
   "dependencies": {
     "@fontsource/andika": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/comic-neue": "^5.3.1",
     "@fontsource/fredoka": "^5.3.1",
     "@fontsource/lexend": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/londrina-solid": "^5.3.1",
     "@tauri-apps/api": "^2.13.0"
   },
   "devDependencies": {
+    "@iconify-json/fluent-emoji-flat": "^1.2.6",
     "@sveltejs/adapter-static": "^3.0.11",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",

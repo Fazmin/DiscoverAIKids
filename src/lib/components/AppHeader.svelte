@@ -24,55 +24,68 @@
   }
 
   const links = $derived([
-    { href: '/home', label: tier === 1 ? 'Map' : 'Labs', icon: tier === 1 ? 'map' : 'grid' },
-    { href: '/badges', label: tier === 1 ? 'Stickers' : 'Trophies', icon: 'trophy' },
-    { href: '/words', label: tier === 1 ? 'Words' : 'Glossary', icon: 'book' },
-    { href: '/bit', label: 'Bit', icon: 'wand' },
-    { href: '/me', label: 'Me', icon: 'settings' },
+    { href: '/home', label: tier === 1 ? 'Map' : 'Labs', icon: tier === 1 ? '🗺️' : '🧪' },
+    { href: '/badges', label: tier === 1 ? 'Stickers' : 'Trophies', icon: '🏆' },
+    { href: '/words', label: tier === 1 ? 'Words' : 'Glossary', icon: '📖' },
+    { href: '/bit', label: 'Bit', icon: '🤖' },
+    { href: '/me', label: 'Me', icon: '⚙️' },
   ] as const);
 </script>
 
 {#if profile}
-  <header class="app-header">
-    <a class="who" href="/home" title="Home">
-      <span class="avatar"><Bit size={44} color={profile.avatar.color} upgraded={tier === 2} /></span>
-      <span class="who-text">
-        <span class="name">{profile.nickname}</span>
-        {#if xp}<span class="rank"><span class="emoji">{xp.rank.icon}</span> {xp.rank.name}</span>{/if}
-      </span>
-    </a>
+  <div class="bar">
+    <header class="app-header">
+      <a class="who" href="/home" title="Home">
+        <span class="avatar"><Bit size={44} color={profile.avatar.color} upgraded={tier === 2} /></span>
+        <span class="who-text">
+          <span class="name">{profile.nickname}</span>
+          {#if xp}<span class="rank"><span class="emoji">{xp.rank.icon}</span> {xp.rank.name}</span>{/if}
+        </span>
+      </a>
 
-    {#if xp}
-      <div class="points" title={xp.nextRank ? `${xp.nextRank.minXp - xp.total} more to ${xp.nextRank.name}` : 'Top rank!'}>
-        <span class="spark"><Icon name="sparkle" size={20} /></span>
-        <span class="value">{xp.total}</span>
-        <span class="unit">{pointsName(tier)}</span>
-        <span class="meter" aria-hidden="true"><span style="width: {Math.round(progress * 100)}%"></span></span>
+      {#if xp}
+        <div class="points" title={xp.nextRank ? `${xp.nextRank.minXp - xp.total} more to ${xp.nextRank.name}` : 'Top rank!'}>
+          <span class="spark emoji" aria-hidden="true">⭐</span>
+          <span class="value">{xp.total}</span>
+          <span class="unit">{pointsName(tier)}</span>
+          <span class="meter" aria-hidden="true"><span style="width: {Math.round(progress * 100)}%"></span></span>
+        </div>
+      {/if}
+
+      <nav aria-label="Main">
+        {#each links as l}
+          <a class={{ active: page.url.pathname.startsWith(l.href) }} href={l.href} aria-current={page.url.pathname.startsWith(l.href) ? 'page' : undefined}>
+            <span class="emoji pic" aria-hidden="true">{l.icon}</span><span>{l.label}</span>
+          </a>
+        {/each}
+      </nav>
+
+      <div class="end">
+        <ThemeToggle />
+        <button class="switch" onclick={switchProfile} aria-label="Switch explorer" title="Switch explorer">
+          <Icon name="users" size={22} />
+        </button>
       </div>
-    {/if}
-
-    <nav aria-label="Main">
-      {#each links as l}
-        <a class={{ active: page.url.pathname.startsWith(l.href) }} href={l.href} aria-current={page.url.pathname.startsWith(l.href) ? 'page' : undefined}>
-          <Icon name={l.icon} size={22} /><span>{l.label}</span>
-        </a>
-      {/each}
-    </nav>
-
-    <div class="end">
-      <ThemeToggle />
-      <button class="switch" onclick={switchProfile} aria-label="Switch explorer" title="Switch explorer">
-        <Icon name="users" size={22} />
-      </button>
-    </div>
-  </header>
+    </header>
+  </div>
 {/if}
 
 <style>
+  /* One row needs a fixed part (485px of icons and gaps) plus a part that grows with the
+     text size. 60em is set to exactly that sum, so the container query below moves the tabs
+     to their own row just when they would no longer fit, at any window or text size. */
+  .bar {
+    container-type: inline-size;
+    font-size: calc((485px + 31.6 * var(--fs-small)) / 60);
+  }
+  :global([data-tier='2']) .bar {
+    font-size: calc((485px + 33.6 * var(--fs-small)) / 60);
+  }
   .app-header {
     display: flex;
+    font-size: var(--fs-body);
     align-items: center;
-    gap: 18px;
+    gap: 14px;
     padding: 14px 0 18px;
   }
   .who {
@@ -90,7 +103,7 @@
     height: 56px;
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     overflow: hidden;
     padding-top: 6px;
     flex: none;
@@ -98,17 +111,29 @@
   .who-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .name,
+  .rank {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .name {
-    font-family: var(--font-heading);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: var(--fs-body);
   }
   .rank {
     font-size: var(--fs-tiny);
     color: var(--ink-soft);
     font-weight: 600;
+  }
+  .points,
+  nav,
+  .end {
+    flex: none;
   }
   .points {
     display: grid;
@@ -118,7 +143,7 @@
     padding: 8px 16px 10px;
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .spark {
     color: var(--sun-deep);
@@ -128,8 +153,8 @@
     color: var(--sun);
   }
   .value {
-    font-family: var(--font-heading);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
     font-size: var(--fs-body);
   }
   .unit {
@@ -139,8 +164,9 @@
   }
   .meter {
     grid-column: 1 / -1;
-    height: 6px;
-    margin-top: 6px;
+    height: 10px;
+    margin-top: 5px;
+    border: 1.5px solid var(--edge-quiet);
     border-radius: 9px;
     background: var(--surface-2);
     overflow: hidden;
@@ -149,7 +175,7 @@
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, var(--sun), var(--coral));
+    background: var(--coral);
     transition: width var(--dur-slow) var(--ease-out);
   }
   nav {
@@ -159,14 +185,14 @@
     padding: 6px;
     background: var(--surface);
     border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   nav a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     min-height: 46px;
-    padding: 0 18px;
+    padding: 0 13px;
     border-radius: var(--radius-pill);
     color: var(--ink-soft);
     font-family: var(--font-heading);
@@ -175,13 +201,22 @@
     text-decoration: none;
     transition: background var(--dur-fast), color var(--dur-fast);
   }
+  .pic {
+    font-size: 1.35em;
+    transition: transform var(--dur) var(--ease-spring);
+  }
+  nav a:hover .pic,
+  nav a.active .pic {
+    transform: rotate(-8deg) scale(1.12);
+  }
   nav a:hover {
     background: var(--surface-2);
     color: var(--ink);
   }
   nav a.active {
-    background: var(--primary);
-    color: var(--primary-ink);
+    background: var(--sun);
+    color: #1b1838;
+    box-shadow: 0 0 0 var(--w-thin) var(--edge-quiet);
   }
   .end {
     display: flex;
@@ -197,7 +232,7 @@
     border-radius: 50%;
     background: var(--surface);
     color: var(--ink-soft);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     cursor: pointer;
   }
   .switch:hover {
@@ -207,17 +242,17 @@
   :global([data-tier='2']) .points,
   :global([data-tier='2']) .switch,
   :global([data-tier='2']) .avatar {
-    box-shadow: none;
-    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   :global([data-tier='2']) nav,
   :global([data-tier='2']) nav a {
     border-radius: var(--radius-sm);
   }
 
-  /* Narrower than any desktop window (an iPad held upright): the tabs get a row of their
-     own, so nothing overlaps or runs off the edge. */
-  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+  /* An iPad held upright, or very large text: the tabs get a row of their own, so nothing
+     overlaps or runs off the edge. */
+  @container (max-width: 60em) {
     .app-header {
       flex-wrap: wrap;
       row-gap: 12px;
@@ -227,7 +262,7 @@
     }
     nav {
       order: 3;
-      flex-basis: 100%;
+      flex: 1 1 100%;
       margin-left: 0;
     }
     nav a {

@@ -3,6 +3,7 @@
   Inside: each child's progress, tier switching, and device settings.
 -->
 <script lang="ts">
+  import licences from '$lib/licences.txt?raw';
   import { onMount } from 'svelte';
   import { api, errorText } from '$lib/api';
   import type { AppInfo, AppSettings, BackupSummary, ChildReport } from '$lib/api/types';
@@ -277,6 +278,11 @@
       <h2>Privacy and about</h2>
       <p>Everything stays on this computer: no accounts, no internet connection, no tracking. Profiles hold only a nickname, an age band and progress.</p>
       <p class="muted small">App {info?.appVersion} · content {info?.contentVersion} · <a href="/dev">Diagnostics</a></p>
+      <details class="credits">
+        <summary>Credits and licences</summary>
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Credits and licences">{licences}</pre>
+      </details>
     </section>
   {/if}
 </main>
@@ -389,7 +395,7 @@
   }
   dd {
     margin: 0;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
   }
   dd small,
@@ -420,7 +426,7 @@
   }
   td {
     padding: 5px 0;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--edge-soft);
   }
   .kid footer {
     display: flex;
@@ -451,6 +457,25 @@
     background: var(--primary);
     color: var(--primary-ink);
   }
+  .credits summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-soft);
+    font-size: var(--fs-small);
+    cursor: pointer;
+  }
+  .credits pre {
+    max-height: 320px;
+    margin: 4px 0 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    font-family: var(--font-body);
+    font-size: var(--fs-tiny);
+    white-space: pre-wrap;
+    overflow: auto;
+  }
   .settings,
   .about {
     padding: 22px 26px;
@@ -461,7 +486,7 @@
     align-items: center;
     gap: 24px;
     padding: 14px 0;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--edge-soft);
   }
   .row p {
     margin: 2px 0 0;
@@ -471,7 +496,7 @@
     min-height: 44px;
     padding: 0 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
   }
   .switch {
@@ -490,7 +515,7 @@
     height: 30px;
     border-radius: 50%;
     background: white;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     transition: transform var(--dur) var(--ease-spring);
   }
   .switch.on {

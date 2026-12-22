@@ -132,7 +132,7 @@
     border-radius: 16px;
     background: #fdfdff;
     color: #1e2245;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--pop-lg);
     border-top: 10px solid #5b5bd6;
   }
   .p-head {
@@ -245,6 +245,9 @@
     color: #5a5f80;
   }
   @media print {
+    :global(body) {
+      background: white !important;
+    }
     .no-print {
       display: none !important;
     }

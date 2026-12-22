@@ -47,7 +47,7 @@ def main() -> None:
             ogg_path = out_dir / f"{job['key']}.ogg"
             subprocess.run(
                 ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path),
-                 "-af", "silenceremove=start_periods=1:start_threshold=-50dB,apad=pad_dur=0.15",
+                 "-af", "silenceremove=start_periods=1:start_threshold=-50dB,adelay=120:all=1,apad=pad_dur=0.15",
                  "-ac", "1", "-c:a", "libopus", "-b:a", "20k", "-application", "voip", str(ogg_path)],
                 check=True,
             )

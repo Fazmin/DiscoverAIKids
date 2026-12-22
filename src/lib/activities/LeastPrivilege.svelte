@@ -174,7 +174,7 @@
     min-height: 44px;
     padding: 0 14px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -282,7 +282,7 @@
     min-height: 48px;
     padding: 4px 10px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;

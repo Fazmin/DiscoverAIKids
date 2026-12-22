@@ -12,6 +12,7 @@
 // The pages then run in Playwright's WebKit (the engine behind the Mac and iPad web views),
 // and every Rust command goes to the real app through the bridge (see remote.mjs). Add
 // UI_DEVICE="iPad Pro 11" (or any Playwright device name) to lay pages out at iPad size.
+// The browser has no window and makes no sound. Add UI_SHOW=1 to watch it work.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -67,9 +68,26 @@ function tauriShim() {
   };
 }
 
+/** Plays every sound at zero volume: noise from a browser with no window is a mystery. */
+function silence() {
+  const connect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (to, ...rest) {
+    if (!(to instanceof AudioDestinationNode)) return connect.call(this, to, ...rest);
+    const off = to.context.createGain();
+    off.gain.value = 0;
+    connect.call(off, to);
+    return connect.call(this, off, ...rest);
+  };
+  const play = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    this.muted = true;
+    return play.call(this);
+  };
+}
+
 async function connectWebKit() {
   const app = await remote();
-  const browser = await webkit.launch();
+  const browser = await webkit.launch({ headless: !process.env.UI_SHOW, slowMo: process.env.UI_SHOW ? 120 : 0 });
   // UI_DEVICE is a Playwright device name, or <width>x<height> for a tablet of that size
   // (e.g. 744x1133, the smallest iPad held upright).
   const size = DEVICE?.match(/^(\d+)x(\d+)$/);
@@ -85,6 +103,9 @@ async function connectWebKit() {
     return reply;
   });
   await context.addInitScript(tauriShim);
+  await context.addInitScript(silence);
+  // Straight to the first screen: the opening would only add a wait to every run.
+  await context.addInitScript(() => sessionStorage.setItem('intro-seen', '1'));
   const page = await context.newPage();
   page.setDefaultTimeout(10_000);
   const errors = [];

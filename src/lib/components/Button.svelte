@@ -1,4 +1,4 @@
-<!-- Chunky, tactile buttons for Explorers; flat, crisp ones for Innovators (same component). -->
+<!-- Inked comic buttons that press down into the page. Rounder for Explorers, sharper for Innovators. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { HTMLButtonAttributes } from 'svelte/elements';
@@ -24,26 +24,27 @@
   .btn {
     --b-bg: var(--primary);
     --b-fg: var(--primary-ink);
-    --b-edge: var(--primary-deep);
+    --b-base: color-mix(in srgb, var(--b-bg) 62%, #1b1838);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5em;
     min-height: var(--target);
     padding: 0 1.25em;
-    border: none;
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-pill);
     background: var(--b-bg);
     color: var(--b-fg);
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: var(--fs-body);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: 0.015em;
+    font-size: calc(var(--fs-body) * var(--b-scale, 1));
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    box-shadow: 0 5px 0 var(--b-edge);
+    box-shadow: 0 4px 0 var(--b-base);
     transition:
       transform var(--dur-fast) var(--ease-out),
       box-shadow var(--dur-fast) var(--ease-out),
@@ -52,11 +53,11 @@
   .btn:hover:not(:disabled) {
     filter: brightness(1.06);
     transform: translateY(-1px);
-    box-shadow: 0 6px 0 var(--b-edge);
+    box-shadow: 0 5px 0 var(--b-base);
   }
   .btn:active:not(:disabled) {
-    transform: translateY(4px);
-    box-shadow: 0 1px 0 var(--b-edge);
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--b-base);
   }
   .btn:focus-visible {
     outline: 4px solid color-mix(in srgb, var(--primary) 75%, transparent);
@@ -72,14 +73,12 @@
   .secondary {
     --b-bg: var(--surface);
     --b-fg: var(--ink);
-    --b-edge: var(--line);
-    outline: 2px solid var(--line);
-    outline-offset: -2px;
+    --b-base: var(--edge-quiet);
   }
   .ghost {
     --b-bg: transparent;
     --b-fg: var(--ink-soft);
-    --b-edge: transparent;
+    border-color: transparent;
     box-shadow: none !important;
   }
   .ghost:hover:not(:disabled) {
@@ -89,35 +88,28 @@
   .success {
     --b-bg: var(--mint);
     --b-fg: var(--mint-ink);
-    --b-edge: color-mix(in srgb, var(--mint) 65%, black);
   }
   .sun {
     --b-bg: var(--sun);
     --b-fg: #3a2a00;
-    --b-edge: var(--sun-deep);
   }
   .sm {
     min-height: calc(var(--target) * 0.72);
-    font-size: var(--fs-small);
+    font-size: calc(var(--fs-small) * var(--b-scale, 1));
     padding: 0 0.95em;
   }
   .lg {
     min-height: calc(var(--target) * 1.15);
-    font-size: calc(var(--fs-body) * 1.08);
+    font-size: calc(var(--fs-body) * 1.1 * var(--b-scale, 1));
     padding: 0 1.6em;
   }
 
+  /* The Innovators' title face is narrow, so it is set a little larger. */
   :global([data-tier='2']) .btn {
+    --b-scale: 1.16;
     border-radius: var(--radius-sm);
-    font-weight: 500;
-    box-shadow: none;
   }
-  :global([data-tier='2']) .btn:hover:not(:disabled) {
-    box-shadow: none;
-    transform: none;
-  }
-  :global([data-tier='2']) .btn:active:not(:disabled) {
-    transform: translateY(1px);
-    box-shadow: none;
+  :global([data-tier='2']) .btn.ghost {
+    --b-scale: 1.1;
   }
 </style>

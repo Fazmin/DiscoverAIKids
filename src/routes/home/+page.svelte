@@ -113,7 +113,7 @@
 
       {#if due > 0}
         <a class="boost card fade-up" href="/review">
-          <span class="boost-icon"><Icon name="bolt" size={30} /></span>
+          <span class="boost-icon emoji" aria-hidden="true">⚡</span>
           <span class="boost-text">
             <b>Memory Boost</b>
             <small>{Math.min(3, due)} quick {Math.min(3, due) === 1 ? 'question' : 'questions'} from Worlds you finished. Help the ideas stick!</small>
@@ -125,7 +125,7 @@
       <AdventureMap {map} avatarColor={profile.avatar.color} theme={profile.avatar.map ?? null} />
 
       <a class={['grad card', { ready: passedWorlds === map.modules.length }]} href="/graduation">
-        <span class="grad-flag"><Icon name="flag" size={28} /></span>
+        <span class="grad-flag emoji" aria-hidden="true">🎓</span>
         <span class="grad-text">
           <b>Explorer Graduation</b>
           <small>{passedWorlds === map.modules.length ? 'You passed every World! Open your certificate.' : `Pass every World's quiz to graduate · ${passedWorlds} of ${map.modules.length} done`}</small>
@@ -160,7 +160,7 @@
             <h2>Your first Labs are being built.</h2>
             <p class="muted">Check back soon to start experimenting.</p>
           {/if}
-          <div class="bit-tip"><Bit size={92} mood="idle" color={profile.avatar.color} upgraded /></div>
+          <div class="bit-tip"><Bit size={150} mood="idle" color={profile.avatar.color} upgraded /></div>
         </div>
         <div class="stats card">
           <div class="stat">
@@ -296,7 +296,7 @@
   }
   .boost {
     margin: 0 0 18px;
-    background: linear-gradient(100deg, color-mix(in srgb, var(--sun) 26%, var(--surface)), var(--surface) 70%);
+    background: linear-gradient(104deg, var(--sun) 0 108px, var(--surface) 108.5px);
   }
   .boost:hover,
   .grad:hover {
@@ -304,24 +304,22 @@
   }
   .boost-icon,
   .grad-flag {
-    display: grid;
-    place-items: center;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
     flex: none;
-  }
-  .boost-icon {
-    background: var(--sun);
-    color: #1e2245;
+    padding: 2px 4px;
+    font-size: 58px;
   }
   .boost-text,
   .grad-text {
     display: flex;
     flex-direction: column;
     flex: 1;
-    font-family: var(--font-heading);
-    font-size: var(--fs-body);
+    padding-left: 18px;
+    font-family: var(--font-display);
+    font-size: calc(var(--fs-body) * 1.05);
+  }
+  .boost-text b,
+  .grad-text b {
+    font-weight: var(--display-weight);
   }
   .boost-text small,
   .grad-text small {
@@ -335,29 +333,21 @@
   .grad {
     margin: 22px 0 8px;
   }
-  .grad-flag {
-    background: color-mix(in srgb, #eab308 22%, var(--surface-2));
-    color: #a16207;
-  }
-  :global([data-theme='dark']) .grad-flag {
-    color: #facc15;
-  }
-  .grad.ready .grad-flag {
-    background: #eab308;
-    color: #1e2245;
+  .grad {
+    background: linear-gradient(104deg, var(--sky) 0 108px, var(--surface) 108.5px);
   }
   .grad-meter {
     width: 220px;
-    height: 12px;
+    height: 16px;
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: 9px;
     background: var(--surface-2);
-    box-shadow: inset 0 0 0 2px var(--line);
     overflow: hidden;
   }
   .grad-meter span {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, #eab308, var(--coral));
+    background: var(--mint);
     border-radius: inherit;
   }
   .cert-stat,
@@ -377,16 +367,32 @@
     padding: 26px 28px;
     overflow: hidden;
   }
+  /* A slanted splash of the current Lab's colour behind Bit. */
+  .continue::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 250px;
+    --dot: rgb(27 24 56 / 0.2);
+    background: var(--halftone), var(--sun);
+    clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .continue > :global(*) {
+    position: relative;
+  }
+  .continue > :global(:not(.bit-tip)) {
+    max-width: calc(100% - 230px);
+  }
   .continue h2 {
     margin: 6px 0 4px;
   }
   .continue :global(.btn) {
     margin-top: 10px;
   }
-  .bit-tip {
+  .continue .bit-tip {
     position: absolute;
-    right: 24px;
-    bottom: -8px;
+    right: 26px;
+    bottom: -14px;
   }
   .stats {
     display: grid;
@@ -400,9 +406,9 @@
     gap: 6px;
   }
   .big {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 500;
+    font-weight: var(--display-weight);
   }
   .muted {
     color: var(--ink-soft);

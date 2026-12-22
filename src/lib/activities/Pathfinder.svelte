@@ -255,7 +255,7 @@
 </script>
 
 <div class="pf" data-status={view.status} data-algo={algo}>
-  <div class="left" style="width: {grid.cols * CELL + 28}px">
+  <div class="left" style="width: {grid.cols * CELL + 30}px">
     <div class="card board">
       <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
       <div
@@ -363,7 +363,7 @@
     grid-auto-rows: var(--cell);
     border-radius: 8px;
     overflow: hidden;
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     touch-action: none;
     user-select: none;
   }
@@ -463,7 +463,7 @@
     width: 14px;
     height: 14px;
     border-radius: 3px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .sw.explored {
     background: color-mix(in srgb, var(--sky) 38%, var(--surface));
@@ -495,7 +495,7 @@
     min-height: 44px;
     padding: 0 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -577,7 +577,7 @@
   .compare td {
     text-align: left;
     padding: 3px 8px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
   }
   .compare thead th {
     font-size: 11px;
@@ -596,7 +596,7 @@
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .say-text {
     margin: 0;

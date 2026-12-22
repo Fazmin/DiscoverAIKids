@@ -371,7 +371,7 @@
     gap: 8px;
     min-height: 92px;
     padding: 10px;
-    border: 3px dashed var(--line);
+    border: 3px dashed var(--ink-faint);
     border-radius: var(--radius);
     background: var(--surface);
   }
@@ -425,7 +425,7 @@
     place-items: center;
     width: 64px;
     height: 64px;
-    border: 3px dashed var(--line);
+    border: 3px dashed var(--ink-faint);
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--ink-faint);
@@ -436,7 +436,7 @@
     background: var(--primary-soft);
   }
   .slot-hint {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
   }
   .controls {
@@ -456,7 +456,7 @@
     padding: 12px 18px;
     border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     min-height: 56px;
   }
   .say-text {

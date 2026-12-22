@@ -416,7 +416,7 @@
     width: 300px;
     height: 300px;
     border-radius: 8px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .ax {
     position: absolute;
@@ -535,7 +535,7 @@
     min-height: 44px;
     padding: 0 10px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -617,7 +617,7 @@
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .say-text {
     margin: 0;

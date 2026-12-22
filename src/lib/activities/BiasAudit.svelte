@@ -375,7 +375,7 @@
     border-radius: 6px;
     background: var(--surface-2);
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .fill {
     display: block;
@@ -418,7 +418,7 @@
   .facts {
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--edge-soft);
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px 14px;
@@ -468,7 +468,7 @@
     min-height: 46px;
     padding: 0 18px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -495,7 +495,7 @@
     min-height: 52px;
     padding: 6px 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -538,7 +538,7 @@
     height: 14px;
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     transition: transform var(--dur-fast) var(--ease-out);
   }
   .on .sw {

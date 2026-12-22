@@ -130,7 +130,7 @@
   }
   textarea {
     padding: 6px 10px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     background: var(--surface-2);
     color: var(--ink);

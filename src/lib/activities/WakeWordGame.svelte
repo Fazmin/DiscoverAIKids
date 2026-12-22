@@ -201,10 +201,10 @@
     padding: 18px 26px;
     border-radius: var(--radius-lg);
     background: var(--surface);
-    box-shadow: var(--shadow);
-    font-family: var(--font-heading);
+    box-shadow: var(--pop);
+    font-family: var(--font-display);
     font-size: var(--fs-h2);
-    font-weight: 600;
+    font-weight: var(--display-weight);
   }
   .choices {
     display: grid;
@@ -217,14 +217,14 @@
     justify-content: center;
     gap: 12px;
     min-height: 96px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
     color: var(--ink);
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 600;
+    font-weight: var(--display-weight);
     cursor: pointer;
     transition:
       transform var(--dur-fast) var(--ease-spring),

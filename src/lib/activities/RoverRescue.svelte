@@ -387,24 +387,28 @@
     animation: wiggle 0.45s ease;
   }
   .wheel {
-    fill: color-mix(in srgb, var(--ink) 75%, var(--surface));
+    fill: #5d5987;
+    stroke: #1b1838;
+    stroke-width: 3;
   }
   .body {
     fill: color-mix(in srgb, var(--accent) 75%, var(--surface));
-    stroke: color-mix(in srgb, var(--accent) 60%, var(--ink));
-    stroke-width: 4;
+    stroke: #1b1838;
+    stroke-width: 3;
   }
   .panel {
-    fill: color-mix(in srgb, var(--sky) 70%, var(--ink));
+    fill: #35b9f2;
+    stroke: #1b1838;
+    stroke-width: 2.4;
   }
   .panel-line {
-    stroke: var(--surface);
+    stroke: #1b1838;
     stroke-width: 2;
   }
   .mast {
-    fill: var(--surface);
-    stroke: color-mix(in srgb, var(--ink) 70%, var(--surface));
-    stroke-width: 4;
+    fill: #fff;
+    stroke: #1b1838;
+    stroke-width: 3;
   }
   .lens {
     fill: var(--ink);
@@ -428,7 +432,7 @@
     align-items: center;
     column-gap: 6px;
     padding: 6px 8px;
-    border: 3px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     background: var(--surface);
     font-family: var(--font-heading);
@@ -472,12 +476,12 @@
     padding: 6px 10px;
     border-radius: var(--radius-sm);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .rule.fixed {
     background: transparent;
     box-shadow: none;
-    border: 2px dashed var(--line);
+    border: 2px dashed var(--ink-faint);
   }
   .if {
     flex: none;
@@ -501,7 +505,7 @@
     min-width: 80px;
     min-height: 64px;
     padding: 4px 8px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-sm);
     background: var(--surface-2);
     color: var(--ink);

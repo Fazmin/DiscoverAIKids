@@ -97,7 +97,7 @@
     height: 14px;
     border-radius: 9px;
     background: var(--surface);
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: inset 0 0 0 var(--w-thin) var(--edge-quiet);
     overflow: hidden;
   }
   .meter span {
@@ -114,7 +114,7 @@
     padding: 8px 18px 8px 8px;
     border-radius: var(--radius-lg);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
   }
   .tip p {
     margin: 0;
@@ -164,7 +164,7 @@
     padding: 14px 16px;
     border-radius: var(--radius-lg);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     border-left: 8px solid var(--c);
     animation: pop-in var(--dur) var(--ease-spring) both;
   }
@@ -175,7 +175,7 @@
   }
   .word.missing {
     background: color-mix(in srgb, var(--surface) 55%, transparent);
-    border: 2px dashed var(--line);
+    border: 2px dashed var(--ink-faint);
     box-shadow: none;
     animation: none;
   }

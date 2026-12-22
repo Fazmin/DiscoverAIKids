@@ -61,7 +61,7 @@
           {#if m.status === 'inProgress' || m.status === 'completed'}
             <circle r={m.kind === 'capstone' ? 30 : 24} class="ring" pathLength="1" stroke-dasharray="{m.status === 'completed' ? 1 : Math.max(0.12, m.lessonsDone / Math.max(1, m.lessonsTotal))} 1" />
           {/if}
-          <text class="icon" y="7">{m.icon}</text>
+          <text class="icon" y="10">{m.icon}</text>
           {#if !compact}<text class="num" y={m.kind === 'capstone' ? 48 : 42}>{label(m)}</text>{/if}
         </g>
       {/if}
@@ -84,7 +84,8 @@
     background:
       radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
       var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
+    box-shadow: var(--shadow-sm);
   }
   svg {
     width: 100%;
@@ -93,15 +94,15 @@
     overflow: visible;
   }
   .edge {
-    stroke: var(--line);
-    stroke-width: 3;
+    stroke: var(--ink-faint);
+    stroke-width: 4;
   }
   .edge.elective {
-    stroke-dasharray: 2 6;
+    stroke-dasharray: 1 8;
     stroke-linecap: round;
   }
   .edge.on {
-    stroke: color-mix(in srgb, var(--primary) 70%, var(--line));
+    stroke: var(--edge);
   }
   .node {
     cursor: pointer;
@@ -113,7 +114,7 @@
   }
   .disc {
     fill: var(--surface-2);
-    stroke: var(--line);
+    stroke: var(--ink-faint);
     stroke-width: 3;
     transition: fill var(--dur);
   }
@@ -123,12 +124,12 @@
   }
   .s-inProgress .disc,
   .s-completed .disc {
-    fill: color-mix(in srgb, var(--c) 18%, var(--surface));
-    stroke: var(--line);
+    fill: color-mix(in srgb, var(--c) 22%, var(--surface));
+    stroke: var(--edge);
   }
   .s-mastered .disc {
-    fill: var(--c);
-    stroke: color-mix(in srgb, var(--c) 60%, #1e2245);
+    fill: color-mix(in srgb, var(--c) 78%, white);
+    stroke: var(--edge);
   }
   .s-soon .disc {
     stroke-dasharray: 4 4;
@@ -146,7 +147,7 @@
   }
   .icon {
     text-anchor: middle;
-    font-size: 22px;
+    font-size: 30px;
     font-family: var(--font-emoji, sans-serif);
   }
   .s-locked .icon,
@@ -156,8 +157,9 @@
   }
   .num {
     text-anchor: middle;
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: 14px;
     fill: var(--ink-soft);
   }
   figcaption {
@@ -178,7 +180,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .k-lit {
     background: var(--primary);

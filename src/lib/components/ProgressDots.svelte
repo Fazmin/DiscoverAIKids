@@ -12,27 +12,28 @@
   .dots {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
   .dot {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--edge);
     border-radius: 99px;
-    background: var(--line);
+    background: var(--surface);
     transition: all var(--dur) var(--ease-spring);
   }
   .dot.done {
-    background: color-mix(in srgb, var(--accent) 70%, var(--surface));
-  }
-  .dot.now {
-    width: 30px;
     background: var(--accent);
   }
+  .dot.now {
+    width: 34px;
+    background: var(--sun);
+  }
   :global([data-tier='2']) .dot {
-    width: 9px;
-    height: 9px;
+    width: 12px;
+    height: 12px;
   }
   :global([data-tier='2']) .dot.now {
-    width: 24px;
+    width: 28px;
   }
 </style>

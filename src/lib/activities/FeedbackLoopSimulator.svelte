@@ -498,7 +498,7 @@
   .reset {
     min-height: 44px;
     padding: 0 14px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-pill);
     background: var(--surface);
     font-size: var(--fs-small);
@@ -528,7 +528,7 @@
     place-items: center;
     width: 22px;
     height: 22px;
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: 6px;
     font-size: 14px;
     font-weight: 800;
@@ -551,7 +551,7 @@
     padding: 6px 16px 6px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .say p {
     margin: 0;

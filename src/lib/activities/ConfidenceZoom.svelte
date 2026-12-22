@@ -103,7 +103,7 @@
   }
   .guess {
     margin: 0;
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
     text-align: center;
   }

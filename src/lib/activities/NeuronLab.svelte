@@ -364,7 +364,7 @@
     width: 112px;
     min-height: 52px;
     border-radius: var(--radius-sm);
-    border: 2px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -381,7 +381,7 @@
     padding: 2px 8px;
     border-radius: 6px;
     background: var(--surface-2);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .outbox {
     position: absolute;
@@ -435,7 +435,7 @@
     min-height: 44px;
     padding: 0 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -493,7 +493,7 @@
   .tt td {
     padding: 4px 6px;
     text-align: center;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--edge-soft);
   }
   .tt tr.ok td:last-child {
     color: var(--mint-ink);
@@ -588,7 +588,7 @@
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
   }
   .say-text {
     margin: 0;

@@ -31,7 +31,8 @@
   }
   .star.on {
     color: var(--sun);
-    filter: drop-shadow(0 2px 0 var(--sun-deep));
+    /* An ink edge, so gold stars read on any paper. */
+    filter: drop-shadow(1.2px 0 0 #1b1838) drop-shadow(-1.2px 0 0 #1b1838) drop-shadow(0 1.2px 0 #1b1838) drop-shadow(0 -1.2px 0 #1b1838);
   }
   .star.on.animate {
     animation: star-in 0.6s var(--ease-spring) both;

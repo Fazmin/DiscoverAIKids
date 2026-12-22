@@ -93,7 +93,7 @@
   <section class="stage">
     <div class="guide">
       <Bit size={220} color={color} mood={current === 'color' ? 'cheer' : 'talk'} upgraded={tier === 2} />
-      {#key current}<SpeechBubble>{bitLine}</SpeechBubble>{/key}
+      {#key current}<SpeechBubble tail="top">{bitLine}</SpeechBubble>{/key}
     </div>
 
     <div class="panel card">
@@ -200,11 +200,11 @@
     gap: 16px;
   }
   .nick {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h2);
     padding: 16px 22px;
     border-radius: var(--radius);
-    border: 3px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface-2);
     outline: none;
   }
@@ -224,7 +224,7 @@
     gap: 4px;
     padding: 22px 12px;
     border-radius: var(--radius);
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     background: var(--surface);
     cursor: pointer;
     transition:
@@ -242,9 +242,9 @@
     box-shadow: 0 0 0 4px var(--primary-soft);
   }
   .num {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h2);
-    font-weight: 600;
+    font-weight: var(--display-weight);
   }
   .yrs {
     color: var(--ink-soft);
@@ -260,9 +260,9 @@
     margin-bottom: 6px;
   }
   .t-name {
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
     font-size: var(--fs-h3);
-    font-weight: 600;
+    font-weight: var(--display-weight);
   }
   .t-desc {
     color: var(--ink-soft);

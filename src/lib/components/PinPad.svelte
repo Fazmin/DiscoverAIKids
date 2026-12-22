@@ -83,7 +83,7 @@
   .keys button {
     height: 60px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     font-family: var(--font-heading);
     font-size: 24px;

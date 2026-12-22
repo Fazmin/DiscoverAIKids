@@ -183,9 +183,11 @@
     width: 100%;
     padding: 28px 0 18px;
     border-radius: var(--radius-lg);
-    background:
-      radial-gradient(70% 60% at 50% 100%, color-mix(in srgb, var(--sea) 28%, transparent), transparent 70%),
-      color-mix(in srgb, var(--sea) 10%, var(--surface));
+    background: repeating-conic-gradient(
+      from 4deg at 50% 62%,
+      color-mix(in srgb, var(--sea) 46%, var(--surface)) 0 10deg,
+      color-mix(in srgb, var(--sea) 28%, var(--surface)) 10deg 20deg
+    );
   }
   .podium.map-sunset {
     --sea: var(--coral);
@@ -206,12 +208,10 @@
       color-mix(in srgb, #0f3d2e 18%, var(--surface));
   }
   .podium.backdrop-night {
-    background: radial-gradient(70% 60% at 50% 100%, rgb(143 140 255 / 0.35), transparent 70%), #141a3a;
+    background: repeating-conic-gradient(from 4deg at 50% 62%, #232a63 0 10deg, #1a2050 10deg 20deg);
   }
   .podium.map-night {
-    background:
-      radial-gradient(70% 60% at 50% 100%, rgb(143 140 255 / 0.35), transparent 70%),
-      #1b2150;
+    background: repeating-conic-gradient(from 4deg at 50% 62%, #2d3480 0 10deg, #222866 10deg 20deg);
   }
   .honest {
     color: var(--ink-faint);
@@ -231,7 +231,7 @@
     gap: 8px;
     min-height: 56px;
     padding: 0 20px;
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-pill);
     background: var(--surface);
     color: var(--ink);
@@ -266,7 +266,7 @@
     width: 100%;
     min-height: 128px;
     padding: 12px 10px;
-    border: 3px solid transparent;
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -300,7 +300,7 @@
   }
   .item.locked {
     background: color-mix(in srgb, var(--surface) 55%, transparent);
-    border: 2px dashed var(--line);
+    border: 2px dashed var(--ink-faint);
     box-shadow: none;
   }
   .item.locked .i-icon {

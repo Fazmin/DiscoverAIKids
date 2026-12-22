@@ -275,7 +275,7 @@
   .verdict {
     margin: 0;
     font-size: var(--fs-h3);
-    font-family: var(--font-heading);
+    font-family: var(--font-display);
   }
   .c0-text {
     color: color-mix(in srgb, var(--coral) var(--text-keep), var(--text-mix));
@@ -299,7 +299,7 @@
     min-height: 40px;
     padding: 0 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     cursor: pointer;
     display: inline-flex;

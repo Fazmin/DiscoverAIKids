@@ -19,6 +19,13 @@ pub fn set_native_appearance(window: WebviewWindow, dark: bool, background: Stri
     Ok(())
 }
 
+/// Before the page has drawn anything, the web view shows the launch screen's own colour (in
+/// light or dark, like the system), so the app opens without a white or black flash.
+#[cfg(target_os = "ios")]
+pub fn match_launch_screen(window: &WebviewWindow) -> tauri::Result<()> {
+    ios::use_launch_colour(window)
+}
+
 /// `#rrggbb` → red, green, blue in 0–1.
 #[cfg_attr(not(target_os = "ios"), allow(dead_code))]
 fn parse_hex(hex: &str) -> Option<(f64, f64, f64)> {
@@ -39,6 +46,24 @@ mod ios {
     /// `UIUserInterfaceStyle`.
     const LIGHT: isize = 1;
     const DARK: isize = 2;
+
+    pub fn use_launch_colour(window: &WebviewWindow) -> tauri::Result<()> {
+        window.with_webview(|platform| {
+            let webview = platform.inner().cast::<AnyObject>();
+            // SAFETY: the live WKWebView, on the main thread (with_webview); public UIKit calls.
+            // The colour is in Assets.xcassets, and is nil if it is ever missing.
+            unsafe {
+                let name: *mut AnyObject = msg_send![class!(NSString), stringWithUTF8String: c"LaunchBackground".as_ptr()];
+                let color: *mut AnyObject = msg_send![class!(UIColor), colorNamed: name];
+                if !color.is_null() {
+                    let scroll: *mut AnyObject = msg_send![webview, scrollView];
+                    let _: () = msg_send![webview, setOpaque: false];
+                    let _: () = msg_send![webview, setBackgroundColor: color];
+                    let _: () = msg_send![scroll, setBackgroundColor: color];
+                }
+            }
+        })
+    }
 
     pub fn apply(window: &WebviewWindow, dark: bool, rgb: Option<(f64, f64, f64)>) -> tauri::Result<()> {
         window.with_webview(move |platform| {

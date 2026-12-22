@@ -125,7 +125,7 @@
     height: 46px;
     border-radius: 50%;
     background: var(--surface);
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     font-size: 22px;
     transition: transform var(--dur) var(--ease-spring), border-color var(--dur);
   }

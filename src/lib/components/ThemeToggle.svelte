@@ -36,7 +36,7 @@
     border: none;
     border-radius: 999px;
     background: var(--surface-2);
-    box-shadow: inset 0 0 0 2px var(--line);
+    box-shadow: inset 0 0 0 var(--w-thin) var(--edge-quiet);
     cursor: pointer;
     flex: none;
   }
@@ -48,7 +48,7 @@
     border-radius: 50%;
     background: var(--sun);
     color: #6b4a00;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     transition:
       transform var(--dur) var(--ease-spring),
       background var(--dur);

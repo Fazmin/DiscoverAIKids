@@ -233,7 +233,7 @@
   }
   .thumb,
   .tcard {
-    border: 2px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     background: var(--surface);
     border-radius: 8px;
     cursor: pointer;
@@ -276,7 +276,7 @@
     padding: 8px 12px;
     border-radius: var(--radius);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     font-size: var(--fs-small);
     line-height: 1.35;
   }
@@ -367,7 +367,7 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 14px;
-    border-top: 1px solid var(--line);
+    border-top: 2px solid var(--edge-soft);
     padding-top: 8px;
   }
   .sees,
@@ -386,7 +386,7 @@
     width: 64px;
     height: 64px;
     image-rendering: pixelated;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: 4px;
   }
   .feat {
@@ -408,7 +408,7 @@
     align-items: center;
     width: 66px;
     padding: 3px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: 8px;
     color: var(--ink);
   }

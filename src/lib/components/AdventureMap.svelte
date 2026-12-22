@@ -1,5 +1,6 @@
-<!-- Tier 1 home: twelve island Worlds along a winding trail. `theme` is an
-     unlocked map theme (map-sunset · map-night · map-candy), or null for the sunny sea. -->
+<!-- Tier 1 home: twelve island Worlds along a winding trail, drawn like the map inside a
+     comic's cover. `theme` is an unlocked map theme (map-sunset · map-night · map-candy),
+     or null for the sunny sea. -->
 <script lang="ts">
   import { goto } from '$app/navigation';
   import type { ModuleCard, TierMap } from '$lib/api/types';
@@ -25,6 +26,18 @@
     const c = i % 4;
     return { x: r % 2 === 0 ? cols[c] : cols[3 - c], y: rows[r] };
   }
+
+  // Every island has its own landmark (the World's picture) and two props beside it.
+  const PROPS: Record<number, [string, string]> = {
+    1: ['🏠', '📱'], 2: ['⚙️', '🥪'], 3: ['📷', '🌈'], 4: ['🎵', '🎤'], 5: ['🌳', '🍌'], 6: ['⛅', '❓'],
+    7: ['💭', '📖'], 8: ['🖍️', '🎵'], 9: ['🪐', '🤖'], 10: ['📺', '⭐'], 11: ['🔒', '🔑'], 12: ['🚀', '🌱'],
+  };
+  // Three coastlines: the sandy shore, and the land on top of it.
+  const COASTS = [
+    { shore: 'M8 58Q4 34 34 28Q52 8 92 12Q128 2 156 22Q192 26 192 52Q196 78 160 86Q132 102 96 96Q58 104 38 88Q10 82 8 58Z', land: 'M24 52Q24 34 48 32Q64 18 96 22Q126 14 148 30Q176 34 176 52Q172 70 146 74Q122 84 96 80Q64 86 46 74Q24 70 24 52Z' },
+    { shore: 'M10 50Q12 26 48 26Q72 4 108 14Q146 6 164 28Q194 34 190 60Q190 84 152 86Q120 104 84 94Q46 102 30 82Q6 74 10 50Z', land: 'M28 48Q32 32 58 34Q78 16 108 24Q138 18 152 36Q176 40 172 58Q166 72 142 72Q116 86 86 78Q54 84 42 70Q24 62 28 48Z' },
+    { shore: 'M6 54Q8 28 46 24Q80 10 112 14Q152 8 172 32Q198 42 188 66Q180 90 142 88Q104 104 72 92Q32 98 20 78Q4 70 6 54Z', land: 'M24 52Q28 34 56 34Q84 20 112 26Q144 20 158 40Q176 48 168 62Q158 74 134 72Q104 86 76 76Q46 80 36 66Q22 62 24 52Z' },
+  ];
 
   const trail = $derived.by(() => {
     const pts = map.modules.map((_, i) => pos(i));
@@ -54,7 +67,7 @@
       const here = mapEl?.querySelector('.island.here');
       if (!here) return;
       const r = here.getBoundingClientRect();
-      if (r.bottom + 40 > window.innerHeight) {
+      if (r.bottom + 40 > document.documentElement.clientHeight) {
         const reduced = document.documentElement.dataset.motion === 'reduced';
         here.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
         window.scrollBy({ top: 60, behavior: reduced ? 'auto' : 'smooth' });
@@ -90,20 +103,34 @@
 <div class="map {theme ?? 'map-sunny'}" style="aspect-ratio: {W} / {H}" bind:this={mapEl}>
   <svg viewBox="0 0 {W} {H}" class="scenery" aria-hidden="true">
     <defs>
-      <pattern id="waves" width="140" height="70" patternUnits="userSpaceOnUse">
-        <path d="M10 22 q12 -8 24 0 t24 0" class="wave" />
-        <path d="M80 56 q12 -8 24 0 t24 0" class="wave" />
+      <pattern id="waves" width="170" height="96" patternUnits="userSpaceOnUse">
+        <path d="M14 26 q9 -11 18 0 t18 0 t18 0" class="wave" />
+        <path d="M100 74 q9 -11 18 0 t18 0" class="wave" />
       </pattern>
+      <pattern id="sea-dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <circle cx="6.5" cy="6.5" r="3" class="sea-dot" />
+      </pattern>
+      <linearGradient id="sea-fade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0.35" stop-color="#000" />
+        <stop offset="1" stop-color="#fff" />
+      </linearGradient>
+      <mask id="sea-mask"><rect width={W} height={H} fill="url(#sea-fade)" /></mask>
     </defs>
-    <rect x="0" y="0" width={W} height={H} fill="url(#waves)" class="waves" />
+    <rect width={W} height={H} fill="url(#sea-dots)" mask="url(#sea-mask)" />
+    <rect width={W} height={H} fill="url(#waves)" />
     {#if theme === 'map-night'}
-      {#each Array.from({ length: 34 }, (_, k) => k) as k}
-        <circle class="star" cx={(k * 293) % W} cy={(k * 157) % H} r={k % 3 === 0 ? 2.6 : 1.6} style="animation-delay: {(k % 7) * 0.4}s" />
+      {#each Array.from({ length: 26 }, (_, k) => k) as k}
+        <path class="star" transform="translate({(k * 293) % W} {(k * 157) % H}) scale({k % 3 === 0 ? 1 : 0.6})" d="M0 -11L3 -3L11 0L3 3L0 11L-3 3L-11 0L-3 -3Z" style="animation-delay: {(k % 7) * 0.4}s" />
       {/each}
     {/if}
     <path d={trail} class="trail-shadow" />
     <path d={trail} class="trail" />
   </svg>
+  <!-- Sea life in the gaps between islands. -->
+  <span class="sea-life emoji" style="left: 26%; top: 36%" aria-hidden="true">🐳</span>
+  <span class="sea-life emoji late" style="left: 74%; top: 65.5%" aria-hidden="true">⛵</span>
+  <span class="sea-life emoji late" style="left: 50%; top: 35%" aria-hidden="true">🐬</span>
+  <span class="sea-life emoji" style="left: 26.5%; top: 66%" aria-hidden="true">🐙</span>
 
   {#each map.modules as m, i (m.id)}
     {const p = $derived(pos(i))}
@@ -115,7 +142,24 @@
       aria-label="World {m.number}: {m.title}{m.status === 'locked' ? ' (locked)' : m.status === 'soon' ? ' (coming soon)' : ''}"
     >
       <span class="blob">
+        {const coast = $derived(COASTS[i % 3])}
+        <svg class="land" viewBox="0 0 200 118" aria-hidden="true">
+          <g transform={i % 2 ? 'translate(200 0) scale(-1 1)' : undefined}>
+            <path d={coast.shore} class="cast" />
+            <path d={coast.shore} class="foam" />
+            <path d={coast.shore} class="sand-edge" transform="translate(0 9)" />
+            <path d={coast.shore} class="sand" />
+            <path d={coast.land} class="soil" transform="translate(0 5)" />
+            <path d={coast.land} class="grass" />
+            <path d="M52 62l5 -8l5 8M132 66l5 -8l5 8M112 34l4 -7l4 7" class="tuft" />
+          </g>
+        </svg>
+        <span class="prop left emoji">{PROPS[m.number]?.[0] ?? '🌴'}</span>
+        <span class="prop right emoji">{PROPS[m.number]?.[1] ?? '🌴'}</span>
         <span class="icon emoji">{m.icon}</span>
+        {#if m.status === 'locked' || m.status === 'soon'}
+          <svg class="fog" viewBox="0 0 200 70" aria-hidden="true"><path d="M20 56Q-4 52 8 34Q14 20 34 26Q44 4 70 14Q90 -4 112 14Q138 2 150 24Q180 14 188 36Q200 54 176 58Q150 70 126 60Q100 72 74 60Q46 70 20 56Z" /></svg>
+        {/if}
         <span class="num">{m.number}</span>
         {#if m.status === 'locked'}<span class="tag lock"><Icon name="lock" size={18} /></span>{/if}
         {#if m.status === 'soon'}<span class="tag soon">Soon</span>{/if}
@@ -137,52 +181,45 @@
 
 <style>
   .map {
-    /* map theme: sea colour, two soft glows, waves */
-    --sea: var(--sky);
-    --glow-a: var(--sky);
-    --glow-b: var(--mint);
+    /* map theme: the sea, its foam and its ink */
+    --sea: #6fd0f8;
+    --sea-ink: #1f7fc0;
+    --pen: #1b1838;
     position: relative;
     width: 100%;
     container-type: inline-size;
     /* One map unit (the map is 1000 units wide): positions (in %) and island sizes (in
        --u) share one scale. cqi resolves where --u is used, inside this container. */
     --u: calc(100cqi / 1000);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
-    background:
-      radial-gradient(60% 70% at 30% 20%, color-mix(in srgb, var(--glow-a) 20%, transparent), transparent 70%),
-      radial-gradient(60% 60% at 80% 90%, color-mix(in srgb, var(--glow-b) 16%, transparent), transparent 70%),
-      color-mix(in srgb, var(--sea) 10%, var(--surface));
-    box-shadow: var(--shadow), inset 0 0 0 1px color-mix(in srgb, var(--sea) 20%, transparent);
-    overflow: visible;
+    background: var(--sea);
+    box-shadow: var(--shadow);
+    font-palette: normal;
   }
   .map.map-sunset {
-    --sea: var(--coral);
-    --glow-a: var(--sun);
-    --glow-b: var(--coral);
+    --sea: #ffb27a;
+    --sea-ink: #d9532c;
   }
   .map.map-candy {
-    --sea: #f06bc8;
-    --glow-a: #b18cff;
-    --glow-b: #ff9fd6;
+    --sea: #ffb3e1;
+    --sea-ink: #c94aa5;
   }
-  .map.map-night {
-    --sea: #5b5bd6;
-    --glow-a: #8f8cff;
-    --glow-b: #3fb8e8;
-    background:
-      radial-gradient(60% 70% at 30% 20%, rgb(143 140 255 / 0.28), transparent 70%),
-      radial-gradient(60% 60% at 80% 90%, rgb(63 184 232 / 0.18), transparent 70%),
-      #1b2150;
-  }
+  .map.map-night,
   :global([data-theme='dark']) .map {
-    background:
-      radial-gradient(60% 70% at 30% 20%, color-mix(in srgb, var(--glow-a) 12%, transparent), transparent 70%),
-      radial-gradient(60% 60% at 80% 90%, color-mix(in srgb, var(--glow-b) 10%, transparent), transparent 70%),
-      color-mix(in srgb, var(--sea) 8%, #141a3a);
+    --sea: #2b2f86;
+    --sea-ink: #7f8cf5;
+  }
+  :global([data-theme='dark']) .map.map-sunset {
+    --sea: #7a2f3f;
+    --sea-ink: #ff9a7a;
+  }
+  :global([data-theme='dark']) .map.map-candy {
+    --sea: #6b2a72;
+    --sea-ink: #f59ae0;
   }
   .star {
-    fill: #fff6c8;
-    opacity: 0.8;
+    fill: #ffe98a;
     animation: twinkle 3.2s ease-in-out infinite;
   }
   @keyframes twinkle {
@@ -195,16 +232,21 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    border-radius: inherit;
+    border-radius: calc(var(--radius-lg) - var(--w-line));
   }
   .wave {
     fill: none;
-    stroke: color-mix(in srgb, var(--sea) 38%, transparent);
-    stroke-width: 3;
+    stroke: color-mix(in srgb, var(--sea) 45%, white);
+    stroke-width: 5;
     stroke-linecap: round;
   }
+  .map-night .wave,
   :global([data-theme='dark']) .wave {
-    stroke: color-mix(in srgb, var(--sea) 16%, transparent);
+    stroke: color-mix(in srgb, var(--sea) 72%, white);
+  }
+  .sea-dot {
+    fill: var(--sea-ink);
+    opacity: 0.5;
   }
   .trail,
   .trail-shadow {
@@ -212,28 +254,38 @@
     stroke-linecap: round;
   }
   .trail-shadow {
-    stroke: color-mix(in srgb, var(--surface) 80%, transparent);
-    stroke-width: 22;
+    stroke: #fff6dd;
+    stroke-width: 17;
   }
   .trail {
-    stroke: color-mix(in srgb, var(--sun-deep) 55%, var(--surface));
-    stroke-width: 6;
-    stroke-dasharray: 2 16;
+    stroke: var(--pen);
+    stroke-width: 5.5;
+    stroke-dasharray: 14 17;
   }
-  :global([data-theme='dark']) .trail-shadow {
-    stroke: rgb(255 255 255 / 0.06);
+  .sea-life {
+    position: absolute;
+    translate: -50% -50%;
+    font-size: calc(var(--u) * 50);
+    animation: drift 5s ease-in-out infinite;
+  }
+  .late {
+    animation-delay: -2.4s;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-7px) rotate(4deg); }
   }
   .island {
     position: absolute;
     z-index: 1;
-    /* Centre the circle (not the whole island) on its point. A separate translate keeps
+    /* Centre the landmark (not the whole island) on its point. A separate translate keeps
        it centred while the pop-in animation (which sets transform) plays. */
-    translate: -50% calc(var(--u) * -56);
+    translate: -50% calc(var(--u) * -62);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: calc(var(--u) * 9);
-    width: calc(var(--u) * 210);
+    gap: calc(var(--u) * 3);
+    width: calc(var(--u) * 214);
     padding: 0;
     border: none;
     background: none;
@@ -243,126 +295,199 @@
   }
   .blob {
     position: relative;
-    display: grid;
-    place-items: center;
-    width: calc(var(--u) * 112);
-    height: calc(var(--u) * 112);
-    border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
-    background:
-      radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--c) 30%, white) 0%, transparent 55%),
-      var(--c);
-    box-shadow:
-      0 calc(var(--u) * 9) 0 color-mix(in srgb, var(--c) 62%, #1e2245),
-      0 calc(var(--u) * 16) calc(var(--u) * 28) rgb(var(--shadow-color) / 0.25);
+    display: block;
+    width: calc(var(--u) * 196);
+    height: calc(var(--u) * 134);
     transition: transform var(--dur) var(--ease-spring);
   }
   .island:hover .blob,
   .island:focus-visible .blob {
     transform: translateY(-6px) scale(1.04);
   }
+  .land {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    overflow: visible;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .cast {
+    fill: none;
+    stroke: color-mix(in srgb, var(--sea) 62%, var(--sea-ink));
+    stroke-width: 30;
+  }
+  .foam {
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: 17;
+  }
+  .sand,
+  .sand-edge {
+    fill: #ffe3a6;
+    stroke: var(--pen);
+    stroke-width: 2.8;
+  }
+  .sand-edge {
+    fill: #d99a4c;
+  }
+  .grass {
+    fill: color-mix(in srgb, var(--c) 84%, white);
+    stroke: var(--pen);
+    stroke-width: 2.4;
+  }
+  .soil {
+    fill: color-mix(in srgb, var(--c) 66%, var(--pen));
+    stroke: var(--pen);
+    stroke-width: 2.4;
+  }
+  .tuft {
+    fill: none;
+    stroke: color-mix(in srgb, var(--c) 58%, var(--pen));
+    stroke-width: 2.4;
+  }
   .icon {
-    font-size: calc(var(--u) * 50);
-    filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.2));
+    position: absolute;
+    left: 50%;
+    top: calc(var(--u) * 2);
+    translate: -50% 0;
+    font-size: calc(var(--u) * 92);
+  }
+  .prop {
+    position: absolute;
+    top: calc(var(--u) * 52);
+    font-size: calc(var(--u) * 40);
+  }
+  .prop.left {
+    left: calc(var(--u) * 12);
+    transform: rotate(-6deg);
+  }
+  .prop.right {
+    right: calc(var(--u) * 10);
+    top: calc(var(--u) * 58);
+    transform: rotate(6deg);
+  }
+  .fog {
+    position: absolute;
+    left: -3%;
+    bottom: calc(var(--u) * -8);
+    width: 106%;
+    overflow: visible;
+  }
+  .fog path {
+    fill: #fff;
+    stroke: var(--pen);
+    stroke-width: 2.8;
+    stroke-linejoin: round;
   }
   .num {
     position: absolute;
-    top: calc(var(--u) * -6);
-    left: calc(var(--u) * -6);
+    top: calc(var(--u) * 2);
+    left: calc(var(--u) * 14);
     display: grid;
     place-items: center;
-    width: calc(var(--u) * 36);
-    height: calc(var(--u) * 36);
+    width: calc(var(--u) * 38);
+    height: calc(var(--u) * 38);
+    border: 1.5px solid var(--pen);
     border-radius: 50%;
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: calc(var(--u) * 18);
-    box-shadow: var(--shadow-sm);
+    background: #fff;
+    color: var(--pen);
+    font-family: var(--font-display);
+    font-size: calc(var(--u) * 20);
+    transform: rotate(-8deg);
   }
   .tag {
     position: absolute;
-    bottom: calc(var(--u) * -8);
-    right: calc(var(--u) * -8);
+    bottom: calc(var(--u) * 6);
+    right: calc(var(--u) * 14);
     display: grid;
     place-items: center;
-    min-width: calc(var(--u) * 34);
-    height: calc(var(--u) * 34);
+    min-width: calc(var(--u) * 36);
+    height: calc(var(--u) * 36);
     padding: 0 calc(var(--u) * 9);
+    border: 1.5px solid var(--pen);
     border-radius: 999px;
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: calc(var(--u) * 14);
-    box-shadow: var(--shadow-sm);
+    font-family: var(--font-display);
+    font-size: calc(var(--u) * 15);
   }
-  .lock {
-    background: var(--surface);
-    color: var(--ink-soft);
-  }
+  .lock,
   .soon {
-    background: var(--surface);
-    color: var(--ink-soft);
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    background: #ffd93b;
+    color: var(--pen);
   }
   .done {
-    background: var(--mint);
-    color: var(--mint-ink);
+    background: #2ecc7a;
+    color: #06281a;
   }
-  /* Long names wrap into two even lines; each line gets its own snug background. */
+  /* Long names wrap into two even lines, each on its own strip of paper. */
   .title {
-    max-width: calc(var(--u) * 176);
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: max(15px, calc(var(--u) * 18.5));
-    line-height: 1.5;
+    max-width: calc(var(--u) * 196);
+    color: var(--pen);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: max(15px, calc(var(--u) * 19));
+    line-height: 1.62;
     text-align: center;
     text-wrap: balance;
   }
   .title span {
-    padding: calc(var(--u) * 2.5) calc(var(--u) * 11);
-    border-radius: calc(var(--u) * 11);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    padding: calc(var(--u) * 3) calc(var(--u) * 11);
+    border: 1.5px solid var(--pen);
+    border-radius: calc(var(--u) * 7);
+    background: #fff;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  /* Locked Worlds are muted but solid, so the trail passes neatly behind them. */
-  .status-locked .blob,
-  .status-soon .blob {
-    background:
-      radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.45) 0%, transparent 55%),
-      color-mix(in srgb, var(--c) 22%, var(--surface-2));
-    filter: grayscale(0.55);
-    box-shadow: 0 calc(var(--u) * 8) 0 rgb(var(--shadow-color) / 0.14);
+  /* Locked Worlds are faded prints of themselves, half hidden in cloud. */
+  .status-locked .grass,
+  .status-soon .grass {
+    fill: color-mix(in srgb, var(--c) 26%, #d9d5ea);
   }
-  :global([data-theme='dark']) .status-locked .blob,
-  :global([data-theme='dark']) .status-soon .blob {
-    background:
-      radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.12) 0%, transparent 55%),
-      color-mix(in srgb, var(--c) 26%, var(--surface-2));
+  .status-locked .soil,
+  .status-soon .soil {
+    fill: color-mix(in srgb, var(--c) 24%, #8f8bb5);
   }
-  .status-locked .icon,
-  .status-soon .icon {
-    opacity: 0.5;
-    filter: grayscale(1);
+  .status-locked .sand,
+  .status-soon .sand {
+    fill: #efeaf6;
+  }
+  .status-locked .sand-edge,
+  .status-soon .sand-edge {
+    fill: #a9a4cc;
+  }
+  .status-locked :is(.icon, .prop),
+  .status-soon :is(.icon, .prop) {
+    filter: grayscale(0.85) opacity(0.6);
   }
   .status-locked .title,
   .status-soon .title {
-    color: var(--ink-faint);
+    color: #524d75;
   }
-  .here .blob {
-    animation: here-glow 2.2s ease-in-out infinite;
+  .here .icon {
+    animation: here-hop 1.6s var(--ease-out) infinite;
+  }
+  .here .title span {
+    background: #ffd93b;
   }
   .bit-here {
     position: absolute;
-    top: calc(var(--u) * -60);
-    right: calc(var(--u) * 4);
+    top: calc(var(--u) * -38);
+    right: calc(var(--u) * -6);
+    z-index: 2;
     pointer-events: none;
     animation: pop-in var(--dur-slow) var(--ease-spring) 300ms both;
   }
   .mini-progress {
     width: calc(var(--u) * 90);
-    height: 8px;
+    height: 12px;
+    margin-top: calc(var(--u) * 4);
+    border: 1.5px solid var(--pen);
     border-radius: 9px;
-    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    background: #fff;
     overflow: hidden;
   }
   .mini-progress span {
@@ -372,7 +497,7 @@
     border-radius: inherit;
   }
   .stars {
-    margin-top: calc(var(--u) * -4);
+    margin-top: calc(var(--u) * 2);
   }
   .hint {
     position: absolute;
@@ -380,20 +505,22 @@
     margin-top: 10px;
     white-space: nowrap;
     padding: 10px 16px;
-    border-radius: 16px;
-    background: var(--ink);
-    color: var(--bg);
-    font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: 17px;
+    border: 1.5px solid var(--pen);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--pen);
+    box-shadow: 2px 4px 0 rgb(27 24 56 / 0.25);
+    font-family: var(--font-speech);
+    font-weight: 700;
+    font-size: 18px;
     z-index: 5;
     animation: pop-in var(--dur) var(--ease-spring) both;
   }
   .wiggle .blob {
     animation: wiggle 0.5s ease;
   }
-  @keyframes here-glow {
-    0%, 100% { box-shadow: 0 10px 0 color-mix(in srgb, var(--c) 62%, #1e2245), 0 0 0 0 color-mix(in srgb, var(--c) 50%, transparent); }
-    50% { box-shadow: 0 10px 0 color-mix(in srgb, var(--c) 62%, #1e2245), 0 0 0 16px transparent; }
+  @keyframes here-hop {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-9px); }
   }
 </style>

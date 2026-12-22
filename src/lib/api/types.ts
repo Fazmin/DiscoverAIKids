@@ -9,6 +9,7 @@ export type { BadgeAlbum } from './bindings/BadgeAlbum';
 export type { BadgeCategory } from './bindings/BadgeCategory';
 export type { BadgeMini } from './bindings/BadgeMini';
 export type { BadgeView } from './bindings/BadgeView';
+export type { BitVoice } from './bindings/BitVoice';
 export type { CheckResult } from './bindings/CheckResult';
 export type { ChildDetail } from './bindings/ChildDetail';
 export type { ChildReport } from './bindings/ChildReport';

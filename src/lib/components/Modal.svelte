@@ -33,7 +33,7 @@
     background: var(--surface);
     color: var(--ink);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--pop-lg);
     padding: 36px 40px;
     text-align: center;
     animation: pop-in var(--dur-slow) var(--ease-spring) both;

@@ -1,12 +1,28 @@
-// "Read to me". Explorer lines play recorded narration (a public-domain neural voice
-// rendered ahead of time by scripts/build-narration.mjs, see docs/NARRATION.md).
-// Anything without a recording, and all Innovator text, uses the computer's own
-// offline voices (Web Speech API).
+// "Read to me". Explorer lines play recorded narration (rendered ahead of time by
+// scripts/build-narration.mjs, see docs/NARRATION.md) in the voice the child picked:
+// British (Alice) or American (Jessica). Anything without a recording, and all Innovator
+// text, uses the computer's own offline voices (Web Speech API), in the matching accent.
 
+import type { BitVoice } from './api/types';
 import manifest from './narration-manifest.json';
+import manifestUs from './narration-manifest-us.json';
 import { cleanSpeech, speechKey } from './narration-key.js';
 
-const recorded = new Set<string>(manifest.keys);
+/** Recorded lines, and the folder their clips are in, for each voice. */
+const clips: Record<BitVoice, { keys: Set<string>; dir: string; name: string | null }> = {
+  british: { keys: new Set<string>(manifest.keys), dir: '/narration', name: manifest.voice },
+  american: { keys: new Set<string>(manifestUs.keys), dir: '/narration-us', name: manifestUs.voice },
+};
+const recorded = new Set<string>([...clips.british.keys, ...clips.american.keys]);
+let chosen: BitVoice = 'british';
+
+/**
+ * A short pause before a line starts, so its first sound isn't lost: to the screen
+ * settling, a sound effect playing at the same moment, or the speakers waking up.
+ * Lines queued after another one follow on without it.
+ */
+const LEAD_IN_MS = 300;
+let leadIn: ReturnType<typeof setTimeout> | null = null;
 
 export const narration = $state({
   speakingId: null as string | null,
@@ -80,17 +96,20 @@ let voice: SpeechSynthesisVoice | null = null;
 let audio: HTMLAudioElement | null = null;
 const hasSystemVoice = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+/** The computer's own voice in the chosen accent (British or American), if it has one. */
 function pickVoice(): SpeechSynthesisVoice | null {
   if (!hasSystemVoice) return null;
   const voices = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('en'));
   const local = voices.filter((v) => v.localService);
   const pool = local.length ? local : voices;
-  const preferred = ['Aria', 'Jenny', 'Zira', 'Libby', 'Sonia', 'Samantha'];
+  const lang = chosen === 'american' ? 'en-us' : 'en-gb';
+  const preferred = chosen === 'american' ? ['Aria', 'Jenny', 'Samantha', 'Zira', 'Ava', 'Allison'] : ['Libby', 'Sonia', 'Serena', 'Kate', 'Hazel', 'Martha'];
+  const inAccent = pool.filter((v) => v.lang.toLowerCase().replace('_', '-') === lang);
   for (const name of preferred) {
-    const v = pool.find((x) => x.name.includes(name));
+    const v = inAccent.find((x) => x.name.includes(name)) ?? pool.find((x) => x.name.includes(name));
     if (v) return v;
   }
-  return pool.find((v) => v.lang === 'en-US') ?? pool[0] ?? null;
+  return inAccent[0] ?? pool.find((v) => v.lang === 'en-US') ?? pool[0] ?? null;
 }
 
 if (hasSystemVoice) {
@@ -100,6 +119,21 @@ if (hasSystemVoice) {
   });
 }
 
+/** Called when a profile loads or changes its settings. */
+export function setNarrationVoice(next: BitVoice) {
+  if (next === chosen) return;
+  chosen = next;
+  voice = pickVoice();
+}
+
+/** The clip for a line in the chosen voice, or else the other voice's, if either exists. */
+function clipUrl(text: string): string | null {
+  const key = speechKey(text);
+  const other: BitVoice = chosen === 'british' ? 'american' : 'british';
+  for (const v of [chosen, other]) if (clips[v].keys.has(key)) return `${clips[v].dir}/${key}.ogg`;
+  return null;
+}
+
 /** Lines waiting to be read after the current one (see `say`). */
 let queue: { text: string; id: string; tier: number; caption?: boolean }[] = [];
 
@@ -107,14 +141,14 @@ function finished(id: string) {
   if (narration.speakingId !== id) return;
   const nextLine = queue.shift();
   if (nextLine) {
-    play(nextLine.text, nextLine.id, nextLine.tier, nextLine.caption);
+    play(nextLine.text, nextLine.id, nextLine.tier, nextLine.caption, false);
     return;
   }
   narration.speakingId = null;
   narration.caption = null;
 }
 
-function systemSpeak(text: string, id: string, tier: number) {
+function systemSpeak(text: string, id: string, tier: number, pause = 0) {
   if (!hasSystemVoice) return finished(id);
   const u = new SpeechSynthesisUtterance(text);
   if (voice) u.voice = voice;
@@ -122,8 +156,13 @@ function systemSpeak(text: string, id: string, tier: number) {
   u.pitch = 1.05;
   u.onend = u.onerror = () => finished(id);
   narration.speakingId = id;
-  speechSynthesis.speak(u);
-  followLevel(false);
+  const start = () => {
+    leadIn = null;
+    speechSynthesis.speak(u);
+    followLevel(false);
+  };
+  if (pause) leadIn = setTimeout(start, pause);
+  else start();
 }
 
 /** True when this line has a recorded clip (Explorers only). */
@@ -131,7 +170,8 @@ export function isRecorded(text: string, tier = 1): boolean {
   return tier === 1 && recorded.has(speechKey(text));
 }
 
-function play(text: string, id: string, tier: number, caption = false) {
+/** `fresh` is false for a line that follows on from another, which needs no lead-in. */
+function play(text: string, id: string, tier: number, caption = false, fresh = true) {
   narration.caption = caption ? text : null;
   if (import.meta.env.DEV) {
     // Lets the UI tour collect every line the app reads, and report any not yet recorded.
@@ -139,8 +179,11 @@ function play(text: string, id: string, tier: number, caption = false) {
     (w.__narrationLog ??= new Set()).add(text);
     if (tier === 1 && !isRecorded(text, tier)) (w.__narrationMisses ??= []).push(text);
   }
-  if (!isRecorded(text, tier)) return systemSpeak(text, id, tier);
-  const clip = new Audio(`/narration/${speechKey(text)}.ogg`);
+  const pause = fresh ? LEAD_IN_MS : 0;
+  const url = tier === 1 ? clipUrl(text) : null;
+  if (!url) return systemSpeak(text, id, tier, pause);
+  const clip = new Audio(url);
+  clip.preload = 'auto';
   audio = clip;
   narration.speakingId = id;
   const done = () => {
@@ -154,14 +197,21 @@ function play(text: string, id: string, tier: number, caption = false) {
     audio = null;
     systemSpeak(text, id, tier);
   };
-  followLevel(track(clip));
-  clip.play().catch(() => {
-    // Playback can be refused (e.g. no audio device): fall back quietly.
-    if (audio === clip) {
-      audio = null;
-      systemSpeak(text, id, tier);
-    }
-  });
+  const start = () => {
+    leadIn = null;
+    if (audio !== clip) return;
+    followLevel(track(clip));
+    clip.play().catch(() => {
+      // Playback can be refused (e.g. no audio device): fall back quietly.
+      if (audio === clip) {
+        audio = null;
+        systemSpeak(text, id, tier);
+      }
+    });
+  };
+  // The clip loads during the pause, so it starts the moment the pause ends.
+  if (pause) leadIn = setTimeout(start, pause);
+  else start();
 }
 
 /** Speaks `text` now (stopping anything else); `id` marks which block is being read so it can highlight. */
@@ -193,6 +243,10 @@ export function say(
 
 export function stopSpeaking() {
   queue = [];
+  if (leadIn) {
+    clearTimeout(leadIn);
+    leadIn = null;
+  }
   if (audio) {
     audio.pause();
     audio = null;
@@ -208,5 +262,6 @@ export function toggleSpeak(text: string, id: string, tier = 1) {
 }
 
 export function voiceName(): string {
-  return `${manifest.voice ?? 'none'} (recorded, ${recorded.size} lines) · system: ${voice?.name ?? 'none'}`;
+  const c = clips[chosen];
+  return `${chosen}: ${c.name ?? 'not recorded'} (${c.keys.size} lines) · system: ${voice?.name ?? 'none'}`;
 }

@@ -285,7 +285,7 @@
     font-weight: 600;
     color: var(--ink-soft);
     padding: 2px 6px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
   }
   .beliefs td {
     padding: 1px 6px;
@@ -366,7 +366,7 @@
     gap: 6px;
     padding: 0 8px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     cursor: pointer;
     font-size: var(--fs-small);

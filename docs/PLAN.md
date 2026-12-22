@@ -229,6 +229,8 @@ Rewards **recognise** learning; they never bribe it. Each element supports compe
 ## 8. Visual and interaction design
 
 ### 8.1 Direction
+> **Updated December 2026:** the app now has a comic-book look: a Sunday comic for Explorers and a graphic novel for Innovators. [ART.md](ART.md) and `src/lib/design/tokens.css` describe the current artwork, colours and fonts. The notes below are the starting point.
+
 - **Explorers: "Storybook Adventure".** A soft, rounded illustrated world. Every World is an island with its own colour. Big friendly shapes, a lot of white space, Bit on every screen.
 - **Innovators: "Mission Control".** The same colour family, but cleaner: thin rules, cards, data visuals and monospace accents for numbers. Bit 2.0 appears in a small tip bubble.
 - **Shared:** one design system with two skins, switched with `data-tier="1|2"`. Light and dark themes are switched with `data-theme`.
@@ -237,7 +239,7 @@ Rewards **recognise** learning; they never bribe it. Each element supports compe
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#FFF8EE` warm cream | `#0F1226` night navy (not pure black) | App background |
+| `--bg` | `#FFF8EE` warm cream (now paper white, `#F8F9FD`) | `#0F1226` night navy (now ocean navy, `#0A1C38`) | App background |
 | `--surface` | `#FFFFFF` | `#1A1F3D` | Cards |
 | `--ink` | `#1E2245` | `#F3F1FF` | Text |
 | `--ink-soft` | `#5A5F80` | `#B9B7D9` | Secondary text |

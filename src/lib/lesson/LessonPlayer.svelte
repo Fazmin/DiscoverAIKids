@@ -12,6 +12,7 @@
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import ProgressDots from '$lib/components/ProgressDots.svelte';
+  import { sceneFor } from '$lib/components/Scene.svelte';
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
   import { narration, speak, stopSpeaking } from '$lib/narration.svelte';
   import QuestionCard from '$lib/quiz/QuestionCard.svelte';
@@ -166,7 +167,7 @@
     {#key index}
       <div class="step" in:fly={{ x: 70 * direction, duration: 380, easing: cubicOut }}>
         {#if step.type === 'story'}
-          <StoryStep {step} {tier} {avatarColor} stepId="step-{index}" />
+          <StoryStep {step} {tier} {avatarColor} scene={sceneFor(view.lesson.moduleId)} stepId="step-{index}" />
         {:else if step.type === 'concept'}
           <ConceptStep {step} {tier} color={view.moduleColor} stepId="step-{index}" />
         {:else if step.type === 'activity'}
@@ -178,13 +179,13 @@
           {#if q}
             <div class="checkpoint card">
               <span class="eyebrow">{tier === 1 ? 'Quick check' : 'Checkpoint'}</span>
-              <QuestionCard question={q} {tier} {avatarColor} check={(a, n) => checkpoint(q.id, a, n)} onresolved={() => (done[i] = true)} />
+              <QuestionCard question={q} {tier} {avatarColor} readFeedback={narrate} check={(a, n) => checkpoint(q.id, a, n)} onresolved={() => (done[i] = true)} />
             </div>
           {/if}
         {:else if step.type === 'didYouKnow'}
           <DidYouKnowStep {step} {tier} stepId="step-{index}" onopen={() => opened(step.id)} />
         {:else if step.type === 'reflect'}
-          <ReflectStep {step} {tier} lessonId={view.lesson.id} {avatarColor} stepId="step-{index}" />
+          <ReflectStep {step} {tier} lessonId={view.lesson.id} {avatarColor} stepId="step-{index}" scene={sceneFor(view.lesson.moduleId)} />
         {:else if step.type === 'celebrate'}
           <CelebrateStep {step} {view} {rewards} {avatarColor} />
         {/if}
@@ -205,7 +206,7 @@
 
 <style>
   .lesson {
-    min-height: 100vh;
+    min-height: var(--screen-h);
     display: flex;
     flex-direction: column;
   }
@@ -222,9 +223,9 @@
     margin-right: auto;
   }
   .title {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    font-size: calc(var(--fs-body) * 1.05);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: calc(var(--fs-body) * 1.12);
   }
   .tools {
     display: flex;
@@ -240,7 +241,7 @@
     border-radius: 50%;
     background: var(--surface);
     color: var(--ink-soft);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     cursor: pointer;
     text-decoration: none;
     flex: none;
@@ -249,8 +250,8 @@
     color: var(--ink);
   }
   .icon-btn.on {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--sun);
+    color: #1b1838;
   }
   .stage {
     flex: 1;
@@ -286,8 +287,6 @@
   }
   .tier-2 .icon-btn {
     border-radius: var(--radius-sm);
-    box-shadow: none;
-    border: 1px solid var(--line);
   }
 
   /* iPad held upright: more of the width for the activity. */

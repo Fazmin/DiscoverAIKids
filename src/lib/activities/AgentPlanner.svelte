@@ -389,7 +389,7 @@
     min-height: 56px;
     padding: 6px 12px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -433,7 +433,7 @@
     height: 14px;
     border-radius: 50%;
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     transition: transform var(--dur-fast) var(--ease-out);
   }
   .on .sw {
@@ -452,7 +452,7 @@
     min-height: 44px;
     padding: 0 16px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     color: var(--ink);
     font: inherit;
@@ -484,7 +484,7 @@
     align-items: center;
     gap: 6px;
     min-height: 40px;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 2px solid var(--edge-soft);
     animation: fade-up var(--dur) var(--ease-out) both;
   }
   .step:last-child {

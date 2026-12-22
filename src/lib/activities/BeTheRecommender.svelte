@@ -263,7 +263,7 @@
     flex-direction: column;
     gap: 8px;
     padding: 12px 14px;
-    border: 3px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -365,7 +365,7 @@
     width: 150px;
     min-height: 116px;
     padding: 10px 8px;
-    border: 3px solid var(--line);
+    border: var(--w-line) solid var(--edge);
     border-radius: var(--radius);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
@@ -425,7 +425,7 @@
     padding: 6px 14px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     flex-wrap: wrap;
   }
   .w-label {
@@ -452,7 +452,7 @@
     flex-direction: column;
     gap: 10px;
     padding: 14px 18px 18px;
-    border: 3px dashed var(--line);
+    border: 3px dashed var(--ink-faint);
     border-radius: var(--radius-lg);
     background: var(--surface-2);
     transition:
@@ -528,7 +528,7 @@
     padding: 8px 18px 8px 8px;
     border-radius: var(--radius-pill);
     background: var(--surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--pop-sm);
     align-self: center;
     max-width: 820px;
   }

@@ -18,55 +18,82 @@ html {
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* The comic title fonts come in one weight: never fake a bolder one. */
+  font-synthesis-weight: none;
   transition: background-color var(--dur) ease, color var(--dur) ease;
 }
 
 body {
-  min-height: 100vh;
+  min-height: var(--screen-h);
   overflow-x: hidden;
 }
 
-/* Soft colour washes behind everything (Explorers) or a faint dot grid (Innovators). */
-body::before {
+[data-theme='dark'] {
+  font-palette: --comic-night;
+}
+
+/* The page is printed paper: halftone dots fading in from two corners, in the module's
+   colour. Innovators get a slanted band of ink across the top instead. */
+body::before,
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(42vmax 42vmax at 4% -6%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(38vmax 38vmax at 104% 106%, color-mix(in srgb, var(--coral) 12%, transparent), transparent 70%),
-    radial-gradient(30vmax 30vmax at 96% 4%, color-mix(in srgb, var(--sun) 12%, transparent), transparent 70%);
-  transition: background var(--dur-slow) ease;
+}
+body::before {
+  --dot: color-mix(in srgb, var(--accent) 34%, transparent);
+  background: var(--halftone);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  -webkit-mask-image: linear-gradient(135deg, #000, transparent 34%);
+  mask-image: linear-gradient(135deg, #000, transparent 34%);
+}
+body::after {
+  --dot: color-mix(in srgb, var(--coral) 38%, transparent);
+  background: var(--halftone);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  -webkit-mask-image: linear-gradient(315deg, #000, transparent 32%);
+  mask-image: linear-gradient(315deg, #000, transparent 32%);
+}
+[data-tier='2'] body::before {
+  --dot: color-mix(in srgb, var(--accent) 40%, transparent);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+[data-tier='2'] body::after {
+  background: linear-gradient(104deg, transparent 72%, color-mix(in srgb, var(--accent) 13%, transparent) 72.1%);
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
-[data-tier='2'] body::before {
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.4px) 0 0 / 22px 22px,
-    radial-gradient(50vmax 40vmax at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
+/* Printed pages are plain white paper: no dots, and the pictures in their daylight inks. */
+@media print {
+  body::before,
+  body::after {
+    display: none;
+  }
+  [data-theme='dark'] {
+    font-palette: normal;
+  }
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  line-height: 1.12;
+  letter-spacing: var(--display-spacing);
   margin: 0 0 0.4em;
 }
 
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
-
-[data-tier='2'] h1,
-[data-tier='2'] h2,
-[data-tier='2'] h3 {
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
 
 p {
   margin: 0 0 0.8em;
@@ -136,13 +163,49 @@ a {
 
 .card {
   background: var(--surface);
+  border: var(--w-thin) solid var(--edge-quiet);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
 
-[data-tier='2'] .card {
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--line);
+/* A coloured comic panel: rays of the module's colour behind a picture, halftone in one
+   corner. Set --c for the colour. Children sit above the dots. */
+.panel-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: repeating-conic-gradient(
+    from var(--ray-turn, 5deg) at var(--ray-x, 50%) var(--ray-y, 55%),
+    var(--ray-a) 0 10deg,
+    var(--ray-b) 10deg 20deg
+  );
+  --ray-a: color-mix(in srgb, var(--c, var(--accent)) 46%, white);
+  --ray-b: color-mix(in srgb, var(--c, var(--accent)) 30%, white);
+  color: #1b1838;
+  font-palette: normal;
+}
+[data-theme='dark'] .panel-art {
+  --ray-a: color-mix(in srgb, var(--c, var(--accent)) 62%, #1b1838);
+  --ray-b: color-mix(in srgb, var(--c, var(--accent)) 46%, #1b1838);
+}
+[data-tier='2'] .panel-art {
+  background: linear-gradient(112deg, var(--ray-a) 0 48%, var(--ray-b) 48.1%);
+}
+.panel-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  --dot: rgb(27 24 56 / 0.2);
+  background: var(--halftone);
+  -webkit-mask-image: linear-gradient(315deg, #000, transparent 58%);
+  mask-image: linear-gradient(315deg, #000, transparent 58%);
+}
+
+/* A big picture sticks to the panel like a cut-out. */
+.sticker {
+  filter: drop-shadow(4px 5px 0 rgb(27 24 56 / 0.2));
 }
 
 .chip {
@@ -166,12 +229,6 @@ a {
   letter-spacing: 0.02em;
 }
 
-[data-tier='2'] .eyebrow {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: var(--fs-tiny);
-}
 
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.85) translateY(8px); }

@@ -283,7 +283,7 @@
     min-width: 44px;
     min-height: 44px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     cursor: pointer;
     font-family: var(--font-emoji);
@@ -367,7 +367,7 @@
     padding: 8px 12px;
     border-radius: var(--radius);
     background: var(--surface);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     font-size: var(--fs-small);
     line-height: 1.35;
   }

@@ -318,7 +318,7 @@
   }
   .who {
     min-height: 44px;
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: var(--radius-sm);
     background: var(--surface);
     font-weight: 600;
@@ -333,7 +333,7 @@
     color: var(--primary-ink);
   }
   .cell {
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     border-radius: 8px;
     background: var(--surface-2);
     cursor: pointer;
@@ -479,7 +479,7 @@
     min-width: 46px;
     min-height: 44px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     background: var(--surface);
     cursor: pointer;
     font-family: var(--font-mono);
@@ -588,7 +588,7 @@
     flex-direction: column;
     padding: 6px 10px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
+    border: var(--w-thin) solid var(--edge-quiet);
     font-size: var(--fs-tiny);
   }
   .saved .lab {
