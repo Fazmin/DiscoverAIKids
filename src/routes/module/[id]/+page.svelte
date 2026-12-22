@@ -424,4 +424,16 @@
   .big {
     font-size: 80px;
   }
+
+  /* iPad held upright: Bit and the World's welcome sit under the title, not beside it. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .hero {
+      grid-template-columns: auto 1fr;
+    }
+    .intro {
+      grid-column: 1 / -1;
+      justify-self: center;
+      max-width: 460px;
+    }
+  }
 </style>

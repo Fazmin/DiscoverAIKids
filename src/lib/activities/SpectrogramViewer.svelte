@@ -324,4 +324,14 @@
   .prog {
     white-space: nowrap;
   }
+
+  /* iPad held upright: the sounds above the plot. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .sv {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sv > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

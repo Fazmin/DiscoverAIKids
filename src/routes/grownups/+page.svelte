@@ -231,7 +231,7 @@
         <h2>This computer</h2>
         <div class="row">
           <div><b>Break reminder</b><p class="muted small">A gentle "time for a stretch" after this many active minutes. It never locks anyone out.</p></div>
-          <select value={settings.breakMinutes} onchange={(e) => saveSettings({ breakMinutes: Number((e.target as HTMLSelectElement).value) })}>
+          <select aria-label="Break reminder" value={settings.breakMinutes} onchange={(e) => saveSettings({ breakMinutes: Number((e.target as HTMLSelectElement).value) })}>
             {#each breakOptions as m}<option value={m}>{m === 0 ? 'Off' : `${m} minutes`}</option>{/each}
           </select>
         </div>
@@ -424,6 +424,8 @@
   }
   .kid footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     justify-content: space-between;
     align-items: center;
     margin-top: auto;

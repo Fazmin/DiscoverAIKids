@@ -632,4 +632,11 @@
     font-size: var(--fs-small);
     line-height: 1.4;
   }
+
+  /* iPad held upright: the goal above the checks. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .agent {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

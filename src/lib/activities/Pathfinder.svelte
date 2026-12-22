@@ -603,4 +603,14 @@
     font-size: var(--fs-small);
     animation: fade-up var(--dur) var(--ease-out) both;
   }
+
+  /* iPad held upright: the maze above the controls. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .pf {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pf > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

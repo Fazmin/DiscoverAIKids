@@ -607,4 +607,14 @@
     font-size: var(--fs-small);
     line-height: 1.4;
   }
+
+  /* iPad held upright: the ratings above the controls. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .rec2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rec2 > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

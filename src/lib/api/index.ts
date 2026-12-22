@@ -100,6 +100,10 @@ export const api = {
   /** Opens the system's open dialog and says what's in the backup; nothing changes yet. */
   chooseBackup: () => invoke<BackupSummary | null>('choose_backup'),
   restoreBackup: () => invoke<BackupSummary>('restore_backup'),
+  /** Opens the system's print panel; false means the page should call window.print() itself. */
+  printPage: (anchor: { x: number; y: number; width: number; height: number } | null) => invoke<boolean>('print_page', { anchor }),
+  /** iPad: matches the status-bar strip and its text to the app's look. Does nothing elsewhere. */
+  setNativeAppearance: (dark: boolean, background: string) => invoke<null>('set_native_appearance', { dark, background }),
 };
 
 /** Error messages from Rust arrive as plain strings. */

@@ -208,6 +208,7 @@
 
 <style>
   .lost {
+    --cell: 50px;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 16px;
@@ -230,7 +231,7 @@
   .cols {
     grid-column: 2;
     display: grid;
-    grid-template-columns: repeat(var(--cols), 50px);
+    grid-template-columns: repeat(var(--cols), var(--cell));
     font-size: 11px;
     color: var(--ink-faint);
     text-align: center;
@@ -238,7 +239,7 @@
   .rows {
     grid-row: 2;
     display: grid;
-    grid-auto-rows: 50px;
+    grid-auto-rows: var(--cell);
     font-size: 11px;
     color: var(--ink-faint);
     align-items: center;
@@ -247,8 +248,8 @@
     grid-row: 2;
     grid-column: 2;
     display: grid;
-    grid-template-columns: repeat(var(--cols), 50px);
-    grid-auto-rows: 50px;
+    grid-template-columns: repeat(var(--cols), var(--cell));
+    grid-auto-rows: var(--cell);
     border-radius: var(--radius-sm);
     overflow: hidden;
     border: 1px solid var(--line);
@@ -450,5 +451,23 @@
     margin: 0;
     font-size: var(--fs-small);
     line-height: 1.4;
+  }
+
+  /* iPad held upright: the map above the controls. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .lost {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lost > :first-child {
+      justify-self: center;
+    }
+  }
+
+  /* A 1024 px window or a large iPad held upright: slightly smaller squares, so the
+     controls beside the map still fit. */
+  @media (max-width: 1100px) {
+    .lost {
+      --cell: 46px;
+    }
   }
 </style>

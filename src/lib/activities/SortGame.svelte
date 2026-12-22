@@ -133,7 +133,7 @@
     {/if}
   </div>
 
-  <div class="bins" style="--n: {bins.length}">
+  <div class="bins" style="--n: {bins.length}" data-bins={bins.length}>
     {#each bins as b, bi}
       <button class={['bin', { armed: selected !== null, hover: hoverBin === bi }]} data-bin={bi} onclick={() => clickBin(bi)} aria-label="Put in {b.text}">
         <span class="bin-head" data-bin={bi}>
@@ -320,5 +320,12 @@
   .tier-2 .say-text {
     font-family: var(--font-body);
     font-weight: 400;
+  }
+
+  /* iPad held upright: four baskets in two rows of two, so the cards in them stay readable. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .bins[data-bins='4'] {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
 </style>

@@ -239,4 +239,14 @@
   :global([data-tier='2']) .seg button {
     border-radius: var(--radius-sm);
   }
+
+  /* iPad held upright: Bit's card above the settings, not beside them. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .colors {
+      max-width: 420px;
+    }
+  }
 </style>

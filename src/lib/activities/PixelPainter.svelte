@@ -296,4 +296,23 @@
     font-family: var(--font-body);
     font-weight: 400;
   }
+
+  /* iPad held upright: the grid and its numbers side by side, the paints below. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .painter {
+      grid-template-columns: auto auto;
+      justify-content: center;
+    }
+    .side {
+      grid-column: 1 / -1;
+    }
+    /* Squares are found with elementFromPoint, so their size can change freely. */
+    .canvas {
+      grid-template-columns: repeat(8, 48px);
+      grid-auto-rows: 48px;
+    }
+    .nums {
+      grid-auto-rows: 48px;
+    }
+  }
 </style>

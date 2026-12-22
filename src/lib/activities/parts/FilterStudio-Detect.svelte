@@ -301,4 +301,14 @@
     font-size: var(--fs-small);
     line-height: 1.35;
   }
+
+  /* iPad held upright: the scene above the filter, threshold and results. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .det {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .det > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

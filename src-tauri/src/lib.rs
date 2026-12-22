@@ -2,6 +2,8 @@
 //! database; the Svelte UI only presents and interacts.
 
 mod commands;
+#[cfg(debug_assertions)]
+mod automation;
 mod backup;
 mod content;
 mod db;
@@ -12,11 +14,14 @@ mod state;
 
 use tauri::Manager;
 
-use crate::commands::{backup as backup_cmds, badges, cosmetics, graduation, grownups, learn, profiles as profile_cmds, project, quiz, review, words};
+use crate::commands::{appearance, backup as backup_cmds, badges, cosmetics, graduation, grownups, learn, print, profiles as profile_cmds, project, quiz, review, words};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // Windows, macOS and Linux. (On iPad the system keeps one copy running and restores it.)
+    #[cfg(desktop)]
+    let builder = builder
         // Must be registered first: a second launch focuses the existing window.
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
@@ -24,7 +29,8 @@ pub fn run() {
                 let _ = window.set_focus();
             }
         }))
-        .plugin(tauri_plugin_window_state::Builder::default().build())
+        .plugin(tauri_plugin_window_state::Builder::default().build());
+    builder
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             // Debug builds can point at a scratch folder (used by automated UI checks).
@@ -36,6 +42,9 @@ pub fn run() {
             let conn = db::open(&dir.join("discover-ai-kids.db"))?;
             let content = content::Content::load()?;
             app.manage(state::AppState::new(conn, content, dir));
+            // Debug builds only, and only when asked for: see automation.rs.
+            #[cfg(debug_assertions)]
+            automation::start(app.handle());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -84,6 +93,8 @@ pub fn run() {
             backup_cmds::save_backup,
             backup_cmds::choose_backup,
             backup_cmds::restore_backup,
+            print::print_page,
+            appearance::set_native_appearance,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Discover AI Kids");

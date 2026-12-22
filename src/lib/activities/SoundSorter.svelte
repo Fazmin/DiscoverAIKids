@@ -453,4 +453,14 @@
     font-size: var(--fs-small);
     line-height: 1.35;
   }
+
+  /* iPad held upright: the map above the controls. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .ss {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ss > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

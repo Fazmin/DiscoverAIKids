@@ -573,4 +573,14 @@
     font-family: var(--font-body);
     font-weight: 400;
   }
+
+  /* iPad held upright: the crater field above the rules. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .rover-rescue {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rover-rescue > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

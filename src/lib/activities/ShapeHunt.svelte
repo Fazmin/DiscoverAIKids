@@ -280,4 +280,14 @@
     font-family: var(--font-body);
     font-weight: 400;
   }
+
+  /* iPad held upright: the picture above the tools. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .shape-hunt {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .shape-hunt > :first-child {
+      justify-self: center;
+    }
+  }
 </style>

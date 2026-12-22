@@ -305,4 +305,13 @@
     gap: 12px;
     margin-top: 12px;
   }
+
+  /* iPad held upright: Bit above the questions, not beside them. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 3vh;
+    }
+  }
 </style>

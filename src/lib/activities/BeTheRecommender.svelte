@@ -542,4 +542,11 @@
     font-family: var(--font-body);
     font-weight: 400;
   }
+
+  /* iPad held upright: one friend per row. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .friends {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

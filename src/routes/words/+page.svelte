@@ -223,4 +223,11 @@
   .say {
     flex: none;
   }
+
+  /* iPad held upright: the progress meter and tip go under the title. */
+  @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
+    .head {
+      flex-wrap: wrap;
+    }
+  }
 </style>

@@ -1,5 +1,6 @@
 <!-- The capstone project poster: everything the student built, on one printable page. -->
 <script lang="ts">
+  import { printPage } from '$lib/print';
   import { onMount } from 'svelte';
   import { loadProject, project } from '$lib/capstone/project.svelte';
   import { templateById } from '$lib/capstone/templates';
@@ -37,7 +38,7 @@
     {:else if d && t}
       <div class="bar no-print">
         <Button variant="secondary" href="/module/t2-cap"><Icon name="back" size={18} /> Back to the capstone</Button>
-        <Button onclick={() => window.print()}><Icon name="print" size={18} /> Print my poster</Button>
+        <Button onclick={printPage}><Icon name="print" size={18} /> Print my poster</Button>
       </div>
 
       <article class="poster" aria-label="Project poster">
