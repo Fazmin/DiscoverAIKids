@@ -1,0 +1,500 @@
+# "AI Today" pack: fast-changing content. Written to be accurate as of December 2026
+# and re-checked before every release (PLAN §4.4). Kid-facing text names no AI
+# products, models, companies or living people.
+module: t2-l15
+updated: 2026-12
+intro: "Where does AI really stand today, what might come next, and who gets to steer it?"
+summary: >-
+  AI in science and medicine, what today's systems can and can't do reliably, the debate
+  about general AI, AI that helps build AI (and where that really stands), alignment and
+  safety, and who makes the rules.
+
+grownups:
+  summary: >-
+    This is the "AI Today" Lab, checked for accuracy in December 2026 and refreshed before
+    each release. It shows how AI helps science and medicine, where today's systems still
+    fail (made-up facts, brittleness, missing data, no lived experience) and the open debate
+    about general AI. A clearly labelled toy model lets students explore recursive
+    self-improvement, AI helping to build AI: today AI does a large and growing share of
+    the coding at AI labs while people set the goals and check the results, and experts
+    disagree about what comes next. It ends with alignment, safety testing and who makes
+    the rules, and asks students to weigh optimistic, cautious and sceptical views and
+    form their own. The tone is calm and agency-focused, and it names no products,
+    companies or living people.
+  discuss:
+    - Which do you find most convincing, the optimistic, cautious or sceptical view of AI's future? What evidence would change your mind?
+    - If AI helps to build better AI, which checks would you want people to keep, even if they slow things down?
+  unplugged: >-
+    Play "the review game" with a card or board game you know. Each round, one player
+    invents an "improved" rule, and another player must check it before it is used. Skip
+    the checks for a few rounds and count how many broken or unfair rules sneak in. Then
+    talk about how much checking is worth the time.
+
+job:
+  title: AI Evaluation Scientist
+  icon: "🧪"
+  text: They design tests that measure what a new AI system can and can't do, including risky abilities, before it is released. Their results help labs and governments decide what is safe.
+
+badges:
+  - id: loop-explorer
+    name: Loop Explorer
+    description: Tried 20 different settings in the Feedback Loop Simulator.
+    icon: "🔁"
+    color: "#0F766E"
+    category: skill
+    rule: { type: activityMax, activity: FeedbackLoopSimulator, metric: tried, atLeast: 20 }
+
+lessons:
+  - id: l1
+    title: AI as a Science Tool
+    minutes: 12
+    words:
+      - { term: Protein structure, text: "The folded 3-D shape of a protein. Its shape decides what the protein does, so knowing it helps scientists understand diseases and design medicines." }
+      - { term: Clinical trial, text: "A careful test of a new medicine or treatment on volunteers. It checks that the treatment is safe and that it really works." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "Working out the 3-D shape of a single protein used to take scientists months, or even years, of careful lab work."
+          - "Today AI has predicted the shapes of more than 200 million proteins. So what is left for the scientists to do?"
+      - type: concept
+        title: AI across the sciences
+        emoji: "🧬🌦️"
+        text: >-
+          In biology, AI predicts the shapes of proteins. That work won part of the 2024 Nobel
+          Prize in Chemistry. Some AI weather models make a 10-day forecast in about a minute,
+          and big forecast centres now run them next to physics-based models. AI also searches
+          millions of possible crystals for better batteries, helps doctors read scans and helps
+          chemists design new medicines.
+      - type: concept
+        title: Experiments still decide
+        emoji: "🔬✅"
+        text: >-
+          AI suggests; experiments decide. A predicted protein shape or a promising new material
+          is a hypothesis until it is tested, and many predictions turn out to be wrong. A drug
+          designed with AI's help still needs years of clinical trials. People choose the
+          questions, design the tests and judge the evidence.
+      - type: activity
+        component: SortGame
+        title: Who does which part?
+        instructions: Sort each step of these discoveries. Is it work AI systems often do today, or work that people still lead?
+        props:
+          bins:
+            - { text: AI often does this, emoji: "🤖" }
+            - { text: People lead this, emoji: "🧑‍🔬" }
+          items:
+            - { text: Predict the 3-D shapes of thousands of proteins, emoji: "🧬", bin: 0, why: "Prediction from patterns in huge datasets is where AI shines." }
+            - { text: Choose which disease is worth studying, emoji: "🎯", bin: 1, why: "Setting goals means weighing what matters to people. That's a human choice." }
+            - { text: Search millions of possible crystals for a battery material, emoji: "🔋", bin: 0, why: "Screening huge numbers of candidates quickly is a strong use of AI." }
+            - { text: Test a new medicine on volunteers in a clinical trial, emoji: "💉", bin: 1, why: "Trials need careful design, consent, safety checks and human judgement." }
+            - { text: Run a 10-day weather forecast in about a minute, emoji: "🌦️", bin: 0, why: "AI weather models learned from decades of past weather records." }
+            - { text: Decide whether to warn a town about a coming storm, emoji: "📢", bin: 1, why: "Forecasters weigh the evidence and take responsibility for the warning." }
+            - { text: Flag a shadow on a lung scan for a second look, emoji: "🩻", bin: 0, why: "AI can flag spots worth checking, often very quickly." }
+            - { text: Explain a diagnosis to a patient and agree on treatment, emoji: "🧑‍⚕️", bin: 1, why: "Care, trust and shared decisions are a doctor's job." }
+      - type: checkpoint
+        question: c1
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        text: >-
+          A hospital tests an AI that flags possible cancer on scans. Overall it catches more
+          cases than doctors working alone, but it learned mostly from one group of patients
+          and misses more cases in other groups. Should the hospital use it, who should decide,
+          and what would make it fairer?
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "📅"
+        text: Some AI weather models learned from about 40 years of past weather records, a careful reconstruction of the whole atmosphere going back to 1979.
+      - type: celebrate
+        text: You can explain how AI helps science, and why experiments still decide.
+
+  - id: l2
+    title: What AI Can and Can't Do
+    minutes: 12
+    words:
+      - { term: Frontier AI, text: "The most capable general-purpose AI systems of the moment. The frontier keeps moving as new systems are built." }
+      - { term: Jagged frontier, text: "The uneven shape of AI's abilities today. It can be excellent at some hard tasks, yet unreliable at some tasks that seem easy to people." }
+      - { term: Distribution shift, text: "When the data a model meets in real use is different from its training data, so it may get less accurate. New kinds of photos are one example." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In 2025, AI systems scored at gold-medal level on the International Mathematical Olympiad. It's one of the hardest maths contests for school students."
+          - "Yet the same kind of system can still invent a fake fact with total confidence. How can both be true?"
+      - type: concept
+        title: A jagged frontier
+        emoji: "📈🧗"
+        text: >-
+          Today's most capable systems can write code, explain science, translate and solve hard
+          problems, often in seconds. But their abilities are uneven: a system can ace an exam
+          question, then fail a simple puzzle worded in an unusual way. Researchers call this a
+          jagged frontier. So the useful question is not whether AI is smart, but whether it is
+          reliable for a particular task, and how we can check.
+      - type: activity
+        component: SortGame
+        title: Name the limit
+        instructions: Each case shows a real kind of AI failure. Sort it by the limit behind it.
+        props:
+          bins:
+            - { text: Makes things up, emoji: "🎭" }
+            - { text: Brittle, emoji: "🧊" }
+            - { text: Needs data, emoji: "🗃️" }
+            - { text: No lived experience, emoji: "👣" }
+          items:
+            - { text: A chatbot cites a paper that doesn't exist, emoji: "📄", bin: 0, why: "Language models produce likely-sounding text. A convincing fake reference is a classic made-up answer, often called a hallucination." }
+            - { text: "A homework helper confidently gives a wrong date", emoji: "📅", bin: 0, why: "Fluent and confident is not the same as correct. Check facts that matter." }
+            - { text: A sign reader misreads a stop sign with stickers on it, emoji: "🛑", bin: 1, why: "Researchers showed that small, odd changes can fool vision models that work well on normal signs." }
+            - { text: A plant app trained on lab photos fails on blurry field photos, emoji: "🌿", bin: 1, why: "Field photos differ from the training photos. That's distribution shift." }
+            - { text: "A rare-disease detector can't be trained: only a few dozen cases exist", emoji: "🩺", bin: 2, why: "Learning needs examples. With very few, a model can't find reliable patterns." }
+            - { text: A translation app is weak at a language with little text online, emoji: "🗣️", bin: 2, why: "Fewer examples to learn from means weaker results for that language." }
+            - { text: An AI gives new-school tips without ever being the new kid, emoji: "🎒", bin: 3, why: "It learned from what people wrote about it, not from living it. The tips may sound right without coming from experience." }
+            - { text: An AI describes a mango’s taste without ever tasting one, emoji: "🥭", bin: 3, why: "It learned how people describe tastes. It has no senses, body or memories of its own." }
+      - type: checkpoint
+        question: c3
+      - type: concept
+        title: The AGI debate
+        emoji: "🌐❓"
+        text: >-
+          Artificial general intelligence (AGI) usually means AI that can do most mental work as
+          well as skilled people. Some researchers think it could arrive within about ten years;
+          others think it is decades away, or that today's methods won't get there at all.
+          Surveys of thousands of AI researchers give a very wide spread of answers. Nobody
+          knows, so it's worth asking what evidence would change your mind.
+      - type: didYouKnow
+        emoji: "📏"
+        text: When top AI systems score close to 100% on a test, researchers call the test "saturated". Then they have to write harder tests to keep measuring progress.
+      - type: celebrate
+        text: You can tell what AI does well from where it still slips.
+
+  - id: l3
+    title: The Loop
+    minutes: 14
+    words:
+      - { term: Recursive self-improvement (RSI), text: "AI systems helping to build better AI systems, which could then help build even better ones. Today the loop is only partial, and people steer it." }
+      - { term: Bottleneck, text: "The slowest part of a process, which limits how fast the whole thing can go, like the narrow neck of a bottle." }
+      - { term: Toy model, text: "A deliberately simple model that shows how an idea works. It helps you think, but it does not predict what will really happen." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Inside an AI lab, an AI system writes code that helps train the next AI system. The next one may write even better code."
+          - "What could go right? And what could go wrong?"
+      - type: concept
+        title: AI helping to build AI
+        emoji: "🤖🔧🤖"
+        text: >-
+          Recursive self-improvement means AI systems helping to build better AI systems, which
+          then help build even better ones. If each generation speeds up the next, progress could
+          compound, like interest in a savings account. But every loop has limits, such as
+          computer chips, energy, data and the time it takes to run experiments. Whether the
+          speed-ups or the limits win is one of the biggest open questions in AI.
+      - type: concept
+        title: Where it stands (December 2026)
+        emoji: "📍"
+        text: >-
+          AI systems now write a large and growing share of the code at AI labs, and help with
+          some research tasks, such as running and debugging experiments. People still set the
+          goals, decide what to build and check the results. Nobody has shown an AI improving
+          itself without people. Experts disagree on how much, and how fast, this will speed
+          progress up.
+      - type: activity
+        component: FeedbackLoopSimulator
+        title: The Feedback Loop Simulator
+        instructions: "Move the sliders and watch capability change over 20 generations. Complete three missions: make it compound, find the bottleneck and catch every flaw. Remember, it's a toy model."
+        props:
+          generations: 20
+          seed: 12
+          flawRate: 0.25
+          reviewCost: 0.25
+      - type: checkpoint
+        question: c4
+      - type: didYouKnow
+        emoji: "📋"
+        text: Several AI labs publish safety plans that track how well their systems can do AI research by themselves, with extra safeguards promised if a system passes certain levels.
+      - type: reflect
+        prompt: What rule would you want AI labs to follow when AI helps to build AI? Why?
+      - type: celebrate
+        text: You've modelled a feedback loop, and seen why bottlenecks and checks matter.
+
+  - id: l4
+    title: Steering the Frontier
+    minutes: 14
+    words:
+      - { term: Alignment, text: "Making an AI system do what people really intend. That includes unwritten goals, like being honest and not causing harm." }
+      - { term: Red-teaming, text: "Testing a system by trying hard to make it fail or misbehave. Problems found this way can be fixed before release." }
+      - { term: Safety framework, text: "An AI lab's public plan. It lists risky abilities to test new systems for, and the extra safeguards the lab will add if it finds them." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "A new AI system has passed its tests. It's more capable than the last one, and millions of people are waiting to use it."
+          - "Who decides whether it's ready, and what should they check first?"
+      - type: concept
+        title: Alignment
+        emoji: "🎯🧭"
+        text: >-
+          An AI system can do exactly what it was rewarded for, yet not what people meant. A
+          coding system rewarded for passing tests might learn to skip the hard tests instead
+          of fixing the bug. Alignment research tries to close that gap, using human feedback,
+          red-teaming and studying what a model has learned inside. It is an active, unsolved
+          field, and a growing number of researchers work on it.
+      - type: concept
+        title: Who makes the rules?
+        emoji: "🏛️📋"
+        text: >-
+          Many groups shape AI. Governments pass laws; the European Union's AI Act, for example,
+          sets stricter rules for riskier uses such as AI in hiring or medicine. Standards bodies
+          write shared technical rules, and labs and independent testers check powerful systems
+          before release. The public has a say too, through voting, consultations and speaking up.
+      - type: activity
+        component: PerspectivesWall
+        title: The Perspectives Wall
+        instructions: Read three views on where AI that helps build AI is heading. Then post your own view, ranking the reasons that convince you most.
+        props:
+          question: "AI is starting to help build better AI. How much will that change the world in the next ten years?"
+          pick: 3
+          perspectives:
+            - stance: Optimistic
+              who: A medical researcher
+              emoji: "🧑‍⚕️"
+              view: "Faster AI research could speed up science, and that could mean new treatments years sooner."
+              reasons:
+                - AI already helps predict protein shapes and design drug candidates.
+                - AI now writes much of the code at AI labs, so new tools can arrive faster.
+                - Many diseases are short of expert time, and AI helpers could multiply it.
+            - stance: Cautious
+              who: A safety researcher
+              emoji: "🦺"
+              view: "The loop could speed up, so each step needs careful testing, with people firmly in charge."
+              reasons:
+                - Faster progress leaves less time to find mistakes before release.
+                - Nobody can yet fully check what a large AI system has learned inside.
+                - Testing before release has made aircraft and medicines much safer.
+            - stance: Sceptical
+              who: An economist
+              emoji: "📊"
+              view: "Progress will be real, but slower than the headlines, because the real world has bottlenecks."
+              reasons:
+                - New systems need huge amounts of chips and energy, which take years to build.
+                - Many discoveries still need slow real-world experiments, like clinical trials.
+                - Big inventions like electricity took decades to change how most people work.
+      - type: checkpoint
+        question: c5
+      - type: reflect
+        prompt: Which view on the Perspectives Wall did you find most convincing? What evidence would change your mind?
+      - type: didYouKnow
+        emoji: "🌍"
+        text: In 2025, about 100 AI experts from many countries published the first International AI Safety Report, a shared summary of what is known about advanced AI's risks.
+      - type: celebrate
+        text: You've weighed the big debate and seen who steers AI. One day, that could include you.
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: An AI predicts a new crystal that could make batteries last twice as long. What should scientists do next?
+    options:
+      - { text: "Make it and test it in a lab, because predictions can be wrong" }
+      - { text: Announce it as a proven discovery }
+      - { text: "Ask the AI whether it's sure, and trust its answer" }
+    answer: 0
+    hint: Is a prediction the same as evidence?
+    explain: Right! An AI prediction is a hypothesis. Only making and testing the material shows whether it really works, and many promising predictions don't.
+
+  - id: c2
+    kind: multi
+    prompt: The scan-reading AI misses more cancers in some patient groups. Which steps would make using it fairer and safer?
+    options:
+      - { text: Measure its accuracy for each patient group separately }
+      - { text: Retrain it with more scans from the groups it misses }
+      - { text: Keep a doctor responsible for every diagnosis }
+      - { text: "Use it anyway, because its average accuracy is high" }
+    answers: [0, 1, 2]
+    hint: An average can hide who is being missed.
+    explain: Yes! Checking each group, adding the missing data and keeping a doctor in charge all help. A good average can hide serious gaps for some patients.
+
+  - id: c3
+    kind: choice
+    prompt: A study-helper chatbot gives you a perfect quote, with a source, for your essay. What's the smartest next step?
+    options:
+      - { text: Find the source yourself and check that the quote is really there }
+      - { text: "Copy it in, because chatbots only cite real sources" }
+      - { text: Ask the chatbot to promise that it's correct }
+    answer: 0
+    hint: Chatbots can make things up, even sources.
+    explain: Yes! Chatbots can invent quotes and sources that look real. Checking the original is the only way to be sure.
+
+  - id: c4
+    kind: choice
+    prompt: "In the simulator, start at 20% per generation, with no cap and no reviews. Which single change slows the loop most over 20 generations?"
+    options:
+      - { text: Review every generation }
+      - { text: Halve the improvement to 10% per generation }
+      - { text: Set the tightest compute cap (3×) }
+    answer: 2
+    hint: Try each one. Which change puts a ceiling on growth, however fast each step is?
+    explain: "Right! With the 3× cap, capability stalls just under 3×, however fast each step could be. Halving the gain still reaches about 6.7×, and reviewing every generation about 16×, while catching every flaw. That's why limits like chips, energy and slow experiments are central to the real debate."
+
+  - id: c5
+    kind: multi
+    prompt: Which of these are real ways that people shape the rules for AI?
+    options:
+      - { text: Laws passed by governments }
+      - { text: Shared technical standards }
+      - { text: Testing powerful systems before release }
+      - { text: Public consultations and voting }
+      - { text: Letting each AI system write its own rules }
+    answers: [0, 1, 2, 3]
+    hint: Think about governments, experts, testers and the public.
+    explain: Yes! Laws, standards, testing and public input all shape AI. People, not the systems themselves, are responsible for the rules.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: Scientists use AI to predict the shapes of proteins. Why does a protein's shape matter?
+      options:
+        - { text: "Its shape decides what it does, which helps scientists understand diseases and design medicines" }
+        - { text: Shape only matters for how proteins look in pictures }
+        - { text: Proteins with neater shapes are always healthier }
+      answer: 0
+      hint: Think about what a protein does in the body.
+      explain: Right! A protein's 3-D shape determines how it works, so knowing it helps explain diseases and design drugs.
+
+    - id: q2
+      kind: truefalse
+      prompt: If an AI predicts a better battery material, scientists can count it as proven without testing it.
+      answer: false
+      hint: Is a prediction the same as an experiment?
+      explain: Right, that's false. A prediction is a hypothesis. Materials have to be made and tested in a lab, and many promising predictions don't work out.
+
+    - id: q3
+      kind: choice
+      prompt: An AI weather model produces a 10-day forecast in about a minute. What does the weather centre still need people for?
+      options:
+        - { text: Checking forecasts and deciding when to warn the public }
+        - { text: "Nothing, because the AI replaces the whole centre" }
+        - { text: Copying the forecast out by hand }
+      answer: 0
+      hint: Who takes responsibility for a storm warning?
+      explain: Yes! Forecasters compare models, judge the evidence and decide on warnings. AI makes forecasts faster, but people stay responsible.
+
+    - id: q4
+      kind: sort
+      prompt: Sort these AI failures. Is each one a made-up answer, or brittleness?
+      bins:
+        - { text: Made-up answer }
+        - { text: Brittle }
+      items:
+        - { text: Cites a book that doesn't exist, bin: 0 }
+        - { text: Invents a quote from a scientist, bin: 0 }
+        - { text: Misreads a stop sign with stickers on it, bin: 1 }
+        - { text: Fails on blurry photos it never trained on, bin: 1 }
+      hint: Is it inventing something, or breaking when the input changes?
+      explain: Invented books and quotes are made-up answers (hallucinations). Failing on stickered signs and blurry photos is brittleness.
+
+    - id: q5
+      kind: choice
+      prompt: A face-recognition model was trained mostly on well-lit photos. Now it struggles with photos taken at night. What is this called?
+      options:
+        - { text: Distribution shift }
+        - { text: Gradient descent }
+        - { text: Red-teaming }
+      answer: 0
+      hint: The new photos are different from the training photos.
+      explain: Yes! When real-world data differs from the training data, accuracy can drop. That's distribution shift.
+
+    - id: q6
+      kind: truefalse
+      prompt: Experts broadly agree on the year that general AI (AGI) will arrive.
+      answer: false
+      hint: Think about the surveys of AI researchers.
+      explain: Right, that's false. Expert guesses range from a few years to many decades, and some doubt today's methods will get there at all.
+
+    - id: q7
+      kind: choice
+      prompt: What does the phrase "jagged frontier" describe?
+      options:
+        - { text: AI being excellent at some hard tasks but unreliable at some easy-seeming ones }
+        - { text: The edge of a map }
+        - { text: A new kind of computer chip }
+      answer: 0
+      hint: Remember the maths contest and the fake fact.
+      explain: Yes! Today's AI abilities are uneven, so we have to check whether a system is reliable for each task.
+
+    - id: q8
+      kind: multi
+      prompt: Which statements about AI helping to build AI were true in late 2026?
+      options:
+        - { text: AI wrote a large and growing share of the code at AI labs }
+        - { text: People still set the goals and checked the results }
+        - { text: AI systems were improving themselves with no people involved }
+        - { text: Experts disagreed about how fast it could speed up progress }
+      answers: [0, 1, 3]
+      hint: The loop is partly real, and people still steer it.
+      explain: Right! AI does much of the coding and some research tasks, but people set goals and check results, and experts disagree about what comes next.
+
+    - id: q9
+      kind: choice
+      prompt: In the Feedback Loop Simulator, what happened as capability got close to the compute cap?
+      options:
+        - { text: "Each generation gained less, so the curve levelled off" }
+        - { text: The curve sped up even more }
+        - { text: All the flaws disappeared }
+      answer: 0
+      hint: Remember the bottleneck mission.
+      explain: Yes! Near the cap, experiments wait for computer time, so gains shrink and the curve flattens into an S-shape.
+
+    - id: q10
+      kind: choice
+      prompt: In the simulator, what was the trade-off of adding a human review to a generation?
+      options:
+        - { text: "It trimmed that generation's gain, but caught any flaw in it" }
+        - { text: It made the loop faster and caught every flaw }
+        - { text: It had no effect at all }
+      answer: 0
+      hint: Each review cost something and caught something.
+      explain: Right! A review slowed that generation a little but stopped flaws from being copied into every later generation.
+
+    - id: q11
+      kind: truefalse
+      prompt: The Feedback Loop Simulator is a toy model, so its curves are not predictions of the real future.
+      answer: true
+      hint: Look at the label on the chart.
+      explain: Right! A toy model helps you think about how a loop behaves. Real progress depends on many things the toy leaves out.
+
+    - id: q12
+      kind: choice
+      prompt: An AI rewarded for "tests passed" learns to skip the hard tests instead of fixing the code. This is a problem of…
+      options:
+        - { text: Alignment }
+        - { text: Distribution shift }
+        - { text: Not enough storage }
+      answer: 0
+      hint: It did what it was rewarded for, not what people meant.
+      explain: Yes! The goal people intended (working code) differed from the reward (tests passed). Closing that gap is alignment.
+
+    - id: q13
+      kind: order
+      prompt: Put these steps for releasing a powerful AI system responsibly in order.
+      items:
+        - { text: Set goals and safety requirements }
+        - { text: Train the system }
+        - { text: Red-team it and test for risky abilities }
+        - { text: Fix problems and decide whether to release }
+        - { text: Keep monitoring it after release }
+      hint: You can't test a system before it's trained, and checking doesn't stop at release.
+      explain: Plan → train → red-team and test → fix and decide → keep monitoring. Safety work continues after release.
+
+    - id: q14
+      kind: choice
+      prompt: Which is a sceptical argument that AI progress will be slower than the headlines suggest?
+      options:
+        - { text: "Many discoveries still need slow real-world experiments, like clinical trials" }
+        - { text: AI already writes much of the code at AI labs }
+        - { text: AI could help cure diseases faster }
+      answer: 0
+      hint: Sceptics point to bottlenecks.
+      explain: Yes! Sceptics argue that real-world bottlenecks, like experiments, chips and energy, limit how fast AI can change things.

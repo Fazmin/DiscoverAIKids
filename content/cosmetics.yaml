@@ -1,0 +1,178 @@
+# Things a child can unlock to dress up Bit and decorate the map. They are purely
+# for fun: they never change lessons, and nothing can be bought or lost.
+#
+# slot:   color (Bit's colour, needs value: "#rrggbb") · hat · antenna · map (Explorer map theme,
+#         or Innovator mission-control backdrop)
+# unlock: the same rule types as badges (see badges.yaml), plus
+#         xpAtLeast { atLeast } and badgeEarned { badge }
+# hint:   shown on a locked item: what to do to get it (short, kid words)
+# tier:   1 or 2 limits an item to one tier; leave it out for both.
+# The art for hats, antennas and map themes lives in Bit.svelte and AdventureMap.svelte, keyed by id.
+
+items:
+  # ---------------------------------------------------------------- antennas
+  - id: antenna-star
+    slot: antenna
+    name: Star antenna
+    icon: "⭐"
+    hint: Finish 2 lessons
+    unlock: { type: lessonsCompleted, atLeast: 2 }
+
+  - id: antenna-heart
+    slot: antenna
+    name: Heart antenna
+    icon: "💗"
+    hint: Open 3 "Did you know?" cards
+    unlock: { type: curiosityCards, atLeast: 3 }
+
+  - id: antenna-bolt
+    slot: antenna
+    name: Lightning antenna
+    icon: "⚡"
+    hint: Get 3 stars on 2 quizzes
+    unlock: { type: quizStars, atLeast: 3, count: 2 }
+
+  - id: antenna-swirl
+    slot: antenna
+    name: Swirly antenna
+    icon: "🌀"
+    hint: Collect 15 words
+    unlock: { type: wordsCollected, atLeast: 15 }
+
+  # ---------------------------------------------------------------- hats
+  - id: hat-party
+    slot: hat
+    tier: 1
+    name: Party hat
+    icon: "🥳"
+    hint: Finish 4 lessons
+    unlock: { type: lessonsCompleted, atLeast: 4 }
+
+  - id: hat-bow
+    slot: hat
+    tier: 1
+    name: Big bow
+    icon: "🎀"
+    hint: Learn on 2 different days
+    unlock: { type: distinctDays, atLeast: 2 }
+
+  - id: hat-flower
+    slot: hat
+    tier: 1
+    name: Flower
+    icon: "🌼"
+    hint: Finish 8 lessons
+    unlock: { type: lessonsCompleted, atLeast: 8 }
+
+  - id: hat-headphones
+    slot: hat
+    name: Headphones
+    icon: "🎧"
+    hint: Pass 4 quizzes
+    unlock: { type: modulesPassed, atLeast: 4 }
+
+  - id: hat-cap
+    slot: hat
+    name: Explorer cap
+    icon: "🧢"
+    hint: Finish 14 lessons
+    unlock: { type: lessonsCompleted, atLeast: 14 }
+
+  - id: hat-crown
+    slot: hat
+    tier: 1
+    name: Crown
+    icon: "👑"
+    hint: Pass 8 quizzes
+    unlock: { type: modulesPassed, atLeast: 8 }
+
+  - id: hat-wizard
+    slot: hat
+    tier: 1
+    name: Wizard hat
+    icon: "🧙"
+    hint: Pass 10 quizzes
+    unlock: { type: modulesPassed, atLeast: 10 }
+
+  # ---------------------------------------------------------------- colours
+  - id: color-gold
+    slot: color
+    name: Sunny gold
+    icon: "🟡"
+    value: "#E5A000"
+    hint: Pass 2 quizzes
+    unlock: { type: modulesPassed, atLeast: 2 }
+
+  - id: color-bubblegum
+    slot: color
+    name: Bubblegum
+    icon: "🩷"
+    value: "#F06BC8"
+    hint: Finish 12 lessons
+    unlock: { type: lessonsCompleted, atLeast: 12 }
+
+  - id: color-midnight
+    slot: color
+    name: Midnight
+    icon: "🌌"
+    value: "#3A3F9E"
+    hint: Finish 20 lessons
+    unlock: { type: lessonsCompleted, atLeast: 20 }
+
+  - id: color-silver
+    slot: color
+    name: Shiny silver
+    icon: "🪙"
+    value: "#8A97A8"
+    hint: Pass 12 quizzes
+    unlock: { type: modulesPassed, atLeast: 12 }
+
+  # ---------------------------------------------------------------- map themes (Explorers)
+  - id: map-sunset
+    slot: map
+    tier: 1
+    name: Sunset sea
+    icon: "🌅"
+    hint: Pass 3 quizzes
+    unlock: { type: modulesPassed, atLeast: 3 }
+
+  - id: map-night
+    slot: map
+    tier: 1
+    name: Starry night
+    icon: "🌙"
+    hint: Pass 6 quizzes
+    unlock: { type: modulesPassed, atLeast: 6 }
+
+  - id: map-candy
+    slot: map
+    tier: 1
+    name: Candy sea
+    icon: "🍬"
+    hint: Finish 30 lessons
+    unlock: { type: lessonsCompleted, atLeast: 30 }
+
+  # ---------------------------------------------------------------- lab backdrops (Innovators' mission control; same slot as Explorer map themes)
+  - id: backdrop-blueprint
+    slot: map
+    tier: 2
+    name: Blueprint
+    icon: "📐"
+    hint: Pass 2 Lab quizzes
+    unlock: { type: modulesPassed, atLeast: 2 }
+
+  - id: backdrop-circuit
+    slot: map
+    tier: 2
+    name: Circuit board
+    icon: "🔌"
+    hint: Pass 5 Lab quizzes
+    unlock: { type: modulesPassed, atLeast: 5 }
+
+  - id: backdrop-night
+    slot: map
+    tier: 2
+    name: Night lab
+    icon: "🌌"
+    hint: Pass 9 Lab quizzes
+    unlock: { type: modulesPassed, atLeast: 9 }

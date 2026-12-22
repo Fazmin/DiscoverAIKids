@@ -1,0 +1,301 @@
+module: t1-w09
+intro: "Robots sense, think and act, over and over. Let's give a rover some rules and send it exploring!"
+summary: Robots sense the world, pick what to do, then act, again and again. Robot vacuums, self-driving cars and Mars rovers all work this way.
+
+grownups:
+  summary: >-
+    Robots work in a loop: they sense the world (with cameras, touch sensors and
+    microphones), think (a computer follows rules or a learned model to choose what to
+    do), then act (with wheels, arms or speakers), many times every second. Kids sort
+    robot parts into sense, think and act, then give a Mars-style rover simple
+    "if this, then that" rules and watch how one small rule change changes what the
+    robot does. Real robot vacuums, self-driving cars and planet rovers use the same
+    loop, with many more sensors and lots of careful safety testing by people.
+  discuss:
+    - What does a robot vacuum need to sense to do its job well?
+    - Why do people test self-driving cars so carefully before they drive on real roads?
+  unplugged: >-
+    Play "Robot Rover" in a clear room: one person is the rover and walks slowly, one
+    step at a time. Another person gives simple rules, like "if you touch a chair, turn
+    right". Can the rover reach the door?
+
+job:
+  title: Robotics Engineer
+  icon: "🦾"
+  text: Robotics engineers design robots and write the rules they follow. They test robots again and again to keep people safe.
+
+badges:
+  - id: dizzy-rover
+    name: Dizzy Rover
+    description: Your rover went round in circles, and you helped it find a better rule.
+    icon: "🌀"
+    color: "#84CC16"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: RoverRescue, metric: loops, atLeast: 1 }
+
+lessons:
+  - id: l1
+    title: Sense, Think, Act
+    minutes: 6
+    words:
+      - { term: "Sensor", emoji: "📡", text: "A part that helps a machine notice the world, like a camera or a touch sensor." }
+      - { term: Motor, emoji: "⚙️", text: A part that makes a robot's wheels or arms move. }
+    steps:
+      - type: story
+        mood: wave
+        lines:
+          - "Robots are machines that move and do jobs."
+          - "They all follow the same loop. Let's learn it!"
+      - type: concept
+        title: Sense
+        emoji: "👀📷"
+        text: First, a robot senses. Its sensors, like cameras, notice the world around it.
+      - type: concept
+        title: Think and act
+        visual: RobotLoop
+        emoji: "💻⚙️"
+        text: Next, its computer picks what to do. Then its motors act, and it senses again!
+      - type: activity
+        component: SortGame
+        title: Robot parts
+        instructions: Does each part help the robot sense, think or act? Tap a card, then a basket.
+        props:
+          bins:
+            - { text: Sense, emoji: "👀" }
+            - { text: Think, emoji: "💻" }
+            - { text: Act, emoji: "⚙️" }
+          items:
+            - { text: Camera, emoji: "📷", bin: 0, why: "A camera helps a robot see what is around it." }
+            - { text: Microphone, emoji: "🎤", bin: 0, why: "A microphone lets a robot hear sounds." }
+            - { text: Touch sensor, emoji: "🖐️", bin: 0, why: "A touch sensor feels when the robot bumps into something." }
+            - { text: Computer, emoji: "💻", bin: 1, why: "The computer runs the program that picks what to do." }
+            - { text: List of rules, emoji: "📋", bin: 1, why: "Rules tell the robot what to do for each thing it senses." }
+            - { text: Wheels, emoji: "🛞", bin: 2, why: "Wheels move the robot around. That's acting!" }
+            - { text: Robot arm, emoji: "🦾", bin: 2, why: "An arm can pick things up. That's acting too!" }
+            - { text: Speaker, emoji: "🔊", bin: 2, why: "A speaker lets the robot make sounds or talk back." }
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🔁"
+        text: Some robots go round their sense, think, act loop hundreds of times every second!
+      - type: reflect
+        prompt: Tell a grown-up what you sense, think and do when you cross a road.
+      - type: celebrate
+        text: You know the robot loop. Sense, think, act!
+
+  - id: l2
+    title: Rover Rescue
+    minutes: 7
+    words:
+      - { term: "Rover", emoji: "🚙", text: "A robot car that explores places that are hard to reach, like Mars." }
+      - { term: "If-then rule", emoji: "🔀", text: "A rule that says what to do. If this happens, then do that." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "A rover is a robot car. It explores other planets."
+          - "Messages from Earth take minutes to get there."
+          - "So the rover uses rules to drive on its own!"
+      - type: concept
+        title: If this, then that
+        emoji: "🪨➡️🔄"
+        text: A rule tells a robot what to do. If a rock is ahead, then turn!
+      - type: activity
+        component: RoverRescue
+        title: Rover Rescue
+        instructions: Pick a rule for rocks. Press Run and watch the rover sense, think and act!
+        props:
+          levels:
+            - grid: ["########", "#>..o..#", "#..G...#", "########"]
+              edit: [rock]
+            - grid: ["#######", "####G##", "#>...o#", "#######"]
+              edit: [rock]
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🐢"
+        text: Mars rovers drive very slowly. That gives them time to look out for rocks!
+      - type: celebrate
+        text: You gave a rover rules to follow!
+
+  - id: l3
+    title: Robots Everywhere
+    minutes: 7
+    words:
+      - { term: Self-driving car, emoji: "🚗", text: A car that uses sensors and a computer to drive. People test it a lot to keep everyone safe. }
+      - { term: Loop, emoji: "🔁", text: Doing the same steps again and again. }
+    steps:
+      - type: story
+        mood: cheer
+        lines:
+          - "Robot vacuums use the same loop. So do self-driving cars!"
+          - "Sense, think, act. Again and again!"
+      - type: concept
+        title: Robot vacuums
+        emoji: "🧹🧱"
+        text: A robot vacuum senses a wall, follows its rule and turns. Then it senses again!
+      - type: concept
+        title: Self-driving cars
+        emoji: "🚗🚦"
+        text: Self-driving cars use cameras to sense the road. People test them a lot to keep us safe.
+      - type: activity
+        component: RoverRescue
+        title: Rover rules
+        instructions: Now pick rules for rocks and for the flag. Can you get the rover to the flag?
+        props:
+          levels:
+            - grid: ["########", "#>....o#", "#o....##", "#G....o#", "########"]
+              rules: { flag: stop }
+              edit: [rock, flag]
+            - grid: ["#########", "#oo...oo#", "#.......#", "#..G....#", "#>....o.#", "#########"]
+              rules: { flag: stop }
+              edit: [rock, flag]
+      - type: checkpoint
+        question: c3
+      - type: didYouKnow
+        emoji: "🍓"
+        text: Some robots help farmers by picking fruit and checking on plants!
+      - type: reflect
+        prompt: Tell a grown-up about a robot you would like to build. What would it sense?
+      - type: celebrate
+        text: You're a robot engineer!
+
+checkpoints:
+  - id: c1
+    kind: order
+    prompt: Put the robot loop in order.
+    items:
+      - { text: Sense, emoji: "👀" }
+      - { text: Think, emoji: "💻" }
+      - { text: Act, emoji: "⚙️" }
+    hint: A robot has to notice something before it can choose what to do.
+    explain: Yes! Sense, think, act. Then the robot starts again!
+
+  - id: c2
+    kind: choice
+    prompt: The rover senses a rock right in front of it. Which rule is best?
+    options:
+      - { text: Turn to go around it, emoji: "🔄" }
+      - { text: Drive straight into it, emoji: "💥" }
+      - { text: Honk at the rock, emoji: "📯" }
+    answer: 0
+    hint: What happened when the rule said "go" at a rock?
+    explain: Right! Turning lets the rover go around the rock and keep exploring.
+
+  - id: c3
+    kind: truefalse
+    picture: "🧹"
+    prompt: A robot vacuum senses, thinks and acts just one time.
+    answer: false
+    hint: Does it stop after one wall?
+    explain: Right! It goes round the loop again and again, all the way across the room.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: order
+      prompt: A robot vacuum meets a wall. Put what happens in order.
+      items:
+        - { text: Its sensor feels the wall, emoji: "🧱" }
+        - { text: Its computer picks a rule, emoji: "💻" }
+        - { text: Its wheels turn it around, emoji: "🛞" }
+      hint: Sense, think, act.
+      explain: Yes! First it senses, then it thinks, then it acts.
+
+    - id: q2
+      kind: sort
+      prompt: Sort the robot parts. Does each one sense or act?
+      bins:
+        - { text: Sense, emoji: "👀" }
+        - { text: Act, emoji: "⚙️" }
+      items:
+        - { text: Camera, emoji: "📷", bin: 0 }
+        - { text: Wheels, emoji: "🛞", bin: 1 }
+        - { text: Microphone, emoji: "🎤", bin: 0 }
+        - { text: Robot arm, emoji: "🦾", bin: 1 }
+      hint: Which parts notice things, and which parts move?
+      explain: Right! Cameras and microphones sense. Wheels and arms act.
+
+    - id: q3
+      kind: choice
+      prompt: What does a sensor do?
+      options:
+        - { text: Helps a robot notice the world, emoji: "👀" }
+        - { text: Makes a robot sleepy, emoji: "😴" }
+        - { text: Paints the robot, emoji: "🎨" }
+      answer: 0
+      hint: A camera is one kind of sensor.
+      explain: Yes! Sensors help a robot notice what is around it.
+
+    - id: q4
+      kind: truefalse
+      picture: "🚙"
+      prompt: A rover on Mars can use rules to drive on its own.
+      answer: true
+      hint: Messages from Earth take a long time to get there.
+      explain: Yes! Rovers follow rules so they can drive safely on their own.
+
+    - id: q5
+      kind: choice
+      prompt: The rover's rule says "go" when a rock is ahead. What happens?
+      options:
+        - { text: It bumps into the rock, emoji: "💥" }
+        - { text: It flies over the rock, emoji: "🦅" }
+        - { text: It turns into a boat, emoji: "⛵" }
+      answer: 0
+      hint: A robot does just what its rule says.
+      explain: Right! The rover follows its rule exactly, so it bumps the rock. Then we fix the rule.
+
+    - id: q6
+      kind: truefalse
+      picture: "🚗"
+      prompt: A car that drives itself has cameras to see the road.
+      answer: true
+      hint: How does any robot notice the world?
+      explain: Yes! Sensors are how a self-driving car senses the road.
+
+    - id: q7
+      kind: choice
+      prompt: Which robot cleans floors?
+      options:
+        - { text: A robot vacuum, emoji: "🧹" }
+        - { text: A Mars rover, emoji: "🚙" }
+        - { text: A toaster, emoji: "🍞" }
+      answer: 0
+      hint: It sucks up dust and crumbs.
+      explain: Yes! A robot vacuum senses walls and turns, over and over, to clean the floor.
+
+    - id: q8
+      kind: choice
+      prompt: What is the "think" part of a robot?
+      options:
+        - { text: Its computer picking what to do, emoji: "💻" }
+        - { text: Its wheels, emoji: "🛞" }
+        - { text: Its paint, emoji: "🎨" }
+      answer: 0
+      hint: Which part follows the rules?
+      explain: Right! The computer uses rules to pick what the robot does next.
+
+    - id: q9
+      kind: sort
+      prompt: Sort them. Is it a robot that senses, thinks and acts, or just a thing?
+      bins:
+        - { text: Robot, emoji: "🤖" }
+        - { text: Just a thing, emoji: "📦" }
+      items:
+        - { text: Robot vacuum, emoji: "🧹", bin: 0 }
+        - { text: Teddy bear, emoji: "🧸", bin: 1 }
+        - { text: Mars rover, emoji: "🚙", bin: 0 }
+        - { text: Pencil, emoji: "✏️", bin: 1 }
+      hint: Can it notice the world and move by itself?
+      explain: Yes! A robot vacuum and a rover sense, think and act. A teddy and a pencil can't.
+
+    - id: q10
+      kind: truefalse
+      picture: "🤖"
+      prompt: If a robot has a wrong rule, it can make a mistake.
+      answer: true
+      hint: What happened when the rover's rock rule said "go"?
+      explain: Yes! Robots follow their rules exactly, so people must check the rules.

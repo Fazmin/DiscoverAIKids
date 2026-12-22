@@ -1,0 +1,16 @@
+# Rank titles earned from total points (Sparks in Tier 1, XP in Tier 2).
+
+tier1:
+  - { name: Curious Cadet, icon: "🌱", minXp: 0 }
+  - { name: Gadget Helper, icon: "🔧", minXp: 40 }
+  - { name: Robot Buddy, icon: "🤖", minXp: 120 }
+  - { name: Data Detective, icon: "🔎", minXp: 300 }
+  - { name: AI Explorer, icon: "🧭", minXp: 600 }
+
+tier2:
+  - { name: Apprentice, icon: "🧪", minXp: 0 }
+  - { name: Data Wrangler, icon: "🗂️", minXp: 150 }
+  - { name: Model Maker, icon: "🛠️", minXp: 450 }
+  - { name: AI Engineer, icon: "⚙️", minXp: 1000 }
+  - { name: Researcher, icon: "🔬", minXp: 1800 }
+  - { name: AI Innovator, icon: "💡", minXp: 3000 }

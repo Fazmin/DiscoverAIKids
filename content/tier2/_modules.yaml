@@ -1,0 +1,25 @@
+# Tier 2 — Innovators (ages 11–14): 16 Labs and a capstone.
+# Core Labs (1–5, 13–16) are required. Electives (6–12) unlock after Lab 5;
+# the capstone needs Lab 16 plus at least 3 electives.
+
+modules:
+  - { id: t2-l01, number: 1, kind: core, title: "What Is AI, Really?", subtitle: "Definitions, history, and rules vs learning", icon: "🧭", color: "#5B5BD6", bigIdeas: [S, R], badge: { name: Historian, icon: "📜" }, prereqs: [] }
+  - { id: t2-l02, number: 2, kind: core, title: "Rules, Logic & Search", subtitle: "Decision trees and searching for answers", icon: "🌳", color: "#FF7A59", bigIdeas: [R], badge: { name: Logic Architect, icon: "🏛️" }, prereqs: [t2-l01] }
+  - { id: t2-l03, number: 3, kind: core, title: "Data Is Everything", subtitle: "Features, labels and how meaning becomes numbers", icon: "🗂️", color: "#3FB8E8", bigIdeas: [R], badge: { name: Data Wrangler, icon: "🤠" }, prereqs: [t2-l02] }
+  - { id: t2-l04, number: 4, kind: core, title: "How Machines Learn", subtitle: "Nearest neighbours, testing and gradient descent", icon: "📈", color: "#2BB673", bigIdeas: [L], badge: { name: Model Maker, icon: "🛠️" }, prereqs: [t2-l03] }
+  - { id: t2-l05, number: 5, kind: core, title: "Inside Neural Networks", subtitle: "Weighted votes, layers and training", icon: "🧠", color: "#9B6BFF", bigIdeas: [L], badge: { name: Neural Navigator, icon: "🕸️" }, prereqs: [t2-l04] }
+
+  - { id: t2-l06, number: 6, kind: elective, title: "Computer Vision", subtitle: "Filters, features and teachable image models", icon: "📷", color: "#0EA5E9", bigIdeas: [P], badge: { name: Vision Engineer, icon: "👁️" }, prereqs: [t2-l05] }
+  - { id: t2-l07, number: 7, kind: elective, title: "Speech & Sound", subtitle: "Spectrograms, speech-to-text and voices", icon: "🎙️", color: "#A855F7", bigIdeas: [P, N], badge: { name: Sound Scientist, icon: "🔊" }, prereqs: [t2-l05] }
+  - { id: t2-l08, number: 8, kind: elective, title: "Language Machines", subtitle: "Tokens, attention and chatbots", icon: "💬", color: "#14B8A6", bigIdeas: [N, L], badge: { name: Language Lead, icon: "🗣️" }, prereqs: [t2-l05] }
+  - { id: t2-l09, number: 9, kind: elective, title: "Generative AI", subtitle: "Diffusion, deepfakes and creative credit", icon: "🎨", color: "#F59E0B", bigIdeas: [L, S], badge: { name: "Creator's Code", icon: "🖋️" }, prereqs: [t2-l05] }
+  - { id: t2-l10, number: 10, kind: elective, title: "Trial & Error: RL & Game AI", subtitle: "Rewards, exploration and loopholes", icon: "🎮", color: "#EF4444", bigIdeas: [L], badge: { name: Reward Designer, icon: "🏆" }, prereqs: [t2-l05] }
+  - { id: t2-l11, number: 11, kind: elective, title: "Robots & Self-Driving Cars", subtitle: "Sense, plan, act — safely", icon: "🚗", color: "#84CC16", bigIdeas: [P, R], badge: { name: Robotics Pro, icon: "🦾" }, prereqs: [t2-l05] }
+  - { id: t2-l12, number: 12, kind: elective, title: "Recommendation Engines", subtitle: "Feeds, filter bubbles and taking control", icon: "🎬", color: "#D946EF", bigIdeas: [L, S], badge: { name: Feed Master, icon: "📡" }, prereqs: [t2-l05] }
+
+  - { id: t2-l13, number: 13, kind: core, title: "AI & Society", subtitle: "Bias audits, privacy, jobs and laws", icon: "⚖️", color: "#FF6B8B", bigIdeas: [S], badge: { name: Ethics Champion, icon: "🕊️" }, prereqs: [t2-l05] }
+  - { id: t2-l14, number: 14, kind: core, title: "AI Agents", subtitle: "Tools, plans, permissions and oversight", icon: "🤖", color: "#64748B", bigIdeas: [N, S], badge: { name: Agent Supervisor, icon: "🧑‍✈️" }, prereqs: [t2-l13] }
+  - { id: t2-l15, number: 15, kind: core, title: "AI Today & the Frontier", subtitle: "Where AI stands, self-improving AI and safety", icon: "🔭", color: "#0F766E", bigIdeas: [S, L], badge: { name: Frontier Thinker, icon: "🌌" }, prereqs: [t2-l14] }
+  - { id: t2-l16, number: 16, kind: core, title: "Careers & Your AI Future", subtitle: "Roles, skills and your own learning path", icon: "🧑‍🚀", color: "#EAB308", bigIdeas: [S], badge: { name: Future Pathfinder, icon: "🗺️" }, prereqs: [t2-l15] }
+
+  - { id: t2-cap, number: 17, kind: capstone, title: "Capstone: Build Your Own AI", subtitle: "Problem → data → model → fairness check → model card", icon: "🚀", color: "#5B5BD6", bigIdeas: [P, R, L, N, S], badge: { name: AI Innovator, icon: "💡" }, prereqs: [t2-l16], minElectives: 3 }

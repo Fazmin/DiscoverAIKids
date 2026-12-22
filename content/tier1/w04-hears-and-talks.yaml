@@ -1,0 +1,328 @@
+module: t1-w04
+intro: "How can a computer hear you and talk back? Let's find out, step by step!"
+summary: Microphones are AI's ears and sound is wiggly waves. A voice helper listens for a wake word, turns speech into words, finds an answer and talks back with a made-up voice.
+
+grownups:
+  summary: >-
+    This World shows that a voice helper is a chain of simple steps, not a person
+    listening. A microphone turns sound waves into numbers; the helper waits for one
+    wake word, turns speech into text, finds an answer, and reads it out with a voice
+    the computer makes. Children see claps, whistles and voices as waves, play a game
+    about sound-alike wake words, and see a helper mishear a word. Every sound here is
+    made by the app; no microphone is used.
+  discuss:
+    - When do you think the voice helpers around us are listening? How could we find out?
+    - Why might a voice helper wake up by mistake, or hear a word wrong?
+  unplugged: >-
+    Play "Wake Word": pick a secret wake word. One person is the helper and keeps their
+    eyes closed until they hear it. Everyone else says words that sound close. Did the
+    helper wake up by mistake?
+
+job:
+  title: Speech Scientist
+  icon: "🎙️"
+  text: Speech scientists teach computers to understand voices. They test with lots of voices and ways of talking, so helpers work for everyone.
+
+badges:
+  - id: curious-ears
+    name: Curious Ears
+    description: Played the sounds again and again to see their waves.
+    icon: "👂"
+    color: "#9B6BFF"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: SoundWaves, metric: plays, atLeast: 10 }
+
+lessons:
+  - id: l1
+    title: Sound Is Waves
+    minutes: 6
+    words:
+      - { term: Microphone, emoji: "🎤", text: A tool that catches sound. It turns sound into numbers a computer can use. }
+      - { term: Sound wave, emoji: "〰️", text: Sound moves through the air in wiggly waves. Some waves are smooth and some are spiky. }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "How can a computer hear you?"
+          - "It has no ears like yours!"
+          - "Let's find out what it uses."
+      - type: concept
+        title: A computer's ears
+        emoji: "🎤👂"
+        text: A microphone is like an ear for a computer. It catches sounds from the air.
+      - type: concept
+        title: Wiggly waves
+        emoji: "〰️🔢"
+        text: Sound moves in wiggly waves. The microphone turns the waves into numbers.
+      - type: activity
+        component: SoundWaves
+        title: See the sounds
+        instructions: Tap each sound to hear it and see its wave. Then play the matching game!
+        props:
+          sounds: [clap, whistle, drum, hum]
+          rounds: [whistle, clap, drum]
+          seed: 4
+      - type: checkpoint
+        question: c1
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🦇"
+        text: Bats can hear sounds that are too high for people to hear!
+      - type: celebrate
+        text: You saw what sounds look like!
+
+  - id: l2
+    title: Wake Up, Bit!
+    minutes: 6
+    words:
+      - { term: Wake word, emoji: "⏰", text: A word that tells a voice helper to wake up and listen. }
+    steps:
+      - type: story
+        mood: idle
+        lines:
+          - "Shh! Voice helpers wait quietly."
+          - "They listen for one special word."
+          - "Then they wake up!"
+      - type: concept
+        title: The wake word
+        emoji: "⏰🗣️"
+        text: A voice helper waits for its wake word. My wake word is “Hey Bit”.
+      - type: activity
+        component: WakeWordGame
+        title: Wake up, Bit?
+        instructions: Bit is asleep. Read what each person says. Should Bit wake up or stay asleep?
+        props:
+          wakeWord: Hey Bit
+          phrases:
+            - { text: "Hey Bit!", who: "👧", wake: true, why: "That's my wake word! Now I'm listening." }
+            - { text: "Hey Bob!", who: "👦", wake: false, why: "Bob is a different name. I stay asleep." }
+            - { text: "Hey Bit, what's the weather?", who: "👵", wake: true, why: "It starts with my wake word, so I wake up." }
+            - { text: "I like bitter lemon.", who: "👨", wake: false, why: "Bitter has “bit” inside, but it is not my wake word." }
+            - { text: "Hay bits for the pony!", who: "🧒", wake: false, why: "That sounds a lot like my wake word! Sound-alikes can trick voice helpers." }
+            - { text: "Hey Bit, play a song!", who: "👩", wake: true, why: "My wake word again! I'm awake." }
+            - { text: "Hello, Grandma!", who: "👧", wake: false, why: "No wake word here, so I stay asleep." }
+            - { text: "Hey Kit, come here!", who: "👴", wake: false, why: "Kit sounds close to Bit, but it is not my word." }
+      - type: concept
+        title: Tricky words
+        emoji: "🙉🔀"
+        text: Words that sound alike can trick a voice helper. It may wake up by mistake.
+      - type: checkpoint
+        question: c3
+      - type: reflect
+        prompt: Tell a grown-up what wake word you would pick for a helper.
+      - type: celebrate
+        text: You know how wake words work!
+
+  - id: l3
+    title: Talking Back
+    minutes: 7
+    words:
+      - { term: "Voice helper", emoji: "🗣️", text: "A helper you can talk to. It listens, finds an answer and talks back." }
+      - { term: Speech to text, emoji: "📝", text: When a computer hears you talk and writes your words down. }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "You ask a voice helper a question. Lots of steps happen fast!"
+          - "Let's slow down and look at each one!"
+      - type: concept
+        title: From speech to words
+        emoji: "🗣️➡️📝"
+        text: First the helper turns your speech into written words. This is called speech to text.
+      - type: concept
+        title: A made-up voice
+        emoji: "🔊🤖"
+        text: Then it says the answer out loud. The computer makes the voice, not a person.
+      - type: activity
+        component: VoiceHelperSteps
+        title: Help the helper
+        instructions: Tap the steps in the right order. Help the helper answer!
+        props:
+          seed: 5
+          requests:
+            - { said: "Hey Bit, what's the weather?", answer: "It is sunny and warm today.", answerEmoji: "☀️", who: "👧" }
+            - { said: "Hey Bit, play the cat song!", heard: "Hey Bit, play the bat song!", answer: "Here is the cat song. Meow!", answerEmoji: "🐱", who: "👦" }
+            - { said: "Hey Bit, how many days are in a week?", answer: "There are seven days in a week.", answerEmoji: "📅", who: "👵" }
+      - type: checkpoint
+        question: c4
+      - type: didYouKnow
+        emoji: "🌍"
+        text: Voice helpers learn from lots of different voices, so they can understand many ways of talking.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "Voice helpers listen with a microphone. Ask a grown-up before you talk to one, and never tell it private things like your address."
+      - type: checkpoint
+        question: c5
+      - type: celebrate
+        text: You know how a voice helper listens and talks!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: What does a computer use to hear?
+    options:
+      - { text: A microphone, emoji: "🎤" }
+      - { text: A speaker, emoji: "🔈" }
+      - { text: A camera, emoji: "📷" }
+    answer: 0
+    hint: Which one catches sounds from the air?
+    explain: Yes! A microphone catches sound and turns it into numbers.
+
+  - id: c2
+    kind: truefalse
+    picture: "👏"
+    prompt: A clap makes a smooth, even wave.
+    answer: false
+    hint: Think about the wave you saw when you tapped the clap.
+    explain: Right! A clap makes a quick, spiky wave. A whistle makes smooth wiggles.
+
+  - id: c3
+    kind: truefalse
+    picture: "🙉"
+    prompt: A voice helper can wake up by mistake if a word sounds like its wake word.
+    answer: true
+    hint: Think about "Hay bits for the pony".
+    explain: Yes! Sound-alike words can trick a voice helper, so it makes mistakes.
+
+  - id: c4
+    kind: order
+    prompt: Put the voice helper's steps in order.
+    items:
+      - { text: Hear the wake word, emoji: "👂" }
+      - { text: Turn speech into words, emoji: "📝" }
+      - { text: Find an answer, emoji: "💡" }
+      - { text: Talk back, emoji: "🔊" }
+    hint: The helper has to wake up before it can do anything else.
+    explain: Yes! Wake up, turn speech into words, find an answer, then talk back.
+
+  - id: c5
+    kind: choice
+    prompt: Which one is okay to say to a voice helper?
+    options:
+      - { text: Play a happy song, emoji: "🎵" }
+      - { text: My home address, emoji: "🏠" }
+      - { text: My password, emoji: "🔑" }
+    answer: 0
+    hint: Which one is not private?
+    explain: Yes! A song is fine. Keep your address and passwords private.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What does a microphone do?
+      options:
+        - { text: Catches sound, emoji: "🎤" }
+        - { text: Takes pictures, emoji: "📷" }
+        - { text: Makes toast, emoji: "🍞" }
+      answer: 0
+      hint: It is like an ear for a computer.
+      explain: Yes! A microphone catches sound so a computer can use it.
+
+    - id: q2
+      kind: truefalse
+      picture: "〰️"
+      prompt: Sound moves through the air in wiggly waves.
+      answer: true
+      hint: Remember the shapes you saw for each sound.
+      explain: Right! Sound is wiggly waves. Each sound has its own shape.
+
+    - id: q3
+      kind: choice
+      prompt: Which sound makes a short, spiky wave?
+      options:
+        - { text: A clap, emoji: "👏" }
+        - { text: A long whistle, emoji: "😗" }
+      answer: 0
+      hint: Which sound is over very fast?
+      explain: Yes! A clap is one quick, spiky burst. A whistle is smooth.
+
+    - id: q4
+      kind: sort
+      prompt: "Bit's wake word is “Hey Bit”. Should Bit wake up?"
+      bins:
+        - { text: Wake up, emoji: "⏰" }
+        - { text: Stay asleep, emoji: "😴" }
+      items:
+        - { text: "Hey Bit, sing a song!", emoji: "🎵", bin: 0 }
+        - { text: "Hey Bob!", emoji: "👦", bin: 1 }
+        - { text: "Hey Bit, what time is it?", emoji: "🕒", bin: 0 }
+        - { text: "Bitter lemon", emoji: "🍋", bin: 1 }
+      hint: Does it start with exactly “Hey Bit”?
+      explain: Right! Only the real wake word wakes Bit. Sound-alikes don't count.
+
+    - id: q5
+      kind: order
+      prompt: You clap near a microphone. Put what happens in order.
+      items:
+        - { text: You clap, emoji: "👏" }
+        - { text: Sound waves move through the air, emoji: "〰️" }
+        - { text: The microphone catches them, emoji: "🎤" }
+        - { text: The computer gets numbers, emoji: "🔢" }
+      hint: The sound has to travel before the microphone can catch it.
+      explain: Yes! Clap, waves move, the microphone catches them, and the computer gets numbers.
+
+    - id: q6
+      kind: truefalse
+      picture: "🔊"
+      prompt: A real person hides inside a voice helper and talks.
+      answer: false
+      hint: Who makes the voice of a voice helper?
+      explain: Right! The voice is made by the computer. Nobody is hiding inside.
+
+    - id: q7
+      kind: choice
+      prompt: What is a wake word?
+      options:
+        - { text: A word that makes a helper start listening, emoji: "⏰" }
+        - { text: A word for breakfast, emoji: "🥞" }
+        - { text: A very big yawn, emoji: "🥱" }
+      answer: 0
+      hint: What did “Hey Bit” do?
+      explain: Yes! A wake word tells a voice helper to start listening.
+
+    - id: q8
+      kind: truefalse
+      picture: "🙉"
+      prompt: Voice helpers hear each word right, all the time.
+      answer: false
+      hint: What happened with the cat song?
+      explain: Right! Voice helpers can mishear words. Then you can say it again.
+
+    - id: q9
+      kind: choice
+      prompt: What does speech to text mean?
+      options:
+        - { text: Turning spoken words into written words, emoji: "📝" }
+        - { text: Sending a message to a friend, emoji: "📱" }
+        - { text: Talking very fast, emoji: "💨" }
+      answer: 0
+      hint: Speech is talking. Text is writing.
+      explain: Yes! Speech to text turns what you say into written words.
+
+    - id: q10
+      kind: sort
+      prompt: What can a voice helper really do?
+      bins:
+        - { text: It can, emoji: "✅" }
+        - { text: It can't, emoji: "❌" }
+      items:
+        - { text: Listen for a wake word, emoji: "👂", bin: 0 }
+        - { text: Turn speech into words, emoji: "📝", bin: 0 }
+        - { text: Feel happy when you say thanks, emoji: "💖", bin: 1 }
+        - { text: Eat a snack, emoji: "🍪", bin: 1 }
+      hint: A voice helper is a computer program. Does it have feelings?
+      explain: Right! It can listen and turn speech into words, but it has no feelings.
+
+    - id: q11
+      kind: truefalse
+      picture: "🎙️"
+      prompt: Voice helpers learn from lots of voices. If some voices are missing, they may not understand everyone.
+      answer: true
+      hint: Remember what happens when examples are missing.
+      explain: Right! To be fair, voice helpers need to learn from all kinds of voices.

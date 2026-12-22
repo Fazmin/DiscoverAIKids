@@ -1,0 +1,43 @@
+{
+  "name": "discover-ai-kids",
+  "version": "0.1.0",
+  "description": "An offline desktop app that teaches kids aged 7–14 how AI works",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "narration": "node scripts/build-narration.mjs",
+    "dev": "npm run content && vite dev",
+    "build": "npm run content && vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "npm run content && node scripts/vitest.mjs run",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "bindings": "cargo test --manifest-path src-tauri/Cargo.toml export_bindings && node scripts/gen-types.mjs",
+    "tauri": "tauri"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/andika": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/lexend": "^5.3.1",
+    "@tauri-apps/api": "^2.13.0"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.11",
+    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

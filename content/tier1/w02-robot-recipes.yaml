@@ -1,0 +1,357 @@
+module: t1-w02
+intro: "I'm a very literal robot. I do exactly what my steps say. Can you give me good steps?"
+summary: Computers follow exact steps in order. Kids write steps for a literal robot, program Bit through mazes, and find and fix bugs.
+
+grownups:
+  summary: >-
+    This World introduces algorithms: exact, ordered steps that a computer follows
+    without guessing what we meant. Kids give step cards to a very literal robot
+    chef, build arrow programs to guide Bit through mazes, and then find and fix
+    "bugs" in programs that don't work. Debugging is shown as a normal, even fun,
+    part of programming: every programmer makes mistakes, tests, and fixes them.
+  discuss:
+    - What is something you do every day that has steps in a set order?
+    - When something goes wrong, how can you work out which step was the mistake?
+  unplugged: >-
+    Write the steps for making a sandwich, then ask a grown-up to follow them
+    exactly, doing only what the words say. Fix any step that comes out silly!
+
+job:
+  title: Software Engineer
+  icon: "💻"
+  text: Software engineers write the steps that computers follow. They test their programs and fix the bugs they find.
+
+badges:
+  - id: bug-squasher
+    name: Bug Squasher
+    description: Found and fixed a bug in Bit's program.
+    icon: "🐞"
+    color: "#FF7A59"
+    category: skill
+    hidden: false
+    rule: { type: activityMax, activity: GuideBit, metric: bugsFixed, atLeast: 1 }
+
+lessons:
+  - id: l1
+    title: Exact Steps
+    minutes: 6
+    words:
+      - { term: Instructions, emoji: "📝", text: Steps that tell how to do a job. Computers need exact instructions. }
+    steps:
+      - type: story
+        mood: wave
+        lines:
+          - "I'm a robot chef today!"
+          - "But I only do what my steps say. Exactly what they say."
+          - "Can you help me make a sandwich?"
+      - type: concept
+        title: Computers follow steps
+        emoji: "📋🤖"
+        text: A computer does exactly what its steps say. It can't guess what you meant.
+      - type: activity
+        component: SandwichBot
+        title: Make a jam sandwich
+        instructions: Tap the steps in order. Then press Run and watch the robot!
+        props:
+          goal: { text: Jam sandwich, emoji: "🥪" }
+          seed: 3
+          steps:
+            - { id: bread, text: Take two slices of bread, emoji: "🍞", done: "Two slices of bread. Done!" }
+            - { id: open, text: Open the jam jar, emoji: "🫙", done: "Twist, twist. The jar is open!" }
+            - id: spread
+              text: Spread jam on the bread
+              emoji: "🍓"
+              needs: [open, bread]
+              done: "Jam on the bread. Done!"
+              oops:
+                open: "I spread jam on the closed jar! Sticky, but not a sandwich."
+                bread: "There is no bread, so I spread jam on the table. Oops!"
+            - id: close
+              text: Put the slices together
+              emoji: "🤲"
+              needs: [spread]
+              done: "Squish! The slices are together."
+              oops: "I squished the slices together. But there is no jam inside!"
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "🦾"
+        text: Some kitchens use robot arms to flip burgers. They follow the same exact steps every time!
+      - type: reflect
+        prompt: Tell a grown-up the steps for brushing your teeth. Did you miss any?
+      - type: celebrate
+        text: You gave a robot exact steps!
+
+  - id: l2
+    title: Order Matters
+    minutes: 7
+    words:
+      - { term: Program, emoji: "💻", text: A list of steps for a computer to follow. People write programs. }
+      - { term: Coding, emoji: "⌨️", text: Writing programs for a computer. People who do it are called coders. }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Let's get me to the star!"
+          - "I can only move one square at a time."
+          - "Can you plan my steps?"
+      - type: concept
+        title: Order matters
+        emoji: "🧦👟"
+        text: The same steps in a new order can make a new result. Socks go on before shoes!
+      - type: concept
+        title: Programs
+        emoji: "💻📋"
+        text: A program is a list of steps for a computer. Writing programs is called coding.
+      - type: activity
+        component: GuideBit
+        title: Guide Bit
+        instructions: Tap the arrows to plan Bit's path to the star. Then press Run!
+        props:
+          levels:
+            - grid: ["#######", "#B...G#", "#######"]
+            - grid: ["######", "#B.###", "##.###", "##..G#", "######"]
+            - grid: ["######", "#B#.G#", "#.#.##", "#...##", "######"]
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🐢"
+        text: Long ago, kids learned to code by giving steps to a robot turtle that drew pictures!
+      - type: celebrate
+        text: You wrote a program for Bit!
+
+  - id: l3
+    title: Bug Hunt
+    minutes: 7
+    words:
+      - { term: Bug, emoji: "🐞", text: A mistake in a program's steps. A bug makes a program do the wrong thing. }
+      - { term: Debugging, emoji: "🔍", text: Finding and fixing the bugs in a program. }
+    steps:
+      - type: story
+        mood: oops
+        lines:
+          - "Uh oh! I keep bumping into walls."
+          - "There is a mistake in my steps."
+          - "Can you help me find it?"
+      - type: concept
+        title: What is a bug?
+        emoji: "🐞"
+        text: A bug is a mistake in a program. Finding and fixing bugs is called debugging.
+      - type: activity
+        component: GuideBit
+        title: Squash the bug
+        instructions: Press Run to see where Bit bumps. Tap the wrong arrow to take it out, then add the right one.
+        props:
+          levels:
+            - grid: ["#######", "#B..###", "###.###", "###..G#", "#######"]
+              program: [right, right, down, right, right, right]
+            - grid: ["######", "#B.#G#", "##.#.#", "##...#", "######"]
+              program: [right, down, down, right, right, down, up]
+            - grid: ["#######", "#B....#", "#####G#", "#######"]
+              program: [right, right, right, down]
+      - type: checkpoint
+        question: c3
+      - type: activity
+        component: SandwichBot
+        title: Fix the recipe
+        instructions: This smoothie recipe has a bug! Press Run, find the step in the wrong place, and fix the order.
+        props:
+          goal: { text: Banana smoothie, emoji: "🥤" }
+          seed: 8
+          start: [banana, milk, button, lid, pour]
+          steps:
+            - { id: banana, text: Put a banana in the blender, emoji: "🍌", done: "In goes the banana!" }
+            - { id: milk, text: Pour in some milk, emoji: "🥛", done: "Glug, glug. The milk is in!" }
+            - id: lid
+              text: Put the lid on
+              emoji: "🫙"
+              needs: [banana, milk]
+              done: "Click! The lid is on."
+              oops:
+                banana: "I put the lid on an empty blender! Now the banana can't go in."
+                milk: "I put the lid on too soon! Now the milk can't go in."
+            - id: button
+              text: Press the blend button
+              emoji: "🔘"
+              needs: [lid]
+              done: "Whirr! Blend, blend, blend!"
+              oops: "Whoosh! There was no lid, so smoothie splashed all over the kitchen!"
+            - id: pour
+              text: Pour it into a cup
+              emoji: "🥤"
+              needs: [button]
+              done: "Pour, pour. Into the cup!"
+              oops: "I poured lumpy banana into the cup. It isn't blended yet!"
+      - type: didYouKnow
+        emoji: "🦋"
+        text: Long ago, people found a real moth stuck inside a big computer. They taped it into their notebook!
+      - type: reflect
+        prompt: Tell a grown-up about a time you fixed a mistake. How did you find it?
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "A robot does exactly what its steps say, even a step that is not safe. So people must test their steps carefully."
+      - type: checkpoint
+        question: c4
+      - type: celebrate
+        text: You're a bug squasher!
+
+checkpoints:
+  - id: c1
+    kind: truefalse
+    picture: "🤖"
+    prompt: A robot can guess what you meant, even if your steps are mixed up.
+    answer: false
+    hint: Think about the jam and the closed jar!
+    explain: Right! A robot does exactly what the steps say, so the order has to be right.
+
+  - id: c2
+    kind: order
+    prompt: Put these steps in order to go out for a walk.
+    items:
+      - { text: Put on socks, emoji: "🧦" }
+      - { text: Put on shoes, emoji: "👟" }
+      - { text: Open the door, emoji: "🚪" }
+    hint: What goes on your feet first?
+    explain: Yes! Socks, then shoes, then out the door. Order matters!
+
+  - id: c3
+    kind: choice
+    prompt: What is a bug in a program?
+    options:
+      - { text: A mistake in the steps, emoji: "🐞" }
+      - { text: A tiny robot, emoji: "🤖" }
+      - { text: A very fast computer, emoji: "🚀" }
+    answer: 0
+    hint: What made Bit bump into the wall?
+    explain: Yes! A bug is a mistake in a program's steps. We can find it and fix it.
+
+  - id: c4
+    kind: truefalse
+    picture: "🦾"
+    prompt: A robot will stop by itself if one of its steps is not safe.
+    answer: false
+    hint: Did Bit ever change the steps you gave it?
+    explain: Right! A robot just follows its steps. People must check that every step is safe.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: What does a computer do with its steps?
+      options:
+        - { text: Exactly what they say, emoji: "📋" }
+        - { text: Whatever it wants, emoji: "🎲" }
+        - { text: Only the fun ones, emoji: "🎉" }
+      answer: 0
+      hint: Remember the robot chef and the jam jar.
+      explain: Yes! A computer follows its steps exactly, one after another.
+
+    - id: q2
+      kind: truefalse
+      picture: "🔀"
+      prompt: If you mix up the order of the steps, the result can change.
+      answer: true
+      hint: Socks then shoes, or shoes then socks?
+      explain: Right! Order matters, so a computer needs its steps in the right order.
+
+    - id: q3
+      kind: order
+      prompt: Put the steps in order to plant a seed.
+      items:
+        - { text: Dig a hole, emoji: "🕳️" }
+        - { text: Drop in the seed, emoji: "🌰" }
+        - { text: Cover it with soil, emoji: "🟫" }
+        - { text: Water it, emoji: "💧" }
+      hint: You need a hole before the seed can go in.
+      explain: Yes! Dig, drop, cover, then water. Each step needs the one before it.
+
+    - id: q4
+      kind: choice
+      prompt: Bit bumped into a wall because of one wrong arrow. What do we call that mistake?
+      options:
+        - { text: A bug, emoji: "🐞" }
+        - { text: A star, emoji: "⭐" }
+        - { text: A sandwich, emoji: "🥪" }
+      answer: 0
+      hint: It sounds like a little creepy-crawly.
+      explain: Yes! A mistake in a program is called a bug.
+
+    - id: q5
+      kind: choice
+      prompt: What do we call finding and fixing bugs?
+      options:
+        - { text: Debugging, emoji: "🔍" }
+        - { text: Napping, emoji: "😴" }
+        - { text: Painting, emoji: "🎨" }
+      answer: 0
+      hint: It has the word "bug" inside it.
+      explain: Right! Debugging means finding the bug and fixing it.
+
+    - id: q6
+      kind: sort
+      prompt: Sort the steps. Is each one exact enough for a robot, or too fuzzy?
+      bins:
+        - { text: Exact, emoji: "✅" }
+        - { text: Too fuzzy, emoji: "❓" }
+      items:
+        - { text: Move one square right, emoji: "➡️", bin: 0 }
+        - { text: Do the thing, emoji: "🤷", bin: 1 }
+        - { text: Turn left, emoji: "⬅️", bin: 0 }
+        - { text: Make it nice, emoji: "✨", bin: 1 }
+      hint: Could a robot know just what to do?
+      explain: Yes! "Move one square right" is exact. "Do the thing" could mean anything!
+
+    - id: q7
+      kind: truefalse
+      picture: "🧑‍💻"
+      prompt: People who code never get things wrong.
+      answer: false
+      hint: Why do we need debugging?
+      explain: Everyone makes bugs! Good coders test their programs and fix them.
+
+    - id: q8
+      kind: choice
+      prompt: The star is two squares to the right of Bit. Which program gets Bit there?
+      options:
+        - { text: "Right, right", emoji: "➡️➡️" }
+        - { text: "Left, left", emoji: "⬅️⬅️" }
+        - { text: "Up, right", emoji: "⬆️➡️" }
+      answer: 0
+      hint: Which way is the star?
+      explain: Yes! Two steps to the right reach the star.
+
+    - id: q9
+      kind: order
+      prompt: Put the steps in order to squash a bug.
+      items:
+        - { text: Run the program, emoji: "▶️" }
+        - { text: Find where it goes wrong, emoji: "🔍" }
+        - { text: Fix the step, emoji: "🔧" }
+        - { text: Run it again to check, emoji: "✅" }
+      hint: You have to see the bug before you can fix it.
+      explain: Right! Run, find, fix, then check. That's debugging!
+
+    - id: q10
+      kind: choice
+      prompt: A list of steps for a computer is called a…
+      options:
+        - { text: Program, emoji: "💻" }
+        - { text: Picture, emoji: "🖼️" }
+        - { text: Puddle, emoji: "💧" }
+      answer: 0
+      hint: You wrote one with arrows for Bit.
+      explain: Yes! A program is a list of steps for a computer to follow.
+
+    - id: q11
+      kind: choice
+      prompt: Who should check that a robot's steps are safe?
+      options:
+        - { text: The people who write the steps, emoji: "🧑‍💻" }
+        - { text: Nobody, emoji: "🤷" }
+        - { text: The robot's wheels, emoji: "🛞" }
+      answer: 0
+      hint: A robot can't tell a safe step from an unsafe one.
+      explain: Yes! People write the steps, so people test them and fix the bugs.

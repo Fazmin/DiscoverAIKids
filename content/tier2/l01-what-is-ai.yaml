@@ -1,0 +1,384 @@
+module: t2-l01
+intro: "What counts as AI, where did it come from, and how is learning different from following rules?"
+summary: >-
+  A working definition of AI, a 75-year history of booms and "winters", the debate about
+  general AI, and the key difference between hand-written rules and learning from data.
+
+grownups:
+  summary: >-
+    Defines AI, traces its history from Turing (1950) to today's agents, and contrasts
+    rule-based systems with machine learning. A good moment to talk about hype versus
+    reality: AI has had several waves of excitement followed by disappointment.
+  discuss:
+    - Why do you think AI went through "winters"? Could it happen again?
+    - Is a calculator intelligent? Where would you draw the line?
+  unplugged: Make a family "AI timeline", adding the first time each person used something with AI in it.
+
+job:
+  title: Research Scientist
+  icon: "🔬"
+  text: AI research scientists design experiments, read and write papers, and invent new methods. Many started out simply curious about how minds work.
+
+lessons:
+  - id: l1
+    title: Defining AI
+    minutes: 12
+    words:
+      - { term: Artificial intelligence, text: "Computer systems that do tasks we would call intelligent in people, such as recognising, predicting, planning or using language." }
+      - { term: Narrow AI, text: "AI built for one kind of task, such as playing chess or recognising faces. Every AI system today is narrow in some way." }
+      - { term: General AI (AGI), text: "A hoped-for AI that could learn and do almost any task a person can. Experts disagree on whether, or when, it will arrive." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Your phone unlocks when it sees your face. A spam filter hides junk mail. A chess app beats grandmasters."
+          - "Are these all “AI”? And what does that word actually mean?"
+      - type: concept
+        title: A working definition
+        emoji: "🧠💻"
+        text: >-
+          Artificial intelligence is the field of building computer systems that do tasks we
+          would normally say need intelligence: recognising images, understanding language,
+          making decisions, or learning from experience. Most modern AI learns patterns from
+          data instead of following rules a programmer wrote by hand.
+      - type: concept
+        title: Narrow, general, and the debate
+        emoji: "🎯🌐"
+        text: >-
+          Some AI is narrow: it does one job, like spotting spam. Today's chatbots and agents
+          are far more general (they can write, code and answer questions on almost any topic)
+          but they still make mistakes people wouldn't, and lack many human abilities. Experts
+          disagree about whether, or when, AI will match people at nearly everything, an idea
+          often called AGI.
+      - type: activity
+        component: SortGame
+        title: Rules or learning?
+        instructions: Sort each system. Does it follow fixed rules, or did it learn from data?
+        props:
+          bins:
+            - { text: Fixed rules, emoji: "⚙️" }
+            - { text: Learned from data, emoji: "📈" }
+          items:
+            - { text: "Thermostat: heat on below 20 °C", emoji: "🌡️", bin: 0, why: "A single hand-written rule. Useful, but not learning." }
+            - { text: Spam filter trained on millions of emails, emoji: "📧", bin: 1, why: "It learned what spam looks like from labelled examples." }
+            - { text: Pocket calculator, emoji: "🧮", bin: 0, why: "Arithmetic rules, applied exactly, every time." }
+            - { text: Face unlock on a phone, emoji: "📱", bin: 1, why: "A neural network learned what faces look like." }
+            - { text: Traffic light on a timer, emoji: "🚦", bin: 0, why: "Fixed timings. (Some smart traffic systems do learn.)" }
+            - { text: Video recommendations, emoji: "🎬", bin: 1, why: "It learns from what millions of people watch." }
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📜"
+        text: The phrase "artificial intelligence" was coined in a 1955 proposal for a summer workshop at Dartmouth College, held in 1956.
+      - type: celebrate
+        text: You can now explain what AI is, and what it isn't.
+
+  - id: l2
+    title: 75 Years of AI
+    minutes: 12
+    words:
+      - { term: Turing test, text: "A test proposed by Alan Turing in 1950: can a machine hold a conversation that a person can't tell apart from a human?" }
+      - { term: AI winter, text: "A period when hopes for AI fell short, so funding and interest dried up. There were big ones in the 1970s and late 1980s." }
+    steps:
+      - type: story
+        mood: talk
+        lines:
+          - "AI feels brand new, but people have been building it since the 1950s."
+          - "Its history is full of big promises, disappointments, and surprise breakthroughs."
+      - type: activity
+        component: Timeline
+        title: The AI timeline
+        instructions: Explore the milestones. Open at least eight of them to continue.
+        props:
+          completeAt: 8
+          events:
+            - { year: "1950", icon: "❓", title: "Turing asks “Can machines think?”", text: "Alan Turing proposes the “imitation game” (now called the Turing test): if a machine's conversation can't be told apart from a person's, should we call it intelligent?" }
+            - { year: "1956", icon: "🏫", title: "AI becomes a field", text: "A summer workshop at Dartmouth College brings researchers together under the new name “artificial intelligence”." }
+            - { year: "1958", icon: "🔌", title: "The perceptron", text: "Frank Rosenblatt builds the perceptron, an early artificial neuron that learns from examples. It is the great-grandparent of today's neural networks." }
+            - { year: "1966", icon: "💬", title: "ELIZA, an early chatbot", text: "Joseph Weizenbaum's ELIZA matches simple patterns in what you type. Many people felt it understood them, even though it didn't." }
+            - { year: "1970s", icon: "❄️", title: "The first AI winter", text: "Promises outrun results. Funding and interest drop sharply, a pattern that would repeat." }
+            - { year: "1980s", icon: "📚", title: "Expert systems", text: "Companies build systems with thousands of hand-written rules from human experts. They work in narrow areas but break when the world surprises them." }
+            - { year: "1986", icon: "🔁", title: "Backpropagation spreads", text: "A paper by Rumelhart, Hinton and Williams shows how to train networks with many layers, a method still at the heart of deep learning." }
+            - { year: "1997", icon: "♟️", title: "Deep Blue beats Kasparov", text: "IBM's chess computer beats the world champion, mostly through enormous search and hand-tuned rules rather than learning." }
+            - { year: "2012", icon: "🖼️", title: "Deep learning takes off", text: "A neural network trained on graphics chips (GPUs) wins the ImageNet image-recognition challenge by a large margin, and the modern AI boom begins." }
+            - { year: "2016", icon: "⚫", title: "AlphaGo beats Lee Sedol", text: "DeepMind's AlphaGo, which combined neural networks with learning from self-play, beats one of the world's best players at Go." }
+            - { year: "2017", icon: "🔤", title: "The transformer", text: "The paper “Attention Is All You Need” introduces the transformer design behind today's large language models." }
+            - { year: "2020", icon: "🧬", title: "Protein folding", text: "AlphaFold predicts the 3-D shapes of proteins with remarkable accuracy, helping biologists everywhere. Its creators later shared the 2024 Nobel Prize in Chemistry." }
+            - { year: "2022", icon: "🤖", title: "Chatbots go mainstream", text: "ChatGPT becomes one of the fastest-growing apps ever, and chatbots arrive in schools, homes and offices." }
+            - { year: "2025–26", icon: "🧰", title: "Agents, and AI helping build AI", text: "AI systems use tools and carry out multi-step tasks. Frontier labs report that AI now writes much of their code. Lab 15 looks at where this is heading." }
+      - type: concept
+        title: Booms and winters
+        emoji: "📈❄️"
+        text: >-
+          AI's history swings between excitement and disappointment. When early promises were
+          not met, funding dried up in "AI winters". Today's boom is driven by three things
+          coming together: huge datasets, powerful chips (GPUs), and better learning methods.
+      - type: checkpoint
+        question: c2
+      - type: didYouKnow
+        emoji: "🎮"
+        text: The graphics chips that made deep learning practical were first designed to draw video games.
+      - type: celebrate
+        text: You've travelled through 75 years of AI.
+
+  - id: l3
+    title: Rules vs Learning
+    minutes: 12
+    words:
+      - { term: Algorithm, text: "A precise, step-by-step recipe a computer follows to solve a problem." }
+      - { term: Machine learning, text: "Building AI by letting a program find patterns in data, instead of writing every rule by hand." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "In the 1980s, companies built “expert systems” with thousands of hand-written rules."
+          - "They worked until the world did something the rules didn't expect."
+      - type: concept
+        title: Hand-written rules
+        emoji: "📋⚙️"
+        text: >-
+          A rule-based system follows instructions written by people: IF the email contains
+          "FREE MONEY" THEN mark it as spam. Rules are predictable and easy to explain, but
+          brittle: spammers just write "FR33 M0NEY".
+      - type: concept
+        title: Learning from data
+        emoji: "📈🧠"
+        text: >-
+          A machine-learning system is shown thousands of examples of spam and not-spam, and
+          finds the patterns itself. Retrained on new examples, it adapts to new tricks. But it
+          can learn the wrong patterns if the data is biased, and it is harder to explain why it
+          decided something.
+      - type: activity
+        component: SortGame
+        title: Which approach?
+        instructions: For each system, decide whether it is rule-based or machine learning.
+        props:
+          bins:
+            - { text: Rule-based, emoji: "📋" }
+            - { text: Machine learning, emoji: "🧠" }
+          items:
+            - { text: "IF temperature < 18 °C THEN heating on", emoji: "🔥", bin: 0, why: "One explicit rule written by a person." }
+            - { text: "Trained on 10,000 labelled X-rays to spot fractures", emoji: "🩻", bin: 1, why: "It learned from labelled examples." }
+            - { text: Tax calculator using the official formula, emoji: "🧾", bin: 0, why: "The formula is written into the code." }
+            - { text: Keyboard that predicts your next word, emoji: "⌨️", bin: 1, why: "It learned from patterns in huge amounts of text." }
+            - { text: "Vending machine: coin in, press B4, snack out", emoji: "🥤", bin: 0, why: "A fixed sequence of steps." }
+            - { text: App that recognises bird songs, emoji: "🐦", bin: 1, why: "It learned from thousands of labelled recordings." }
+      - type: concept
+        title: Usually both
+        emoji: "🚗🛑"
+        text: >-
+          Real systems often mix the two. A self-driving car learns to recognise pedestrians
+          from data, but also follows hard safety rules such as staying under the speed limit.
+      - type: checkpoint
+        question: c3
+      - type: reflect
+        prompt: Name an app you use. Do you think it uses rules, learning, or both? Why?
+      - type: didYouKnow
+        emoji: "🧾"
+        text: Many banks still combine learned fraud detectors with strict hand-written rules, because rules are easy to audit.
+      - type: concept
+        title: Fair and safe?
+        visual: FairSafe
+        emoji: "⚖️🛡️"
+        text: "AI is built, tested and switched on by people and organisations, so responsibility stays with people. When an AI tool makes a harmful mistake, like a wrong medical flag or an unfair rejection, ask who chose the data, who tested it, and who decided to use it. \"The computer did it\" is never the whole answer."
+      - type: checkpoint
+        question: c4
+      - type: celebrate
+        text: You can tell rule-based systems from learning systems.
+
+checkpoints:
+  - id: c1
+    kind: multi
+    prompt: Which of these usually learn from data?
+    options:
+      - { text: Spam filter }
+      - { text: Calculator }
+      - { text: Voice assistant }
+      - { text: Alarm clock }
+    answers: [0, 2]
+    hint: Which ones had to be trained on lots of examples?
+    explain: Spam filters and voice assistants are trained on huge amounts of data; calculators and alarm clocks follow fixed rules.
+
+  - id: c2
+    kind: order
+    prompt: Put these milestones in order, earliest first.
+    items:
+      - { text: Dartmouth workshop names the field }
+      - { text: Deep Blue beats Kasparov at chess }
+      - { text: AlphaGo beats Lee Sedol at Go }
+      - { text: ChatGPT launches }
+    hint: Chess before Go; both after the 1950s.
+    explain: 1956 → 1997 → 2016 → 2022.
+
+  - id: c3
+    kind: choice
+    prompt: A spam filter keeps missing new tricks like "FR33 M0NEY". Which approach adapts better?
+    options:
+      - { text: Writing more hand-made rules forever }
+      - { text: Retraining a model on new examples of spam }
+      - { text: Turning off email }
+    answer: 1
+    hint: Which approach can learn new patterns from fresh examples?
+    explain: A learning system can be retrained on new examples, though simple rules still help with clear-cut cases.
+
+  - id: c4
+    kind: choice
+    prompt: A school's AI tool wrongly flags a student's essay as copied. Who is responsible for putting it right?
+    options:
+      - The people who chose, tested and use the tool
+      - Nobody, because computers make mistakes
+      - The student who wrote the essay
+    answer: 0
+    hint: Think about who decided to use the tool, and how.
+    explain: Right. The school chose the tool and acts on its output, so people must check flags and fix mistakes. A tool can't be held responsible.
+
+quiz:
+  show: 7
+  passPercent: 80
+  questions:
+    - id: q1
+      kind: choice
+      prompt: Which best describes most modern AI?
+      options:
+        - { text: Systems that learn patterns from data }
+        - { text: Robots with human feelings }
+        - { text: Programs where every decision is a hand-written rule }
+        - { text: Calculators with screens }
+      answer: 0
+      hint: Think about the spam filter and face unlock.
+      explain: Most modern AI learns patterns from large amounts of data.
+
+    - id: q2
+      kind: truefalse
+      prompt: ELIZA, a 1960s chatbot, truly understood the people it talked to.
+      answer: false
+      hint: How did ELIZA work?
+      explain: ELIZA matched simple text patterns. People still felt understood, an early lesson in how easily we read minds into machines.
+
+    - id: q3
+      kind: order
+      prompt: Put these in order, earliest first.
+      items:
+        - { text: Turing's “Can machines think?” paper }
+        - { text: Backpropagation spreads }
+        - { text: Deep learning wins ImageNet }
+        - { text: The transformer is introduced }
+      hint: 1950, 1986, 2012, 2017.
+      explain: Turing (1950) → backpropagation (1986) → ImageNet (2012) → transformer (2017).
+
+    - id: q4
+      kind: choice
+      prompt: What was an "AI winter"?
+      options:
+        - { text: A time when funding and interest dropped after promises weren't met }
+        - { text: When computers overheated }
+        - { text: A chess tournament held in winter }
+      answer: 0
+      hint: Booms and…?
+      explain: AI winters were periods of disappointment and reduced funding.
+
+    - id: q5
+      kind: multi
+      prompt: Which three things came together to power today's AI boom?
+      options:
+        - { text: Huge datasets }
+        - { text: Powerful chips (GPUs) }
+        - { text: Better learning methods }
+        - { text: Robots with feelings }
+        - { text: Faster typing }
+      answers: [0, 1, 2]
+      hint: Data, hardware and…
+      explain: Big data, GPUs and better methods such as deep learning came together.
+
+    - id: q6
+      kind: choice
+      prompt: A rule-based spam filter blocks "FREE MONEY" but misses "FR33 M0NEY". Rule-based systems can be…
+      options:
+        - { text: brittle }
+        - { text: creative }
+        - { text: alive }
+        - { text: random }
+      answer: 0
+      hint: They break when something unexpected happens.
+      explain: "Hand-written rules are brittle: they fail on cases their authors didn’t foresee."
+
+    - id: q7
+      kind: choice
+      prompt: What does AGI usually mean?
+      options:
+        - { text: AI that could learn and do almost any intellectual task a person can }
+        - { text: A special kind of computer chip }
+        - { text: AI that only plays games }
+      answer: 0
+      hint: The G stands for "general".
+      explain: Artificial general intelligence means human-level ability across nearly all intellectual tasks. Whether and when it will arrive is debated.
+
+    - id: q8
+      kind: truefalse
+      prompt: Deep Blue beat the world chess champion in 1997 mainly by learning from millions of games, like modern AI.
+      answer: false
+      hint: What did Deep Blue mostly rely on?
+      explain: Deep Blue relied mainly on massive search and hand-tuned rules. Learning-based game AI came later, for example AlphaGo in 2016.
+
+    - id: q9
+      kind: choice
+      prompt: A self-driving car recognises pedestrians from training data and follows hard-coded speed limits. This is…
+      options:
+        - { text: A mix of learning and rules }
+        - { text: Only rules }
+        - { text: Only learning }
+      answer: 0
+      hint: Two different approaches, one car.
+      explain: Real systems often combine learned perception with hard safety rules.
+
+    - id: q10
+      kind: choice
+      prompt: Which is an example of AI helping science?
+      options:
+        - { text: Predicting the 3-D shapes of proteins }
+        - { text: A light switch }
+        - { text: A paper calendar }
+      answer: 0
+      hint: Think of AlphaFold.
+      explain: AlphaFold's protein-structure predictions help biologists around the world.
+
+    - id: q11
+      kind: choice
+      prompt: An AI hiring tool rejects many applicants from one town. Which question matters most first?
+      options:
+        - What data was it trained on, and was it tested for each group?
+        - How fast does the tool run?
+        - Which programming language was it written in?
+      answer: 0
+      hint: Unfair patterns usually come from data and testing.
+      explain: Right. Skewed training data and testing only the average are the usual causes. Responsible teams test results for different groups before and after launch.
+
+    - id: q12
+      kind: truefalse
+      prompt: Most modern AI systems learn patterns from data instead of following only rules a programmer wrote by hand.
+      answer: true
+      hint: Think about how image recognition and chatbots are built today.
+      explain: True. Hand-written rules still matter, but most of today's AI learns from large amounts of data.
+
+    - id: q13
+      kind: order
+      prompt: Order these four AI milestones from earliest to latest.
+      items:
+        - Turing proposes the "imitation game" (1950)
+        - The Dartmouth workshop names "artificial intelligence" (1956)
+        - Deep Blue beats the world chess champion (1997)
+        - AlphaGo beats a top Go professional (2016)
+      hint: The name "artificial intelligence" came a few years after Turing's paper.
+      explain: Right. 1950, 1956, 1997, 2016. Notice the long gaps, including the AI winters.
+
+    - id: q14
+      kind: multi
+      prompt: Which of these are examples of narrow AI? Pick all that apply.
+      options:
+        - A spam filter
+        - A chess engine
+        - A phone's face-unlock feature
+        - A system that can learn any job a person can do
+      answers: [0, 1, 2]
+      hint: Narrow AI is built for one kind of task.
+      explain: The first three each do one job well. A system that can learn any human job would be general AI (AGI), which doesn't exist today.

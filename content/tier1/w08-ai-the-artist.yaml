@@ -1,0 +1,285 @@
+module: t1-w08
+intro: "Can a computer make art? Let's see how AI makes pictures, and who gets the credit!"
+summary: AI can make new pictures and music by learning patterns from lots of examples made by people. It is a tool, not magic, and artists deserve credit.
+
+grownups:
+  summary: >-
+    Children watch a picture-making demo where a picture appears out of static, one
+    clean-up step at a time, which is a simple view of how many image generators work.
+    They then mix "learned" parts into a new creature. The last lesson is about fairness
+    and honesty: AI art tools learn from pictures and music that real people made, so we
+    give credit to creators and say when AI helped.
+  discuss:
+    - If you make a picture with an AI tool, who made it? You, the tool, or the artists it learned from?
+    - Why is it important to say when AI helped you make something?
+  unplugged: >-
+    Make a mix-a-monster on paper: cut heads, bodies and legs out of old magazines or
+    drawings, and mix them into new creatures. Write who made each part on the back.
+
+job:
+  title: Creative Technologist
+  icon: "🎨"
+  text: Creative technologists mix art and computers. They build new tools that help artists, musicians and kids make things.
+
+badges:
+  - id: monster-maker
+    name: Monster Maker
+    description: Mixed three different monsters in one go.
+    icon: "👾"
+    color: "#F59E0B"
+    category: surprise
+    hidden: true
+    rule: { type: activityMax, activity: MixAMonster, metric: made, atLeast: 3 }
+
+lessons:
+  - id: l1
+    title: Pictures from Static
+    minutes: 6
+    words:
+      - { term: "Static", emoji: "📺", text: "Fuzzy dots with no picture in them, like a TV with no show on." }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "Can a computer paint?"
+          - "It has no hands and no brushes!"
+          - "Let's see how it makes pictures."
+      - type: concept
+        title: Learning from pictures
+        emoji: "🖼️🖼️🖼️"
+        text: AI art tools look at lots and lots of pictures. They learn patterns, like how trees and faces look.
+      - type: concept
+        title: Start with static
+        emoji: "📺✨"
+        text: Some AI art tools start with fuzzy static. Then they clean it up, step by step, into a picture.
+      - type: activity
+        component: NoiseToPicture
+        title: From static to picture
+        instructions: Tap “Clean up” or slide to clean the static, one step at a time. What picture do you see?
+        props:
+          scenes: [house, cat]
+          steps: 10
+          seed: 8
+      - type: checkpoint
+        question: c1
+      - type: didYouKnow
+        emoji: "📸"
+        text: Some AI art tools learned from millions of pictures!
+      - type: celebrate
+        text: You watched a picture come out of static!
+
+  - id: l2
+    title: Mix and Make
+    minutes: 6
+    words:
+      - { term: AI art tool, emoji: "🖌️", text: A program that makes new pictures. It learned from pictures that people made. }
+    steps:
+      - type: story
+        mood: cheer
+        lines:
+          - "Let's make a brand-new monster!"
+          - "I learned parts from lots of pictures."
+      - type: concept
+        title: Mixing patterns
+        emoji: "🐱➕🐙"
+        text: AI makes new things. It mixes patterns it saw in lots of examples.
+      - type: activity
+        component: MixAMonster
+        title: Mix a monster
+        instructions: Pick a head, a body, legs and a colour. Then give your monster a name!
+        props:
+          seed: 3
+      - type: concept
+        title: Music too
+        emoji: "🎵🎹"
+        text: AI can make music in the same way. It learns patterns from lots of songs, then mixes them.
+      - type: checkpoint
+        question: c2
+      - type: checkpoint
+        question: c3
+      - type: reflect
+        prompt: Tell a grown-up about your monster. Which parts did you pick?
+      - type: celebrate
+        text: You mixed patterns into something new!
+
+  - id: l3
+    title: Credit and Honesty
+    minutes: 6
+    words:
+      - { term: Credit, emoji: "🙌", text: Saying who made something. The people who make art should get the credit. }
+    steps:
+      - type: story
+        mood: think
+        lines:
+          - "AI learned from art that people made."
+          - "So what is fair when we use AI art?"
+      - type: concept
+        title: Artists deserve credit
+        emoji: "🧑‍🎨🙌"
+        text: AI art tools learned from pictures made by real people. Giving credit means saying who made something.
+      - type: concept
+        title: Say when AI helped
+        emoji: "🏷️🤖"
+        text: If AI helped you make something, say so. Being honest is fair to everyone.
+      - type: activity
+        component: SortGame
+        title: Fair or not fair?
+        instructions: Is it fair? Put each card in the right basket.
+        props:
+          bins:
+            - { text: Fair, emoji: "👍" }
+            - { text: Not fair, emoji: "👎" }
+          items:
+            - { text: Say an AI helped make it, emoji: "🤖", bin: 0, why: "Being honest about AI help is fair." }
+            - { text: Say you drew it all yourself when AI helped, emoji: "✏️", bin: 1, why: "That isn't honest. If AI helped, say so." }
+            - { text: Say who drew the picture you used, emoji: "🧑‍🎨", bin: 0, why: "Giving credit is fair to the artist." }
+            - { text: Copy an artist's picture and say it's yours, emoji: "📋", bin: 1, why: "That isn't fair to the artist who made it." }
+            - { text: Ask before you use a friend's drawing, emoji: "🙋", bin: 0, why: "Asking first is kind and fair." }
+            - { text: Use AI for a contest picture and keep it secret, emoji: "🏆", bin: 1, why: "Contests need you to be honest about AI help." }
+      - type: checkpoint
+        question: c4
+      - type: didYouKnow
+        emoji: "🖼️"
+        text: Every picture an AI art tool learned from was made by someone, like an artist or a photographer.
+      - type: celebrate
+        text: You know how to use AI art fairly!
+
+checkpoints:
+  - id: c1
+    kind: choice
+    prompt: In the picture demo, what do you see first?
+    options:
+      - { text: Fuzzy static, emoji: "📺" }
+      - { text: A finished photo, emoji: "🖼️" }
+      - { text: A box of paints, emoji: "🎨" }
+    answer: 0
+    hint: What did you see before you cleaned anything up?
+    explain: Yes! It starts with static, then cleans it up step by step.
+
+  - id: c2
+    kind: truefalse
+    picture: "🐙"
+    prompt: AI makes new pictures. It mixes patterns it saw in lots of pictures.
+    answer: true
+    hint: Where did Bit's monster parts come from?
+    explain: Right! AI mixes patterns it learned from lots of pictures.
+
+  - id: c3
+    kind: truefalse
+    picture: "🪄"
+    prompt: AI art tools make pictures by magic.
+    answer: false
+    hint: Who makes AI tools, and what do they learn from?
+    explain: Right! They are tools made by people. They use patterns from lots of pictures.
+
+  - id: c4
+    kind: choice
+    prompt: You made a poster with help from AI. What is the fair thing to do?
+    options:
+      - { text: Say that AI helped, emoji: "🏷️" }
+      - { text: Say you did it all alone, emoji: "🤫" }
+    answer: 0
+    hint: Being fair means being honest.
+    explain: Yes! Saying that AI helped is honest and fair.
+
+quiz:
+  show: 5
+  questions:
+    - id: q1
+      kind: choice
+      prompt: How does an AI art tool learn to make pictures?
+      options:
+        - { text: From lots of pictures, emoji: "🖼️" }
+        - { text: By eating crayons, emoji: "🖍️" }
+        - { text: From its dreams, emoji: "💭" }
+      answer: 0
+      hint: How does AI learn anything?
+      explain: Yes! It learns patterns from lots of pictures that people made.
+
+    - id: q2
+      kind: truefalse
+      picture: "🛠️"
+      prompt: AI art is a tool, not magic.
+      answer: true
+      hint: Who makes AI art tools?
+      explain: Right! People make AI art tools, and people decide how to use them.
+
+    - id: q3
+      kind: order
+      prompt: What did you see in the picture demo? Put it in order.
+      items:
+        - { text: Fuzzy static, emoji: "📺" }
+        - { text: Blurry shapes, emoji: "🌫️" }
+        - { text: A clear picture, emoji: "🖼️" }
+      hint: Each clean-up step makes it a little clearer.
+      explain: Yes! Static, then blurry shapes, then a clear picture.
+
+    - id: q4
+      kind: sort
+      prompt: Is it fair to the artist? Sort each card.
+      bins:
+        - { text: Fair, emoji: "👍" }
+        - { text: Not fair, emoji: "👎" }
+      items:
+        - { text: Give the artist credit, emoji: "🙌", bin: 0 }
+        - { text: Say that AI helped, emoji: "🤖", bin: 0 }
+        - { text: Copy art and say it's yours, emoji: "📋", bin: 1 }
+        - { text: Hide that AI made it, emoji: "🙈", bin: 1 }
+      hint: Is it honest? Does the person who made it get credit?
+      explain: Right! Giving credit and being honest about AI help are fair.
+
+    - id: q5
+      kind: choice
+      prompt: Who should get credit for a picture?
+      options:
+        - { text: The person who made it, emoji: "🧑‍🎨" }
+        - { text: Nobody, emoji: "🤷" }
+        - { text: The first person to find it, emoji: "🔍" }
+      answer: 0
+      hint: Credit means saying who made something.
+      explain: Yes! The person who made it deserves the credit.
+
+    - id: q6
+      kind: truefalse
+      picture: "🎵"
+      prompt: AI can make new music by learning patterns from lots of songs.
+      answer: true
+      hint: Pictures and music are both made of patterns.
+      explain: Right! AI can mix patterns from songs to make new music.
+
+    - id: q7
+      kind: choice
+      prompt: What does an AI art tool mix to make something new?
+      options:
+        - { text: Patterns it learned, emoji: "🧩" }
+        - { text: Real paint, emoji: "🎨" }
+        - { text: Its feelings, emoji: "💖" }
+      answer: 0
+      hint: Think about the monster parts.
+      explain: Yes! It mixes patterns it learned from lots of examples.
+
+    - id: q8
+      kind: truefalse
+      picture: "🧑‍🎨"
+      prompt: The pictures an AI art tool learns from were made by people.
+      answer: true
+      hint: Who draws, paints and takes photos?
+      explain: Right! Artists and photographers made them, so they deserve credit.
+
+    - id: q9
+      kind: choice
+      prompt: Your friend made a drawing with an AI tool. What should they say?
+      options:
+        - { text: An AI tool helped me, emoji: "🤖" }
+        - { text: I made it all by myself, emoji: "🙊" }
+      answer: 0
+      hint: Being honest is fair to everyone.
+      explain: Yes! Saying that AI helped is the honest thing to do.
+
+    - id: q10
+      kind: truefalse
+      picture: "📺"
+      prompt: In the demo, each step cleans up the static a bit.
+      answer: true
+      hint: What happened when you tapped “Clean up”?
+      explain: Right! Step by step, the static turned into a clear picture.
