@@ -159,7 +159,7 @@
     text-transform: uppercase;
     color: #5b5bd6;
   }
-  h1 {
+  .poster h1 {
     margin: 2px 0 4px;
     color: #1e2245;
   }
@@ -260,5 +260,34 @@
   @page {
     size: landscape;
     margin: 10mm;
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .bar {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .poster {
+      padding: 18px 16px;
+    }
+    .p-head {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+    }
+    .p-head > :global(:last-child) {
+      display: none;
+    }
+    .p-emoji {
+      width: 60px;
+      height: 60px;
+      font-size: 34px;
+    }
+    .p-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .card-sec {
+      grid-column: auto;
+    }
   }
 </style>

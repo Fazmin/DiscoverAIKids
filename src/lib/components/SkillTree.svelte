@@ -3,7 +3,7 @@
   Lab 5, then core Labs 13–16 and the capstone. Nodes light up as Labs are mastered.
 -->
 <script lang="ts">
-  import { goto } from '$app/navigation';
+  import { goto } from '$lib/nav';
   import type { ModuleCard } from '$lib/api/types';
 
   let { modules, compact = false }: { modules: ModuleCard[]; compact?: boolean } = $props();

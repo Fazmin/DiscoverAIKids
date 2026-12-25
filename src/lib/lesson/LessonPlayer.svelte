@@ -4,6 +4,7 @@
   on every step, so a child can stop and resume.
 -->
 <script lang="ts">
+  import { base } from '$app/paths';
   import { onMount, untrack } from 'svelte';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
@@ -149,7 +150,7 @@
 
 <div class="lesson tier-{tier}" style="--accent: {view.moduleColor}">
   <header class="bar">
-    <a class="icon-btn" href="/module/{view.lesson.moduleId}" aria-label="Leave the lesson"><Icon name="close" /></a>
+    <a class="icon-btn" href="{base}/module/{view.lesson.moduleId}" aria-label="Leave the lesson"><Icon name="close" /></a>
     <div class="titles">
       <span class="eyebrow"><span class="emoji">{view.moduleIcon}</span> {code} · Lesson {view.lesson.number} of {view.lessonCount}</span>
       <span class="title">{view.lesson.title}</span>
@@ -169,7 +170,7 @@
         {#if step.type === 'story'}
           <StoryStep {step} {tier} {avatarColor} scene={sceneFor(view.lesson.moduleId)} stepId="step-{index}" />
         {:else if step.type === 'concept'}
-          <ConceptStep {step} {tier} color={view.moduleColor} stepId="step-{index}" />
+          <ConceptStep {step} {tier} color={view.moduleColor} stepId="step-{index}" glossary={view.glossary} />
         {:else if step.type === 'activity'}
           {const i = $derived(index)}
           <ActivityStep {step} {tier} color={view.moduleColor} {avatarColor} stepId="step-{index}" done={!!done[i]} oncomplete={(m) => activityDone(i, step.component, m)} />
@@ -256,6 +257,7 @@
   .stage {
     flex: 1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     padding: 10px 40px 20px;
     overflow: hidden;
@@ -301,6 +303,57 @@
     }
     .checkpoint {
       padding: 26px 24px 30px;
+    }
+  }
+
+  /* Phones: the title gets the first row to itself, the dots go under it. */
+  @media (max-width: 640px) {
+    .bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 6px 12px;
+      padding: 10px 14px 8px;
+    }
+    .bar :global(.dots) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: center;
+    }
+    .titles .eyebrow {
+      font-size: var(--fs-tiny);
+    }
+    .title {
+      font-size: var(--fs-body);
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+    }
+    .tools :global(.toggle) {
+      display: none; /* it's on the map and the Me page; here the title needs the room */
+    }
+    .stage {
+      padding: 6px 14px 16px;
+    }
+    .checkpoint {
+      padding: 20px 16px 22px;
+    }
+    /* Next is always in reach of a thumb. */
+    .controls {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+      background: var(--bg);
+      border-top: var(--w-thin) solid var(--line);
+    }
+    .hint {
+      order: -1;
+      flex: 1 0 100%;
+      text-align: center;
+      font-size: var(--fs-small);
     }
   }
 </style>

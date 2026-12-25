@@ -1,4 +1,4 @@
-import { goto } from '$app/navigation';
+import { goto } from '$lib/nav';
 import { session } from './session.svelte';
 
 /** Sends the page back to the profile picker when nobody is signed in. Call during component init. */

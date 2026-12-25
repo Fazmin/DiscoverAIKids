@@ -1,5 +1,6 @@
 <!-- A World (Tier 1) or Lab (Tier 2): its lessons, quiz, badge, a job card and grown-up notes. -->
 <script lang="ts">
+  import { base } from '$app/paths';
   import { LINES, lineFor, voice } from '$lib/voice';
   import { page } from '$app/state';
   import { api } from '$lib/api';
@@ -103,7 +104,7 @@
                 {#if l.status === 'locked'}
                   <span class="disc"><Icon name="lock" size={28} /></span>
                 {:else}
-                  <a class="disc" href="/lesson/{l.id}" aria-label="Lesson {l.number}: {l.title} ({stoneLabel(l)})">
+                  <a class="disc" href="{base}/lesson/{l.id}" aria-label="Lesson {l.number}: {l.title} ({stoneLabel(l)})">
                     {#if l.status === 'completed'}<Icon name="check" size={34} />{:else}{l.number}{/if}
                   </a>
                 {/if}
@@ -114,7 +115,7 @@
             {#if detail.quiz}
               <li class={['stone quiz', { open: detail.quiz.unlocked }]}>
                 {#if detail.quiz.unlocked}
-                  <a class="disc" href="/quiz/{detail.quiz.id}" aria-label="Quiz"><Icon name="star" size={34} /></a>
+                  <a class="disc" href="{base}/quiz/{detail.quiz.id}" aria-label="Quiz"><Icon name="star" size={34} /></a>
                 {:else}
                   <span class="disc"><Icon name="star" size={34} /></span>
                 {/if}
@@ -438,12 +439,121 @@
   /* iPad held upright: Bit and the World's welcome sit under the title, not beside it. */
   @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
     .hero {
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .hero-text :global(.btn) {
+      padding-block: 10px;
+      line-height: 1.15;
+      white-space: normal;
     }
     .intro {
       grid-column: 1 / -1;
       justify-self: center;
       max-width: 460px;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      min-height: 0;
+      margin-bottom: 26px;
+      padding: 14px;
+      --ray-x: 50%;
+      --ray-y: 20%;
+    }
+    .hero-art {
+      justify-self: center;
+    }
+    .hero-art .emoji,
+    :global([data-tier='2']) .hero-art .emoji {
+      font-size: 104px;
+    }
+    .hero-text {
+      justify-self: stretch;
+      padding: 16px 18px 18px;
+    }
+    .hero-text :global(.btn) {
+      width: 100%;
+      min-height: 54px;
+      padding-block: 10px;
+      font-size: var(--fs-body);
+      line-height: 1.15;
+      white-space: normal;
+    }
+    /* The lessons become a path straight down the page. */
+    .stones {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+    }
+    .stones::before {
+      top: 30px;
+      bottom: 30px;
+      left: 32px;
+      right: auto;
+      border-top: 0;
+      border-left: 4px dashed var(--edge-quiet);
+    }
+    .stone {
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: 0 14px;
+      width: auto;
+      text-align: left;
+      justify-items: start;
+    }
+    .disc {
+      grid-row: 1 / 3;
+      width: 68px;
+      height: 68px;
+      font-size: 30px;
+    }
+    .s-title {
+      align-self: end;
+      font-size: var(--fs-body);
+    }
+    .s-meta {
+      align-self: start;
+    }
+    .lrow {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4px 12px;
+      padding: 12px 14px;
+    }
+    .lnum {
+      display: none;
+    }
+    .ltitle {
+      grid-column: 1;
+    }
+    .lmeta {
+      grid-row: 2;
+    }
+    .lrow > :global(:last-child) {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+    .extras {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .badge-card,
+    .job {
+      gap: 16px;
+      padding: 16px;
+    }
+    .badge-card > :global(:first-child),
+    .job-icon {
+      flex: none;
+    }
+    .job-icon {
+      font-size: 60px;
+    }
+    .soon {
+      padding: 32px 18px;
     }
   }
 </style>

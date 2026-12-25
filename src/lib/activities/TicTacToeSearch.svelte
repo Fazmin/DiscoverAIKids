@@ -13,6 +13,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import Button from '$lib/components/Button.svelte';
   import { rng } from '$lib/sims/random';
   import { aiMove, analyse, emptyBoard, isOver, toMove, verdict, winner, winningLine, type Analysis, type Board, type Mark } from '$lib/sims/tictactoe';
@@ -170,20 +171,22 @@
 
 <div class="ttt" data-state={phase} data-games={games}>
   <section class="card play">
-    <div class="board" role="group" aria-label="Tic-tac-toe board">
-      {#each board as c, i}
-        {const opt = $derived(yourOptions?.moves.find((m) => m.cell === i))}
-        <button
-          class={['cell', c === 'X' ? 'x' : c === 'O' ? 'o' : '', { win: win?.includes(i), chosen: last?.chosen === i && !over }]}
-          disabled={!yourTurn || !!c}
-          aria-label="{cellName(i)}: {c === 'X' ? 'cross' : c === 'O' ? 'nought' : 'empty'}{opt ? `, scores ${label(verdict(opt))}` : ''}"
-          onclick={() => play(i)}
-        >
-          {#if c}<span class="mark">{c === 'X' ? '✕' : '◯'}</span>{/if}
-          {#if opt}<span class={['opt', verdict(opt)]}>{label(verdict(opt))}</span>{/if}
-        </button>
-      {/each}
-    </div>
+    <Fit>
+      <div class="board" role="group" aria-label="Tic-tac-toe board">
+        {#each board as c, i}
+          {const opt = $derived(yourOptions?.moves.find((m) => m.cell === i))}
+          <button
+            class={['cell', c === 'X' ? 'x' : c === 'O' ? 'o' : '', { win: win?.includes(i), chosen: last?.chosen === i && !over }]}
+            disabled={!yourTurn || !!c}
+            aria-label="{cellName(i)}: {c === 'X' ? 'cross' : c === 'O' ? 'nought' : 'empty'}{opt ? `, scores ${label(verdict(opt))}` : ''}"
+            onclick={() => play(i)}
+          >
+            {#if c}<span class="mark">{c === 'X' ? '✕' : '◯'}</span>{/if}
+            {#if opt}<span class={['opt', verdict(opt)]}>{label(verdict(opt))}</span>{/if}
+          </button>
+        {/each}
+      </div>
+    </Fit>
     <div class="play-foot">
       <p class="tally mono">games {games} · you won {tally.wins} · draws {tally.draws} · AI won {tally.losses}</p>
       <div class="row">

@@ -1,6 +1,5 @@
 use rusqlite::params;
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::db;
@@ -11,7 +10,7 @@ use crate::engine::rewards::{Rewards, Tally};
 use crate::engine::xp;
 use crate::error::{AppError, AppResult, invalid};
 use crate::profiles;
-use crate::state::AppState;
+use crate::state::{AppState, State};
 
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -42,7 +41,7 @@ pub struct QuizResult {
     pub rewards: Rewards,
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn start_quiz(state: State<'_, AppState>, profile_id: i64, quiz_id: String) -> AppResult<QuizStart> {
     let content = &state.content;
     let quiz = content.quiz(&quiz_id)?;
@@ -76,7 +75,7 @@ pub fn start_quiz(state: State<'_, AppState>, profile_id: i64, quiz_id: String) 
     })
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn check_answer(
     state: State<'_, AppState>,
     attempt_id: String,
@@ -89,7 +88,7 @@ pub fn check_answer(
     session.check(question, &answer)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn finish_quiz(state: State<'_, AppState>, attempt_id: String) -> AppResult<QuizResult> {
     let content = &state.content;
     let session = {

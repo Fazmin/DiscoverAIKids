@@ -18,6 +18,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import {
@@ -234,31 +235,33 @@
 <div class="rover-rescue tier-{tier}" data-status={status} data-level={li}>
   <div class="field-card card">
     <p class="eyebrow">Crater field {li + 1} of {levels.length}</p>
-    <div class="field" style="--cols: {grid.width}; --cell: {cell}px" role="img" aria-label="A crater field with rocks and a flag. The rover is at row {pos.y + 1}, column {pos.x + 1}.">
-      {#each grid.tiles as row, y}
-        {#each row as t, x}
-          <div class={['tile', t, { sensing: samePos(senseCell, { x, y }), bump: samePos(bumpCell, { x, y }) }]}>
-            {#if t === 'rock' || (t === 'wall' && (x + y) % 3 === 0)}<span class={['emoji', isRock(x, y) ? 'rock' : 'pebble']}>🪨</span>{/if}
-            {#if t === 'goal'}<span class="emoji flag">🚩</span>{/if}
-          </div>
+    <Fit>
+      <div class="field" style="--cols: {grid.width}; --cell: {cell}px" role="img" aria-label="A crater field with rocks and a flag. The rover is at row {pos.y + 1}, column {pos.x + 1}.">
+        {#each grid.tiles as row, y}
+          {#each row as t, x}
+            <div class={['tile', t, { sensing: samePos(senseCell, { x, y }), bump: samePos(bumpCell, { x, y }) }]}>
+              {#if t === 'rock' || (t === 'wall' && (x + y) % 3 === 0)}<span class={['emoji', isRock(x, y) ? 'rock' : 'pebble']}>🪨</span>{/if}
+              {#if t === 'goal'}<span class="emoji flag">🚩</span>{/if}
+            </div>
+          {/each}
         {/each}
-      {/each}
-      <div class="rover" style="transform: translate({pos.x * cell}px, {pos.y * cell}px)">
-        <div class={['rover-bonk', { bonk: status === 'bump' }]}>
-        <svg class="rover-svg" width={cell} height={cell} viewBox="0 0 100 100" style="transform: rotate({angle}deg)" aria-hidden="true">
-          <rect class="wheel" x="16" y="10" width="22" height="14" rx="5" />
-          <rect class="wheel" x="58" y="10" width="22" height="14" rx="5" />
-          <rect class="wheel" x="16" y="76" width="22" height="14" rx="5" />
-          <rect class="wheel" x="58" y="76" width="22" height="14" rx="5" />
-          <rect class="body" x="12" y="20" width="72" height="60" rx="14" />
-          <rect class="panel" x="22" y="30" width="36" height="40" rx="5" />
-          <path class="panel-line" d="M40 30v40M22 50h36" />
-          <circle class="mast" cx="74" cy="50" r="11" />
-          <circle class="lens" cx="78" cy="50" r="5" />
-        </svg>
+        <div class="rover" style="transform: translate({pos.x * cell}px, {pos.y * cell}px)">
+          <div class={['rover-bonk', { bonk: status === 'bump' }]}>
+          <svg class="rover-svg" width={cell} height={cell} viewBox="0 0 100 100" style="transform: rotate({angle}deg)" aria-hidden="true">
+            <rect class="wheel" x="16" y="10" width="22" height="14" rx="5" />
+            <rect class="wheel" x="58" y="10" width="22" height="14" rx="5" />
+            <rect class="wheel" x="16" y="76" width="22" height="14" rx="5" />
+            <rect class="wheel" x="58" y="76" width="22" height="14" rx="5" />
+            <rect class="body" x="12" y="20" width="72" height="60" rx="14" />
+            <rect class="panel" x="22" y="30" width="36" height="40" rx="5" />
+            <path class="panel-line" d="M40 30v40M22 50h36" />
+            <circle class="mast" cx="74" cy="50" r="11" />
+            <circle class="lens" cx="78" cy="50" r="5" />
+          </svg>
+          </div>
         </div>
       </div>
-    </div>
+    </Fit>
   </div>
 
   <div class="side">
@@ -585,6 +588,16 @@
     }
     .rover-rescue > :first-child {
       justify-self: center;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .loop {
+      gap: 4px;
+    }
+    .again {
+      display: none;
     }
   }
 </style>

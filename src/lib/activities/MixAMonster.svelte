@@ -319,4 +319,11 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
 </style>

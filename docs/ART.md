@@ -42,6 +42,7 @@ The iPad's launch screen uses the same two colours, from `src-tauri/gen/apple/As
 | `Burst.svelte` | Spiky sound effect ("Yes!"). Use it only to answer something the child did. |
 | `Inked.svelte` | Gives a group of SVG shapes one ink outline round the outside. Use it for objects drawn from several shapes. |
 | `Bit.svelte` | Bit, with every mood, hat and antenna. |
+| `visuals/parts/Figure.svelte` | Frame for a concept picture the child can poke: the drawing, its controls, and a line saying what happened. |
 
 `ShapeHunt` has no ink lines on purpose: its shapes must have plain colour edges, because finding edges is the lesson.
 

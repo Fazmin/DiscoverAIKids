@@ -49,6 +49,7 @@ lessons:
           seed: 31
       - type: concept
         title: Why did Bit get it wrong?
+        visual: W06OnlyReds
         emoji: "🍏❓"
         text: Bit only saw red apples. So Bit thought apples must be red!
       - type: checkpoint

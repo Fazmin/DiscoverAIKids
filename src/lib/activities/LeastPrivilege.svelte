@@ -367,4 +367,12 @@
     font-size: var(--fs-small);
     line-height: 1.4;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .body,
+    .perms {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

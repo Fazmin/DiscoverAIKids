@@ -4,6 +4,7 @@
   import Burst from '$lib/components/Burst.svelte';
   import Button from '$lib/components/Button.svelte';
   import Confetti from '$lib/components/Confetti.svelte';
+  import NarrateButton from '$lib/components/NarrateButton.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Scene, { sceneFor } from '$lib/components/Scene.svelte';
   import { pointsName } from '$lib/state/session.svelte';
@@ -18,7 +19,7 @@
     <Confetti />
     <span class="boom left"><Burst text={tier === 1 ? 'Ta-da!' : 'Done!'} size={tier === 1 ? 210 : 180} delay={260} /></span>
     <span class="boom right"><Burst text={tier === 1 ? 'Woo-hoo!' : 'Nice!'} size={tier === 1 ? 190 : 160} tilt={9} color="#5b5bd6" delay={420} /></span>
-    <Bit size={(tier === 1 ? 230 : 190) - (rewards?.newWords.length ? 30 : 0)} mood="cheer" color={avatarColor} upgraded={tier === 2} />
+    <Bit size={(tier === 1 ? 230 : 190) - (view.lesson.words.length ? 60 : 0)} mood="cheer" color={avatarColor} upgraded={tier === 2} />
   </div>
   <p class="eyebrow">Lesson {view.lesson.number} of {view.lessonCount} complete</p>
   <h1>{tier === 1 ? 'Hooray!' : 'Lesson complete'}</h1>
@@ -26,13 +27,22 @@
   {#if rewards && rewards.xpGained > 0}
     <p class="points"><Icon name="sparkle" size={22} /> +{rewards.xpGained} {pointsName(tier)}</p>
   {/if}
-  {#if rewards?.newWords.length}
-    <a class="new-words" href="/words">
-      <span class="nw-label"><Icon name="book" size={20} /> {tier === 1 ? 'New in your Word Bank:' : 'Added to your glossary:'}</span>
-      {#each rewards.newWords as w (w.id)}
-        <span class="word-chip">{#if w.emoji}<span class="emoji">{w.emoji}</span>{/if} {w.term}</span>
-      {/each}
-    </a>
+  {#if view.lesson.words.length}
+    <section class="recap" aria-label="Words from this lesson">
+      <h2>
+        <Icon name="book" size={20} />
+        {rewards?.newWords.length ? (tier === 1 ? 'New in your Word Bank' : 'Added to your glossary') : 'Words to remember'}
+      </h2>
+      <ul>
+        {#each view.lesson.words as w (w.id)}
+          <li>
+            {#if w.emoji}<span class="emoji" aria-hidden="true">{w.emoji}</span>{/if}
+            <span class="def"><b>{w.term}</b> {w.text}</span>
+            <NarrateButton text="{w.term}. {w.text}" id="word-{w.id}" label={false} />
+          </li>
+        {/each}
+      </ul>
+    </section>
   {/if}
   <div class="actions">
     <Button variant="secondary" href="/module/{view.lesson.moduleId}"><Icon name="back" /> {tier === 1 ? 'Back to the World' : 'Back to the Lab'}</Button>
@@ -45,36 +55,52 @@
 </div>
 
 <style>
-  .new-words {
+  /* What to take away: the lesson's words, each with its picture and meaning. */
+  .recap {
+    width: min(760px, 100%);
+    margin: 10px 0 4px;
+    animation: fade-up var(--dur) var(--ease-out) 400ms both;
+  }
+  .recap h2 {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin: 6px 0 4px;
-    padding: 10px 16px;
-    border: var(--w-thin) solid var(--edge-quiet);
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--sky) 16%, var(--surface));
-    color: var(--ink);
-    text-decoration: none;
-    animation: fade-up var(--dur) var(--ease-out) 400ms both;
-  }
-  .nw-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
     font-weight: 700;
     font-size: var(--fs-small);
     color: var(--ink-soft);
   }
-  .word-chip {
-    padding: 4px 12px;
-    border-radius: var(--radius-pill);
+  .recap ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .recap li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: var(--w-thin) solid var(--edge-quiet);
+    border-radius: var(--radius);
     background: var(--surface);
-    box-shadow: var(--pop-sm);
+    text-align: left;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+  }
+  .recap .emoji {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  .def {
+    flex: 1;
+  }
+  .def b {
+    margin-right: 4px;
     font-family: var(--font-heading);
-    font-weight: 600;
   }
   .celebrate {
     position: relative;
@@ -136,5 +162,14 @@
     display: flex;
     gap: 14px;
     margin-top: 18px;
+  }
+  @media (max-width: 640px) {
+    .boom {
+      scale: 0.6;
+    }
+    .actions {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
   }
 </style>

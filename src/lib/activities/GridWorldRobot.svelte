@@ -560,4 +560,12 @@
     font-size: var(--fs-small);
     color: var(--ink-soft);
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .editor,
+    .sliders {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

@@ -643,4 +643,23 @@
     font-size: var(--fs-tiny);
     color: var(--ink-soft);
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .hear,
+    .decide,
+    .conds {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .top,
+    .bottom {
+      flex-wrap: wrap;
+    }
+    .react {
+      grid-template-columns: 1.4em 1.8em minmax(0, 1fr);
+    }
+    .react > :nth-child(n + 4) {
+      grid-column: 3;
+    }
+  }
 </style>

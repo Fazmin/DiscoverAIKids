@@ -52,6 +52,7 @@ lessons:
         text: A chatbot is a computer program you can chat with. It writes its answer one word at a time.
       - type: concept
         title: Next-word guessing
+        visual: W07CountWords
         emoji: "➡️🔤"
         text: A chatbot guesses the next word. It picks words that often came next in lots of writing.
       - type: activity

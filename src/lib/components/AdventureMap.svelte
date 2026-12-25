@@ -2,7 +2,8 @@
      comic's cover. `theme` is an unlocked map theme (map-sunset · map-night · map-candy),
      or null for the sunny sea. -->
 <script lang="ts">
-  import { goto } from '$app/navigation';
+  import { MediaQuery } from 'svelte/reactivity';
+  import { goto } from '$lib/nav';
   import type { ModuleCard, TierMap } from '$lib/api/types';
   import { sfx } from '$lib/sound';
   import { LINES, voice } from '$lib/voice';
@@ -16,15 +17,17 @@
   // islands are sized in the same units (--u in the CSS), so the trail, the islands and
   // their labels line up at every window size. Each point is the centre of an island's
   // circle; its label hangs below. Columns leave equal margins left and right.
-  const W = 1000;
-  const H = 770;
-  const cols = [140, 380, 620, 860];
-  const rows = [130, 365, 600];
+  // A phone gets the same trail folded into two columns, so the islands stay big enough to tap.
+  const phone = new MediaQuery('max-width: 640px');
+  const W = $derived(phone.current ? 520 : 1000);
+  const cols = $derived(phone.current ? [140, 380] : [140, 380, 620, 860]);
+  const H = $derived(phone.current ? 1480 : 770);
 
   function pos(i: number) {
-    const r = Math.floor(i / 4);
-    const c = i % 4;
-    return { x: r % 2 === 0 ? cols[c] : cols[3 - c], y: rows[r] };
+    const n = cols.length;
+    const r = Math.floor(i / n);
+    const c = i % n;
+    return { x: r % 2 === 0 ? cols[c] : cols[n - 1 - c], y: 130 + r * 235 };
   }
 
   // Every island has its own landmark (the World's picture) and two props beside it.
@@ -100,7 +103,7 @@
   }
 </script>
 
-<div class="map {theme ?? 'map-sunny'}" style="aspect-ratio: {W} / {H}" bind:this={mapEl}>
+<div class="map {theme ?? 'map-sunny'}" style="aspect-ratio: {W} / {H}; --map-w: {W}" bind:this={mapEl}>
   <svg viewBox="0 0 {W} {H}" class="scenery" aria-hidden="true">
     <defs>
       <pattern id="waves" width="170" height="96" patternUnits="userSpaceOnUse">
@@ -126,11 +129,13 @@
     <path d={trail} class="trail-shadow" />
     <path d={trail} class="trail" />
   </svg>
-  <!-- Sea life in the gaps between islands. -->
+  <!-- Sea life in the gaps between islands. (On a phone there are none.) -->
+  {#if !phone.current}
   <span class="sea-life emoji" style="left: 26%; top: 36%" aria-hidden="true">🐳</span>
   <span class="sea-life emoji late" style="left: 74%; top: 65.5%" aria-hidden="true">⛵</span>
   <span class="sea-life emoji late" style="left: 50%; top: 35%" aria-hidden="true">🐬</span>
   <span class="sea-life emoji" style="left: 26.5%; top: 66%" aria-hidden="true">🐙</span>
+  {/if}
 
   {#each map.modules as m, i (m.id)}
     {const p = $derived(pos(i))}
@@ -190,7 +195,7 @@
     container-type: inline-size;
     /* One map unit (the map is 1000 units wide): positions (in %) and island sizes (in
        --u) share one scale. cqi resolves where --u is used, inside this container. */
-    --u: calc(100cqi / 1000);
+    --u: calc(100cqi / var(--map-w, 1000));
     border: var(--w-line) solid var(--edge);
     border-radius: var(--radius-lg);
     background: var(--sea);
@@ -515,6 +520,14 @@
     font-size: 18px;
     z-index: 5;
     animation: pop-in var(--dur) var(--ease-spring) both;
+  }
+  @media (max-width: 640px) {
+    .hint {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 16px;
+      white-space: normal;
+    }
   }
   .wiggle .blob {
     animation: wiggle 0.5s ease;

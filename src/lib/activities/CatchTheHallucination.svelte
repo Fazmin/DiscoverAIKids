@@ -371,4 +371,15 @@
     font-size: var(--fs-small);
     line-height: 1.35;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .top {
+      flex-wrap: wrap;
+    }
+    .demo {
+      max-width: 100%;
+      white-space: normal;
+    }
+  }
 </style>

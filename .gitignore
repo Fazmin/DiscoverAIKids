@@ -11,6 +11,11 @@ vite.config.ts.timestamp-*
 
 # Generated content bundle (built from content/ by scripts/build-content.mjs)
 /content-dist
+# The Rust core as WebAssembly (scripts/build-engine.mjs), and the finished website
+/src/lib/engine
+/site-dist
+/site/.svelte-kit
+/site/build
 # Verification screenshots and scratch output
 /.verify
 

@@ -3,6 +3,8 @@
   Inside: each child's progress, tier switching, and device settings.
 -->
 <script lang="ts">
+  import { DEVICE, HERE, WEB } from '$lib/edition';
+  import { base } from '$app/paths';
   import licences from '$lib/licences.txt?raw';
   import { onMount } from 'svelte';
   import { api, errorText } from '$lib/api';
@@ -229,7 +231,7 @@
 
     {#if settings}
       <section class="card settings">
-        <h2>This computer</h2>
+        <h2>{WEB ? 'Settings' : 'This computer'}</h2>
         <div class="row">
           <div><b>Break reminder</b><p class="muted small">A gentle "time for a stretch" after this many active minutes. It never locks anyone out.</p></div>
           <select aria-label="Break reminder" value={settings.breakMinutes} onchange={(e) => saveSettings({ breakMinutes: Number((e.target as HTMLSelectElement).value) })}>
@@ -237,7 +239,7 @@
           </select>
         </div>
         <div class="row">
-          <div><b>Camera activities</b><p class="muted small">Some later Labs can use the camera to train image models. Pictures never leave this computer and are not saved.</p></div>
+          <div><b>Camera activities</b><p class="muted small">Some later Labs can use the camera to train image models. Pictures never leave this {DEVICE} and are not saved.</p></div>
           <button class={['switch', { on: settings.cameraAllowed }]} role="switch" aria-checked={settings.cameraAllowed} aria-label="Allow camera activities" onclick={() => saveSettings({ cameraAllowed: !settings!.cameraAllowed })}><span></span></button>
         </div>
         <div class="row">
@@ -257,17 +259,23 @@
 
     <section class="card settings">
       <h2>Backup and restore</h2>
+      {#if WEB}
+        <p class="keep">
+          <b>Progress lives in this browser only.</b> Clearing the browser's data, using a private window or moving to another device starts again
+          from the beginning. Save a backup now and then to be safe.
+        </p>
+      {/if}
       <div class="row">
         <div>
           <b>Save a backup</b>
-          <p class="muted small">Every child's progress, stickers, projects and these settings, in one file. Keep it on a USB stick or another computer.</p>
+          <p class="muted small">Every child's progress, stickers, projects and these settings, in one file. {WEB ? 'It also opens in the Windows, Mac and iPad app.' : 'Keep it on a USB stick or another computer.'}</p>
         </div>
         <Button variant="secondary" size="sm" disabled={busy} onclick={saveBackup}>Save a backup…</Button>
       </div>
       <div class="row">
         <div>
           <b>Restore a backup</b>
-          <p class="muted small">Replaces everything on this computer with the backup, including the grown-up PIN. A copy of what's here now is kept first.</p>
+          <p class="muted small">Replaces everything {HERE} with the backup, including the grown-up PIN. {WEB ? 'Save a backup of what’s here now first, if you want to keep it.' : 'A copy of what’s here now is kept first.'}</p>
         </div>
         <Button variant="secondary" size="sm" disabled={busy} onclick={chooseBackup}>Restore…</Button>
       </div>
@@ -276,8 +284,12 @@
 
     <section class="card about">
       <h2>Privacy and about</h2>
-      <p>Everything stays on this computer: no accounts, no internet connection, no tracking. Profiles hold only a nickname, an age band and progress.</p>
-      <p class="muted small">App {info?.appVersion} · content {info?.contentVersion} · <a href="/dev">Diagnostics</a></p>
+      {#if WEB}
+        <p>Everything your child does stays in this browser: no accounts, no ads, no tracking. Profiles hold only a nickname, an age band and progress. The pages themselves come from GitHub Pages, which, like any web host, can see that a visit was made.</p>
+      {:else}
+        <p>Everything stays on this computer: no accounts, no internet connection, no tracking. Profiles hold only a nickname, an age band and progress.</p>
+      {/if}
+      <p class="muted small">App {info?.appVersion} · content {info?.contentVersion} · <a href="{base}/dev">Diagnostics</a></p>
       <details class="credits">
         <summary>Credits and licences</summary>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -295,7 +307,10 @@
       {toRestore.children.length ? toRestore.children.join(', ') : 'No children'} · {toRestore.lessonsCompleted} lessons finished · last played {when(toRestore.lastActivity)}
     </p>
   {/if}
-  <p>Everything on this computer now will be replaced by the backup. A copy of the current progress is kept in the app's data folder.</p>
+  <p>
+    Everything {HERE} now will be replaced by the backup.
+    {WEB ? 'To keep the current progress, cancel and save a backup of it first.' : "A copy of the current progress is kept in the app's data folder."}
+  </p>
   <div class="modal-actions">
     <Button variant="secondary" onclick={() => (toRestore = null)}>Cancel</Button>
     <Button disabled={busy} onclick={restore}>Restore</Button>
@@ -357,7 +372,7 @@
   }
   .kids {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
     gap: 16px;
   }
   .kid {
@@ -529,5 +544,24 @@
     gap: 12px;
     justify-content: center;
     margin-top: 16px;
+  }
+  .keep {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--sun-soft);
+    color: var(--ink);
+    font-size: var(--fs-small);
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .top {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top .end {
+      margin-left: auto;
+    }
   }
 </style>

@@ -15,6 +15,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import { GATES, RANGE, ROWS, boundary, decide, output, rowsRight, sigmoid, snap, weightedSum, type Activation, type Gate } from '$lib/sims/neuron';
   import { sfx } from '$lib/sound';
   import type { ActivityProps } from './types';
@@ -177,38 +178,40 @@
 
 <div class="nl" data-gate={gate}>
   <div class="card neuron">
-    <div class="diagram" style="width: {W}px; height: {H}px">
-      <svg viewBox="0 0 {W} {H}" aria-hidden="true">
-        {#each [w1, w2] as w, i (i)}
-          <line x1="112" y1={IN[i].y} x2={NX - NR} y2={NY + (i ? 18 : -18)} class={['wire', w >= 0 ? 'pos' : 'neg']} style="stroke-width: {1.5 + Math.abs(w) * 3}" />
-          <text x="168" y={i ? 190 : 46} class="wlabel" text-anchor="middle">w{i ? '₂' : '₁'} = {f1(w)}</text>
+    <Fit>
+      <div class="diagram" style="width: {W}px; height: {H}px">
+        <svg viewBox="0 0 {W} {H}" aria-hidden="true">
+          {#each [w1, w2] as w, i (i)}
+            <line x1="112" y1={IN[i].y} x2={NX - NR} y2={NY + (i ? 18 : -18)} class={['wire', w >= 0 ? 'pos' : 'neg']} style="stroke-width: {1.5 + Math.abs(w) * 3}" />
+            <text x="168" y={i ? 190 : 46} class="wlabel" text-anchor="middle">w{i ? '₂' : '₁'} = {f1(w)}</text>
+          {/each}
+          <line x1={NX} y1={H - 30} x2={NX} y2={NY + NR} class={['wire', b >= 0 ? 'pos' : 'neg']} style="stroke-width: {1.5 + Math.abs(b) * 2}" />
+          <line x1={NX + NR} y1={NY} x2="392" y2={NY} class="wire plain" />
+          <line x1="500" y1={NY} x2="520" y2={NY} class="wire plain" />
+          <circle cx={NX} cy={NY} r={NR} class={['cell', { firing: out >= 0.5 }]} />
+          <text x={NX} y={NY - 14} text-anchor="middle" class="sigma">Σ + bias</text>
+          <text x={NX} y={NY + 14} text-anchor="middle" class="zval">{z.toFixed(2).replace('-', '−')}</text>
+          <g transform="translate(394 {NY - AG.h / 2})">
+            <rect width={AG.w} height={AG.h} rx="8" class="agbox" />
+            <line x1={ax(0)} y1="4" x2={ax(0)} y2={AG.h - 4} class="agaxis" />
+            <path d={curve} class="agcurve" />
+            <circle cx={ax(Math.max(-6, Math.min(6, z)))} cy={ay(act === 'step' ? (z > 0 ? 1 : 0) : sigmoid(z))} r="5" class="agdot" />
+            <text x={AG.w / 2} y={AG.h + 14} text-anchor="middle" class="aglabel">{act === 'step' ? 'step' : 'sigmoid'}</text>
+          </g>
+        </svg>
+        {#each IN as inp, i (i)}
+          {const v = $derived(i ? x2 : x1)}
+          <button class={['inp', { one: v === 1 }]} style="top: {inp.y - 26}px" aria-pressed={v === 1} aria-label="x{i ? '₂' : '₁'} = {v}. Input {i + 1}: tap to switch." onclick={() => (i ? setRow(x1, 1 - x2) : setRow(1 - x1, x2))}>
+            {inp.label} = <b class="mono">{v}</b>
+          </button>
         {/each}
-        <line x1={NX} y1={H - 30} x2={NX} y2={NY + NR} class={['wire', b >= 0 ? 'pos' : 'neg']} style="stroke-width: {1.5 + Math.abs(b) * 2}" />
-        <line x1={NX + NR} y1={NY} x2="392" y2={NY} class="wire plain" />
-        <line x1="500" y1={NY} x2="520" y2={NY} class="wire plain" />
-        <circle cx={NX} cy={NY} r={NR} class={['cell', { firing: out >= 0.5 }]} />
-        <text x={NX} y={NY - 14} text-anchor="middle" class="sigma">Σ + bias</text>
-        <text x={NX} y={NY + 14} text-anchor="middle" class="zval">{z.toFixed(2).replace('-', '−')}</text>
-        <g transform="translate(394 {NY - AG.h / 2})">
-          <rect width={AG.w} height={AG.h} rx="8" class="agbox" />
-          <line x1={ax(0)} y1="4" x2={ax(0)} y2={AG.h - 4} class="agaxis" />
-          <path d={curve} class="agcurve" />
-          <circle cx={ax(Math.max(-6, Math.min(6, z)))} cy={ay(act === 'step' ? (z > 0 ? 1 : 0) : sigmoid(z))} r="5" class="agdot" />
-          <text x={AG.w / 2} y={AG.h + 14} text-anchor="middle" class="aglabel">{act === 'step' ? 'step' : 'sigmoid'}</text>
-        </g>
-      </svg>
-      {#each IN as inp, i (i)}
-        {const v = $derived(i ? x2 : x1)}
-        <button class={['inp', { one: v === 1 }]} style="top: {inp.y - 26}px" aria-pressed={v === 1} aria-label="x{i ? '₂' : '₁'} = {v}. Input {i + 1}: tap to switch." onclick={() => (i ? setRow(x1, 1 - x2) : setRow(1 - x1, x2))}>
-          {inp.label} = <b class="mono">{v}</b>
-        </button>
-      {/each}
-      <span class="biaslabel mono" style="left: {NX - 46}px; top: {H - 30}px">bias = {f1(b)}</span>
-      <div class="outbox" style="top: {NY - 30}px">
-        <span class="eyebrow">output</span>
-        <b class="mono">{outText(out)}</b>
+        <span class="biaslabel mono" style="left: {NX - 46}px; top: {H - 30}px">bias = {f1(b)}</span>
+        <div class="outbox" style="top: {NY - 30}px">
+          <span class="eyebrow">output</span>
+          <b class="mono">{outText(out)}</b>
+        </div>
       </div>
-    </div>
+    </Fit>
     <p class="sum mono" aria-live="polite">{f1(w1)}×{x1} + {f1(w2)}×{x2} + {signed(b)} = {z.toFixed(2)} → {act} → {outText(out)}</p>
 
     <div class="sliders">

@@ -55,6 +55,7 @@ lessons:
           - "So how can “guess the next piece” produce whole essays, poems and code?"
       - type: concept
         title: Tokens
+        visual: L08Tokens
         emoji: "🧩"
         text: >-
           A language model reads and writes tokens: whole common words, pieces of rarer words,
@@ -77,6 +78,7 @@ lessons:
           prompt: the moon
       - type: concept
         title: Temperature
+        visual: L08Temperature
         emoji: "🌡️"
         text: >-
           Temperature changes the bars before a token is picked. At a low temperature, the

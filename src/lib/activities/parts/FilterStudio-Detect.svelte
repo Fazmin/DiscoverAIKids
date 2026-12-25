@@ -88,7 +88,7 @@
 <div class="det tier-{tier}">
   <section class="scene card">
     <p class="eyebrow">Scene · {SCENE_W} × {SCENE_H} pixels · {boxes.length} box{boxes.length === 1 ? '' : 'es'}</p>
-    <div class="wrap" style="width: {SCENE_W * S}px; height: {SCENE_H * S}px">
+    <div class="wrap" style="width: {SCENE_W * S}px; aspect-ratio: {SCENE_W} / {SCENE_H}">
       <canvas bind:this={canvas} width={SCENE_W} height={SCENE_H} aria-hidden="true"></canvas>
       <svg viewBox="0 0 {SCENE_W} {SCENE_H}" role="img" aria-label="{g.found} of {g.faces} faces boxed, {g.falseAlarms} false alarms">
         {#each missed as f (f.x)}
@@ -154,6 +154,7 @@
   }
   .wrap {
     position: relative;
+    max-width: 100%;
   }
   .wrap canvas,
   .wrap svg {

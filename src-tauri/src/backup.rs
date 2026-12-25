@@ -4,17 +4,24 @@
 //! A backup is a plain SQLite file written with `VACUUM INTO`, so it is consistent even
 //! while the app is running. Restoring copies a checked backup into the open database
 //! with SQLite's backup API, after saving a safety copy of what was there before.
+//!
+//! The web edition (web.rs) reads and writes the same files, so a child's progress can move
+//! between a browser and the app.
 
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::Path;
 
-use rusqlite::{Connection, MAIN_DB, OpenFlags, params};
+use rusqlite::Connection;
+#[cfg(not(target_arch = "wasm32"))]
+use rusqlite::{MAIN_DB, OpenFlags, params};
 use serde::Serialize;
 use ts_rs::TS;
 
 use crate::db;
-use crate::error::{AppResult, invalid};
+use crate::error::{AppError, AppResult, invalid};
 
 /// The file extension grown-ups see in the save and open dialogs.
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
 pub const EXTENSION: &str = "daik";
 
 /// What a backup holds, shown before a grown-up confirms a restore.
@@ -31,6 +38,7 @@ pub struct BackupSummary {
 }
 
 /// Writes a consistent copy of the database to `dest`, replacing any file already there.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn write(conn: &Connection, dest: &Path) -> AppResult<()> {
     if dest.exists() {
         std::fs::remove_file(dest)?;
@@ -39,11 +47,21 @@ pub fn write(conn: &Connection, dest: &Path) -> AppResult<()> {
     Ok(())
 }
 
+fn not_backup() -> AppError {
+    invalid("That file isn't a Discover AI Kids backup.")
+}
+
 /// Opens a file read-only and checks it is a backup this version of the app can restore.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn inspect(path: &Path) -> AppResult<BackupSummary> {
-    let not_backup = || invalid("That file isn't a Discover AI Kids backup.");
     let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX)
         .map_err(|_| not_backup())?;
+    let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    summarise(&conn, name)
+}
+
+/// Checks an opened file is a backup this version of the app can restore, and says what's in it.
+pub fn summarise(conn: &Connection, file_name: String) -> AppResult<BackupSummary> {
     let check: String = conn.query_row("PRAGMA quick_check", [], |r| r.get(0)).map_err(|_| not_backup())?;
     if check != "ok" {
         return Err(invalid("That backup file is damaged, so it can't be restored."));
@@ -69,7 +87,7 @@ pub fn inspect(path: &Path) -> AppResult<BackupSummary> {
         conn.query_row("SELECT COUNT(*) FROM lesson_progress WHERE status = 'completed'", [], |r| r.get(0))?;
     let last_activity: Option<String> = conn.query_row("SELECT MAX(last_seen_at) FROM play_session", [], |r| r.get(0))?;
     Ok(BackupSummary {
-        file_name: path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(),
+        file_name,
         children,
         lessons_completed,
         last_activity,
@@ -78,6 +96,7 @@ pub fn inspect(path: &Path) -> AppResult<BackupSummary> {
 
 /// Replaces everything in `conn` with the backup at `src`. What was there before is
 /// saved to `safety_copy` first, so a mistaken restore can be undone.
+#[cfg(not(target_arch = "wasm32"))]
 pub fn restore(conn: &mut Connection, src: &Path, safety_copy: &Path) -> AppResult<BackupSummary> {
     let summary = inspect(src)?;
     write(conn, safety_copy)?;

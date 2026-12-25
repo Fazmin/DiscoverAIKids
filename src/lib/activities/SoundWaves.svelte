@@ -327,4 +327,11 @@
     font-family: var(--font-body);
     font-weight: 400;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>

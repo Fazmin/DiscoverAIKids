@@ -1,8 +1,10 @@
 <!-- Who's exploring today? Big friendly profile cards; no passwords for kids. -->
 <script lang="ts">
+  import { base } from '$app/paths';
   import { LINES, voice } from '$lib/voice';
   import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { HERE } from '$lib/edition';
+  import { goto } from '$lib/nav';
   import { api } from '$lib/api';
   import type { ProfileSummary } from '$lib/api/types';
   import Bit from '$lib/components/Bit.svelte';
@@ -76,7 +78,7 @@
         </li>
       {/each}
       <li style="animation-delay: {profiles.length * 70}ms">
-        <a class="profile add" href="/new">
+        <a class="profile add" href="{base}/new">
           <span class="plus" aria-hidden="true">+</span>
           <span class="nick">New explorer</span>
         </a>
@@ -85,8 +87,8 @@
   {/if}
 
   <footer>
-    <a href="/grownups" class="grownups">For grown-ups</a>
-    <span class="privacy">Everything stays on this computer.</span>
+    <a href="{base}/grownups" class="grownups">For grown-ups</a>
+    <span class="privacy">Everything stays {HERE}.</span>
   </footer>
 </main>
 
@@ -232,5 +234,53 @@
     color: var(--ink-soft);
     font-weight: 700;
     font-size: var(--fs-small);
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .picker {
+      min-height: var(--screen-h);
+    }
+    .top {
+      gap: 10px;
+    }
+    .top :global(.masthead) {
+      width: min(72vw, 300px);
+      height: auto;
+    }
+    h1 {
+      margin: 18px 0;
+    }
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+    .profile {
+      width: 100%;
+      height: 100%;
+    }
+    .welcome {
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 8px;
+      min-height: 0;
+      margin-top: 4px;
+      padding: 18px 16px 0;
+      --ray-x: 50%;
+      --ray-y: 80%;
+    }
+    .welcome > :global(.bit) {
+      width: 210px;
+      height: auto;
+    }
+    .cta {
+      text-align: center;
+    }
+    footer {
+      padding-top: 26px;
+      gap: 16px;
+    }
   }
 </style>

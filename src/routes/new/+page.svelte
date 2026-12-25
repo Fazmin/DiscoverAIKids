@@ -1,7 +1,7 @@
 <!-- Creating an explorer: nickname → age band → (tier choice at 9–12) → Bit's colour. -->
 <script lang="ts">
   import { LINES, voice } from '$lib/voice';
-  import { goto } from '$app/navigation';
+  import { goto } from '$lib/nav';
   import { api, errorText } from '$lib/api';
   import Bit from '$lib/components/Bit.svelte';
   import Button from '$lib/components/Button.svelte';
@@ -312,6 +312,31 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       margin-top: 3vh;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .top {
+      gap: 10px;
+    }
+    .progress span {
+      width: 26px;
+    }
+    .panel {
+      padding: 22px 18px;
+    }
+    .nick {
+      width: 100%;
+      min-width: 0;
+      padding: 12px 16px;
+    }
+    .bands,
+    .tiers {
+      gap: 10px;
+    }
+    .colors {
+      gap: 12px;
     }
   }
 </style>

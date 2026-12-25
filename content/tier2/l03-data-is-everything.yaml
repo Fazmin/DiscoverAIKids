@@ -216,6 +216,7 @@ lessons:
           - "But to a computer, puppy is just a token ID. How could it learn which words are alike?"
       - type: concept
         title: Meaning as a location
+        visual: L03Contexts
         emoji: "🗺️🔤"
         text: >-
           An embedding gives each word a list of numbers, like coordinates on a map. Words used

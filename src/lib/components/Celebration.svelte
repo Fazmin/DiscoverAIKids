@@ -1,6 +1,6 @@
 <!-- Points toasts, plus one badge or rank-up moment at a time. -->
 <script lang="ts">
-  import { goto } from '$app/navigation';
+  import { goto } from '$lib/nav';
   import { celebration, dismissMoment } from '$lib/state/celebrate.svelte';
   import { session } from '$lib/state/session.svelte';
   import { sfx } from '$lib/sound';

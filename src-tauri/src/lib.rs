@@ -1,8 +1,11 @@
 //! Discover AI Kids: the Rust core. It owns the content, the rules and the
 //! database; the Svelte UI only presents and interacts.
+//!
+//! It builds two ways: as the Tauri app (`run`), and as a WebAssembly module for playing in
+//! a browser (`web.rs`). Both use the same commands, rules and content.
 
 mod commands;
-#[cfg(debug_assertions)]
+#[cfg(all(debug_assertions, not(target_arch = "wasm32")))]
 mod automation;
 mod backup;
 mod content;
@@ -11,11 +14,16 @@ mod engine;
 mod error;
 mod profiles;
 mod state;
+#[cfg(target_arch = "wasm32")]
+mod web;
 
+#[cfg(not(target_arch = "wasm32"))]
 use tauri::Manager;
 
+#[cfg(not(target_arch = "wasm32"))]
 use crate::commands::{appearance, backup as backup_cmds, badges, cosmetics, graduation, grownups, learn, print, profiles as profile_cmds, project, quiz, review, words};
 
+#[cfg(not(target_arch = "wasm32"))]
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default();
@@ -102,4 +110,22 @@ pub fn run() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running Discover AI Kids");
+}
+
+#[cfg(test)]
+mod tests {
+    /// The web edition lists its commands by hand (`web.rs`): a new command must be added
+    /// there too, or to the few that only make sense in the app.
+    #[test]
+    fn the_web_edition_answers_every_command() {
+        const APP_ONLY: [&str; 5] = ["save_backup", "choose_backup", "restore_backup", "print_page", "set_native_appearance"];
+        let app = include_str!("lib.rs");
+        let web = include_str!("web.rs");
+        let list = app.split("generate_handler![").nth(1).and_then(|s| s.split(']').next()).unwrap();
+        let commands: Vec<&str> = list.split(',').filter_map(|c| c.trim().rsplit("::").next()).filter(|c| !c.is_empty()).collect();
+        assert!(commands.len() > 40, "found only {commands:?}");
+        for c in commands {
+            assert!(APP_ONLY.contains(&c) || web.contains(&format!("\"{c}\"")), "web.rs doesn't answer {c}");
+        }
+    }
 }

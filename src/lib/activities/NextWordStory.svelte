@@ -417,4 +417,11 @@
     font-family: var(--font-body);
     font-weight: 400;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .tools {
+      flex-wrap: wrap;
+    }
+  }
 </style>

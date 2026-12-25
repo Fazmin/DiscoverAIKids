@@ -12,6 +12,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import { brightness, inkFor, PICTURES, pictureGrid, type PixelArt } from '$lib/sims/pixels';
   import { sfx } from '$lib/sound';
   import type { ActivityProps } from './types';
@@ -85,52 +86,54 @@
 
 <div class="pixel-zoom tier-{tier}" data-zoom={zoom >= MAX ? 'max' : 'less'}>
   <div class="viewer card">
-    <div class="view" style="width: {VIEW}px; height: {VIEW}px; background: {art.palette[0].color}">
-      <svg viewBox="0 0 {n} {n}" width={VIEW} height={VIEW} role="img" aria-label="A picture of {art.label}, zoomed in {zoom} times">
-        <g style="transform: {transform}" class="zoomer">
-          <g shape-rendering="crispEdges">
-            {#each grid as row, y}
-              {#each row as c, x}
-                <rect {x} {y} width="1.02" height="1.02" fill={art.palette[c].color} />
-              {/each}
-            {/each}
-          </g>
-          {#if smooth > 0}
-            <g class="smooth" style="opacity: {smooth}">
-              <rect x="0" y="0" width={n} height={n} fill={art.palette[0].color} />
-              {#each art.shapes as s}
-                {#if 'circle' in s}
-                  <circle cx={s.circle[0]} cy={s.circle[1]} r={s.circle[2]} fill={art.palette[s.c].color} />
-                {:else if 'ellipse' in s}
-                  <ellipse cx={s.ellipse[0]} cy={s.ellipse[1]} rx={s.ellipse[2]} ry={s.ellipse[3]} fill={art.palette[s.c].color} />
-                {:else if 'rect' in s}
-                  <rect x={s.rect[0]} y={s.rect[1]} width={s.rect[2]} height={s.rect[3]} fill={art.palette[s.c].color} />
-                {:else}
-                  <polygon points={s.poly.map((p) => p.join(',')).join(' ')} fill={art.palette[s.c].color} />
-                {/if}
-              {/each}
-            </g>
-          {/if}
-          {#if showGrid}
-            <g class="lines">
-              {#each Array(n + 1) as _, i}
-                <line x1={i} y1="0" x2={i} y2={n} vector-effect="non-scaling-stroke" />
-                <line x1="0" y1={i} x2={n} y2={i} vector-effect="non-scaling-stroke" />
-              {/each}
-            </g>
-          {/if}
-          {#if showNumbers}
-            <g class="numbers" style="opacity: {Math.min(1, (zoom - 3.5) * 2 + 0.3)}">
+    <Fit>
+      <div class="view" style="width: {VIEW}px; height: {VIEW}px; background: {art.palette[0].color}">
+        <svg viewBox="0 0 {n} {n}" width={VIEW} height={VIEW} role="img" aria-label="A picture of {art.label}, zoomed in {zoom} times">
+          <g style="transform: {transform}" class="zoomer">
+            <g shape-rendering="crispEdges">
               {#each grid as row, y}
                 {#each row as c, x}
-                  <text x={x + 0.5} y={y + 0.66} text-anchor="middle" font-size="0.46" fill={inkFor(art.palette[c].color)}>{numberOf(c)}</text>
+                  <rect {x} {y} width="1.02" height="1.02" fill={art.palette[c].color} />
                 {/each}
               {/each}
             </g>
-          {/if}
-        </g>
-      </svg>
-    </div>
+            {#if smooth > 0}
+              <g class="smooth" style="opacity: {smooth}">
+                <rect x="0" y="0" width={n} height={n} fill={art.palette[0].color} />
+                {#each art.shapes as s}
+                  {#if 'circle' in s}
+                    <circle cx={s.circle[0]} cy={s.circle[1]} r={s.circle[2]} fill={art.palette[s.c].color} />
+                  {:else if 'ellipse' in s}
+                    <ellipse cx={s.ellipse[0]} cy={s.ellipse[1]} rx={s.ellipse[2]} ry={s.ellipse[3]} fill={art.palette[s.c].color} />
+                  {:else if 'rect' in s}
+                    <rect x={s.rect[0]} y={s.rect[1]} width={s.rect[2]} height={s.rect[3]} fill={art.palette[s.c].color} />
+                  {:else}
+                    <polygon points={s.poly.map((p) => p.join(',')).join(' ')} fill={art.palette[s.c].color} />
+                  {/if}
+                {/each}
+              </g>
+            {/if}
+            {#if showGrid}
+              <g class="lines">
+                {#each Array(n + 1) as _, i}
+                  <line x1={i} y1="0" x2={i} y2={n} vector-effect="non-scaling-stroke" />
+                  <line x1="0" y1={i} x2={n} y2={i} vector-effect="non-scaling-stroke" />
+                {/each}
+              </g>
+            {/if}
+            {#if showNumbers}
+              <g class="numbers" style="opacity: {Math.min(1, (zoom - 3.5) * 2 + 0.3)}">
+                {#each grid as row, y}
+                  {#each row as c, x}
+                    <text x={x + 0.5} y={y + 0.66} text-anchor="middle" font-size="0.46" fill={inkFor(art.palette[c].color)}>{numberOf(c)}</text>
+                  {/each}
+                {/each}
+              </g>
+            {/if}
+          </g>
+        </svg>
+      </div>
+    </Fit>
     <div class="zoom-bar">
       <button class="zoom-btn zoom-out" onclick={() => zoomBy(-1)} disabled={zoom <= 1} aria-label="Zoom out">−</button>
       <label class="slider">

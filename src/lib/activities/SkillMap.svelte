@@ -508,4 +508,19 @@
       padding: 8mm;
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .stages {
+      flex-wrap: wrap;
+    }
+    .tiles.four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .row,
+    .map,
+    .path li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>
