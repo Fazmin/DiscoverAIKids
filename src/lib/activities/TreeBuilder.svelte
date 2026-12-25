@@ -613,4 +613,17 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .qs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tricky {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .score {
+      flex-wrap: wrap;
+    }
+  }
 </style>

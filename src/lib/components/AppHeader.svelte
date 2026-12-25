@@ -1,6 +1,7 @@
 <!-- Top bar for the map, module and badge pages: who is learning, points, and navigation. -->
 <script lang="ts">
-  import { goto } from '$app/navigation';
+  import { base } from '$app/paths';
+  import { goto } from '$lib/nav';
   import { page } from '$app/state';
   import type { XpSummary } from '$lib/api/types';
   import { leaveProfile, pointsName, session } from '$lib/state/session.svelte';
@@ -23,6 +24,7 @@
     goto('/');
   }
 
+  const here = (href: string) => page.url.pathname.startsWith(base + href);
   const links = $derived([
     { href: '/home', label: tier === 1 ? 'Map' : 'Labs', icon: tier === 1 ? '🗺️' : '🧪' },
     { href: '/badges', label: tier === 1 ? 'Stickers' : 'Trophies', icon: '🏆' },
@@ -35,7 +37,7 @@
 {#if profile}
   <div class="bar">
     <header class="app-header">
-      <a class="who" href="/home" title="Home">
+      <a class="who" href="{base}/home" title="Home">
         <span class="avatar"><Bit size={44} color={profile.avatar.color} upgraded={tier === 2} /></span>
         <span class="who-text">
           <span class="name">{profile.nickname}</span>
@@ -54,7 +56,7 @@
 
       <nav aria-label="Main">
         {#each links as l}
-          <a class={{ active: page.url.pathname.startsWith(l.href) }} href={l.href} aria-current={page.url.pathname.startsWith(l.href) ? 'page' : undefined}>
+          <a class={{ active: here(l.href) }} href="{base}{l.href}" aria-current={here(l.href) ? 'page' : undefined}>
             <span class="emoji pic" aria-hidden="true">{l.icon}</span><span>{l.label}</span>
           </a>
         {/each}
@@ -269,6 +271,65 @@
       flex: 1;
       justify-content: center;
       padding: 0 10px;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    /* The tabs move to the bottom of the screen, where thumbs are. */
+    .bar {
+      container-type: normal;
+    }
+    .app-header {
+      gap: 10px;
+      padding: 4px 0 12px;
+    }
+    .who {
+      flex: 1;
+    }
+    .avatar {
+      width: 48px;
+      height: 48px;
+    }
+    .points {
+      padding: 6px 12px 8px;
+    }
+    .meter {
+      height: 7px;
+      margin-top: 3px;
+    }
+    .end :global(.toggle) {
+      display: none; /* it's on the Me page */
+    }
+    nav {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+      margin: 0;
+      padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+      border-radius: 0;
+      box-shadow: 0 calc(-1 * var(--w-thin)) 0 var(--edge-quiet);
+    }
+    :global([data-tier='2']) nav {
+      border: 0;
+      border-radius: 0;
+      box-shadow: 0 -1px 0 var(--edge-quiet);
+    }
+    nav a {
+      flex-direction: column;
+      justify-content: center;
+      gap: 1px;
+      min-height: 52px;
+      padding: 3px 2px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.15;
+    }
+    .pic {
+      font-size: 24px;
     }
   }
 </style>

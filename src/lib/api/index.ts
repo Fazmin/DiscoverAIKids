@@ -1,7 +1,8 @@
 // Typed wrappers for every Rust command. Types are generated from Rust by ts-rs
 // (`npm run bindings`) into ./bindings, so the two sides cannot drift apart.
 
-import { invoke } from '@tauri-apps/api/core';
+// Tauri's own in the app; the same Rust core as WebAssembly on the web (svelte.config.js).
+import { invoke } from '$backend';
 import type { Answer } from './bindings/Answer';
 import type { AppInfo } from './bindings/AppInfo';
 import type { AppSettings } from './bindings/AppSettings';

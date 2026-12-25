@@ -1,5 +1,6 @@
 <!-- A module quiz: one question at a time, then stars, a kind result and any badge earned. -->
 <script lang="ts">
+  import { base } from '$app/paths';
   import { fly } from 'svelte/transition';
   import { page } from '$app/state';
   import { api, errorText } from '$lib/api';
@@ -94,13 +95,13 @@
 {:else if quiz}
   <div class="quiz tier-{tier}" style="--accent: {quiz.moduleColor}">
     <header class="bar">
-      <a class="icon-btn" href="/module/{quiz.moduleId}" aria-label="Leave the quiz"><Icon name="close" /></a>
+      <a class="icon-btn" href="{base}/module/{quiz.moduleId}" aria-label="Leave the quiz"><Icon name="close" /></a>
       <div class="titles">
         <span class="eyebrow"><span class="emoji">{quiz.moduleIcon}</span> {code} · {quiz.moduleTitle}</span>
         <span class="title">{tier === 1 ? 'Quiz time!' : 'Lab quiz'}</span>
       </div>
       {#if !result}
-        <span class="count">Question {index + 1} of {quiz.questions.length}</span>
+        <span class="count"><span class="wide-only">Question </span>{index + 1} of {quiz.questions.length}</span>
         <span class="track" aria-hidden="true"><span style="width: {(index / quiz.questions.length) * 100}%"></span></span>
       {/if}
       <ThemeToggle />
@@ -252,5 +253,52 @@
     border-radius: var(--radius-sm);
     box-shadow: none;
     border: var(--w-thin) solid var(--edge-quiet);
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .titles {
+      min-width: 0;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 8px 12px;
+      padding: 10px 14px;
+    }
+    .wide-only {
+      display: none;
+    }
+    .bar > :global(.toggle) {
+      display: none;
+    }
+    .titles .eyebrow {
+      overflow: hidden;
+      font-size: var(--fs-tiny);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .count {
+      font-size: var(--fs-small);
+      white-space: nowrap;
+    }
+    .track {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 9px;
+    }
+    .stage {
+      padding: 6px 14px 24px;
+    }
+    .qwrap {
+      padding: 18px 16px 20px;
+    }
+    .result {
+      padding: 24px 18px;
+    }
+    .actions {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
   }
 </style>

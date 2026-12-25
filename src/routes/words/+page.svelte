@@ -230,4 +230,30 @@
       flex-wrap: wrap;
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .head {
+      gap: 14px;
+      margin: 4px 0 18px;
+    }
+    .head > div:first-child {
+      flex: 1 0 100%;
+      min-width: 0;
+    }
+    .words,
+    .words.tier-2 {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .word {
+      gap: 12px;
+      padding: 12px;
+    }
+    .w-emoji {
+      width: 52px;
+      height: 52px;
+      font-size: 30px;
+    }
+  }
 </style>

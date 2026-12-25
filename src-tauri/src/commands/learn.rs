@@ -2,10 +2,9 @@
 
 use rusqlite::params;
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
-use crate::content::{Lesson, Module, ModuleKind, Step};
+use crate::content::{Lesson, Module, ModuleKind, Step, Word};
 use crate::db;
 use crate::engine::badges::{self, BadgeView};
 use crate::engine::grading::{self, Answer, CheckResult, Outcome, QuestionView};
@@ -15,7 +14,7 @@ use crate::engine::rewards::{Rewards, Tally};
 use crate::engine::xp;
 use crate::error::{AppResult, invalid};
 use crate::profiles;
-use crate::state::{AppState, load_settings};
+use crate::state::{AppState, State, load_settings};
 
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -123,6 +122,8 @@ pub struct LessonView {
     pub quiz_id: Option<String>,
     /// Views of the questions used by this lesson's checkpoints.
     pub questions: Vec<QuestionView>,
+    /// Every word this age group has met up to the end of this lesson, to explain them in the text.
+    pub glossary: Vec<Word>,
 }
 
 fn mini(state: &AppState, m: &Module) -> BadgeMini {
@@ -137,7 +138,7 @@ fn snapshot_for(conn: &rusqlite::Connection, profile_id: i64) -> AppResult<Snaps
     progress::snapshot(conn, profile_id, unlock_all)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_tier_map(state: State<'_, AppState>, profile_id: i64) -> AppResult<TierMap> {
     let content = &state.content;
     let conn = state.db();
@@ -204,7 +205,7 @@ pub fn get_tier_map(state: State<'_, AppState>, profile_id: i64) -> AppResult<Ti
     })
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_module(state: State<'_, AppState>, profile_id: i64, module_id: String) -> AppResult<ModuleDetail> {
     let content = &state.content;
     let conn = state.db();
@@ -255,7 +256,7 @@ pub fn get_module(state: State<'_, AppState>, profile_id: i64, module_id: String
     Ok(ModuleDetail { module: m.clone(), status: snap.module_status(content, m), lessons, quiz, badge, next_module_id })
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: String) -> AppResult<LessonView> {
     let content = &state.content;
     let conn = state.db();
@@ -280,6 +281,16 @@ pub fn get_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: String
         .map(|id| content.question(id).map(|q| grading::view(q, &mut rng)))
         .collect::<AppResult<Vec<_>>>()?;
 
+    let mut glossary = Vec::new();
+    'modules: for module in content.modules_for(m.tier) {
+        for l in module.lesson_ids.iter().filter_map(|id| content.lesson(id).ok()) {
+            glossary.extend(l.words.iter().cloned());
+            if l.id == lesson.id {
+                break 'modules;
+            }
+        }
+    }
+
     Ok(LessonView {
         lesson: lesson.clone(),
         tier: m.tier,
@@ -292,10 +303,11 @@ pub fn get_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: String
         next_lesson_id,
         quiz_id: m.quiz_id.clone(),
         questions,
+        glossary,
     })
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn start_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: String) -> AppResult<()> {
     state.content.lesson(&lesson_id)?;
     let conn = state.db();
@@ -308,7 +320,7 @@ pub fn start_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: Stri
     Ok(())
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn save_step(state: State<'_, AppState>, profile_id: i64, lesson_id: String, step_index: u32) -> AppResult<()> {
     let lesson = state.content.lesson(&lesson_id)?;
     let step = step_index.min(lesson.steps.len().saturating_sub(1) as u32);
@@ -319,7 +331,7 @@ pub fn save_step(state: State<'_, AppState>, profile_id: i64, lesson_id: String,
     Ok(())
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn complete_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: String) -> AppResult<Rewards> {
     let content = &state.content;
     let lesson = content.lesson(&lesson_id)?;
@@ -350,7 +362,7 @@ pub fn complete_lesson(state: State<'_, AppState>, profile_id: i64, lesson_id: S
     Ok(rewards)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn record_activity(
     state: State<'_, AppState>,
     profile_id: i64,
@@ -386,7 +398,7 @@ pub fn record_activity(
     Ok(rewards)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn record_curiosity(state: State<'_, AppState>, profile_id: i64, card_id: String) -> AppResult<Rewards> {
     let content = &state.content;
     let known = content
@@ -408,7 +420,7 @@ pub fn record_curiosity(state: State<'_, AppState>, profile_id: i64, card_id: St
     Ok(rewards)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn check_checkpoint(
     state: State<'_, AppState>,
     profile_id: i64,
@@ -431,7 +443,7 @@ pub fn check_checkpoint(
     Ok(result)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn save_reflection(state: State<'_, AppState>, profile_id: i64, lesson_id: String, text: String) -> AppResult<()> {
     state.content.lesson(&lesson_id)?;
     let text: String = text.trim().chars().take(2000).collect();
@@ -454,7 +466,7 @@ pub fn save_reflection(state: State<'_, AppState>, profile_id: i64, lesson_id: S
     Ok(())
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_reflection(state: State<'_, AppState>, profile_id: i64, lesson_id: String) -> AppResult<Option<String>> {
     use rusqlite::OptionalExtension;
     Ok(state
@@ -468,7 +480,7 @@ pub fn get_reflection(state: State<'_, AppState>, profile_id: i64, lesson_id: St
 }
 
 /// Adds active time to today's session (for break reminders and grown-up reports).
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn session_heartbeat(state: State<'_, AppState>, profile_id: i64, seconds: u32) -> AppResult<()> {
     let seconds = seconds.min(120);
     state.db().execute(

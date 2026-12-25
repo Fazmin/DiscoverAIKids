@@ -7,7 +7,6 @@ use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, Salt
 use argon2::Argon2;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::db;
@@ -16,7 +15,7 @@ use crate::engine::progress::ModuleStatus;
 use crate::engine::{badges, progress, ranks, xp};
 use crate::error::{AppResult, invalid};
 use crate::profiles::{self, Profile};
-use crate::state::{AppSettings, AppState, load_settings, save_settings};
+use crate::state::{AppSettings, AppState, State, load_settings, save_settings};
 
 const PIN_KEY: &str = "grownup_pin";
 
@@ -40,13 +39,13 @@ fn pin_matches(stored: &str, pin: &str) -> bool {
     PasswordHash::new(stored).is_ok_and(|hash| Argon2::default().verify_password(pin.as_bytes(), &hash).is_ok())
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn has_pin(state: State<'_, AppState>) -> AppResult<bool> {
     Ok(db::get_setting(&state.db(), PIN_KEY)?.is_some())
 }
 
 /// Sets the PIN. Changing an existing PIN needs the area to be unlocked.
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub async fn set_pin(state: State<'_, AppState>, pin: String) -> AppResult<()> {
     check_pin_format(&pin)?;
     let exists = db::get_setting(&state.db(), PIN_KEY)?.is_some();
@@ -59,7 +58,7 @@ pub async fn set_pin(state: State<'_, AppState>, pin: String) -> AppResult<()> {
     Ok(())
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub async fn verify_pin(state: State<'_, AppState>, pin: String) -> AppResult<bool> {
     let stored = db::get_setting(&state.db(), PIN_KEY)?;
     let ok = stored.is_some_and(|s| pin_matches(&s, &pin));
@@ -69,22 +68,22 @@ pub async fn verify_pin(state: State<'_, AppState>, pin: String) -> AppResult<bo
     Ok(ok)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn grownups_unlocked(state: State<'_, AppState>) -> bool {
     state.grownups_unlocked()
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn lock_grownups(state: State<'_, AppState>) {
     state.lock_grownups();
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_app_settings(state: State<'_, AppState>) -> AppResult<AppSettings> {
     load_settings(&state.db())
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn set_app_settings(state: State<'_, AppState>, settings: AppSettings) -> AppResult<AppSettings> {
     state.require_grownup()?;
     if settings.break_minutes > 120 {
@@ -95,13 +94,13 @@ pub fn set_app_settings(state: State<'_, AppState>, settings: AppSettings) -> Ap
     load_settings(&conn)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn set_profile_tier(state: State<'_, AppState>, profile_id: i64, tier: u8) -> AppResult<Profile> {
     state.require_grownup()?;
     profiles::set_tier(&state.db(), profile_id, tier)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn archive_profile(state: State<'_, AppState>, profile_id: i64) -> AppResult<()> {
     state.require_grownup()?;
     profiles::archive(&state.db(), profile_id)
@@ -177,7 +176,7 @@ fn child_summary(conn: &Connection, content: &Content, profile: Profile) -> AppR
     })
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_report(state: State<'_, AppState>) -> AppResult<Vec<ChildReport>> {
     state.require_grownup()?;
     let conn = state.db();
@@ -234,7 +233,7 @@ pub struct ChildDetail {
 
 const REPORT_DAYS: i64 = 14;
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_child_report(state: State<'_, AppState>, profile_id: i64) -> AppResult<ChildDetail> {
     state.require_grownup()?;
     let content = &state.content;
@@ -339,7 +338,7 @@ pub struct AppInfo {
     pub content_version: String,
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_app_info(state: State<'_, AppState>) -> AppInfo {
     AppInfo { app_version: env!("CARGO_PKG_VERSION").into(), content_version: state.content.version().into() }
 }

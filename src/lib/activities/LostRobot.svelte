@@ -16,6 +16,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import Button from '$lib/components/Button.svelte';
   import { DIRS, bestMove, distinguishable, doMove, doSense, located, parseMap, plausible, startLocaliser, top, type Dir, type Localiser } from '$lib/sims/localise';
   import { sfx } from '$lib/sound';
@@ -132,26 +133,28 @@
 <div class="lost" style="--c: {color}; --cols: {world.width}" data-round={ri} data-located={found ? 'true' : 'false'} data-finished={finished ? 'true' : 'false'}>
   <div class="card map-card">
     <p class="eyebrow">The robot's belief: chance it is on each square</p>
-    <div class="map-wrap">
-      <div class="cols mono" aria-hidden="true">
-        {#each Array.from({ length: world.width }, (_, i) => i) as x}<span>{x}</span>{/each}
+    <Fit>
+      <div class="map-wrap">
+        <div class="cols mono" aria-hidden="true">
+          {#each Array.from({ length: world.width }, (_, i) => i) as x}<span>{x}</span>{/each}
+        </div>
+        <div class="rows mono" aria-hidden="true">
+          {#each Array.from({ length: world.height }, (_, i) => i) as y}<span>{y}</span>{/each}
+        </div>
+        <div class="map" role="img" aria-label="Warehouse map. The robot's best guess is square {best.cell.x}, {best.cell.y} at {pct(best.p)} percent; {candidates} squares are still plausible.">
+          {#each cells as c}
+            {#if !c.open}
+              <div class="cell shelf"></div>
+            {:else}
+              <div class={['cell', { guess: c.guess && best.p > 0.2, real: c.real }]} style="--p: {Math.sqrt(c.p)}">
+                {#if c.p >= 0.02}<span class="p mono">{pct(c.p)}</span>{/if}
+                {#if c.real}<span class="bot emoji" aria-hidden="true">🤖</span>{/if}
+              </div>
+            {/if}
+          {/each}
+        </div>
       </div>
-      <div class="rows mono" aria-hidden="true">
-        {#each Array.from({ length: world.height }, (_, i) => i) as y}<span>{y}</span>{/each}
-      </div>
-      <div class="map" role="img" aria-label="Warehouse map. The robot's best guess is square {best.cell.x}, {best.cell.y} at {pct(best.p)} percent; {candidates} squares are still plausible.">
-        {#each cells as c}
-          {#if !c.open}
-            <div class="cell shelf"></div>
-          {:else}
-            <div class={['cell', { guess: c.guess && best.p > 0.2, real: c.real }]} style="--p: {Math.sqrt(c.p)}">
-              {#if c.p >= 0.02}<span class="p mono">{pct(c.p)}</span>{/if}
-              {#if c.real}<span class="bot emoji" aria-hidden="true">🤖</span>{/if}
-            </div>
-          {/if}
-        {/each}
-      </div>
-    </div>
+    </Fit>
     <div class="legend">
       <span><i class="sw lo"></i><i class="sw hi"></i> less → more likely (%)</span>
       <span><i class="sw ring"></i> robot's best guess</span>
@@ -468,6 +471,18 @@
   @media (max-width: 1100px) {
     .lost {
       --cell: 46px;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .pad {
+      grid-template-columns: repeat(3, 44px);
+      grid-template-rows: repeat(3, 44px);
+      margin-inline: auto;
+    }
+    .controls {
+      flex-wrap: wrap;
     }
   }
 </style>

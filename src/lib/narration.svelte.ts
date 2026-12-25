@@ -3,6 +3,7 @@
 // British (Alice) or American (Jessica). Anything without a recording, and all Innovator
 // text, uses the computer's own offline voices (Web Speech API), in the matching accent.
 
+import { base } from '$app/paths';
 import type { BitVoice } from './api/types';
 import manifest from './narration-manifest.json';
 import manifestUs from './narration-manifest-us.json';
@@ -10,8 +11,8 @@ import { cleanSpeech, speechKey } from './narration-key.js';
 
 /** Recorded lines, and the folder their clips are in, for each voice. */
 const clips: Record<BitVoice, { keys: Set<string>; dir: string; name: string | null }> = {
-  british: { keys: new Set<string>(manifest.keys), dir: '/narration', name: manifest.voice },
-  american: { keys: new Set<string>(manifestUs.keys), dir: '/narration-us', name: manifestUs.voice },
+  british: { keys: new Set<string>(manifest.keys), dir: `${base}/narration`, name: manifest.voice },
+  american: { keys: new Set<string>(manifestUs.keys), dir: `${base}/narration-us`, name: manifestUs.voice },
 };
 const recorded = new Set<string>([...clips.british.keys, ...clips.american.keys]);
 let chosen: BitVoice = 'british';
@@ -134,6 +135,27 @@ function clipUrl(text: string): string | null {
   return null;
 }
 
+/** Holds a line the browser refused until the first tap, but not for ever: it would be stale. */
+const STALE_MS = 8000;
+function waitForTap(clip: HTMLAudioElement, start: () => void, give: () => void) {
+  const off = () => {
+    clearTimeout(timer);
+    removeEventListener('pointerup', go, true);
+    removeEventListener('keydown', go, true);
+  };
+  const go = () => {
+    off();
+    // What was tapped may say something itself, or leave this screen: that comes first.
+    setTimeout(() => audio === clip && start(), 150);
+  };
+  const timer = setTimeout(() => {
+    off();
+    give();
+  }, STALE_MS);
+  addEventListener('pointerup', go, true);
+  addEventListener('keydown', go, true);
+}
+
 /** Lines waiting to be read after the current one (see `say`). */
 let queue: { text: string; id: string; tier: number; caption?: boolean }[] = [];
 
@@ -201,12 +223,13 @@ function play(text: string, id: string, tier: number, caption = false, fresh = t
     leadIn = null;
     if (audio !== clip) return;
     followLevel(track(clip));
-    clip.play().catch(() => {
+    clip.play().catch((e: unknown) => {
+      if (audio !== clip) return;
+      // Browsers allow no sound until the first tap or key: hold the line until then.
+      if (e instanceof DOMException && e.name === 'NotAllowedError') return waitForTap(clip, start, done);
       // Playback can be refused (e.g. no audio device): fall back quietly.
-      if (audio === clip) {
-        audio = null;
-        systemSpeak(text, id, tier);
-      }
+      audio = null;
+      systemSpeak(text, id, tier);
     });
   };
   // The clip loads during the pause, so it starts the moment the pause ends.

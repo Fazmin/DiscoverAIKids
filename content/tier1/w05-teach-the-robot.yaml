@@ -41,6 +41,7 @@ lessons:
         text: To teach AI, we show it lots of examples. Each example has a label, like cat or dog.
       - type: concept
         title: Finding patterns
+        visual: W05Patterns
         emoji: "🔍🐾"
         text: AI looks for patterns in the examples. Cats have pointy ears and whiskers!
       - type: activity

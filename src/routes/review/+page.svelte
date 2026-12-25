@@ -1,5 +1,6 @@
 <!-- Memory Boost: three quick questions from finished Worlds or Labs, to help ideas stick. -->
 <script lang="ts">
+  import { base } from '$app/paths';
   import { fly } from 'svelte/transition';
   import { api, errorText } from '$lib/api';
   import type { ReviewResult, ReviewStart } from '$lib/api/types';
@@ -87,7 +88,7 @@
 {:else if review}
   <div class="boost tier-{tier}">
     <header class="bar">
-      <a class="icon-btn" href="/home" aria-label="Leave Memory Boost"><Icon name="close" /></a>
+      <a class="icon-btn" href="{base}/home" aria-label="Leave Memory Boost"><Icon name="close" /></a>
       <div class="titles">
         <span class="eyebrow"><Icon name="bolt" size={16} /> Memory Boost</span>
         <span class="title">{result ? 'All done!' : from}</span>

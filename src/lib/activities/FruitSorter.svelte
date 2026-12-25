@@ -189,6 +189,8 @@
   }
   .baskets {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 14px;
   }
   .taught {
@@ -315,5 +317,14 @@
   .small {
     font-size: var(--fs-tiny);
     margin: 6px 0 0;
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .baskets {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
   }
 </style>

@@ -2,6 +2,8 @@ import { fileURLToPath } from 'node:url';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vitest/config';
 
+const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+
 export default defineConfig({
   plugins: [svelte()],
   // Separate from the dev server's cache (`tauri dev` re-optimises deps while tests run)
@@ -9,7 +11,12 @@ export default defineConfig({
   // Run tests with `npm test` / scripts/vitest.mjs: see the note there about drive letters.
   cacheDir: 'node_modules/.vite-vitest',
   resolve: {
-    alias: { $lib: fileURLToPath(new URL('./src/lib', import.meta.url)) },
+    alias: {
+      $lib: at('./src/lib'),
+      $backend: at('./src/lib/api/tauri.ts'),
+      '$app/paths': at('./src/lib/testing/app.ts'),
+      '$app/navigation': at('./src/lib/testing/app.ts'),
+    },
     conditions: ['browser'],
   },
   test: {

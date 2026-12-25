@@ -13,6 +13,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import { compare, countPainted, inkFor, PAINT, parseTarget } from '$lib/sims/pixels';
   import { sfx } from '$lib/sound';
   import type { ActivityProps } from './types';
@@ -107,20 +108,22 @@
 <div class="painter tier-{tier}" data-done={done ? 'yes' : 'no'}>
   <div class="canvas-card card">
     <p class="eyebrow">Your picture</p>
-    <div class="canvas" role="group" aria-label="Painting grid" onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}>
-      {#each grid as row, y}
-        {#each row as v, x}
-          <button
-            class={['px', { last: isLast(x, y) }]}
-            data-x={x}
-            data-y={y}
-            style="background: {PAINT[v].color}"
-            aria-label="Row {y + 1}, square {x + 1}: {PAINT[v].name}, number {v}"
-            onclick={() => paint(x, y)}
-          ></button>
+    <Fit>
+      <div class="canvas" role="group" aria-label="Painting grid" onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}>
+        {#each grid as row, y}
+          {#each row as v, x}
+            <button
+              class={['px', { last: isLast(x, y) }]}
+              data-x={x}
+              data-y={y}
+              style="background: {PAINT[v].color}"
+              aria-label="Row {y + 1}, square {x + 1}: {PAINT[v].name}, number {v}"
+              onclick={() => paint(x, y)}
+            ></button>
+          {/each}
         {/each}
-      {/each}
-    </div>
+      </div>
+    </Fit>
   </div>
 
   <div class="numbers-card card">

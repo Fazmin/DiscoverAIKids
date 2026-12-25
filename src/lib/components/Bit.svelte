@@ -62,8 +62,9 @@
   viewBox="0 0 200 232"
   width={size}
   height={size * 1.16}
-  role="img"
-  aria-label={label}
+  role={label ? 'img' : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : true}
   style="--bit: {color}; --blink-delay: {blinkDelay}; --cape: {cape[0]}; --cape-deep: {cape[1]}"
 >
   <defs>

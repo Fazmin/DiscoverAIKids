@@ -410,4 +410,11 @@
       justify-self: center;
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .follows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 </style>

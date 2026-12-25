@@ -9,6 +9,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import { GROUPS, PAIRS, WORDS, isBridge, nearest, word, type Group, type MapWord } from '$lib/sims/wordmap';
   import { sfx } from '$lib/sound';
   import type { ActivityProps } from './types';
@@ -82,40 +83,43 @@
 <div class={['wm', { coloured: colours }]}>
   <div class="left">
     <div class="card mapcard">
-      <div class="map" style="width: {MW}px; height: {MH}px">
-        <p class="note">A simplified map made for this lesson, not a real AI's map</p>
-        <svg class="lines" viewBox="0 0 {MW} {MH}" aria-hidden="true">
-          <defs>
-            <marker id="wm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
-            </marker>
-          </defs>
-          <text x={MW / 2} y={MH - 3} text-anchor="middle" class="axis">map dimension 1 →</text>
-          <text x="10" y={MH / 2} text-anchor="middle" class="axis" transform="rotate(-90 10 {MH / 2})">map dimension 2 →</text>
-          {#if selected}
-            {#each near as n (n.word.w)}
-              <line x1={X(selected.x)} y1={Y(selected.y)} x2={X(n.word.x)} y2={Y(n.word.y)} class="link" />
-            {/each}
-          {/if}
-          {#if arrows}
-            {#each PAIRS as [a, b] (a)}
-              {const wa = $derived(word(a)!)}
-              {const wb = $derived(word(b)!)}
-              <line x1={X(wa.x) + half(wa) + 1} y1={Y(wa.y)} x2={X(wb.x) - half(wb) - 2} y2={Y(wb.y)} class="pair" marker-end="url(#wm-arrow)" />
-            {/each}
-          {/if}
-        </svg>
-        {#each order as w (w.w)}
-          {const isNear = $derived(near.some((n) => n.word === w))}
-          <button
-            class={['word', w.g ? `g-${w.g}` : 'bridge', { on: selected === w, near: isNear, seen: opened.has(w.w) }]}
-            data-word={w.w}
-            style="left: {X(w.x)}px; top: {Y(w.y)}px"
-            aria-pressed={selected === w}
-            onclick={() => open(w)}>{w.w}</button
-          >
-        {/each}
-      </div>
+      <!-- Never smaller: the words have to stay big enough to tap. -->
+      <Fit min={1}>
+        <div class="map" style="width: {MW}px; height: {MH}px">
+          <p class="note">A simplified map made for this lesson, not a real AI's map</p>
+          <svg class="lines" viewBox="0 0 {MW} {MH}" aria-hidden="true">
+            <defs>
+              <marker id="wm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
+              </marker>
+            </defs>
+            <text x={MW / 2} y={MH - 3} text-anchor="middle" class="axis">map dimension 1 →</text>
+            <text x="10" y={MH / 2} text-anchor="middle" class="axis" transform="rotate(-90 10 {MH / 2})">map dimension 2 →</text>
+            {#if selected}
+              {#each near as n (n.word.w)}
+                <line x1={X(selected.x)} y1={Y(selected.y)} x2={X(n.word.x)} y2={Y(n.word.y)} class="link" />
+              {/each}
+            {/if}
+            {#if arrows}
+              {#each PAIRS as [a, b] (a)}
+                {const wa = $derived(word(a)!)}
+                {const wb = $derived(word(b)!)}
+                <line x1={X(wa.x) + half(wa) + 1} y1={Y(wa.y)} x2={X(wb.x) - half(wb) - 2} y2={Y(wb.y)} class="pair" marker-end="url(#wm-arrow)" />
+              {/each}
+            {/if}
+          </svg>
+          {#each order as w (w.w)}
+            {const isNear = $derived(near.some((n) => n.word === w))}
+            <button
+              class={['word', w.g ? `g-${w.g}` : 'bridge', { on: selected === w, near: isNear, seen: opened.has(w.w) }]}
+              data-word={w.w}
+              style="left: {X(w.x)}px; top: {Y(w.y)}px"
+              aria-pressed={selected === w}
+              onclick={() => open(w)}>{w.w}</button
+            >
+          {/each}
+        </div>
+      </Fit>
     </div>
     <div class="say" aria-live="polite">
       <Bit size={tier === 1 ? 70 : 54} mood={message.mood} color={avatarColor} upgraded={tier === 2} />
@@ -401,6 +405,13 @@
     }
     .wm > :first-child {
       justify-self: center;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .left {
+      width: auto;
     }
   }
 </style>

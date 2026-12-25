@@ -4,14 +4,13 @@
 use std::collections::HashSet;
 
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::content::Word;
 use crate::engine::badges;
 use crate::error::AppResult;
 use crate::profiles;
-use crate::state::AppState;
+use crate::state::{AppState, State};
 
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -37,7 +36,7 @@ pub struct WordBank {
     pub groups: Vec<WordGroup>,
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_word_bank(state: State<'_, AppState>, profile_id: i64) -> AppResult<WordBank> {
     let content = &state.content;
     let (profile, done) = {

@@ -49,4 +49,13 @@
   :global([data-motion='reduced']) .caption {
     animation: none;
   }
+  /* Phones: clear of the buttons along the bottom. */
+  @media (max-width: 640px) {
+    .caption {
+      bottom: calc(104px + env(safe-area-inset-bottom));
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      padding: 10px 16px;
+    }
+  }
 </style>

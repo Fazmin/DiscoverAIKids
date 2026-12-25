@@ -38,18 +38,21 @@ lessons:
           - "Machines learn in the same three ways."
       - type: concept
         title: Supervised learning
+        visual: L04Labelled
         emoji: "🏷️📸"
         text: >-
           The model learns from labelled examples: photos tagged "cat" or "dog", emails marked
           "spam" or "not spam". Afterwards it predicts labels for new examples it has never seen.
       - type: concept
         title: Unsupervised learning
+        visual: L04Clusters
         emoji: "🧩🔍"
         text: >-
           No labels at all. The model looks for structure by itself, for example grouping
           shoppers with similar habits, or news stories about the same event.
       - type: concept
         title: Reinforcement learning
+        visual: L04Rewards
         emoji: "🎮🏆"
         text: >-
           An agent takes actions and gets rewards or penalties, like points in a game. Over many
@@ -92,6 +95,7 @@ lessons:
           - "You'd probably guess they like chess. That's the idea behind one of the simplest learning algorithms."
       - type: concept
         title: k-nearest neighbours
+        visual: L04Vote
         emoji: "📍🗳️"
         text: >-
           To classify something new, k-NN finds the k most similar examples it has already seen
@@ -135,6 +139,7 @@ lessons:
           us how it will do in the real world.
       - type: concept
         title: Overfitting
+        visual: L04Overfit
         emoji: "🧠📏"
         text: >-
           A model that fits its training data too perfectly, memorising noise and mistakes, often
@@ -176,6 +181,7 @@ lessons:
           - "You can't see far, but you can feel which way the ground slopes. So you take a step downhill. Then another."
       - type: concept
         title: Measuring error
+        visual: L04Loss
         emoji: "📏🎯"
         text: >-
           To learn, a model needs a score for how wrong it is: the loss. For a line through some

@@ -1,11 +1,12 @@
 <script lang="ts">
-  import type { Step } from '$lib/api/types';
+  import type { Step, Word } from '$lib/api/types';
   import ComicArt from '$lib/components/ComicArt.svelte';
   import NarrateButton from '$lib/components/NarrateButton.svelte';
   import { narration } from '$lib/narration.svelte';
   import { visuals } from '$lib/visuals';
+  import WordText from './WordText.svelte';
 
-  let { step, tier, color, stepId }: { step: Extract<Step, { type: 'concept' }>; tier: number; color: string; stepId: string } = $props();
+  let { step, tier, color, stepId, glossary = [] }: { step: Extract<Step, { type: 'concept' }>; tier: number; color: string; stepId: string; glossary?: Word[] } = $props();
 
   const Visual = $derived(step.visual ? visuals[step.visual] : undefined);
   const reading = $derived(narration.speakingId === stepId);
@@ -23,7 +24,7 @@
   <div class="words">
     {#if step.challenge}<span class="tag"><span class="emoji">⭐</span> Challenge</span>{/if}
     {#if step.title}<h2>{step.title}</h2>{/if}
-    <p class={['text', { reading }]}>{step.text}</p>
+    <WordText class={['text', { reading }]} text={step.text} {glossary} />
     <NarrateButton text={spoken} id={stepId} />
   </div>
 </article>
@@ -54,7 +55,7 @@
   .words h2 {
     margin-bottom: 14px;
   }
-  .text {
+  .words :global(.text) {
     font-size: calc(var(--fs-body) * 1.15);
     line-height: 1.5;
     max-width: var(--measure);
@@ -63,10 +64,10 @@
     border-radius: 6px;
     transition: background var(--dur);
   }
-  .text.reading {
+  .words :global(.text.reading) {
     background: color-mix(in srgb, var(--sun) 34%, transparent);
   }
-  .tier-2 .text {
+  .tier-2 .words :global(.text) {
     font-size: calc(var(--fs-body) * 1.05);
     line-height: 1.6;
   }
