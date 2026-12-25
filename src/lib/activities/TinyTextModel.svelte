@@ -543,4 +543,21 @@
     font-size: var(--fs-small);
     line-height: 1.35;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .temp {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bar {
+      grid-template-columns: 72px minmax(0, 1fr) 40px 32px;
+    }
+    .packs {
+      flex-wrap: wrap;
+    }
+    .ends {
+      margin: 0;
+      font-size: 10.5px;
+    }
+  }
 </style>

@@ -1,7 +1,6 @@
 //! Memory Boost: three quick questions from finished modules.
 
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::db;
@@ -12,7 +11,7 @@ use crate::engine::rewards::{Rewards, Tally};
 use crate::engine::xp;
 use crate::error::{AppError, AppResult, invalid};
 use crate::profiles;
-use crate::state::AppState;
+use crate::state::{AppState, State};
 
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -52,12 +51,12 @@ pub struct ReviewResult {
     pub rewards: Rewards,
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn review_status(state: State<'_, AppState>, profile_id: i64) -> AppResult<ReviewStatus> {
     Ok(ReviewStatus { due: review::due_count(&state.db(), profile_id, &db::today())? })
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn start_review(state: State<'_, AppState>, profile_id: i64) -> AppResult<ReviewStart> {
     let content = &state.content;
     let (profile, ids) = {
@@ -92,7 +91,7 @@ pub fn start_review(state: State<'_, AppState>, profile_id: i64) -> AppResult<Re
     Ok(ReviewStart { attempt_id, tier: profile.tier, questions })
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn finish_review(state: State<'_, AppState>, attempt_id: String) -> AppResult<ReviewResult> {
     let session = {
         let mut sessions = state.quizzes();
@@ -127,7 +126,7 @@ pub fn finish_review(state: State<'_, AppState>, attempt_id: String) -> AppResul
 }
 
 /// Debug builds only (used by automated UI checks): pretends `days` have passed.
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn dev_skip_days(state: State<'_, AppState>, profile_id: i64, days: i64) -> AppResult<()> {
     if !cfg!(debug_assertions) {
         return Err(invalid("not available"));

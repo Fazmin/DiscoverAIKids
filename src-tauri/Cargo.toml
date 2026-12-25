@@ -14,20 +14,33 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.44.0", features = ["bundled", "backup"] }
 chrono = { version = "0.4.46", default-features = false, features = ["clock", "std"] }
 argon2 = "0.5"
 thiserror = "2.0.21"
 fastrand = "2.5.0"
 ts-rs = { version = "12.0.1", features = ["serde-json-impl"] }
-tauri-plugin-dialog = "2"
 password-hash = { version = "0.5", features = ["getrandom"] }
 
+# The app: Tauri and a compiled-in SQLite.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+rusqlite = { version = "0.44.0", features = ["bundled", "backup"] }
+
+# The web edition (src/web.rs): the same core as WebAssembly, using the browser's clock and
+# random numbers, with the database kept in memory and saved by the page.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+rusqlite = { version = "0.44.0", features = ["ffi-sqlite-wasm-rs", "wasm-bindgen", "serialize"] }
+wasm-bindgen = "0.2"
+web-time = "1"
+chrono = { version = "0.4.46", default-features = false, features = ["wasmbind"] }
+fastrand = { version = "2.5.0", features = ["js"] }
+getrandom = { version = "0.2", features = ["js"] }
+
 # Desktop only: iPad apps are single-window and the system restores them itself.
-[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+[target.'cfg(not(any(target_os = "android", target_os = "ios", target_arch = "wasm32")))'.dependencies]
 tauri-plugin-single-instance = "2"
 tauri-plugin-window-state = "2"
 
@@ -42,3 +55,9 @@ lto = true
 opt-level = 3
 panic = "abort"
 strip = true
+
+# The web edition: small enough to download quickly.
+[profile.web]
+inherits = "release"
+opt-level = "s"
+strip = "debuginfo"

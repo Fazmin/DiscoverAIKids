@@ -341,7 +341,9 @@
   data-status={running || testing ? 'running' : 'idle'}
   data-suite={suite ? (testing ? 'running' : suiteDone && !stale ? (suitePassed === tests.length ? 'passed' : 'failed') : 'none') : undefined}
 >
-  <div class="card road-card">
+  <!-- On a phone the road scrolls sideways, so the keyboard must reach it. -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="card road-card" role="region" aria-label="The road" tabindex="0">
     <svg viewBox="0 0 {W} {H}" role="img" aria-label="Top-down view of the road. The car drives right; coloured rays show what its sensors reach.">
       <defs>
         <linearGradient id="fog-{uid}" gradientUnits="userSpaceOnUse" x1={sx(front)} x2={sx(front + 22)} y1="0" y2="0">
@@ -999,5 +1001,26 @@
     margin: 0;
     font-size: var(--fs-small);
     line-height: 1.35;
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .panels,
+    .suite .panels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sensor {
+      min-width: 0;
+      padding: 0 4px;
+      gap: 4px;
+      font-size: var(--fs-small);
+    }
+    .road-card {
+      overflow-x: auto;
+    }
+    .road-card svg {
+      width: 720px;
+      max-width: none;
+    }
   }
 </style>

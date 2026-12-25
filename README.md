@@ -6,7 +6,7 @@
 
 **Children learn how AI works by doing it: teaching a robot, training a model, catching a chatbot making things up.**
 
-An offline learning app for ages 7–14 · Windows · Mac · iPad
+A learning app for ages 7–14 · Web · Windows · Mac · iPad
 
 </div>
 
@@ -24,7 +24,7 @@ Every lesson is short, and every lesson has something to **do**. Children sort, 
 
 The whole app looks like a comic: ink lines, bright colours and speech bubbles. Younger children get a bouncy Sunday comic, and older ones a sharper graphic novel.
 
-It works completely offline. There are no accounts, no ads and no tracking.
+Install it on a computer or iPad and it works completely offline, or play it in a web browser with nothing to install. There are no accounts, no ads and no tracking.
 
 ![The Explorers' adventure map, with Bit the robot](docs/screenshots/explorer-map.jpg)
 
@@ -51,6 +51,10 @@ Children in the 9–10 and 11–12 age bands can choose either path, and grown-u
 
 There are 58 different activities in all, from painting pixels and sorting fruit to building decision trees, training a tiny text model and auditing a model for bias. Every World and Lab also asks one "Is this fair? Is this safe?" question.
 
+## Pictures children can poke
+
+The big ideas come with a picture that does something: slide a model from too simple to memorising and watch it fail on new data, turn a chatbot's temperature up, or watch one agent's mistake spread to the next. New words are underlined in the Labs and Worlds: tap one to see what it means. Every lesson ends with the words it taught.
+
 ## Short lessons, gentle quizzes
 
 | | |
@@ -70,6 +74,10 @@ There are 58 different activities in all, from painting pixels and sorting fruit
 
 Every screen and activity rearranges to fit an iPad held upright, and uses the full desktop layout when it's turned sideways. Dragging works with a finger.
 
+## In a browser, on a phone too
+
+The web edition is the whole app: every lesson, activity, quiz and badge. It fits phones, tablets and computers, and after the first visit it opens without a connection. Progress stays in that browser, and a backup file moves it to another device. [docs/WEB.md](docs/WEB.md) covers building and publishing it.
+
 ## For grown-ups
 
 A grown-up area behind a PIN shows each child's progress at a glance:
@@ -87,7 +95,7 @@ Every World and Lab page also has a **For grown-ups** section: what it teaches, 
 
 ## Private and safe by design
 
-- **Offline.** No internet connection is needed, and the app never sends anything anywhere.
+- **Offline.** The installed app needs no connection and never sends anything anywhere. The web edition downloads its files from the website, and what a child does in it stays in the browser.
 - **No accounts.** A child picks a nickname and an age band. No real names, birthdays or email addresses.
 - **No ads, no purchases, no tracking.**
 - **Camera and microphone stay off** until a grown-up turns them on. Every activity also works without them.
@@ -107,9 +115,9 @@ The curriculum follows the [AI4K12 Five Big Ideas](https://ai4k12.org/) and is s
 
 ## Platforms
 
-| Windows | Mac | iPad |
-|---|---|---|
-| Windows 10 and 11 | macOS 14 Sonoma or later, Apple silicon and Intel | iPadOS 26 or later |
+| Web | Windows | Mac | iPad |
+|---|---|---|---|
+| A current Chrome, Edge, Firefox or Safari | Windows 10 and 11 | macOS 14 Sonoma or later, Apple silicon and Intel | iPadOS 26 or later |
 
 **Status:** all 12 Worlds, 16 Labs and the capstone are playable. The app is in final polish before its first release.
 
@@ -120,12 +128,16 @@ Built with [Tauri 2](https://tauri.app), Rust, SQLite, Svelte 5 and TypeScript.
 ```sh
 npm install
 npm run tauri dev      # run the app on Windows or Mac
+
+npm run engine         # or in a browser: build the engine once…
+npm run dev:web        # …then open http://localhost:1430
 ```
 
 | Guide | What it covers |
 |---|---|
 | [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Stack, setup, checks, project layout |
 | [CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Writing lessons, quizzes and activities |
+| [WEB.md](docs/WEB.md) | The website and the web edition: running, publishing, checking |
 | [APPLE.md](docs/APPLE.md) | Mac and iPad: building, testing, platform notes |
 | [RELEASE.md](docs/RELEASE.md) | Building, signing and checking a release |
 | [PLAN.md](docs/PLAN.md) · [RESEARCH.md](docs/RESEARCH.md) | The product plan and the research behind it |

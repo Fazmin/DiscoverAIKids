@@ -106,6 +106,7 @@ lessons:
           - "The agent has a calendar, a weather forecast, a shared document, a payment card and email. What could possibly go wrong?"
       - type: concept
         title: Errors cascade
+        visual: L14Cascade
         emoji: "🌊🧱"
         text: >-
           In a multi-step task, each step builds on the one before. If an early step is wrong,

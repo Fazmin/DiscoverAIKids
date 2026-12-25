@@ -639,4 +639,12 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .gates,
+    .runview {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

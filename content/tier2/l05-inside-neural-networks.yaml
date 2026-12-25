@@ -56,6 +56,7 @@ lessons:
           - "You just weighed up your inputs, which is exactly what an artificial neuron does."
       - type: concept
         title: A weighted vote
+        visual: L05Vote
         emoji: "🗳️⚖️"
         text: >-
           An artificial neuron takes some inputs, multiplies each by a weight and adds them up.

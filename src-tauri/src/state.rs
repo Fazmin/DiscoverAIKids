@@ -1,7 +1,10 @@
 use std::collections::HashMap;
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard};
-use std::time::{Duration, Instant};
+use std::time::Duration;
+#[cfg(not(target_arch = "wasm32"))]
+use std::time::Instant;
 
 use rusqlite::Connection;
 use serde::{Deserialize, Serialize};
@@ -12,6 +15,23 @@ use crate::db;
 use crate::engine::quiz::QuizSession;
 use crate::error::{AppError, AppResult};
 
+/// What commands receive. In the app Tauri passes it in; the web edition (web.rs) has no
+/// Tauri, so there it is a plain reference with the same shape.
+#[cfg(not(target_arch = "wasm32"))]
+pub use tauri::State;
+#[cfg(target_arch = "wasm32")]
+pub struct State<'a, T>(pub &'a T);
+#[cfg(target_arch = "wasm32")]
+impl<T> std::ops::Deref for State<'_, T> {
+    type Target = T;
+    fn deref(&self) -> &T {
+        self.0
+    }
+}
+/// Browsers have no `std` clock; `web-time` reads theirs.
+#[cfg(target_arch = "wasm32")]
+use web_time::Instant;
+
 /// How long the grown-ups area stays unlocked after the PIN is entered.
 const GROWNUP_UNLOCK: Duration = Duration::from_secs(15 * 60);
 
@@ -21,8 +41,10 @@ pub struct AppState {
     quizzes: Mutex<HashMap<String, QuizSession>>,
     grownup_until: Mutex<Option<Instant>>,
     /// Where the database lives (safety copies made by a restore go here too).
+    #[cfg(not(target_arch = "wasm32"))]
     data_dir: PathBuf,
     /// A backup a grown-up has picked and been shown, waiting to be confirmed.
+    #[cfg(not(target_arch = "wasm32"))]
     pending_restore: Mutex<Option<PathBuf>>,
 }
 
@@ -31,21 +53,25 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 }
 
 impl AppState {
-    pub fn new(conn: Connection, content: Content, data_dir: PathBuf) -> Self {
+    pub fn new(conn: Connection, content: Content, #[cfg(not(target_arch = "wasm32"))] data_dir: PathBuf) -> Self {
         Self {
             db: Mutex::new(conn),
             content,
             quizzes: Mutex::new(HashMap::new()),
             grownup_until: Mutex::new(None),
+            #[cfg(not(target_arch = "wasm32"))]
             data_dir,
+            #[cfg(not(target_arch = "wasm32"))]
             pending_restore: Mutex::new(None),
         }
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn data_dir(&self) -> &Path {
         &self.data_dir
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn pending_restore(&self) -> MutexGuard<'_, Option<PathBuf>> {
         lock(&self.pending_restore)
     }

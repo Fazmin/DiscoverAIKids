@@ -433,4 +433,15 @@
       justify-self: center;
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .thumbs {
+      grid-template-columns: repeat(5, 46px);
+      justify-content: center;
+    }
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 </style>

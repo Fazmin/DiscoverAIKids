@@ -1,6 +1,6 @@
 <!-- Tier 2: one Lab as a node in the skill tree. -->
 <script lang="ts">
-  import { goto } from '$app/navigation';
+  import { goto } from '$lib/nav';
   import type { ModuleCard } from '$lib/api/types';
   import Icon from './Icon.svelte';
   import Stars from './Stars.svelte';

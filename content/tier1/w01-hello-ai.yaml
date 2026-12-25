@@ -69,10 +69,12 @@ lessons:
           - "Let's find out the difference!"
       - type: concept
         title: Rule machines
+        visual: W01RuleMachine
         emoji: "⚙️🍞"
         text: A rule machine does the same thing every time. A toaster just follows its rules.
       - type: concept
         title: Learning machines
+        visual: W01LearningMachine
         emoji: "📚➡️🤖"
         text: AI learns from lots of examples. Then it can make guesses about new things.
       - type: activity

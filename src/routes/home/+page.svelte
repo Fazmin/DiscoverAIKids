@@ -1,5 +1,6 @@
 <!-- Home: the adventure map (Explorers) or mission control (Innovators). -->
 <script lang="ts">
+  import { base } from '$app/paths';
   import { LINES, lineFor, voice } from '$lib/voice';
   import { api } from '$lib/api';
   import type { TierMap } from '$lib/api/types';
@@ -98,7 +99,7 @@
             </div>
           </div>
         </div>
-        <a class="stickers card" href="/badges">
+        <a class="stickers card" href="{base}/badges">
           {#if map.latestBadge}
             <BadgeIcon icon={map.latestBadge.icon} color={map.latestBadge.color} size={64} />
           {:else}
@@ -112,7 +113,7 @@
       </section>
 
       {#if due > 0}
-        <a class="boost card fade-up" href="/review">
+        <a class="boost card fade-up" href="{base}/review">
           <span class="boost-icon emoji" aria-hidden="true">⚡</span>
           <span class="boost-text">
             <b>Memory Boost</b>
@@ -124,7 +125,7 @@
 
       <AdventureMap {map} avatarColor={profile.avatar.color} theme={profile.avatar.map ?? null} />
 
-      <a class={['grad card', { ready: passedWorlds === map.modules.length }]} href="/graduation">
+      <a class={['grad card', { ready: passedWorlds === map.modules.length }]} href="{base}/graduation">
         <span class="grad-flag emoji" aria-hidden="true">🎓</span>
         <span class="grad-text">
           <b>Explorer Graduation</b>
@@ -171,14 +172,14 @@
           <div class="stat">
             <span class="eyebrow">Badges</span>
             <span class="big">{map.badgesEarned}</span>
-            <a href="/badges" class="small">Open trophy case →</a>
+            <a href="{base}/badges" class="small">Open trophy case →</a>
           </div>
-          <a class="stat cert-stat" href="/graduation">
+          <a class="stat cert-stat" href="{base}/graduation">
             <span class="eyebrow">Innovator Certificate</span>
             <span class="small">{map.modules.filter((m) => m.kind === 'core' && m.status === 'mastered').length} of {map.modules.filter((m) => m.kind === 'core').length} core · {electivesMastered >= 3 ? `${electivesMastered} electives` : `${electivesMastered} of 3 electives`} · capstone {map.modules.find((m) => m.kind === 'capstone')?.status === 'mastered' ? '✓' : 'to do'} →</span>
           </a>
           {#if due > 0}
-            <a class="stat review-stat" href="/review">
+            <a class="stat review-stat" href="{base}/review">
               <span class="eyebrow"><Icon name="bolt" size={14} /> Memory Boost</span>
               <span class="small">{Math.min(3, due)} questions due · keep ideas fresh →</span>
             </a>
@@ -438,6 +439,96 @@
   @media (max-width: 1000px), (orientation: portrait) and (max-width: 1100px) {
     .hero {
       flex-wrap: wrap;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .hero {
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .guide {
+      gap: 14px;
+      width: 100%;
+    }
+    .guide > :global(.bit) {
+      flex: none;
+      width: 96px;
+      height: auto;
+    }
+    .say {
+      flex: 1;
+      min-width: 0;
+    }
+    .say :global(.bubble) {
+      padding: 12px 16px;
+      font-size: var(--fs-body);
+    }
+    .say :global(.btn) {
+      width: 100%;
+      min-height: 52px;
+      height: auto;
+      padding-block: 10px;
+      line-height: 1.15;
+      white-space: normal;
+    }
+    .go {
+      padding-left: 0;
+    }
+    .stickers {
+      width: 100%;
+      padding: 10px 14px;
+    }
+    .boost,
+    .grad {
+      background: linear-gradient(104deg, var(--sun) 0 76px, var(--surface) 76.5px);
+      gap: 8px;
+      padding: 12px 14px 12px 8px;
+    }
+    .grad {
+      background: linear-gradient(104deg, var(--sky) 0 76px, var(--surface) 76.5px);
+    }
+    .boost-icon,
+    .grad-flag {
+      font-size: 42px;
+    }
+    .grad-meter {
+      display: none;
+    }
+    .mc-top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .continue {
+      padding: 20px 18px;
+    }
+    .continue::before {
+      width: 120px;
+    }
+    .continue > :global(:not(.bit-tip)) {
+      max-width: calc(100% - 104px);
+    }
+    .continue :global(.btn) {
+      max-width: none;
+    }
+    .continue .bit-tip {
+      right: 10px;
+      bottom: auto;
+      top: 18px;
+    }
+    .bit-tip :global(.bit) {
+      width: 90px;
+      height: auto;
+    }
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .track-head {
+      flex-wrap: wrap;
+      gap: 2px 12px;
     }
   }
 </style>

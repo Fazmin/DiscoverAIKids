@@ -1,10 +1,9 @@
-// Every screen and activity fits a page 744 px wide or more: the desktop window (at least
-// 1024 px) and any iPad, upright (744–1032 points) or sideways. iPadOS can also show an app
-// in a smaller window; there the page is laid out at 744 px and the web view scales it down
-// to fit, as a browser does with a wide website, so nothing is ever cut off. Desktop web
-// views ignore the viewport tag.
+// Every screen and activity fits a page 360 px wide or more: a phone held upright, any iPad,
+// and the desktop window. Anything narrower (a very small phone, or a sliver of a window on
+// iPad) is laid out at 360 px and scaled down to fit, as a browser does with a wide website,
+// so nothing is ever cut off. Desktop web views ignore the viewport tag.
 
-const MIN_WIDTH = 744;
+const MIN_WIDTH = 360;
 const NATIVE = 'width=device-width, initial-scale=1';
 const FITTED = `width=${MIN_WIDTH}`;
 

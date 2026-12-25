@@ -1,11 +1,10 @@
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::engine::badges::{self, BadgeView};
 use crate::error::AppResult;
 use crate::profiles;
-use crate::state::AppState;
+use crate::state::{AppState, State};
 
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -17,7 +16,7 @@ pub struct BadgeAlbum {
     pub badges: Vec<BadgeView>,
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn list_badges(state: State<'_, AppState>, profile_id: i64) -> AppResult<BadgeAlbum> {
     let conn = state.db();
     let profile = profiles::get(&conn, profile_id)?;

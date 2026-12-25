@@ -287,4 +287,37 @@
       width: 500px;
     }
   }
+
+  /* Phones: the plot takes the width there is; the slice stands under it. */
+  @media (max-width: 640px) {
+    .plot {
+      grid-template-columns: 44px minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+    .plot > div:empty {
+      display: none;
+    }
+    .wave,
+    .spec {
+      width: 100%;
+    }
+    .wave-lab {
+      font-size: 10px;
+      margin-left: -10px;
+    }
+    .slice,
+    .xaxis,
+    .peak {
+      grid-column: 2;
+    }
+    .xaxis {
+      grid-row: 3;
+    }
+    .slice {
+      grid-row: 4;
+    }
+    .slice svg {
+      width: 100%;
+    }
+  }
 </style>

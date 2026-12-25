@@ -15,6 +15,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import { add as step, DIRS, parseGrid, runProgram, samePos, type Dir, type Pos } from '$lib/sims/grid';
@@ -188,20 +189,22 @@
 <div class="guide-bit tier-{tier}" data-status={status} data-level={li}>
   <div class="maze-card card">
     <p class="eyebrow">Maze {li + 1} of {levels.length}</p>
-    <div class="maze" style="--cols: {grid.width}; --cell: {cell}px" role="img" aria-label="A maze. Bit is at row {bitPos.y + 1}, column {bitPos.x + 1}.">
-      {#each grid.tiles as row, y}
-        {#each row as t, x}
-          <div class={['tile', t, { trail: t !== 'wall' && onTrail(x, y), bump: samePos(bumpCell, { x, y }) }]}>
-            {#if t === 'goal'}<span class="emoji star">⭐</span>{/if}
-          </div>
+    <Fit>
+      <div class="maze" style="--cols: {grid.width}; --cell: {cell}px" role="img" aria-label="A maze. Bit is at row {bitPos.y + 1}, column {bitPos.x + 1}.">
+        {#each grid.tiles as row, y}
+          {#each row as t, x}
+            <div class={['tile', t, { trail: t !== 'wall' && onTrail(x, y), bump: samePos(bumpCell, { x, y }) }]}>
+              {#if t === 'goal'}<span class="emoji star">⭐</span>{/if}
+            </div>
+          {/each}
         {/each}
-      {/each}
-      <div class="walker" style="transform: translate({bitPos.x * cell}px, {bitPos.y * cell}px)">
-        <div class={['walker-inner', { bonk: status === 'bump' }]}>
-          <Bit size={Math.round(cell * 0.72)} mood={bitMood} color={avatarColor} upgraded={tier === 2} label="Bit" />
+        <div class="walker" style="transform: translate({bitPos.x * cell}px, {bitPos.y * cell}px)">
+          <div class={['walker-inner', { bonk: status === 'bump' }]}>
+            <Bit size={Math.round(cell * 0.72)} mood={bitMood} color={avatarColor} upgraded={tier === 2} label="Bit" />
+          </div>
         </div>
       </div>
-    </div>
+    </Fit>
   </div>
 
   <div class="side">

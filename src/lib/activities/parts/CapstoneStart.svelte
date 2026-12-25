@@ -27,4 +27,11 @@
   .cap-start p {
     margin: 0;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .cap-start {
+      flex-wrap: wrap;
+    }
+  }
 </style>

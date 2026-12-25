@@ -20,12 +20,18 @@
   import '$lib/design/base.css';
 
   import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { beforeNavigate } from '$app/navigation';
+  import { base } from '$app/paths';
+  import { goto } from '$lib/nav';
+  import Bit from '$lib/components/Bit.svelte';
   import BreakReminder from '$lib/components/BreakReminder.svelte';
+  import Button from '$lib/components/Button.svelte';
   import Captions from '$lib/components/Captions.svelte';
   import Celebration from '$lib/components/Celebration.svelte';
   import Intro from '$lib/components/Intro.svelte';
   import { applyAppearance } from '$lib/state/appearance';
+  import { WEB } from '$lib/edition';
+  import { narration, stopSpeaking } from '$lib/narration.svelte';
   import { initSession, session } from '$lib/state/session.svelte';
   import { fitViewport } from '$lib/state/viewport';
 
@@ -44,15 +50,37 @@
     opening = false;
   }
 
+  // Spoken guidance ("Tap your picture") is about the screen it was said on.
+  beforeNavigate(() => {
+    if (narration.caption) stopSpeaking();
+  });
+
   onMount(() => {
     void initSession();
+    // Web edition: play without a connection after the first visit.
+    if (WEB && import.meta.env.PROD && 'serviceWorker' in navigator)
+      navigator.serviceWorker.register(`${base}/service-worker.js`, { scope: `${base}/` }).catch(() => {});
     // Dev builds only: lets the UI tour (scripts/ui) move between pages like a click would.
     if (import.meta.env.DEV) (window as unknown as { __goto: typeof goto }).__goto = goto;
+    // The same for commands, whichever edition this is (the web edition has no Tauri).
+    if (import.meta.env.DEV) void import('$backend').then((b) => ((window as unknown as { __invoke: unknown }).__invoke = b.invoke));
   });
 </script>
 
 {#if session.ready && !opening}
   {@render children()}
+{/if}
+{#if !opening && !session.ready}
+  <main class="waiting" aria-live="polite">
+    <Bit size={190} mood={session.failed ? 'oops' : 'think'} />
+    {#if session.failed}
+      <h1>Bit couldn't wake up</h1>
+      <p>{WEB ? 'The app didn’t finish loading. Check the internet connection, then try again.' : 'The app couldn’t open its data. Try again, or restart the app.'}</p>
+      <Button onclick={() => initSession()}>Try again</Button>
+    {:else}
+      <p>Bit is waking up…</p>
+    {/if}
+  </main>
 {/if}
 {#if opening}
   <Intro ondone={opened} />
@@ -61,3 +89,23 @@
 <Celebration />
 <BreakReminder />
 <Captions />
+
+<style>
+  .waiting {
+    min-height: var(--screen-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+  .waiting > * {
+    margin: 0;
+  }
+  .waiting p {
+    max-width: 46ch;
+    color: var(--ink-soft);
+  }
+</style>

@@ -4,6 +4,7 @@
   (or saves as PDF from the print dialog).
 -->
 <script lang="ts">
+  import { HERE } from '$lib/edition';
   import { printPage } from '$lib/print';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
@@ -157,7 +158,7 @@
       </section>
     {/if}
 
-    <p class="muted small foot">Everything in this report stays on this computer. Discover AI Kids has no accounts and sends nothing anywhere.</p>
+    <p class="muted small foot">Everything in this report stays {HERE}. Discover AI Kids has no accounts and sends nothing anywhere.</p>
   {/if}
 </main>
 
@@ -342,6 +343,14 @@
     .figs span,
     .figs small {
       color: #333;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .top {
+      flex-wrap: wrap;
+      gap: 8px;
     }
   }
 </style>

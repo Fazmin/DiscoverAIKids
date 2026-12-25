@@ -15,6 +15,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import { reducedMotion } from './parts/motion';
   import { ALGOS, DEFAULT_GRID, parseMaze, pathLength, startSearch, stepSearch, toggleWall, type Algo, type Grid, type Search } from '$lib/sims/search';
   import { sfx } from '$lib/sound';
@@ -257,30 +258,32 @@
 <div class="pf" data-status={view.status} data-algo={algo}>
   <div class="left" style="width: {grid.cols * CELL + 30}px">
     <div class="card board">
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
-      <div
-        class={['maze', { editing }]}
-        style="--cols: {grid.cols}; --cell: {CELL}px"
-        role="application"
-        aria-label={editing ? 'Maze editor. Arrow keys move the cursor; Space adds or removes a wall.' : `Maze. ${view.explored} cells explored, ${view.frontier.size} on the frontier.`}
-        tabindex={editing ? 0 : -1}
-        onpointerdown={down}
-        onpointermove={move}
-        onpointerup={() => (painting = null)}
-        onpointercancel={() => (painting = null)}
-        onkeydown={key}
-      >
-        {#each cells as k, i (i)}
-          <div class={['cell', k, { cursor: editing && i === cursor }]} data-i={i}>
-            {#if i === grid.start}<span class="mark start">S</span>{:else if i === grid.goal}<span class="mark goal">G</span>{/if}
-          </div>
-        {/each}
-        {#if view.pathCells.length > 1}
-          <svg class="route" viewBox="0 0 {grid.cols * CELL} {grid.rows * CELL}" aria-hidden="true">
-            <polyline points={pathPoints} />
-          </svg>
-        {/if}
-      </div>
+      <Fit>
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
+        <div
+          class={['maze', { editing }]}
+          style="--cols: {grid.cols}; --cell: {CELL}px"
+          role="application"
+          aria-label={editing ? 'Maze editor. Arrow keys move the cursor; Space adds or removes a wall.' : `Maze. ${view.explored} cells explored, ${view.frontier.size} on the frontier.`}
+          tabindex={editing ? 0 : -1}
+          onpointerdown={down}
+          onpointermove={move}
+          onpointerup={() => (painting = null)}
+          onpointercancel={() => (painting = null)}
+          onkeydown={key}
+        >
+          {#each cells as k, i (i)}
+            <div class={['cell', k, { cursor: editing && i === cursor }]} data-i={i}>
+              {#if i === grid.start}<span class="mark start">S</span>{:else if i === grid.goal}<span class="mark goal">G</span>{/if}
+            </div>
+          {/each}
+          {#if view.pathCells.length > 1}
+            <svg class="route" viewBox="0 0 {grid.cols * CELL} {grid.rows * CELL}" aria-hidden="true">
+              <polyline points={pathPoints} />
+            </svg>
+          {/if}
+        </div>
+      </Fit>
       <ul class="legend" aria-label="Key">
         <li><span class="sw explored"></span>Explored</li>
         <li><span class="sw frontier"></span>Frontier (found, not yet explored)</li>
@@ -611,6 +614,13 @@
     }
     .pf > :first-child {
       justify-self: center;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .left {
+      width: auto !important;
     }
   }
 </style>

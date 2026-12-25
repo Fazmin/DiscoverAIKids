@@ -328,4 +328,20 @@
       grid-template-columns: repeat(2, 1fr);
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .bins {
+      grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr));
+      gap: 10px;
+    }
+    .bin {
+      min-width: 0;
+      min-height: 110px;
+      padding: 10px;
+    }
+    .bin-head {
+      overflow-wrap: anywhere;
+    }
+  }
 </style>
