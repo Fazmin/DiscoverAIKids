@@ -118,6 +118,7 @@ lessons:
           seed: 7
       - type: concept
         title: A filter bubble
+        visual: W10Bubble
         emoji: "🫧"
         text: When an app only shows you one kind of thing, that is a filter bubble. You can pop it by trying new things!
       - type: checkpoint

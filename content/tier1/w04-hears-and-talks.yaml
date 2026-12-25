@@ -53,6 +53,7 @@ lessons:
         text: A microphone is like an ear for a computer. It catches sounds from the air.
       - type: concept
         title: Wiggly waves
+        visual: W04WaveNumbers
         emoji: "〰️🔢"
         text: Sound moves in wiggly waves. The microphone turns the waves into numbers.
       - type: activity

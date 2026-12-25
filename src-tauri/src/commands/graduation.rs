@@ -3,7 +3,6 @@
 
 use rusqlite::params;
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::commands::project;
@@ -11,7 +10,7 @@ use crate::content::ModuleKind;
 use crate::engine::progress;
 use crate::error::AppResult;
 use crate::profiles;
-use crate::state::AppState;
+use crate::state::{AppState, State};
 
 /// The badges that mark graduation in each tier (see `content/badges.yaml`).
 pub const EXPLORER_GRADUATE: &str = "explorer-graduate";
@@ -45,7 +44,7 @@ pub struct Graduation {
     pub project_title: Option<String>,
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_graduation(state: State<'_, AppState>, profile_id: i64) -> AppResult<Graduation> {
     let content = &state.content;
     let conn = state.db();

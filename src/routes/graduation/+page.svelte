@@ -391,4 +391,53 @@
       grid-template-columns: repeat(6, 1fr);
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .road h1 :global(svg) {
+      display: none;
+    }
+    .road {
+      padding: 18px 14px;
+    }
+    .guide,
+    .upgrade {
+      flex-direction: column;
+      text-align: center;
+    }
+    .guide :global(.tail),
+    .upgrade :global(.tail) {
+      display: none;
+    }
+    .worlds,
+    .worlds.labs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px 8px;
+    }
+    .actions {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .certificate {
+      padding: 8px;
+    }
+    .frame {
+      padding: 20px 14px 18px;
+    }
+    .cert-title {
+      font-size: 32px;
+    }
+    .name {
+      padding-inline: 12px;
+      font-size: 34px;
+      overflow-wrap: anywhere;
+    }
+    .sign {
+      gap: 10px;
+    }
+    .sig-date,
+    .sig-name {
+      font-size: 15px;
+    }
+  }
 </style>

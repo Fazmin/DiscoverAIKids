@@ -19,6 +19,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import { GENRES, RATINGS, SHOWS, USERS, buildFeed, cloneRatings, predict, similarities, sum, type Feed, type Ratings } from '$lib/sims/cf';
   import { sfx } from '$lib/sound';
   import type { ActivityProps } from './types';
@@ -152,31 +153,33 @@
 
 <div class={['rec2', { objective: objectiveMode }]} style="--c: {color}" data-user={user}>
   <div class="card grid-card">
-    <div class="grid" role="group" aria-label="Ratings grid">
-      <div class="corner" role="presentation"></div>
-      {#each SHOWS as show, s}
-        <div class="head" title="{show.title} · {show.genre} · {show.minutes} min" style="--g: {GENRE_VAR[show.genre]}">
-          <span class="emoji">{show.emoji}</span>
-          <span class="title">{show.title}</span>
-        </div>
-      {/each}
-      {#each USERS as name, u}
-        <button class={['who', { on: u === user }]} data-user={u} aria-pressed={u === user} onclick={() => pickUser(u)}>{name}</button>
+    <Fit>
+      <div class="grid" role="group" aria-label="Ratings grid">
+        <div class="corner" role="presentation"></div>
         {#each SHOWS as show, s}
-          {const v = $derived(ratings[u][s])}
-          {const p = $derived(u === user && v === null ? preds[s] : null)}
-          <button
-            class={['cell', { mine: u === user, pred: p, empty: v === null && !p, sel: cell?.u === u && cell?.s === s }]}
-            data-u={u}
-            data-s={s}
-            aria-label="{name}, {show.title}: {v !== null ? `${v} stars` : p ? `predicted ${stars(p.value)} stars` : 'not watched'}"
-            onclick={() => pickCell(u, s)}
-          >
-            {#if v !== null}<span class="mono">{v}</span>{:else if p}<span class="mono">{stars(p.value)}</span>{:else if u === user}<span class="mono q">?</span>{/if}
-          </button>
+          <div class="head" title="{show.title} · {show.genre} · {show.minutes} min" style="--g: {GENRE_VAR[show.genre]}">
+            <span class="emoji">{show.emoji}</span>
+            <span class="title">{show.title}</span>
+          </div>
         {/each}
-      {/each}
-    </div>
+        {#each USERS as name, u}
+          <button class={['who', { on: u === user }]} data-user={u} aria-pressed={u === user} onclick={() => pickUser(u)}>{name}</button>
+          {#each SHOWS as show, s}
+            {const v = $derived(ratings[u][s])}
+            {const p = $derived(u === user && v === null ? preds[s] : null)}
+            <button
+              class={['cell', { mine: u === user, pred: p, empty: v === null && !p, sel: cell?.u === u && cell?.s === s }]}
+              data-u={u}
+              data-s={s}
+              aria-label="{name}, {show.title}: {v !== null ? `${v} stars` : p ? `predicted ${stars(p.value)} stars` : 'not watched'}"
+              onclick={() => pickCell(u, s)}
+            >
+              {#if v !== null}<span class="mono">{v}</span>{:else if p}<span class="mono">{stars(p.value)}</span>{:else if u === user}<span class="mono q">?</span>{/if}
+            </button>
+          {/each}
+        {/each}
+      </div>
+    </Fit>
     <div class="genres">
       <span class="g"><i class="dash"></i>predicted for {USERS[user]}</span>
       {#each GENRES as g}<span class="g" style="--g: {GENRE_VAR[g]}"><i></i>{g}</span>{/each}

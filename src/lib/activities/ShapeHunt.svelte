@@ -12,6 +12,7 @@
 -->
 <script lang="ts">
   import Bit from '$lib/components/Bit.svelte';
+  import Fit from '$lib/components/Fit.svelte';
   import { cornersOf, edgeMap, inside, nearest, rasterize, SHAPE_SCENE, type Scene } from '$lib/sims/pixels';
   import { sfx } from '$lib/sound';
   import type { ActivityProps } from './types';
@@ -100,48 +101,50 @@
 
 <div class="shape-hunt tier-{tier}" data-done={done ? 'yes' : 'no'}>
   <div class="scene-card card">
-    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-    <div class={['scene', { edges: edgeView }]} style="width: {W}px; height: {H}px" onclick={tapScene}>
-      <svg viewBox="0 0 {W} {H}" width={W} height={H} role="img" aria-label={edgeView ? 'The picture as edges only' : 'A picture made of shapes'}>
-        {#if edgeView}
-          <rect class="edge-bg" x="0" y="0" width={W} height={H} />
-          <g class="edge-lines">
-            {#each edgeCells as [x, y]}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} />{/each}
-          </g>
-        {:else}
-          <rect x="0" y="0" width={W} height={H} fill={fill(0)} />
-          {#each scene.shapes as s}
-            {#if 'circle' in s}
-              <circle cx={s.circle[0]} cy={s.circle[1]} r={s.circle[2]} fill={fill(s.c)} />
-            {:else if 'ellipse' in s}
-              <ellipse cx={s.ellipse[0]} cy={s.ellipse[1]} rx={s.ellipse[2]} ry={s.ellipse[3]} fill={fill(s.c)} />
-            {:else if 'rect' in s}
-              <rect x={s.rect[0]} y={s.rect[1]} width={s.rect[2]} height={s.rect[3]} fill={fill(s.c)} />
-            {:else}
-              <polygon points={s.poly.map((p) => p.join(',')).join(' ')} fill={fill(s.c)} />
-            {/if}
-          {/each}
-        {/if}
-        {#if missAt}
-          {#key missAt.id}<circle class="miss" cx={missAt.x} cy={missAt.y} r="16" />{/key}
-        {/if}
-      </svg>
-      {#each corners as c, i}
-        <button
-          class={['corner-spot', { found: found.has(i) }]}
-          data-corner={i}
-          style="left: {c.x - 32}px; top: {c.y - 32}px"
-          aria-label={found.has(i) ? `Corner ${i + 1}, found` : `Corner ${i + 1}`}
-          aria-pressed={found.has(i)}
-          onclick={(e) => {
-            e.stopPropagation();
-            foundCorner(i);
-          }}
-        >
-          {#if found.has(i)}<span class="mark" aria-hidden="true">✓</span>{/if}
-        </button>
-      {/each}
-    </div>
+    <Fit>
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+      <div class={['scene', { edges: edgeView }]} style="width: {W}px; height: {H}px" onclick={tapScene}>
+        <svg viewBox="0 0 {W} {H}" width={W} height={H} role="img" aria-label={edgeView ? 'The picture as edges only' : 'A picture made of shapes'}>
+          {#if edgeView}
+            <rect class="edge-bg" x="0" y="0" width={W} height={H} />
+            <g class="edge-lines">
+              {#each edgeCells as [x, y]}<rect x={x * CELL} y={y * CELL} width={CELL} height={CELL} />{/each}
+            </g>
+          {:else}
+            <rect x="0" y="0" width={W} height={H} fill={fill(0)} />
+            {#each scene.shapes as s}
+              {#if 'circle' in s}
+                <circle cx={s.circle[0]} cy={s.circle[1]} r={s.circle[2]} fill={fill(s.c)} />
+              {:else if 'ellipse' in s}
+                <ellipse cx={s.ellipse[0]} cy={s.ellipse[1]} rx={s.ellipse[2]} ry={s.ellipse[3]} fill={fill(s.c)} />
+              {:else if 'rect' in s}
+                <rect x={s.rect[0]} y={s.rect[1]} width={s.rect[2]} height={s.rect[3]} fill={fill(s.c)} />
+              {:else}
+                <polygon points={s.poly.map((p) => p.join(',')).join(' ')} fill={fill(s.c)} />
+              {/if}
+            {/each}
+          {/if}
+          {#if missAt}
+            {#key missAt.id}<circle class="miss" cx={missAt.x} cy={missAt.y} r="16" />{/key}
+          {/if}
+        </svg>
+        {#each corners as c, i}
+          <button
+            class={['corner-spot', { found: found.has(i) }]}
+            data-corner={i}
+            style="left: {c.x - 32}px; top: {c.y - 32}px"
+            aria-label={found.has(i) ? `Corner ${i + 1}, found` : `Corner ${i + 1}`}
+            aria-pressed={found.has(i)}
+            onclick={(e) => {
+              e.stopPropagation();
+              foundCorner(i);
+            }}
+          >
+            {#if found.has(i)}<span class="mark" aria-hidden="true">✓</span>{/if}
+          </button>
+        {/each}
+      </div>
+    </Fit>
   </div>
 
   <div class="side">

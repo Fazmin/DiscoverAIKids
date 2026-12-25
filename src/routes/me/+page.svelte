@@ -1,5 +1,6 @@
 <!-- "Me": the child's own settings. Every change saves at once. -->
 <script lang="ts">
+  import { DEVICE } from '$lib/edition';
   import { errorText } from '$lib/api';
   import type { BitVoice, MotionPref, ProfileSettings, TextSize, ThemePref } from '$lib/api/types';
   import AppHeader from '$lib/components/AppHeader.svelte';
@@ -39,9 +40,9 @@
     }
   }
 
-  const themes: [ThemePref, string][] = [['system', 'Same as computer'], ['light', 'Light'], ['dark', 'Dark']];
+  const themes: [ThemePref, string][] = [['system', `Same as ${DEVICE}`], ['light', 'Light'], ['dark', 'Dark']];
   const sizes: [TextSize, string][] = [['s', 'Small'], ['m', 'Medium'], ['l', 'Large'], ['xl', 'Extra large']];
-  const motions: [MotionPref, string][] = [['system', 'Same as computer'], ['reduced', 'Less motion'], ['full', 'All the fun']];
+  const motions: [MotionPref, string][] = [['system', `Same as ${DEVICE}`], ['reduced', 'Less motion'], ['full', 'All the fun']];
   const voices: [BitVoice, string][] = [['british', 'British'], ['american', 'American']];
 
   /** Switches Bit's voice, then lets the child hear it. */
@@ -261,6 +262,30 @@
     }
     .colors {
       max-width: 420px;
+    }
+  }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .card {
+      padding: 18px 16px;
+    }
+    .pref {
+      gap: 8px 14px;
+      padding: 12px 0;
+    }
+    /* A choice of several goes under its name; a switch stays beside it. */
+    .pref:has(.seg) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .seg button {
+      flex: 1;
+      padding: 0 6px;
     }
   }
 </style>

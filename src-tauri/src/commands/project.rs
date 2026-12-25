@@ -5,13 +5,12 @@
 
 use rusqlite::{OptionalExtension, params};
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::db;
 use crate::error::{AppResult, invalid};
 use crate::profiles;
-use crate::state::AppState;
+use crate::state::{AppState, State};
 
 const KIND: &str = "capstone";
 /// Plenty for a few hundred short examples and a model card.
@@ -42,12 +41,12 @@ pub fn load(conn: &rusqlite::Connection, profile_id: i64) -> AppResult<Option<Pr
     }))
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_project(state: State<'_, AppState>, profile_id: i64) -> AppResult<Option<Project>> {
     load(&state.db(), profile_id)
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn save_project(state: State<'_, AppState>, profile_id: i64, title: String, data: serde_json::Value) -> AppResult<Project> {
     let title: String = title.trim().chars().take(80).collect();
     if !data.is_object() {

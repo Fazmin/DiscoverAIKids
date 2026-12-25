@@ -150,6 +150,7 @@ lessons:
           neighbours. The order it picks from the frontier changes everything.
       - type: concept
         title: Ripple or dive?
+        visual: L02Ripple
         emoji: "🌊🤿"
         text: >-
           Breadth-first search takes the oldest place on the frontier, so it spreads out like a

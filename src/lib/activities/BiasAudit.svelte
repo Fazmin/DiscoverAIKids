@@ -597,4 +597,17 @@
     font-size: var(--fs-small);
     line-height: 1.45;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .fixes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .slider {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bar-row {
+      grid-template-columns: 6.5em minmax(0, 1fr) 4em;
+    }
+  }
 </style>

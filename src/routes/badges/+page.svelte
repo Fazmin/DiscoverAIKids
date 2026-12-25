@@ -160,4 +160,16 @@
   .tier-1 .badge-card.earned:hover :global(.badge) {
     transform: rotate(0deg) scale(1.06);
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .grid,
+    .grid.tier-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .badge-card {
+      padding: 14px 8px;
+    }
+  }
 </style>

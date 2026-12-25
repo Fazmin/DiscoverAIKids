@@ -321,4 +321,14 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .status {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .status > :nth-child(3) {
+      grid-column: 1 / -1;
+    }
+  }
 </style>

@@ -321,6 +321,7 @@
   }
   .prompt {
     flex: 1;
+    min-width: 0;
     margin: 0;
     font-size: var(--fs-h2);
   }
@@ -645,5 +646,69 @@
   .tryAgain .fb-icon,
   .revealed .fb-icon {
     color: var(--amber-ink);
+  }
+
+  /* Phones: the explanation gets the width, and the button a row of its own. */
+  @media (max-width: 640px) {
+    .prompt-row {
+      flex-wrap: wrap;
+      gap: 10px 12px;
+    }
+    .prompt {
+      flex-basis: 0;
+      overflow-wrap: break-word;
+    }
+    /* The question's picture goes above its words, not beside them. */
+    .picture {
+      flex: 1 0 100%;
+      font-size: 72px;
+      text-align: center;
+    }
+    .options.pics {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .options.tf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .chip-btn {
+      min-width: 0;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .bins {
+      grid-template-columns: repeat(auto-fit, minmax(max(33%, 128px), 1fr));
+      gap: 10px;
+    }
+    .bin {
+      min-width: 0;
+      min-height: 110px;
+      padding: 8px;
+    }
+    .bin-target {
+      gap: 6px;
+      padding: 4px 6px;
+      line-height: 1.15;
+    }
+    .feedback {
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px;
+    }
+    .feedback > :global(.bit) {
+      width: 56px;
+      height: auto;
+    }
+    .fb-text {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .feedback > :global(.btn) {
+      flex: 1 0 100%;
+    }
+    .yes {
+      right: -22px;
+      top: -40px;
+      scale: 0.62;
+    }
   }
 </style>

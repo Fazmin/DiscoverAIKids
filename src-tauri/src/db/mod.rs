@@ -1,5 +1,6 @@
 //! SQLite storage: opening, configuring and migrating the database.
 
+#[cfg(not(target_arch = "wasm32"))]
 use std::path::Path;
 use std::time::Duration;
 
@@ -10,6 +11,7 @@ use crate::error::AppResult;
 /// Schema migrations, applied in order. `PRAGMA user_version` records how many have run.
 const MIGRATIONS: &[&str] = &[include_str!("migrations/001_init.sql")];
 
+#[cfg(not(target_arch = "wasm32"))]
 pub fn open(path: &Path) -> AppResult<Connection> {
     let mut conn = Connection::open(path)?;
     prepare(&mut conn)?;
@@ -36,7 +38,9 @@ pub fn open_in_memory() -> AppResult<Connection> {
 }
 
 fn configure(conn: &Connection) -> AppResult<()> {
-    // journal_mode returns a row, so it has to be read rather than executed.
+    // journal_mode returns a row, so it has to be read rather than executed. (On the web the
+    // database lives in memory, which has no write-ahead log.)
+    #[cfg(not(target_arch = "wasm32"))]
     conn.query_row("PRAGMA journal_mode = WAL", [], |_| Ok(()))?;
     conn.execute_batch("PRAGMA foreign_keys = ON; PRAGMA synchronous = NORMAL;")?;
     conn.busy_timeout(Duration::from_secs(3))?;

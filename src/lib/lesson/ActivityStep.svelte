@@ -142,6 +142,36 @@
   :global([data-theme='dark']) .done {
     color: color-mix(in srgb, var(--mint) var(--text-keep), var(--text-mix));
   }
+  /* Phones: every activity becomes one column, whatever its columns were, and Bit's
+     comments let their buttons drop below the words. */
+  @media (max-width: 640px) {
+    .activity {
+      gap: 14px;
+    }
+    header {
+      gap: 12px;
+    }
+    .activity > :global(:not(header)) {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: none !important;
+      grid-template-areas: none !important;
+      min-width: 0;
+    }
+    .activity > :global(:not(header) > *) {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      justify-self: stretch !important;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .activity :global(.say) {
+      flex-wrap: wrap;
+      border-radius: var(--radius);
+    }
+    .activity :global(.say > :is(p, .say-text)) {
+      flex: 1 1 60%;
+    }
+  }
   .missing {
     color: color-mix(in srgb, var(--rose) var(--text-keep), var(--text-mix));
   }

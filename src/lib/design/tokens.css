@@ -167,6 +167,29 @@
   --radius-lg: 9px;
 }
 
+/* Phones: the same comic on a smaller page. (Text sizes still follow the child's setting.) */
+@media (max-width: 640px) {
+  :root {
+    --fs-body: calc(20px * var(--text-scale));
+    --fs-small: calc(16px * var(--text-scale));
+    --fs-tiny: calc(14px * var(--text-scale));
+    --fs-h1: calc(33px * var(--text-scale));
+    --fs-h2: calc(27px * var(--text-scale));
+    --fs-h3: calc(22px * var(--text-scale));
+    --target: 54px;
+    --radius: 16px;
+    --radius-lg: 20px;
+  }
+  [data-tier='2'] {
+    --fs-body: calc(17.5px * var(--text-scale));
+    --fs-small: calc(15px * var(--text-scale));
+    --fs-tiny: calc(13px * var(--text-scale));
+    --fs-h1: calc(33px * var(--text-scale));
+    --fs-h2: calc(27px * var(--text-scale));
+    --fs-h3: calc(22px * var(--text-scale));
+  }
+}
+
 [data-text='s'] { --text-scale: 0.9; }
 [data-text='l'] { --text-scale: 1.12; }
 [data-text='xl'] { --text-scale: 1.25; }

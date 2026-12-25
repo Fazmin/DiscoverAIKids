@@ -229,4 +229,11 @@
   .say p {
     margin: 0;
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

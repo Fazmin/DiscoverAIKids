@@ -224,7 +224,23 @@ type ActivityProps = {
 
 ## 9. Concept visuals
 
-A concept step can use `visual: Name` instead of an emoji: a small Svelte component in `src/lib/visuals/Name.svelte` that receives `{ tier, color }` and fills a box about 400 × 260 px. Keep it decorative (gentle animation, no interaction), and make sure it reads in light and dark.
+A concept step can use `visual: Name` instead of an emoji: a small Svelte component in `src/lib/visuals/Name.svelte` that receives `{ tier, color }` and fills a box about 400 × 260 px. Make sure it reads in light and dark, and on a phone.
+
+There are two kinds:
+
+- **A picture** shows the idea with gentle animation.
+- **A picture to poke** lets the child change one thing and see what happens. Use it when the idea is a cause and an effect ("too few examples, so it guesses wrong"). Build it with `parts/Figure.svelte`, which gives it a frame, a row of controls and one line saying what just happened.
+
+For a picture to poke:
+
+- One control, one effect. More than that is an activity.
+- It must make sense before anything is pressed, and nothing depends on it: the child can always press Next.
+- Work the result out, don't draw it. If it shows a model learning or failing, run a real one, and test it if it's more than a few lines (`overfit.test.ts`).
+- Say what happened in words as well as colour.
+
+### Words to tap
+
+Every word taught so far in the tier (each lesson's `words`, up to and including this lesson) is found in concept text automatically and underlined; tapping one shows its meaning. The first use in a step is marked. There is nothing extra to write, but a word is only found if the text uses the same form (a plural "s" is fine).
 
 ## 10. UI solvers
 

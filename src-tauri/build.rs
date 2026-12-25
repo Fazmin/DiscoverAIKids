@@ -18,5 +18,8 @@ fn main() {
         Err(err) => panic!("could not run node to build the content bundle: {err}"),
     }
 
-    tauri_build::build()
+    // The web edition (src/web.rs) is a plain WebAssembly module without Tauri.
+    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() != Ok("wasm32") {
+        tauri_build::build();
+    }
 }

@@ -451,4 +451,11 @@
     margin: 0;
     font-size: var(--fs-small);
   }
+
+  /* Phones. */
+  @media (max-width: 640px) {
+    .results {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

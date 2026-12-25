@@ -61,6 +61,7 @@ lessons:
           hear roughly 20 to 20,000 Hz. Most sounds mix many frequencies at once.
       - type: concept
         title: From waveform to spectrogram
+        visual: L07Mix
         emoji: "🌈🔊"
         text: >-
           In 1822, Joseph Fourier showed that complicated waves can be built by adding simple

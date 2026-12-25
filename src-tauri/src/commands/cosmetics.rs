@@ -1,14 +1,13 @@
 //! Bit's workshop: dress up Bit and pick a map theme with unlocked items.
 
 use serde::Serialize;
-use tauri::State;
 use ts_rs::TS;
 
 use crate::content::Slot;
 use crate::engine::cosmetics::{self, CosmeticView};
 use crate::error::{AppResult, invalid};
 use crate::profiles::{self, Profile};
-use crate::state::AppState;
+use crate::state::{AppState, State};
 
 #[derive(Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -17,7 +16,7 @@ pub struct Wardrobe {
     pub items: Vec<CosmeticView>,
 }
 
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn get_wardrobe(state: State<'_, AppState>, profile_id: i64) -> AppResult<Wardrobe> {
     let conn = state.db();
     let profile = profiles::get(&conn, profile_id)?;
@@ -35,7 +34,7 @@ pub fn get_wardrobe(state: State<'_, AppState>, profile_id: i64) -> AppResult<Wa
 
 /// Puts an unlocked item on Bit (or the map). `item_id: None` takes the slot's item off;
 /// colours are set from the starter swatches with `update_profile` instead.
-#[tauri::command]
+#[cfg_attr(not(target_arch = "wasm32"), tauri::command)]
 pub fn set_avatar_part(state: State<'_, AppState>, profile_id: i64, slot: Slot, item_id: Option<String>) -> AppResult<Profile> {
     let conn = state.db();
     let profile = profiles::get(&conn, profile_id)?;
