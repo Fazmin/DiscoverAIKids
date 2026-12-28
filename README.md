@@ -142,6 +142,33 @@ npm run dev:web        # …then open http://localhost:1430
 | [RELEASE.md](docs/RELEASE.md) | Building, signing and checking a release |
 | [PLAN.md](docs/PLAN.md) · [RESEARCH.md](docs/RESEARCH.md) | The product plan and the research behind it |
 
+## Cite this project
+
+If you use Discover AI Kids in teaching, research or your own project, please cite it. **Cite this repository**, at the side of this page on GitHub, copies the citation for you, or use this one:
+
+> Nizam, F. (2026). *Discover AI Kids* (Version 0.1.0) [Computer software]. https://github.com/Fazmin/DiscoverAIKids
+
+```bibtex
+@software{Nizam_Discover_AI_Kids_2026,
+  author  = {Nizam, Fazmin},
+  title   = {{Discover AI Kids}},
+  year    = {2026},
+  version = {0.1.0},
+  license = {MIT},
+  url     = {https://github.com/Fazmin/DiscoverAIKids}
+}
+```
+
+The details live in [CITATION.cff](CITATION.cff).
+
 ## Licence
 
-This project doesn't have an open-source licence yet, so all rights are reserved.
+Discover AI Kids is free to use, change and share under the [MIT License](LICENSE), as long as you keep its copyright notice. That covers the code, lessons, quizzes and our own drawings.
+
+These parts are not covered by it:
+
+- **Bit's recorded voices** (`static/narration/` and `static/narration-us/`) were made with ElevenLabs. They, and the tour video's sound, are not licensed for reuse. You can record your own, including with a free voice: see [NARRATION.md](docs/NARRATION.md#voices-and-licence).
+- **Fonts** are under the SIL Open Font License.
+- **Small pictures** are based on Microsoft's Fluent Emoji, which has its own MIT licence and notice.
+
+The font and picture notices are in [licences.txt](src/lib/licences.txt). Keep them with any copy you share.

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Discover AI Kids in teaching, research or your own project, please cite it like this."
+type: software
+title: "Discover AI Kids"
+abstract: "A comic-book learning app that teaches children aged 7 to 14 how AI works by doing it: 103 short lessons, 58 hands-on activities and quizzes. It plays in a web browser and as an offline app, with no accounts, ads or tracking."
+authors:
+  - family-names: Nizam
+    given-names: Fazmin
+version: 0.1.0
+date-released: "2026-12-24"
+license: MIT
+url: "https://fazmin.github.io/DiscoverAIKids/"
+repository-code: "https://github.com/Fazmin/DiscoverAIKids"
+keywords:
+  - AI literacy
+  - AI education
+  - children
+  - machine learning
+  - educational game
+  - AI4K12

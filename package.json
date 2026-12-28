@@ -23,7 +23,7 @@
     "bindings": "cargo test --manifest-path src-tauri/Cargo.toml export_bindings && node scripts/gen-types.mjs",
     "tauri": "tauri"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@fontsource/andika": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
