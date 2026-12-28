@@ -16,6 +16,7 @@
 
   let { data } = $props();
   const play = `${base}/play/`;
+  const repo = 'https://github.com/Fazmin/DiscoverAIKids';
   const title = 'Discover AI Kids: learn how AI works by teaching a robot';
   const about = 'A comic-book learning game about AI for ages 7 to 14. Teach a robot, train a model and catch a chatbot making things up. Play in your browser: no sign-up, no ads.';
   const home = $derived(`${data.site}${base}/`);
@@ -58,6 +59,9 @@
   <nav aria-label="Main">
     <a class="text" href="#journeys">What’s inside</a>
     <a class="text" href="#grown-ups">For grown-ups</a>
+    <a class="code" href={repo} aria-label="The code on GitHub" title="The code on GitHub">
+      <svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" /></svg>
+    </a>
     <ThemeSwitch />
   </nav>
 </header>
@@ -165,6 +169,7 @@
 
 <footer class="wrap foot">
   <p>Discover AI Kids. Bit is a pretend robot, made of code and drawings.</p>
+  <p>Curious how it’s built? <a href={repo}>See the code on GitHub</a></p>
 </footer>
 
 <style>
@@ -208,6 +213,18 @@
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
+  }
+  /* The same round shape as the theme switch beside it. */
+  .code {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -14px;
+    border: var(--w-thin) solid var(--edge-quiet);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
   }
 
   /* The one inked panel: a comic page's opening picture. */
@@ -471,9 +488,16 @@
     color: #fff;
   }
   .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
     padding-block: 32px 48px;
     color: var(--ink-soft);
     font-size: 16px;
+  }
+  .foot p {
+    margin: 0;
   }
 
   @media (max-width: 1000px) {
@@ -520,7 +544,9 @@
     nav {
       gap: 16px;
     }
-    .text:first-child {
+    /* The footer still has the link to the code. */
+    .text:first-child,
+    .code {
       display: none;
     }
     .hero {
@@ -552,6 +578,19 @@
     }
     .last > div {
       padding-bottom: 22px;
+    }
+  }
+  @media (max-width: 400px) {
+    .top,
+    nav {
+      gap: 10px;
+    }
+    .top :global(.masthead) {
+      width: 132px;
+    }
+    .text {
+      font-size: 16px;
+      white-space: nowrap;
     }
   }
 </style>
