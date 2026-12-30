@@ -29,7 +29,8 @@
   import Captions from '$lib/components/Captions.svelte';
   import Celebration from '$lib/components/Celebration.svelte';
   import Intro from '$lib/components/Intro.svelte';
-  import { applyAppearance } from '$lib/state/appearance';
+  import { playAsMedia } from '$lib/audio-output';
+  import { applyAppearance, isTauri } from '$lib/state/appearance';
   import { WEB } from '$lib/edition';
   import { narration, stopSpeaking } from '$lib/narration.svelte';
   import { initSession, session } from '$lib/state/session.svelte';
@@ -40,6 +41,8 @@
   // Before the first screen draws: fit the page to the window (small iPad windows, screen bars).
   fitViewport();
   applyAppearance(null);
+  // The app only: a web page shouldn't make noise on a silenced phone.
+  if (isTauri()) playAsMedia();
 
   // The opening plays once each time the app starts, not when a page reloads. Screens wait
   // for it, so nothing speaks or moves behind it.

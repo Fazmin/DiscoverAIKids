@@ -9,6 +9,8 @@
   import type { AppInfo } from '$lib/api/types';
   import Button from '$lib/components/Button.svelte';
   import Icon from '$lib/components/Icon.svelte';
+  import { playAsMedia } from '$lib/audio-output';
+  import { isTauri } from '$lib/state/appearance';
   import { speak, voiceName } from '$lib/narration.svelte';
 
   type Check = { name: string; ok: boolean | null; detail: string };
@@ -52,12 +54,15 @@
   }
 
   async function testMic() {
+    if (isTauri()) playAsMedia({ recording: true });
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mic = { name: 'Microphone', ok: true, detail: `Working: ${stream.getAudioTracks()[0]?.label ?? 'microphone'}. Nothing is recorded.` };
       stream.getTracks().forEach((t) => t.stop());
     } catch (e) {
       mic = { name: 'Microphone', ok: false, detail: String(e) };
+    } finally {
+      if (isTauri()) playAsMedia();
     }
   }
 </script>

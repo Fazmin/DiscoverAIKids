@@ -5,6 +5,7 @@
 
 import { base } from '$app/paths';
 import type { BitVoice } from './api/types';
+import { wake } from './audio-output';
 import manifest from './narration-manifest.json';
 import manifestUs from './narration-manifest-us.json';
 import { cleanSpeech, speechKey } from './narration-key.js';
@@ -50,7 +51,7 @@ function track(clip: HTMLAudioElement): boolean {
   try {
     actx ??= new AudioContext();
     if (actx.state !== 'running') {
-      void actx.resume();
+      wake(actx);
       return false;
     }
     if (!analyser) {

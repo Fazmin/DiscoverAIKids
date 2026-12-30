@@ -3,6 +3,8 @@
 // pentatonic scale, through a soft room echo): warm, quiet and never startling. A
 // "not quite" is a gentle two-note phrase, never a buzzer.
 
+import { wake } from './audio-output';
+
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let enabled = true;
@@ -46,7 +48,7 @@ function audio(): { ac: AudioContext; out: AudioNode } | null {
     master.connect(verb).connect(wet).connect(comp);
     comp.connect(ctx.destination);
   }
-  if (ctx.state === 'suspended') void ctx.resume();
+  wake(ctx);
   return { ac: ctx, out: master! };
 }
 
