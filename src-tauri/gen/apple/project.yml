@@ -56,8 +56,8 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleShortVersionString: 0.1.0
-        CFBundleVersion: "0.1.0"
+        CFBundleShortVersionString: 0.1.44
+        CFBundleVersion: "0.1.44"
     entitlements:
       path: discover-ai-kids_iOS/discover-ai-kids_iOS.entitlements
     scheme:

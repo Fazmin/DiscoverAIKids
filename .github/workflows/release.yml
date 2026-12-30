@@ -1,0 +1,130 @@
+# Builds the Windows and Mac apps, and puts them on the Releases page for people to download
+# (docs/RELEASE.md). Run it by hand: Actions > Release > Run workflow. Without "publish" it
+# only builds, and the installers are attached to the run for testing.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish it for everyone to download
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: |
+          version=$(node scripts/version.mjs)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Discover AI Kids $version" >> "$GITHUB_STEP_SUMMARY"
+      - name: This version isn't out already
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.version.outputs.version }}
+        run: |
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Releases are published from main."; exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "::error::$TAG is already published. Run: npm run version:set <next version>"; exit 1
+          fi
+
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-2025
+          - name: Mac
+            os: macos-26
+            args: --target universal-apple-darwin
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          if [ "$RUNNER_OS" = macOS ]; then rustup target add aarch64-apple-darwin x86_64-apple-darwin; fi
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: app-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock') }}
+      - run: npm ci
+      - name: Test
+        run: |
+          npm test
+          npm run test:rust
+      - name: Build the installers
+        run: npm run tauri build -- ${{ matrix.args }}
+      - name: Collect them
+        # The same names in every release, so releases/latest/download/<name> always works.
+        run: |
+          mkdir out
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp src-tauri/target/release/bundle/nsis/*-setup.exe out/Discover-AI-Kids-Windows.exe
+            cp src-tauri/target/release/bundle/msi/*.msi out/Discover-AI-Kids-Windows-schools.msi
+          else
+            bundle=src-tauri/target/universal-apple-darwin/release/bundle
+            codesign --verify --deep --strict "$bundle/macos/Discover AI Kids.app"
+            cp "$bundle"/dmg/*.dmg out/Discover-AI-Kids-Mac.dmg
+          fi
+          ls -l out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    if: inputs.publish
+    needs: [version, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" out/* \
+            --target "$GITHUB_SHA" \
+            --title "Discover AI Kids $VERSION" \
+            --notes-file .github/release-notes.md \
+            --latest

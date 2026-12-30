@@ -6,8 +6,8 @@ abstract: "A comic-book learning app that teaches children aged 7 to 14 how AI w
 authors:
   - family-names: Nizam
     given-names: Fazmin
-version: 0.1.0
-date-released: "2026-12-24"
+version: 0.1.44
+date-released: "2026-12-29"
 license: MIT
 url: "https://fazmin.github.io/DiscoverAIKids/"
 repository-code: "https://github.com/Fazmin/DiscoverAIKids"

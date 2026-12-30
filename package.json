@@ -1,6 +1,6 @@
 {
   "name": "discover-ai-kids",
-  "version": "0.1.0",
+  "version": "0.1.44",
   "description": "An offline desktop app that teaches kids aged 7–14 how AI works",
   "private": true,
   "type": "module",
@@ -21,6 +21,8 @@
     "test": "npm run content && node scripts/vitest.mjs run",
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
     "bindings": "cargo test --manifest-path src-tauri/Cargo.toml export_bindings && node scripts/gen-types.mjs",
+    "version:check": "node scripts/version.mjs",
+    "version:set": "node scripts/version.mjs",
     "tauri": "tauri"
   },
   "license": "MIT",

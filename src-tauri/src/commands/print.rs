@@ -7,7 +7,9 @@
 use serde::Deserialize;
 use tauri::WebviewWindow;
 
-use crate::error::{AppResult, invalid};
+use crate::error::AppResult;
+#[cfg(any(target_os = "macos", target_os = "ios"))]
+use crate::error::invalid;
 
 /// Where the print button is on the page (CSS pixels), so the iPad panel can point at it.
 #[derive(Debug, Clone, Copy, Deserialize)]
@@ -36,7 +38,7 @@ pub fn print_page(window: WebviewWindow, anchor: Option<Anchor>) -> AppResult<bo
     }
     #[cfg(not(any(target_os = "macos", target_os = "ios")))]
     {
-        let _ = (window, anchor, invalid);
+        let _ = (window, anchor);
         Ok(false)
     }
 }

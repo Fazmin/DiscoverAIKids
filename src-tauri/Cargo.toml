@@ -1,6 +1,6 @@
 [package]
 name = "discover-ai-kids"
-version = "0.1.0"
+version = "0.1.44"
 description = "Discover AI Kids: an offline app that teaches kids how AI works"
 authors = ["Discover AI Kids"]
 license = "MIT"

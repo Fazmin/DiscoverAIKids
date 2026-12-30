@@ -28,6 +28,16 @@ Install it on a computer or iPad and it works completely offline, or play it in 
 
 ![The Explorers' adventure map, with Bit the robot](docs/screenshots/explorer-map.jpg)
 
+## Get the app
+
+| | |
+|---|---|
+| **Windows 10 and 11** | [Download for Windows](https://github.com/Fazmin/DiscoverAIKids/releases/latest/download/Discover-AI-Kids-Windows.exe) |
+| **Mac**, macOS 14 or later | [Download for Mac](https://github.com/Fazmin/DiscoverAIKids/releases/latest/download/Discover-AI-Kids-Mac.dmg) |
+| **Phone, tablet or any computer** | [Play in your browser](https://fazmin.github.io/DiscoverAIKids/) |
+
+Windows and Mac show a warning the first time you open the app, because it isn't signed with a paid certificate yet. The [release page](https://github.com/Fazmin/DiscoverAIKids/releases/latest) explains how to open it.
+
 ## Two journeys in one app
 
 | | **Explorers** · ages 7–10 | **Innovators** · ages 11–14 |
@@ -119,7 +129,7 @@ The curriculum follows the [AI4K12 Five Big Ideas](https://ai4k12.org/) and is s
 |---|---|---|---|
 | A current Chrome, Edge, Firefox or Safari | Windows 10 and 11 | macOS 14 Sonoma or later, Apple silicon and Intel | iPadOS 26 or later |
 
-**Status:** all 12 Worlds, 16 Labs and the capstone are playable. The app is in final polish before its first release.
+**Status:** all 12 Worlds, 16 Labs and the capstone are playable. The Windows and Mac downloads are early releases.
 
 ## For developers
 
@@ -146,14 +156,14 @@ npm run dev:web        # …then open http://localhost:1430
 
 If you use Discover AI Kids in teaching, research or your own project, please cite it. **Cite this repository**, at the side of this page on GitHub, copies the citation for you, or use this one:
 
-> Nizam, F. (2026). *Discover AI Kids* (Version 0.1.0) [Computer software]. https://github.com/Fazmin/DiscoverAIKids
+> Nizam, F. (2026). *Discover AI Kids* (Version 0.1.44) [Computer software]. https://github.com/Fazmin/DiscoverAIKids
 
 ```bibtex
 @software{Nizam_Discover_AI_Kids_2026,
   author  = {Nizam, Fazmin},
   title   = {{Discover AI Kids}},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.1.44},
   license = {MIT},
   url     = {https://github.com/Fazmin/DiscoverAIKids}
 }

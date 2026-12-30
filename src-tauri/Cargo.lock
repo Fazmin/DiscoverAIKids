@@ -766,7 +766,7 @@ dependencies = [
 
 [[package]]
 name = "discover-ai-kids"
-version = "0.1.0"
+version = "0.1.44"
 dependencies = [
  "argon2",
  "block2",

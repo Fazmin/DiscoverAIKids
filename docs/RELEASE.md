@@ -2,6 +2,24 @@
 
 How to build the Windows installers, the Mac app and the iPad app, sign them, and check a release candidate. The checks follow [PLAN.md §9.10](PLAN.md). How the Mac and iPad versions differ from Windows is in [APPLE.md](APPLE.md).
 
+## Publish a release
+
+GitHub builds the Windows and Mac apps and puts them on the [Releases page](https://github.com/Fazmin/DiscoverAIKids/releases) (`.github/workflows/release.yml`).
+
+1. Set the version: `npm run version:set 0.1.45`. It changes every file that states it. Then commit and push to `main`.
+2. On GitHub, open **Actions › Release › Run workflow**. Leave **Publish it for everyone to download** off for a trial: the installers are attached to the finished run for 14 days.
+3. Try them, then run it again with **Publish** on. It tests and builds both apps, and publishes only if both succeed.
+
+From a terminal: `gh workflow run release.yml` for a trial, `gh workflow run release.yml -f publish=true` to publish.
+
+The downloads have the same names in every release, so links such as `releases/latest/download/Discover-AI-Kids-Mac.dmg` always give the newest one. A version can only be published once. The text on each release comes from `.github/release-notes.md`; what changed can be added on GitHub with **Edit release**.
+
+These builds aren't signed with a paid certificate, so Windows and macOS warn people the first time. The release text explains what to do, and the signing sections below remove the warning.
+
+The iPad app isn't part of this: Apple only allows it through TestFlight or the App Store.
+
+The rest of this page is about building by hand.
+
 ## Windows
 
 ```sh
@@ -17,7 +35,7 @@ This builds the content bundle and the web front end, compiles the Rust core in 
 
 Both install WebView2 if it's missing; it's already part of Windows 11. The first build downloads the NSIS and WiX tools.
 
-Before a release, set the same version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`.
+Before a release, set the version with `npm run version:set <version>`.
 
 ### Sign
 
@@ -39,14 +57,14 @@ This writes a universal app (Apple silicon and Intel) and a disk image to `src-t
 
 | Package | Path | Notes |
 |---|---|---|
-| App | `bundle/macos/Discover AI Kids.app` | About 54 MB. Needs macOS 14 or later. |
-| Disk image | `bundle/dmg/Discover AI Kids_<version>_universal.dmg` | About 45 MB. What people download: open it and drag the app to Applications. |
+| App | `bundle/macos/Discover AI Kids.app` | About 91 MB. Needs macOS 14 or later. |
+| Disk image | `bundle/dmg/Discover AI Kids_<version>_universal.dmg` | About 82 MB. What people download: open it and drag the app to Applications. |
 
-The Mac settings are in `src-tauri/tauri.macos.conf.json` (merged over `tauri.conf.json` on macOS), with `Info.plist` and `Entitlements.plist` beside it. The version comes from the same three files as on Windows.
+The Mac settings are in `src-tauri/tauri.macos.conf.json` (merged over `tauri.conf.json` on macOS), with `Info.plist` and `Entitlements.plist` beside it. The version is set the same way as on Windows.
 
 ### Sign and notarise
 
-macOS blocks apps from the internet unless they are signed with a Developer ID and notarised by Apple. Without a signing identity, Tauri signs the app ad hoc, which is enough on the computer that built it. To release, install a **Developer ID Application** certificate in the login keychain, then set these before building, so nothing secret is committed:
+macOS blocks apps from the internet unless they are signed with a Developer ID and notarised by Apple. The config signs the app ad hoc (`"signingIdentity": "-"`), which costs nothing: people can still open it, but only by allowing it in System Settings. To release, install a **Developer ID Application** certificate in the login keychain, then set these before building, so nothing secret is committed:
 
 ```sh
 export APPLE_SIGNING_IDENTITY="Developer ID Application: <Name> (<TEAMID>)"
