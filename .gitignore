@@ -21,3 +21,6 @@ vite.config.ts.timestamp-*
 
 # build-time tools (Piper narration generator)
 /.tools
+
+# Local notes: the guide for educators
+/insight.md
